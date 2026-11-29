@@ -1,0 +1,53 @@
+doi,pmid,title,first_pub,received,accepted,revised,days_sub_to_acc
+10.3389/fdata.2026.1876811,42769095,Reconstruction-aware urban crime analytics from incomplete judicial records using heterogeneous graph temporal imputation.,2026-09-07,2026-05-09,2026-08-11,2026-08-10,94
+10.3389/fdata.2026.1917723,42798562,Data-driven adaptive hybrid models for exchange rate return forecasting.,2026-09-11,2026-06-23,2026-08-07,2026-07-29,45
+10.3389/fdata.2026.1838191,42382946,Measuring the impact of virtualization and containerization on the environment when using GPUs for processing the AI models.,2026-06-16,2026-03-24,2026-05-26,2026-05-21,63
+10.3389/fdata.2026.1687969,42396473,Deep learning model to predict COPD hospital admissions based on meteorological data: a medical meteorological forecast.,2026-06-18,2025-08-18,2026-05-27,2026-05-15,282
+10.3389/fdata.2026.1933830,42973743,A retrieval-augmented multi-stage prompting framework for legal analysis in the Indian judicial system.,2026-10-19,2026-07-10,2026-09-18,2026-09-17,70
+10.3389/fdata.2026.1811967,42656237,Enhancing IoT botnet detection with explainable ensemble learning.,2026-08-12,2026-02-15,2026-07-08,2026-04-03,143
+10.3389/fdata.2026.1837706,42494926,Noise-robust temporal-spectral fusion transformers for EEG-based cognitive state classification in aviation environments.,2026-07-09,2026-03-24,2026-06-12,2026-06-02,80
+10.3389/fdata.2026.1889044,42694167,"A cognitively inspired feature-level fusion framework for interpretable retail sales forecasting using integration of extreme gradient boost machine, artificial neural network and attention mechanism ",2026-08-20,2026-05-23,2026-07-31,2026-07-24,69
+10.3389/fdata.2026.1931695,42851310,Anticipating user desires: predicting software product feature demand through consumer behavioral analytics.,2026-09-24,2026-07-08,2026-08-24,2026-08-06,47
+10.3389/fdata.2026.1796969,42328104,TCMB: cross-model multi-level cross-attention network with Taylor-based loss for multimodal fake news detection.,2026-06-05,2026-01-27,2026-02-27,2026-02-25,31
+10.3389/fdata.2026.1878242,42558187,A cost-sensitive random forest framework for ARP spoofing detection in Internet of Medical Things networks.,2026-07-22,2026-05-11,2026-06-11,2026-06-05,31
+10.3389/fdata.2026.1752468,42368620,Data field theory: a geometric framework for learning on Riemannian manifolds with synthetic validation and limitation analysis.,2026-06-11,2025-11-23,2026-04-30,2026-04-05,158
+10.3389/fdata.2026.1900836,42787011,"Fine-tuning multilingual sentence transformers for low-resource skill-concept matching across Kazakh, Russian, and English.",2026-09-10,2026-06-05,2026-08-14,2026-06-29,70
+10.3389/fdata.2026.1942887,42991082,How transport coverage shapes access to opportunities: a national-scale isochrone analysis of bus network accessibility in England.,2026-10-22,2026-07-20,2026-09-28,2026-09-02,70
+10.3389/fdata.2026.1921037,42851366,Machine-assisted adaptive feedback consensus method for large-scale group decision making based on reinforcement learning.,2026-09-24,2026-06-27,2026-09-02,2026-08-05,67
+10.3389/fdata.2026.1886902,42564018,Shifting supply chain interdependencies among global automakers.,2026-07-23,2026-05-20,2026-07-01,2026-06-25,42
+10.3389/fdata.2026.1916523,42620683,Differentiated memory and scientific cognition in AI research agents.,2026-08-05,2026-06-22,2026-07-21,2026-07-13,29
+10.3389/fdata.2026.1728498,42494925,A prognostic tool for pulmonary collapse: nomogram-based prediction of 28-day mortality.,2026-07-09,2025-10-20,2026-06-04,2026-05-08,227
+10.3389/fdata.2026.1925931,42755436,HK-DeepIV: heat-kernel geometric diagnostics and early-warning signals for curvature-induced interference in financial correlation networks.,2026-09-03,2026-07-02,2026-08-10,2026-07-27,39
+10.3389/fdata.2026.1924721,42740959,GICPIdb: an archival repository of multimodal data focusing on pathological images for gastrointestinal cancers.,2026-08-31,2026-07-01,2026-08-14,2026-08-12,44
+10.3389/fdata.2026.1911540,42922775,Reliability-aware ensemble recommendation for open-network commerce: a dual-metric framework for jointly evaluating ranking accuracy and serving correctness.,2026-10-08,2026-06-29,2026-09-15,2026-09-03,78
+10.3389/fdata.2026.1807559,42416111,Influence of localized roadway surface obstacles on vehicular emissions under real-world urban driving conditions.,2026-06-23,2026-02-09,2026-06-01,2026-05-19,112
+10.3389/fdata.2026.1832790,42516164,Machine learning approach for predicting the severity risk of obstructive sleep apnea syndrome.,2026-07-16,2026-03-17,2026-06-09,2026-06-04,84
+10.3389/fdata.2026.1826953,42389454,Inner layer security reinforcement for instant payment systems: a dual layer encryption-steganography evaluation in Brunei's digital payment context.,2026-06-17,2026-03-10,2026-05-07,2026-05-04,58
+10.3389/fdata.2026.1812391,42694079,Interviewer effects on underreporting of traditional contraceptive use: evidence from National Family Health Survey-5.,2026-08-20,2026-02-16,2026-07-20,2026-07-17,154
+10.3389/fdata.2026.1941665,43061275,A multi-method explainable AI for analyzing hybrid SARIMAX-GRU temperature forecasting in high-temperature data centers.,2026-11-05,2026-07-18,2026-10-26,2026-10-26,100
+10.3389/fdata.2026.1825213,42344435,When uncertainty guides learning: a highly effective approach to kidney disease classification in CT imaging.,2026-06-09,2026-03-07,2026-05-08,2026-05-05,62
+10.3389/fdata.2026.1918383,42780135,A comparative study of DistilBERT and Perceiver for deceptive review detection in hospitality review data.,2026-09-09,2026-06-24,2026-08-26,2026-08-11,63
+10.3389/fdata.2026.1888885,42729234,Study of deep learning cues for cross linguistic part of speech tagging in English- Malayalam code-mixed data.,2026-08-28,2026-05-23,2026-07-28,2026-07-24,66
+10.3389/fdata.2026.1884673,42676370,Benchmarking retrieval augmented generation LLMs for Arabic noise robustness.,2026-08-17,2026-05-18,2026-07-29,2026-07-15,72
+10.3389/fdata.2026.1785710,42338641,Democratizing cloud data lake analytics: natural language access to Apache Iceberg via LLM agents.,2026-06-08,2026-01-12,2026-05-11,2026-05-04,119
+10.3389/fdata.2026.1842233,42488089,Evolutionary multi-agent reinforcement learning for crisis-aware demographic policy optimization.,2026-07-08,2026-03-29,2026-06-15,2026-06-13,78
+10.3389/fdata.2026.1887075,42656348,DKFraudNet: a knowledge-guided adversarial learning framework for fraud user detection.,2026-08-12,2026-05-21,2026-07-14,2026-06-17,54
+10.3389/fdata.2026.1899143,42601874,A computational analysis of human rights discourse in news media using institutional theory.,2026-07-31,2026-06-03,2026-07-16,2026-07-05,43
+10.3389/fdata.2026.1901121,42745796,HyperIDS: a hypergraph learning and quantum-inspired transformer ensemble framework for IoT intrusion detection.,2026-09-01,2026-06-05,2026-08-07,2026-07-01,63
+10.3389/fdata.2026.1763520,42807016,An empirical test of antecedents and perceived performance of big data analytics in telecommunication companies.,2026-09-14,2025-12-08,2026-04-30,2026-04-24,143
+10.3389/fdata.2026.1916400,43022030,Exploring perceptions of OCR technology adoption for paper document archiving in Saudi Arabia: an exploratory study.,2026-10-29,2026-06-22,2026-10-11,2026-10-07,111
+10.3389/fdata.2026.1942458,42846081,Evaluating the reach and equity of public spaces in Mexico City using mobility data: the case of the Utopías in Iztapalapa.,2026-09-23,2026-07-19,2026-08-30,2026-08-23,42
+10.3389/fdata.2026.1811835,42666299,Real-time AI-driven trend analytics for smart city digital services using streaming data.,2026-08-14,2026-02-17,2026-07-03,2026-06-27,136
+10.3389/fdata.2026.1949829,43017251,The Cognitive City Cybersecurity Readiness Index (C3RI): an evidence-based model for AI-driven urban infrastructure.,2026-10-28,2026-07-27,2026-09-11,2026-09-09,46
+10.3389/fdata.2026.1736939,42368621,Case count metric for comparative analysis of entity resolution results.,2026-06-11,2025-10-31,2026-05-05,2026-05-01,186
+10.3389/fdata.2026.1883452,42643527,Cross-model evaluation of phishing detectors against LLM-generated emails.,2026-07-07,2026-05-17,2026-06-11,2026-06-03,25
+10.3389/fdata.2026.1914133,42807178,"Voluntary disclosure, banking stability, and AI-augmented forensic accounting: an exploratory econometric and machine-learning study of Palestinian banks.",2026-09-14,2026-06-19,2026-08-21,2026-08-02,63
+10.3389/fdata.2026.1857064,42396472,Where diverse populations gather: transit accessibility and the spatial structure of social mixing.,2026-06-18,2026-04-15,2026-05-29,2026-05-24,44
+10.3389/fdata.2026.1897881,42723802,"A novel three-parameter Gompertz-Lomax Distribution with a physics-informed survival network: statistical theory, hazard shape characterization, and real-world applications.",2026-08-27,2026-06-02,2026-07-06,2026-06-26,34
+10.3389/fdata.2026.1863692,42723740,BRI DataLab: an AI-assisted research platform for Chinese infrastructure finance.,2026-08-27,2026-04-23,2026-08-07,2026-07-27,106
+10.3389/fdata.2026.1934235,43094723,Reliability diagnostics for &lt;i&gt;post-hoc&lt;/i&gt; explanations in network intrusion detection: a SHAP-LIME agreement study.,2026-11-11,2026-07-10,2026-10-26,2026-10-19,108
+10.3389/fdata.2026.1776172,42812243,From crisis to new routine: shifts in urban shopping mobility and socioeconomic inequality during and after the COVID-19 shock.,2026-09-15,2025-12-26,2026-07-27,2026-07-15,213
+10.3389/fdata.2026.1885965,42787103,IOTTRUST: graph-based anomaly detection for IoT intrusion using network flow topology and community structure analysis on UNSW-NB15.,2026-09-10,2026-05-19,2026-07-30,2026-07-28,72
+10.3389/fdata.2026.1871346,42416110,Adaptive class-aware feature selection for high-dimensional and imbalanced multi-class network intrusion detection.,2026-06-23,2026-05-02,2026-06-08,2026-06-03,37
+10.3389/fdata.2026.1927115,42682471,A novel two-parameter discrete exponentiated exponential distribution with its neutrosophic extension: mathematical characterization and real-world count data modeling.,2026-08-18,2026-07-03,2026-07-26,2026-07-27,23
+10.3389/fdata.2026.1954144,43101098,A hybrid graph attention network and proximal policy optimization framework for adaptive fog-cloud offloading and frameproof-based secure IoT data transmission.,2026-11-12,2026-07-31,2026-10-19,2026-10-07,80

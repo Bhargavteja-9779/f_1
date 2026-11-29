@@ -1,0 +1,151 @@
+doi,pmid,title,first_pub,received,accepted,revised,days_sub_to_acc
+10.3389/frai.2026.1910842,43016464,Comparative architectural evaluation of CNN models with alternative classifiers for UAV-based detection of damaged green zones.,2026-10-28,2026-06-16,2026-10-06,2026-09-30,112
+10.3389/frai.2026.1820380,42630274,A neuro-symbolic approach to translate English to logic and ontology.,2026-08-07,2026-03-01,2026-05-14,2026-05-10,74
+10.3389/frai.2026.1899268,42741380,Supervised vs. adversarially pre-trained pseudo-label generators for semi-supervised breast cancer patch classification.,2026-08-31,2026-06-03,2026-08-10,2026-07-27,68
+10.3389/frai.2026.1928289,42741053,Cooperation or AI-driven self-reliance? Supplier channel exit decisions in live-streaming supply chain.,2026-08-31,2026-07-04,2026-08-11,2026-08-03,38
+10.3389/frai.2026.1884749,42964429,Conditional diffusion-based inverse kinematics for redundant 7-DOF manipulators with differentiable refinement.,2026-10-16,2026-05-18,2026-10-06,2026-08-06,141
+10.3389/frai.2026.1785867,42344008,A generalized logistic-logit function and its application to multi-layer perceptron and neuron segmentation.,2026-06-09,2026-01-12,2026-05-21,2026-04-27,129
+10.3389/frai.2026.1800372,42382853,"Logic, inference, understanding: cross-domain generalization for generative language models.",2026-06-16,2026-01-30,2026-05-21,2026-05-13,111
+10.3389/frai.2026.1914215,42718807,ADAPT-Net: an adaptive dynamic attention and persistence-aware transformer for overlapping community detection in complex social networks.,2026-08-26,2026-06-19,2026-07-30,2026-07-29,41
+10.3389/frai.2026.1901946,42909023,An explainable approach to fake news detection using PSO and mutual information.,2026-10-07,2026-06-06,2026-09-07,2026-08-31,93
+10.3389/frai.2026.1899109,43016991,Cyberlogic-enabled Thinking Space: a closed-loop human-cyber cognitive architecture in CPST.,2026-10-28,2026-06-03,2026-10-12,2026-10-09,131
+10.3389/frai.2026.1979431,43041335,Measuring risk preferences in large language models using adaptive binary search.,2026-11-02,2026-08-26,2026-10-15,2026-10-09,50
+10.3389/frai.2026.1861611,42871124,Beyond text: quantifying the impact of figure-guided retrieval in biomedical RAG systems.,2026-09-29,2026-04-21,2026-09-04,2026-09-02,136
+10.3389/frai.2026.1914042,42920565,Multi-Level Deep Deterministic Policy Gradient reinforcement learning for safety-constrained trajectory optimization of collaborative industrial robots.,2026-10-09,2026-06-19,2026-09-21,2026-07-27,94
+10.3389/frai.2026.1841104,42466202,Bridging jurisdictions and legislatures: an LLM ensemble and arbiter framework for automated legal risk triage in digital media.,2026-07-02,2026-03-27,2026-06-08,2026-05-01,73
+10.3389/frai.2026.1872978,42694181,Quantum-enhanced deep learning models for automated defect detection in materials.,2026-08-20,2026-05-05,2026-07-29,2026-07-22,85
+10.3389/frai.2026.1814012,42311231,An integrated evolution-aware meta-learning framework with adversarial morphological augmentation for zero-day threat detections.,2026-06-02,2026-02-19,2026-05-14,2026-05-11,84
+10.3389/frai.2026.1932015,42898504,Optimizing multi-class intrusion detection in IIoT: advanced feature selection using grey wolf optimizer and machine learning classifiers.,2026-10-05,2026-07-08,2026-09-21,2026-08-31,75
+10.3389/frai.2026.1800407,42666397,LATTICE: a governance-first architecture for authorized autonomous AI operations.,2026-08-14,2026-01-30,2026-07-17,2026-07-12,168
+10.3389/frai.2026.1962585,43101282,Auditing information leakage and predictive signal in financial machine learning: a controlled study.,2026-11-12,2026-08-09,2026-10-17,2026-09-21,69
+10.3389/frai.2026.1933178,43017075,Artificial intelligence as the More Knowledgeable Other (MKO) 2.0: metadata-driven adaptive scaffolding for narrative comprehension.,2026-10-28,2026-07-09,2026-10-13,2026-10-03,96
+10.3389/frai.2026.1935983,42973693,Two-stage transformer encoder and attention-guided GRU-based residual correction for short-term load forecasting.,2026-10-19,2026-07-13,2026-09-20,2026-09-06,69
+10.3389/frai.2026.1880282,42643320,Improved graph-based model for phishing website detection using multi-level web page graphs and dynamic heterogeneous graph attention network.,2026-08-11,2026-05-13,2026-07-10,2026-06-30,58
+10.3389/frai.2026.1926150,43023061,A hierarchical multimodal transformer fusion network for cyberbullying detection across social media platforms.,2026-10-29,2026-07-02,2026-10-07,2026-09-27,97
+10.3389/frai.2026.1898978,42741337,"A spatial adaptive multi-scale ConvNeXt framework for robust, calibrated, and statistically validated multi-class retinal OCT classification.",2026-08-31,2026-06-03,2026-07-28,2026-07-14,55
+10.3389/frai.2026.1881783,42490981,Agent-initiated socio-technical reconfiguration: a three-level taxonomy of autonomous AI governance and its recursive challenges.,2026-07-03,2026-05-14,2026-06-18,2026-06-13,35
+10.3389/frai.2026.1951063,42978937,Comparative analysis of GAN-based augmentation pipelines for Parkinson's hypokinetic dysarthria severity detection using deep learning.,2026-10-20,2026-07-28,2026-09-30,2026-09-28,64
+10.3389/frai.2026.1891950,42827572,Beyond static snapshots: gated recurrent units and graph attention networks for smarter multi-agent traffic control.,2026-09-18,2026-05-26,2026-08-24,2026-07-14,90
+10.3389/frai.2026.1897208,42625832,Emotion recognition from body movement through interpretable motion-aware sequential modeling.,2026-08-06,2026-06-01,2026-07-16,2026-07-12,45
+10.3389/frai.2026.1969275,42984953,The AI incident disclosure shadow: tracking AI incidents into U.S. securities filings.,2026-10-21,2026-08-16,2026-10-05,2026-09-30,50
+10.3389/frai.2026.1834939,42876824,Deepfake anomaly detection using kernel density estimation based convolutional autoencoder.,2026-09-30,2026-03-20,2026-09-18,2026-08-19,182
+10.3389/frai.2026.1950048,43022035,Intelligent energy management of a novel non-isolated bidirectional dual-input single-output converter for electric vehicle applications.,2026-10-29,2026-07-27,2026-10-15,2026-10-06,80
+10.3389/frai.2026.1891537,42827830,The rise of AI in the workplace: why perceived organizational support fails to protect long-term career satisfaction.,2026-09-18,2026-05-26,2026-08-24,2026-07-13,90
+10.3389/frai.2026.1853361,42415845,LungCraft: a hybrid 3D-2D deep learning and radiomics framework with explainable AI for precision diagnosis of lung cancer.,2026-06-23,2026-04-14,2026-06-02,2026-05-31,49
+10.3389/frai.2026.1903277,42718958,Multi-scale attentional feature fusion-based traffic sign detection using image dehazing process of SPP-CAE and improved optimization of YOLOv9 model.,2026-08-26,2026-06-08,2026-07-22,2026-07-21,44
+10.3389/frai.2026.1869343,42558670,Climate-control ChatGPT for EFL writing and AI literacy.,2026-07-22,2026-04-30,2026-07-07,2026-06-28,68
+10.3389/frai.2026.1922657,42851724,A transformer-based reinforcement learning framework for autonomous training of industrial robotic manipulators.,2026-09-24,2026-06-29,2026-08-07,2026-07-25,39
+10.3389/frai.2026.1985132,42959376,Measuring a scaffold from inside: an operator-authored self-measurement harness for a constitutional runtime over a hosted language model.,2026-10-15,2026-09-01,2026-09-21,2026-09-14,20
+10.3389/frai.2026.1850832,42534923,MMCRAG-Resp: a multi-modal corrective retrieval-augmented generation framework for explainable respiratory disease reasoning.,2026-07-16,2026-04-08,2026-06-29,2026-06-12,82
+10.3389/frai.2026.1929605,42948649,"Online dispute resolution for crypto-asset disputes: AI, smart contracts and digital inclusion by design.",2026-10-09,2026-07-06,2026-09-14,2026-09-06,70
+10.3389/frai.2026.1922367,42857131,Photonic AI for deeper understanding of the Planck epoch.,2026-09-25,2026-06-29,2026-09-09,2026-08-08,72
+10.3389/frai.2026.1808611,42445275,Quantum-inspired squeeze-and-excitation in a time-conditioned U-Net for satellite image cloud removal.,2026-06-29,2026-02-10,2026-06-03,2026-05-26,113
+10.3389/frai.2026.1914255,42898544,Temporal phase coverage and patient cohort size in deep learning-based cardiac cine computed tomography angiography segmentation.,2026-10-05,2026-06-20,2026-09-21,2026-09-14,93
+10.3389/frai.2026.1885655,42639018,Use of artificial intelligence in building personal branding and intercultural leadership.,2026-08-10,2026-05-19,2026-07-20,2026-07-09,62
+10.3389/frai.2026.1868885,42741412,Benchmark-grounded self-supervised contrastive learning for AMI-based distribution grid monitoring.,2026-08-31,2026-04-29,2026-06-30,2026-05-28,62
+10.3389/frai.2026.1867177,42683169,GSARC: a group shuffle activated redundant connection framework for post-hoc feature space adaptation in skin lesion classification on the HAM10000 dataset.,2026-08-18,2026-04-28,2026-07-17,2026-06-16,80
+10.3389/frai.2026.1935933,42898364,Semi-supervised Bayesian deep clustering with uncertainty-guided representation and robustness.,2026-10-05,2026-07-13,2026-09-14,2026-09-03,63
+10.3389/frai.2026.1879422,43047635,Partitioned feature selection: locally uniform feature selection with structured feature grouping for explainable predictor identification.,2026-11-03,2026-05-12,2026-10-06,2026-10-01,147
+10.3389/frai.2026.1821929,42564328,HIDANet: a lightweight deep learning framework for Vannamei post-larval stage classification and morphometric estimation with background bias validation.,2026-07-23,2026-03-03,2026-06-25,2026-06-25,114
+10.3389/frai.2026.1769436,42707201,Basis-driven learnable operator for MLP-mixers.,2026-08-24,2025-12-17,2026-07-27,2026-07-04,222
+10.3389/frai.2026.1857709,42523828,FLMMIF: privacy-preserving federated multi-modal medical image fusion.,2026-07-14,2026-04-16,2026-06-24,2026-06-12,69
+10.3389/frai.2026.1715864,42494733,Integration of artificial intelligence-based solutions into electronic gaming machines for responsible gambling: a case study of South Africa.,2026-07-09,2025-09-29,2026-06-11,2026-05-18,255
+10.3389/frai.2026.1922227,42840152,A consensus-weighted multi-agent ensemble feature selection framework for antibiotic susceptibility prediction in pediatric respiratory diseases.,2026-09-22,2026-06-28,2026-09-08,2026-08-28,72
+10.3389/frai.2026.1867175,42564109,"An explainable end-to-end computer vision pipeline for detection, segmentation, and reconstruction of occluded weapons in forensic imagery.",2026-07-23,2026-04-28,2026-06-24,2026-06-15,57
+10.3389/frai.2026.1854196,42523791,Assessing the utility of advanced adoption models for AI-based financial services: insights into automated and hybrid robo-advisors.,2026-07-14,2026-04-13,2026-06-24,2026-06-20,72
+10.3389/frai.2026.1928999,42824289,Strategic foresight and AI readiness: mediating roles of digital transformation capability and students' perceptions of institutional agility.,2026-09-17,2026-07-05,2026-09-07,2026-08-23,64
+10.3389/frai.2026.1867922,42434363,Security by design in artificial intelligence-enabled energy management systems: a sociotechnical framework.,2026-06-26,2026-04-28,2026-06-05,2026-06-01,38
+10.3389/frai.2026.1834376,42482772,Towards synthetic fillers for fair photo lineups: application of generative AI in criminal law proceedings.,2026-07-07,2026-03-19,2026-06-03,2026-05-27,76
+10.3389/frai.2026.1810551,43032186,Explainable artificial intelligence identifies circulating microRNA candidate biomarkers for liquid biopsy-based pancreatic cancer detection.,2026-10-21,2026-02-16,2026-10-08,2026-09-22,234
+10.3389/frai.2026.1967344,43060497,A hybrid XGBoost-RF residual learning model for energy consumption forecasting.,2026-11-05,2026-08-13,2026-10-21,2026-10-14,69
+10.3389/frai.2026.1860248,42535019,LSTM-based ensemble models for keystroke dynamics authentication: integrating explainable AI for transparency.,2026-07-16,2026-04-20,2026-06-29,2026-06-20,70
+10.3389/frai.2026.1934767,42818801,Attention-enhanced deep learning model for MQTT intrusion detection in internet of medical things.,2026-09-16,2026-07-11,2026-08-24,2026-08-16,44
+10.3389/frai.2026.1873285,42851478,"Performance evaluation of ARIMA, VAR, ANN, GRU, and LSTM for multivariate healthcare time-series prediction: a rigorous, reproducible benchmarking study with ablation analysis on MIMIC-III and eICU.",2026-09-24,2026-05-05,2026-08-03,2026-07-26,90
+10.3389/frai.2026.1800342,42676504,Evaluating the robustness of specialized and general-purpose facial expression recognition systems across varied scenarios.,2026-08-17,2026-01-30,2026-07-28,2026-07-16,179
+10.3389/frai.2026.1878977,42597437,A comparative analysis of pretrained Wav2Vec XLSR-53 and Whisper-Small models for automatic speech recognition in the Telugu language.,2026-07-30,2026-05-12,2026-07-13,2026-07-09,62
+10.3389/frai.2026.1882547,42625972,Towards cross-center head and neck cancer detection: a multi-level domain alignment exploration.,2026-08-06,2026-05-15,2026-07-13,2026-06-20,59
+10.3389/frai.2026.1940368,43031757,&lt;i&gt;m&lt;/i&gt;-Polar fuzzy based image enhancement using exposure fusion.,2026-10-30,2026-07-17,2026-10-06,2026-09-30,81
+10.3389/frai.2026.1858540,42534985,PSO-based parameter optimization of intuitionistic fuzzy generator for low-light image enhancement.,2026-07-16,2026-04-17,2026-06-23,2026-06-20,67
+10.3389/frai.2026.1951754,43105019,Bayesian CNN-transformer hybrid architecture for uncertainty-aware intermittent fault detection in WSNs.,2026-11-13,2026-07-29,2026-10-29,2026-10-09,92
+10.3389/frai.2026.1962132,42870944,From public innovation procurement requirements to AI-enabled socio-technical architecture: a longitudinal case study in industrialized housing.,2026-09-29,2026-08-08,2026-09-14,2026-09-10,37
+10.3389/frai.2026.1902314,42835121,When readiness fails: a TOE-TAM mixed-methods analysis of AI-enabled HR digitalization in a resource-constrained small island context.,2026-09-21,2026-06-07,2026-08-30,2026-08-19,84
+10.3389/frai.2026.1797435,42661741,Improving LLM-based event extraction with annotation guidelines.,2026-08-13,2026-01-27,2026-07-17,2026-05-15,171
+10.3389/frai.2026.1869755,43031799,A unified evaluation framework for revising inappropriate arguments with edit-level guidance.,2026-10-30,2026-04-30,2026-10-15,2026-10-14,168
+10.3389/frai.2026.1861135,42582247,Radiomics-driven and explainable machine learning for rapid characterization of Fusarium wilt and Black Sigatoka in banana crops.,2026-07-28,2026-04-21,2026-07-09,2026-06-19,79
+10.3389/frai.2026.1829056,42395919,Generative AI adoption and its impact on teachers' self-efficacy and instructional confidence in Ghana.,2026-06-18,2026-03-12,2026-05-28,2026-05-01,77
+10.3389/frai.2026.1830201,42445274,Prescribing a dose of transparency: a qualitative evaluation of AI explanations with cardiovascular healthcare professionals.,2026-06-29,2026-03-13,2026-06-12,2026-06-12,91
+10.3389/frai.2026.1901969,42707398,The data substrate of exposome intelligence: an interoperability profile for untargeted metabolomics.,2026-08-24,2026-06-06,2026-07-29,2026-07-21,53
+10.3389/frai.2026.1858838,42553242,Explainable pulmonary fibrosis detection using edge-strengthened dilated holistic edge detection-based lung segmentation and ResNet-V2 classification.,2026-07-21,2026-04-17,2026-06-29,2026-06-06,73
+10.3389/frai.2026.1920911,42756316,AI-powered retinal imaging for early ASCVD risk stratification in a hybrid care model: preliminary findings from SAFER.,2026-09-03,2026-06-26,2026-08-07,2026-08-03,42
+10.3389/frai.2026.1860893,43041375,"Revisiting dynamic batch scheduling for grokking: the role of batch size, sample budget, and regularization.",2026-11-02,2026-04-20,2026-08-17,2026-07-16,119
+10.3389/frai.2026.1895164,42694252,A pan-cancer multi-omic &lt;i&gt;SuperLearner&lt;/i&gt; for regulated cell death survival topologies.,2026-08-20,2026-05-29,2026-07-31,2026-07-21,63
+10.3389/frai.2026.1847409,42746035,Asymmetric uncertainty regulation in human-artificial intelligence interaction.,2026-09-01,2026-04-04,2026-07-13,2026-07-07,100
+10.3389/frai.2026.1893433,42827903,GENESIS-SHIELD: an interpretable ensemble for anomaly detection in CRISPR genomic-workflow security.,2026-09-18,2026-05-28,2026-08-28,2026-08-20,92
+10.3389/frai.2026.1882814,42564266,"The VIBE-HI framework: a conceptual model for evaluating vibe coding appropriateness, quality, and safety in health informatics.",2026-07-23,2026-05-16,2026-07-07,2026-07-02,52
+10.3389/frai.2026.1765191,42318582,Collaborate and explain on-the-fly: knowledge-based reasoning and learning in &lt;i&gt;ad hoc&lt;/i&gt; teamwork.,2026-06-03,2025-12-10,2026-04-29,2026-04-14,140
+10.3389/frai.2026.1884880,42996660,SpectralGuard: a Spectrally grounded λ-SHAP framework for XAI validity certification in pharmaceutical supply chain networks.,2026-10-23,2026-05-18,2026-09-24,2026-09-14,129
+10.3389/frai.2026.1963524,42903313,Analysis and generation of motion profiles from positive and negative human actions.,2026-10-06,2026-08-10,2026-09-14,2026-09-07,35
+10.3389/frai.2026.1917139,42909015,Explainable detection of depression in Arabic tweets: identifying clinically meaningful linguistic markers using SHAP.,2026-10-07,2026-06-23,2026-09-18,2026-08-27,87
+10.3389/frai.2026.1942787,42769183,Unsupervised deep learning framework for early detection of wellbore trajectory deviation in drilling operations.,2026-09-07,2026-07-20,2026-08-14,2026-08-10,25
+10.3389/frai.2026.1925384,43031879,A MobileNet-enhanced diagnostic framework for accurate tomato leaf disease identification in smart farming.,2026-10-30,2026-07-01,2026-10-13,2026-10-07,104
+10.3389/frai.2026.1829833,42488376,Machine learning-based fetal health prediction and development of smart web application.,2026-07-08,2026-03-13,2026-06-08,2026-06-03,87
+10.3389/frai.2026.1869591,42923119,Machine learning-assisted noise characterization and entanglement verification in superconducting qubits.,2026-10-08,2026-04-30,2026-09-23,2026-08-19,146
+10.3389/frai.2026.1803320,42568531,Mapping seasonal dynamics of forage and cereal crops in a hyper-arid environment using Sentinel-1 and Sentinel-2 time series.,2026-07-24,2026-02-03,2026-06-29,2026-05-23,146
+10.3389/frai.2026.1904459,42889103,Hybrid neuro-symbolic graph explanation framework for fraud detection in financial transaction networks.,2026-10-01,2026-06-09,2026-08-10,2026-07-24,62
+10.3389/frai.2026.1840304,42920773,Q-rung orthopair fuzzy framework for multimodal MRI image fusion and U-Net-based segmentation for brain tumor detection.,2026-10-09,2026-03-27,2026-09-23,2026-07-30,180
+10.3389/frai.2026.1886896,42643413,"Predicting influenza in the post-COVID era: assessing LSTM, GRU, and transformer robustness to covariate shift.",2026-08-11,2026-05-20,2026-07-21,2026-06-29,62
+10.3389/frai.2026.1870392,42459762,Fractal gradient divergence-tuned deep belief network for osteoporosis detection using X-ray images.,2026-07-01,2026-05-01,2026-06-08,2026-06-06,38
+10.3389/frai.2026.1869820,42558658,On the fragility of neural architecture search: the role of overfitting and task complexity in medical image analysis.,2026-07-22,2026-04-30,2026-06-19,2026-06-12,50
+10.3389/frai.2026.1942753,42876915,Lung cancer classification and severity estimation using vision transformer-IPCNN with enhanced U-Net segmentation.,2026-09-30,2026-07-20,2026-09-10,2026-09-04,52
+10.3389/frai.2026.1966982,43047782,Machine learning prediction model for respiratory failure in patients with asthma.,2026-11-03,2026-08-13,2026-10-15,2026-10-09,63
+10.3389/frai.2026.1886592,42528978,A cutset-type kernel possibilistic fuzzy c-means method for robust image segmentation.,2026-07-15,2026-05-20,2026-06-23,2026-06-22,34
+10.3389/frai.2026.1821341,42453993,GaitSpoofNet: advanced spatio-temporal architectures for vision-based presentation attack detection.,2026-06-30,2026-03-02,2026-05-22,2026-05-18,81
+10.3389/frai.2026.1875232,42666475,Automated detection and counting of redbanded stink bugs in soybean using an improved computer vision model.,2026-08-14,2026-05-07,2026-07-30,2026-07-29,84
+10.3389/frai.2026.1798230,43022209,Development and internal validation of machine-learning models for postoperative deep vein thrombosis after hip arthroplasty for femoral neck fracture: evaluation of Traditional Chinese Medicine syndr,2026-10-29,2026-01-28,2026-10-12,2026-09-02,257
+10.3389/frai.2026.1818852,42369002,Hybrid deep feature fusion and ensemble learning for multi-class skin lesion classification.,2026-06-11,2026-02-27,2026-05-11,2026-05-06,73
+10.3389/frai.2026.1934329,42839979,Fairness-aware artificial intelligence tutoring for multilingual learners: evaluating adaptive feedback across L1 and proficiency groups.,2026-09-22,2026-07-10,2026-08-25,2026-08-21,46
+10.3389/frai.2026.1833033,42516590,The role of AI capabilities and entrepreneurial competency in SME performance: the mediating role of strategic intelligence.,2026-07-13,2026-03-23,2026-06-12,2026-05-16,81
+10.3389/frai.2026.1948601,42974268,A hybrid CNN-BiLSTM network with additive attention for automated four-stage classification of Alzheimer's disease from brain MRI.,2026-10-16,2026-07-25,2026-09-14,,51
+10.3389/frai.2026.1888236,42376438,AI-driven financial risk management in complex mobile economies: a contextual-technology fit and security reassurance model.,2026-06-15,2026-05-22,2026-05-29,2026-05-29,7
+10.3389/frai.2026.1845114,42376442,&lt;i&gt;S&lt;/i&gt; &lt;sup&gt;3&lt;/sup&gt;Net: a Synthesis-Segmentation-Spiking Network for Alzheimer's disease detection and segmentation.,2026-06-15,2026-04-01,2026-05-18,2026-05-15,47
+10.3389/frai.2026.1903342,42756203,Multi-resolution perceiver-based residual attention for explainable fault diagnosis in power transmission systems.,2026-09-03,2026-06-08,2026-08-12,2026-08-05,65
+10.3389/frai.2026.1936676,43022103,Design of a feature-optimized hybrid CNN-Transformer model for melanoma-vs.-non-melanoma classification.,2026-10-29,2026-07-13,2026-10-15,2026-09-14,94
+10.3389/frai.2026.1922508,42824156,A hybrid RAG and rule-based reasoning framework for technical document analysis.,2026-09-17,2026-06-29,2026-08-13,2026-08-03,45
+10.3389/frai.2026.1954585,43022015,Integrating generative AI and reference management tools in assignment writing: insights from an ODeL context.,2026-10-29,2026-07-31,2026-10-16,2026-10-05,77
+10.3389/frai.2026.1861374,42591743,"A hierarchical federated learning framework with FedNova, game-theoretic matching, and QKD-assisted privacy for the internet of vehicles.",2026-07-29,2026-04-21,2026-07-10,2026-07-07,80
+10.3389/frai.2026.1804734,42453991,Compact waste image classification with multi-student CNNs and edge-oriented model selection.,2026-06-30,2026-02-05,2026-05-27,2026-05-17,111
+10.3389/frai.2026.1831918,42466203,GMTW-Ro: a deterministic benchmark for evaluating large language models on grounded Romanian tasks.,2026-07-02,2026-03-16,2026-06-10,2026-05-21,86
+10.3389/frai.2026.1786834,42422715,DREAM-Meta learning for tailored hierarchical dialogue management: application to motivational interview.,2026-06-24,2026-01-13,2026-05-29,2026-05-03,136
+10.3389/frai.2026.1939804,43100824,Enhancing DeepIRT through counterfactual item-invariance regularization and joint learning.,2026-11-12,2026-07-16,2026-10-15,2026-10-08,91
+10.3389/frai.2026.1844707,42491307,Structured-to-text ClinicalBERT embeddings with random Forest for heart disease prediction: a proof-of-concept study on the UCI Statlog dataset.,2026-07-03,2026-04-01,2026-06-16,2026-06-04,76
+10.3389/frai.2026.1946060,42851690,Research on liquidity and valuation risk assessment of art financial assets based on deep learning.,2026-09-24,2026-07-23,2026-08-05,2026-07-31,13
+10.3389/frai.2026.1910483,42857087,"Enhancing ZTMAF through federated trust learning, post quantum cryptography integration and seamless cross domain authentication handover.",2026-09-25,2026-06-16,2026-08-30,2026-08-26,75
+10.3389/frai.2026.1846388,42712467,Assessing the impact of AI-enabled BIM digital twins on construction risks: a Bayesian Network of Jordanian expert beliefs.,2026-08-25,2026-04-02,2026-07-24,2026-07-04,113
+10.3389/frai.2026.1919101,43041415,P2-VGAN: a lightweight velocity-weighted graph attention network for privacy-conscious edge anomaly detection.,2026-11-02,2026-06-25,2026-09-08,2026-09-07,75
+10.3389/frai.2026.1894859,42856662,Mind versus machine: can biological models of the mind inspire machine intelligence design?,2026-09-25,2026-05-29,2026-09-14,2026-09-05,108
+10.3389/frai.2026.1803913,42539569,Prediction of female reproductive tract infections risk among college-going young adult women in Delhi using explainable artificial intelligence.,2026-07-17,2026-02-05,2026-06-22,2026-06-17,137
+10.3389/frai.2026.1796177,42305945,Dual-band stub-loaded monopole antenna with bandwidth enhancement using weighted figure-of-merit optimization.,2026-06-01,2026-01-26,2026-04-27,2026-04-13,91
+10.3389/frai.2026.1808378,42395923,DiscoVerse: multi-agent pharmaceutical co-scientist for traceable drug discovery and reverse translation.,2026-06-18,2026-02-10,2026-05-22,2026-05-21,101
+10.3389/frai.2026.1894645,42824146,TRAFFICGEN: a multi-agent LLM orchestration for smart mobility and emergency corridor pre-emption.,2026-09-17,2026-05-29,2026-08-30,2026-08-09,93
+10.3389/frai.2026.1949474,43041390,MoFed-Guard: a mobility-aware federated and explainable lightweight Transformer framework for misbehavior detection in VANETs.,2026-11-02,2026-07-27,2026-10-15,2026-09-21,80
+10.3389/frai.2026.1841848,42358851,An efficient hybrid CNN-transformer framework for real-time weapon detection and face recognition.,2026-06-10,2026-03-29,2026-05-27,2026-05-05,59
+10.3389/frai.2026.1884843,42643536,Automated evaluation of dental cavity preparation quality using deep learning and anatomically informed geometric analysis.,2026-08-11,2026-05-18,2026-07-13,2026-07-06,56
+10.3389/frai.2026.1813668,42422717,Automatic speech recognition for Telugu: a comparative analysis of Wav2Vec 2.0 model variants and hyperparameter tuning.,2026-06-24,2026-02-19,2026-05-27,2026-05-25,97
+10.3389/frai.2026.1938398,43031941,PEOS-Net: a Prototype-Energy Open-Set Network for robust tomato leaf disease recognition beyond the closed-world assumption.,2026-10-30,2026-07-15,2026-10-13,2026-09-04,90
+10.3389/frai.2026.1890905,43011338,Hierarchical supervised contrastive learning with AP-attention encoding for Wi-Fi fingerprinting indoor localization.,2026-10-27,2026-05-25,2026-09-30,2026-09-09,128
+10.3389/frai.2026.1887433,42984698,The influence of Artificial Intelligence chatbots on consumer behaviour in digital marketing.,2026-10-21,2026-05-22,2026-09-04,2026-08-06,105
+10.3389/frai.2026.1901532,42846343,Large language model attributes and perceived moral agency of artificial moral advisors.,2026-09-23,2026-06-05,2026-08-30,2026-08-12,86
+10.3389/frai.2026.1807340,42459766,AI-driven drug discovery using transformer-based molecular representation learning.,2026-07-01,2026-02-09,2026-03-31,2026-03-26,50
+10.3389/frai.2026.1827727,42630337,Zero-shot multimodal pain estimation via synthetic pain simulation and domain-invariant learning.,2026-08-07,2026-03-10,2026-07-13,2026-06-05,125
+10.3389/frai.2026.1817529,42666425,Reassessing demographic bias in face attribute classification: a statistically grounded multi-model evaluation on FairFace and UTKFace.,2026-08-14,2026-02-25,2026-07-27,2026-07-21,152
+10.3389/frai.2026.1837513,42591753,A comparative evaluation of quantum machine learning architectures for breast cancer classification using clinical and genomic data.,2026-07-29,2026-03-24,2026-07-13,2026-07-01,111
+10.3389/frai.2026.1817367,42978815,"CFT-Triplet: integrating contextual, frequency and textural features for fine-grained pulmonary fissure detection.",2026-10-20,2026-02-25,2026-05-25,2026-05-16,89
+10.3389/frai.2026.1913803,42719058,"A post-quantum verified self-healing framework for healthcare IoT systems: deep anomaly detection, severity estimation and risk-aware rollback to trusted checkpoints.",2026-08-26,2026-06-19,2026-07-31,2026-07-27,42
+10.3389/frai.2026.1936749,42835115,Large language model evaluation and feedback of transcribed simulated physician-patient verbal interactions.,2026-09-21,2026-07-13,2026-08-27,2026-08-24,45
+10.3389/frai.2026.1868693,42639063,Fear-driven predator-prey dynamics with prey refuge: analytical framework and physics-informed neural network approach.,2026-08-10,2026-04-29,2026-07-17,2026-06-08,79
+10.3389/frai.2026.1910196,42780202,Smart crop recommendation: fusing nutrient and climate data with Krill Herd Optimization and explainable AI.,2026-09-09,2026-06-15,2026-08-24,2026-08-19,70
+10.3389/frai.2026.1784973,42643279,What really happens when a dev vibes with the code? An empirical study on LLM behavioral divergence in response to expressive code comments.,2026-08-11,2026-01-28,2026-07-15,2026-06-14,168
+10.3389/frai.2026.1847869,42388331,"From human-like AI to user adoption: the role of trust, attitude, and social influence in shaping behavioral intention.",2026-06-17,2026-04-13,2026-05-18,2026-05-13,35
+10.3389/frai.2026.1919009,43061201,Developing and evaluating an AI-assisted chatbot for promotion and tenure guidance in an academic medical center.,2026-11-05,2026-06-25,2026-10-13,2026-08-22,110
+10.3389/frai.2026.1838324,42494730,"Machine learning redevelopment of GRACE, ACEF, and TIMI scores for 6-month mortality.",2026-07-09,2026-03-25,2026-06-22,2026-06-17,89
+10.3389/frai.2026.1872217,42620615,EdgeLane-SEG: an energy-efficient embedded edge AI framework for real-time road marking and lane lines detection with instance segmentation in ADAS and autonomous driving.,2026-08-05,2026-05-04,2026-07-16,2026-06-20,73
