@@ -2,3 +2,4 @@
 - 2026-11-29T21:25:55Z [E.2b] Sibling check 1: f_2,f_3,f_4 exist, all at C.1 with no topic; recorded STATE/siblings.md
 - 2026-11-29T21:37:54Z [D.1-D.6] Measured timelines for 27 Q1 Frontiers journals (PubMed + article pages), D.4 scoring; selected Frontiers in Plant Science; author_guidelines.md written
 - 2026-11-29T21:41:29Z [E.1-E.3] Landscape searches logged; 18 candidates; kill test -> C1 conformal selection for GS chosen; topic pushed to state.json
+- 2026-11-29T21:54:48Z [F.3] Real group labels: rice subpopulations (Zhao 2011, 407/409 matched), pine full-sib families (Resende 2012 pedigree, 71 families); scripts/get_groups.py; DATASETS.md

@@ -62,3 +62,9 @@ def test_weighted_bh_runs():
     rng = np.random.default_rng(4)
     yc = rng.normal(size=50); sel, p = weighted_bh(yc, yc, np.ones(50), rng.normal(size=10), np.ones(10), 0.0, 0.1)
     assert sel.shape == (10,) and np.all((p > 0) & (p <= 1))
+
+
+def test_score_version_matches_unweighted_for_mu_score():
+    from gscs.conformal import conformal_pvalues_score
+    rng = np.random.default_rng(5); y = rng.normal(size=100); mu = y + rng.normal(size=100); mt = rng.normal(size=20)
+    assert np.allclose(conformal_pvalues(y, mu, mt, 0.3), conformal_pvalues_score(y, 0.3 - mu, 0.3 - mt, 0.3))

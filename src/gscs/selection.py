@@ -47,3 +47,10 @@ def wcs(y_cal, mu_cal, mu_test, c, alpha, w_cal, w_test, **_):
 
 def wbh(y_cal, mu_cal, mu_test, c, alpha, w_cal, w_test, **_):
     return weighted_bh(y_cal, mu_cal, w_cal, mu_test, w_test, c, alpha)[0]
+
+
+def cs_z(y_cal, mu_cal, sd_cal, mu_test, sd_test, c, alpha, **_):
+    """Relatedness-aware conformal selection: score s(x) = (c - mu(x)) / sd(x), where sd is the GBLUP
+    predictive SD (larger for candidates weakly related to the training set)."""
+    from .conformal import conformal_selection_score
+    return conformal_selection_score(y_cal, (c - mu_cal) / sd_cal, (c - mu_test) / sd_test, c, alpha)[0]

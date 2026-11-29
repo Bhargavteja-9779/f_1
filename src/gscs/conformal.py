@@ -94,3 +94,17 @@ def weighted_conformal_selection(y_cal, mu_cal, w_cal, mu_test, w_test, c, alpha
             rstar = r
     sel = R1 & (Rsize <= rstar)
     return sel, p
+
+
+def conformal_pvalues_score(y_cal, s_cal, s_test, c):
+    """Conformal p-values for a general calibration-independent score s(x) (lower = more promising):
+    V_i = BIG*1{y_i > c} + s(x_i), Vhat_j = s(x_j). Validity of conformal selection holds for any s that is
+    fitted without the calibration/test labels (Jin & Candès 2023, monotone clipped score)."""
+    V = np.sort(BIG * (np.asarray(y_cal) > c) + np.asarray(s_cal)); n = V.size
+    less = np.searchsorted(V, np.asarray(s_test), side="left")
+    return (less + 1.0) / (n + 1.0)
+
+
+def conformal_selection_score(y_cal, s_cal, s_test, c, alpha):
+    p = conformal_pvalues_score(y_cal, s_cal, s_test, c)
+    return bh(p, alpha), p
