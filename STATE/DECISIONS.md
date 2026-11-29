@@ -13,3 +13,8 @@
 - Reason: real decision-level gap acknowledged by two 2026 Frontiers in Plant Science papers; no breeding application of conformal selection found (Europe PMC, arXiv, web search 2026-11-29); CPU-feasible; 10 curated public datasets.
 - Condition from kill test: method must include a breeding-specific component (relatedness-aware calibration and/or genetic-merit vs noisy-phenotype handling), tested by ablation.
 - Specialty section: provisional "Plant Breeding" (median 63 d, n=45) or "Technical Advances in Plant Science" (56.5 d, n=36); decide at manuscript stage based on reference-set fit.
+
+## 2026-11-29T21:42:40Z — F.2b Test-set lock defined before data use
+- Development: wheat, rice, pine (80% development pool each). Locked: 20% lines of those; whole datasets barley, bean, lentil, maize, soybean; external non-plant pig, oyster.
+- Alternatives: (a) per-dataset 20% locked lines only — rejected because unlimited improvement loops would still tune on all datasets; (b) single external dataset — rejected (G.8 asks ≥2 datasets incl. external; five locked plant datasets give a stronger confirmation).
+- Reason for choosing wheat/rice/pine as development: they span inbred diversity panel (rice, with known subpopulations), inbred breeding lines (wheat) and an outbred family-structured population (pine, 61 families) — covering the shift types the method must handle — and are small enough for fast iteration.
