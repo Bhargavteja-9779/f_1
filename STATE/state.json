@@ -1,11 +1,28 @@
 {
-  "phase": "P0_journal_selection", "step": "D.1_candidates",
-  "status": "in_progress", "completed_steps": ["C.1"],
-  "next_action": "D.1-D.3: list >=12 Frontiers candidate journals, verify JCR quartile, scrape received/accepted dates for >=40 recent articles each",
-  "target_journal": null, "topic": null, "method": null, "datasets": null,
-  "review_round": 0, "open_fatal": 0, "open_major": 0, "open_moderate": 0,
-  "novelty_iteration": 0, "benchmark_score": null, "benchmark_gate_passed": false,
-  "consecutive_minor_only_rounds": 0, "stall_counter": 0,
-  "session_seq": 1, "working_branch": "claude/gallant-tesla-g295m2",
-  "last_commit": null, "updated_utc": "2026-11-29T21:23:10Z"
+ "phase": "P1_topic_discovery",
+ "step": "E.1_landscape",
+ "status": "in_progress",
+ "completed_steps": [
+  "C.1",
+  "D.1-5",
+  "D.6"
+ ],
+ "next_action": "E.1/E.2: build literature/candidates.md with >=15 directions fitting Frontiers in Plant Science (computational, public data, CPU); kill test top 3 (E.3); recheck siblings",
+ "target_journal": "Frontiers in Plant Science (section TBD with topic)",
+ "topic": null,
+ "method": null,
+ "datasets": null,
+ "review_round": 0,
+ "open_fatal": 0,
+ "open_major": 0,
+ "open_moderate": 0,
+ "novelty_iteration": 0,
+ "benchmark_score": null,
+ "benchmark_gate_passed": false,
+ "consecutive_minor_only_rounds": 0,
+ "stall_counter": 0,
+ "session_seq": 1,
+ "working_branch": "claude/gallant-tesla-g295m2",
+ "last_commit": null,
+ "updated_utc": "2026-11-29T21:37:54Z"
 }

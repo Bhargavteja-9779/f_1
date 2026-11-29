@@ -21,10 +21,11 @@ def pdate(s):
     d, m, y = s.split(); return dt.date(int(y), MON[m], int(d))
 
 def article(slug, doi):
-    t = get(f"https://www.frontiersin.org/journals/{slug}/articles/{doi}/full")
+    raw = get(f"https://www.frontiersin.org/journals/{slug}/articles/{doi}/full")
+    t = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " <", raw))
     sec = re.search(r"Sec\. ([A-Z][A-Za-z ,&'-]+?)\s*<", t)
-    rec = re.search(r"Received\s*(\d{1,2} [A-Z][a-z]+ \d{4})", t)
-    acc = re.search(r"Accepted\s*(\d{1,2} [A-Z][a-z]+ \d{4})", t)
+    rec = re.search(r"Received[\s<]*(\d{1,2} [A-Z][a-z]+ \d{4})", t)
+    acc = re.search(r"Accepted[\s<]*(\d{1,2} [A-Z][a-z]+ \d{4})", t)
     typ = re.search(r"([A-Z][A-Z ]{3,40}[A-Z]) article", t)
     if not (sec and rec and acc):
         return None

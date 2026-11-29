@@ -99,7 +99,7 @@ def main(only=None):
             w.writeheader(); w.writerows(rows)
         d = [r["days_sub_to_acc"] for r in rows]
         if d:
-            summary[name] = {"issn": issn, "n_eligible_in_window": len(arts), "n": len(d), "median": st.median(d),
+            summary[name] = {"issn": issn, "pool_drawn_capped_at_300": len(arts), "n": len(d), "median": st.median(d),
                              "q1": pct(d, .25), "q3": pct(d, .75), "p10": pct(d, .10), "p90": pct(d, .90),
                              "share_le_50": round(sum(x <= 50 for x in d) / len(d), 3),
                              "share_le_70": round(sum(x <= 70 for x in d) / len(d), 3)}

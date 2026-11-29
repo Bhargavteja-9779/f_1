@@ -1,7 +1,7 @@
 {
  "Front_Artif_Intell": {
   "issn": "2624-8212",
-  "n_eligible_in_window": 300,
+  "pool_drawn_capped_at_300": 300,
   "n": 150,
   "median": 79.0,
   "q1": 59.75,
@@ -13,7 +13,7 @@
  },
  "Front_Big_Data": {
   "issn": "2624-909X",
-  "n_eligible_in_window": 52,
+  "pool_drawn_capped_at_300": 52,
   "n": 52,
   "median": 69.5,
   "q1": 44.75,
@@ -25,7 +25,7 @@
  },
  "Front_Bioinform": {
   "issn": "2673-7647",
-  "n_eligible_in_window": 152,
+  "pool_drawn_capped_at_300": 152,
   "n": 150,
   "median": 64.5,
   "q1": 46.0,
@@ -37,7 +37,7 @@
  },
  "Front_Digit_Health": {
   "issn": "2673-253X",
-  "n_eligible_in_window": 300,
+  "pool_drawn_capped_at_300": 300,
   "n": 150,
   "median": 82.5,
   "q1": 54.25,
@@ -49,7 +49,7 @@
  },
  "Front_Comput_Neurosci": {
   "issn": "1662-5188",
-  "n_eligible_in_window": 61,
+  "pool_drawn_capped_at_300": 61,
   "n": 61,
   "median": 87,
   "q1": 64.0,
@@ -61,7 +61,7 @@
  },
  "Front_Hum_Neurosci": {
   "issn": "1662-5161",
-  "n_eligible_in_window": 186,
+  "pool_drawn_capped_at_300": 186,
   "n": 150,
   "median": 71.5,
   "q1": 50.5,
@@ -73,7 +73,7 @@
  },
  "Front_Aging_Neurosci": {
   "issn": "1663-4365",
-  "n_eligible_in_window": 300,
+  "pool_drawn_capped_at_300": 300,
   "n": 150,
   "median": 82.0,
   "q1": 53.25,
@@ -85,7 +85,7 @@
  },
  "Front_Plant_Sci": {
   "issn": "1664-462X",
-  "n_eligible_in_window": 300,
+  "pool_drawn_capped_at_300": 300,
   "n": 150,
   "median": 56.0,
   "q1": 41.0,
@@ -97,7 +97,7 @@
  },
  "Front_Immunol": {
   "issn": "1664-3224",
-  "n_eligible_in_window": 300,
+  "pool_drawn_capped_at_300": 300,
   "n": 150,
   "median": 68.5,
   "q1": 53.0,
@@ -109,7 +109,7 @@
  },
  "Front_Microbiol": {
   "issn": "1664-302X",
-  "n_eligible_in_window": 300,
+  "pool_drawn_capped_at_300": 300,
   "n": 150,
   "median": 62.5,
   "q1": 44.0,
@@ -121,7 +121,7 @@
  },
  "Front_Pharmacol": {
   "issn": "1663-9812",
-  "n_eligible_in_window": 300,
+  "pool_drawn_capped_at_300": 300,
   "n": 150,
   "median": 69.5,
   "q1": 48.25,
@@ -133,7 +133,7 @@
  },
  "Front_Physiol": {
   "issn": "1664-042X",
-  "n_eligible_in_window": 300,
+  "pool_drawn_capped_at_300": 300,
   "n": 150,
   "median": 66.5,
   "q1": 44.5,
@@ -145,7 +145,7 @@
  },
  "Front_Med": {
   "issn": "2296-858X",
-  "n_eligible_in_window": 300,
+  "pool_drawn_capped_at_300": 300,
   "n": 150,
   "median": 61.0,
   "q1": 41.25,
@@ -157,7 +157,7 @@
  },
  "Front_Public_Health": {
   "issn": "2296-2565",
-  "n_eligible_in_window": 300,
+  "pool_drawn_capped_at_300": 300,
   "n": 150,
   "median": 68.5,
   "q1": 50.25,
@@ -169,7 +169,7 @@
  },
  "Front_Endocrinol": {
   "issn": "1664-2392",
-  "n_eligible_in_window": 300,
+  "pool_drawn_capped_at_300": 300,
   "n": 150,
   "median": 64.0,
   "q1": 42.0,
@@ -185,7 +185,7 @@
  },
  "Front_Nutr": {
   "issn": "2296-861X",
-  "n_eligible_in_window": 300,
+  "pool_drawn_capped_at_300": 300,
   "n": 150,
   "median": 72.0,
   "q1": 49.25,
@@ -197,7 +197,7 @@
  },
  "Front_Bioeng_Biotechnol": {
   "issn": "2296-4185",
-  "n_eligible_in_window": 300,
+  "pool_drawn_capped_at_300": 300,
   "n": 150,
   "median": 65.0,
   "q1": 47.0,
@@ -209,7 +209,7 @@
  },
  "Front_Cell_Infect_Microbiol": {
   "issn": "2235-2988",
-  "n_eligible_in_window": 300,
+  "pool_drawn_capped_at_300": 300,
   "n": 150,
   "median": 75.0,
   "q1": 49.75,
@@ -221,7 +221,7 @@
  },
  "Front_Radiol": {
   "issn": "2673-8740",
-  "n_eligible_in_window": 44,
+  "pool_drawn_capped_at_300": 44,
   "n": 44,
   "median": 75.5,
   "q1": 54.75,
@@ -241,7 +241,7 @@
  },
  "Front_Vet_Sci": {
   "issn": "2297-1769",
-  "n_eligible_in_window": 300,
+  "pool_drawn_capped_at_300": 300,
   "n": 150,
   "median": 62.0,
   "q1": 44.25,
@@ -253,7 +253,7 @@
  },
  "Front_Toxicol": {
   "issn": "2673-3080",
-  "n_eligible_in_window": 77,
+  "pool_drawn_capped_at_300": 77,
   "n": 77,
   "median": 62,
   "q1": 46.0,

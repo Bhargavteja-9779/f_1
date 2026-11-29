@@ -1,0 +1,20 @@
+{
+ "_note": "Judgment scores (1-5) assigned 2026-11-29 before any topic was fixed. scope_fit = how naturally a computational, public-data, CPU-feasible study fits the official scope and recent papers; similarity = share of recent Original Research that is computational/ML/statistical on public data (from Europe PMC title scans in literature/search_log.csv and journal_selection notes); reviewer_risk = 5 means low risk that reviewers demand wet-lab/clinical validation.",
+ "Frontiers in Plant Science":   {"scope_fit": 4, "similarity": 4, "reviewer_risk": 4, "why": "Sections Plant Bioinformatics, Plant Breeding, Technical Advances in Plant Science; >200 deep-learning and ~47 genomic-prediction papers in 18 months; computational-only papers routinely accepted."},
+ "Frontiers in Medicine":        {"scope_fit": 3, "similarity": 3, "reviewer_risk": 2, "why": "Clinical journal; public-data ML papers exist (MIMIC etc.) but reviewers often ask for clinical/external cohort validation."},
+ "Frontiers in Veterinary Science": {"scope_fit": 2, "similarity": 2, "reviewer_risk": 3, "why": "Mostly field/clinical veterinary studies; computational public-data niche small."},
+ "Frontiers in Toxicology":      {"scope_fit": 3, "similarity": 3, "reviewer_risk": 3, "why": "Computational toxicology section exists; small journal (n in window lower)."},
+ "Frontiers in Microbiology":    {"scope_fit": 3, "similarity": 3, "reviewer_risk": 3, "why": "Bioinformatics/microbiome papers common but most papers include wet-lab data."},
+ "Frontiers in Endocrinology":   {"scope_fit": 2, "similarity": 3, "reviewer_risk": 2, "why": "Many GEO/Mendelian-randomisation analyses; reviewers increasingly sceptical of purely in-silico papers."},
+ "Frontiers in Bioinformatics":  {"scope_fit": 5, "similarity": 5, "reviewer_risk": 5, "why": "Fully computational scope; WoS ESCI only."},
+ "Frontiers in Bioengineering and Biotechnology": {"scope_fit": 3, "similarity": 3, "reviewer_risk": 3, "why": "Has computational sections but broad engineering emphasis."},
+ "Frontiers in Physiology":      {"scope_fit": 3, "similarity": 3, "reviewer_risk": 3, "why": "Computational physiology/signal analysis sections exist."},
+ "Frontiers in Immunology":      {"scope_fit": 3, "similarity": 3, "reviewer_risk": 2, "why": "Bioinformatic immunology common but often expected to include validation experiments."},
+ "Frontiers in Public Health":   {"scope_fit": 3, "similarity": 3, "reviewer_risk": 3, "why": "Digital public health / epidemiology on public data common."},
+ "Frontiers in Big Data":        {"scope_fit": 5, "similarity": 4, "reviewer_risk": 5, "why": "ML/data science scope; WoS ESCI only; small volume (n=52)."},
+ "Frontiers in Pharmacology":    {"scope_fit": 3, "similarity": 3, "reviewer_risk": 2, "why": "Network-pharmacology-only papers face growing editorial restrictions."},
+ "Frontiers in Marine Science":  {"scope_fit": 3, "similarity": 3, "reviewer_risk": 4, "why": "Ocean data/remote-sensing ML papers common."},
+ "Frontiers in Forests and Global Change": {"scope_fit": 3, "similarity": 3, "reviewer_risk": 4, "why": "Remote sensing/forest modelling on public data common."},
+ "Frontiers in Soil Science":    {"scope_fit": 2, "similarity": 2, "reviewer_risk": 3, "why": "Small journal; digital soil mapping niche."},
+ "Frontiers in Sustainable Cities": {"scope_fit": 2, "similarity": 2, "reviewer_risk": 3, "why": "Urban studies; ML papers less common."}
+}

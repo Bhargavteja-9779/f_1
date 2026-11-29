@@ -1,0 +1,96 @@
+journal_file,section,n,median,q1,q3,p10,p90,share_le_50,share_le_70
+Front_Agron_by_section.csv,Plant-Soil Interactions,24,58.0,38.75,87.5,31.6,136.7,0.458,0.583
+Front_Agron_by_section.csv,Agroecological Cropping Systems,22,95.0,70.5,128.5,52.1,151.3,0.091,0.273
+Front_Agron_by_section.csv,Disease Management,13,66,62.0,106.0,52.2,108.6,0.077,0.538
+Front_Agron_by_section.csv,Climate-Smart Agronomy,11,71,47.0,94.0,16.0,101.0,0.273,0.455
+Front_Agron_by_section.csv,Field Water Management,13,72,42.0,77.0,34.4,82.80000000000001,0.385,0.462
+Front_Agron_by_section.csv,Weed Management,4,87.0,67.75,143.0,65.5,211.40000000000003,0.0,0.5
+Front_Agron_by_section.csv,Pest Management,11,96,81.5,103.5,66.0,105.0,0.091,0.182
+Front_Agron_by_section.csv,__ALL__,98,74.5,52.25,104.25,37.400000000000006,130.6,0.235,0.429
+Front_Drug_Discov_by_section.csv,In silico Methods and Artificial Intelligence for Drug Discovery,15,62,41.0,87.5,29.200000000000003,114.6,0.333,0.533
+Front_Drug_Discov_by_section.csv,Anti-Infective Agents,7,59,40.0,70.0,34.6,92.4,0.429,0.714
+Front_Drug_Discov_by_section.csv,Technologies and Strategies to Enable Drug Discovery,7,112,59.0,122.5,49.0,162.00000000000003,0.143,0.429
+Front_Drug_Discov_by_section.csv,Neurological Drugs,1,49,49.0,49.0,49.0,49.0,1.0,1.0
+Front_Drug_Discov_by_section.csv,Cardiovascular and Hematologic Drugs,2,93.5,63.25,123.75,45.1,141.9,0.5,0.5
+Front_Drug_Discov_by_section.csv,Dermatologic Drugs,1,58,58.0,58.0,58.0,58.0,0.0,1.0
+Front_Drug_Discov_by_section.csv,__ALL__,33,60,41.0,99.0,33.2,130.6,0.333,0.576
+Front_Forests_Glob_Change_by_section.csv,Forest Management,32,66.5,50.0,89.25,28.8,121.7,0.281,0.656
+Front_Forests_Glob_Change_by_section.csv,Forest Growth,6,59.0,45.0,67.75,37.0,142.5,0.333,0.833
+Front_Forests_Glob_Change_by_section.csv,People and Forests,15,96,57.5,121.5,41.6,133.2,0.267,0.333
+Front_Forests_Glob_Change_by_section.csv,Tropical Forests,6,133.5,120.25,146.75,114.0,171.0,0.0,0.0
+Front_Forests_Glob_Change_by_section.csv,Fire and Forests,14,74.0,52.5,100.5,39.6,131.1,0.214,0.5
+Front_Forests_Glob_Change_by_section.csv,Forest Ecophysiology,6,46.0,36.25,50.5,29.5,53.5,0.667,1.0
+Front_Forests_Glob_Change_by_section.csv,Temperate and Boreal Forests,4,52.0,44.5,57.0,36.4,60.6,0.5,1.0
+Front_Forests_Glob_Change_by_section.csv,Forests and the Atmosphere,3,42,32.0,59.0,26.0,69.2,0.667,0.667
+Front_Forests_Glob_Change_by_section.csv,Forest Soils,11,61,40.0,124.0,36.0,151.0,0.364,0.636
+Front_Forests_Glob_Change_by_section.csv,Planted Forests,4,95.0,59.0,156.75,51.8,210.3,0.25,0.5
+Front_Forests_Glob_Change_by_section.csv,"Pests, Pathogens and Invasions",3,63,58.0,80.0,55.0,90.2,0.0,0.667
+Front_Forests_Glob_Change_by_section.csv,Forest Hydrology,2,41.5,34.75,48.25,30.7,52.3,0.5,1.0
+Front_Forests_Glob_Change_by_section.csv,Forest Disturbance,2,74.0,67.5,80.5,63.6,84.4,0.0,0.5
+Front_Forests_Glob_Change_by_section.csv,__ALL__,108,63.5,46.75,107.0,35.1,140.7,0.296,0.593
+Front_Mar_Sci_by_section.csv,Marine Biology,6,90.5,79.5,97.0,64.0,143.0,0.0,0.167
+Front_Mar_Sci_by_section.csv,"Marine Fisheries, Aquaculture and Living Resources",9,56,42.0,64.0,26.6,99.80000000000001,0.444,0.778
+Front_Mar_Sci_by_section.csv,Marine Affairs and Policy,9,46,26.0,89.0,14.6,105.80000000000001,0.556,0.667
+Front_Mar_Sci_by_section.csv,Solutions for Ocean and Coastal Systems,4,75.5,29.75,123.75,25.7,132.3,0.5,0.5
+Front_Mar_Sci_by_section.csv,Marine Megafauna,8,78.5,57.5,108.0,56.0,145.79999999999998,0.0,0.5
+Front_Mar_Sci_by_section.csv,Physical Oceanography,5,104,88.0,111.0,74.2,193.8,0.0,0.2
+Front_Mar_Sci_by_section.csv,Marine Ecosystem Ecology,9,56,45.0,76.0,34.2,122.60000000000001,0.333,0.667
+Front_Mar_Sci_by_section.csv,Ocean Observation,9,60,47.0,76.0,26.6,94.00000000000001,0.333,0.556
+Front_Mar_Sci_by_section.csv,Marine Pollution,7,87,66.0,115.0,52.0,144.20000000000002,0.143,0.286
+Front_Mar_Sci_by_section.csv,Aquatic Microbiology,3,42,33.5,53.5,28.4,60.400000000000006,0.667,1.0
+Front_Mar_Sci_by_section.csv,Aquatic Physiology,4,47.5,39.75,54.0,30.3,61.2,0.75,1.0
+Front_Mar_Sci_by_section.csv,Marine Biotechnology and Bioproducts,3,62,50.5,72.0,43.6,78.0,0.333,0.667
+Front_Mar_Sci_by_section.csv,Marine Conservation and Sustainability,6,79.5,57.5,92.5,53.0,151.0,0.0,0.5
+Front_Mar_Sci_by_section.csv,Marine Biogeochemistry,7,41,36.5,54.5,31.4,76.4,0.714,0.857
+Front_Mar_Sci_by_section.csv,Global Change and the Future Ocean,3,86,74.5,99.0,67.6,106.8,0.0,0.333
+Front_Mar_Sci_by_section.csv,Coral Reef Research,4,72.0,61.75,74.0,45.1,75.8,0.25,0.25
+Front_Mar_Sci_by_section.csv,Coastal Ocean Processes,3,56,41.5,64.5,32.8,69.6,0.333,0.667
+Front_Mar_Sci_by_section.csv,Deep-Sea Environments and Ecology,1,93,93.0,93.0,93.0,93.0,0.0,0.0
+Front_Mar_Sci_by_section.csv,__ALL__,100,63.5,45.0,91.5,27.9,124.1000000000001,0.31,0.56
+Front_Plant_Sci_by_section.csv,"Plant Genetics, Epigenetics and Chromosome Biology",14,63.5,34.75,84.0,27.1,110.60000000000001,0.429,0.643
+Front_Plant_Sci_by_section.csv,Plant Abiotic Stress,85,65,49.0,105.0,34.2,132.8,0.306,0.553
+Front_Plant_Sci_by_section.csv,Functional Plant Ecology,48,53.0,39.0,77.5,28.1,101.60000000000001,0.458,0.688
+Front_Plant_Sci_by_section.csv,Technical Advances in Plant Science,36,56.5,46.0,74.25,35.5,94.5,0.361,0.667
+Front_Plant_Sci_by_section.csv,Plant Biotechnology,9,59,45.0,73.0,42.2,103.6,0.333,0.667
+Front_Plant_Sci_by_section.csv,Plant Breeding,45,63,48.0,109.0,35.0,146.6,0.333,0.578
+Front_Plant_Sci_by_section.csv,Sustainable and Intelligent Phytoprotection,68,54.0,40.75,81.75,35.4,101.30000000000001,0.426,0.676
+Front_Plant_Sci_by_section.csv,Plant Metabolism and Chemodiversity,34,53.5,45.0,73.75,39.3,90.4,0.412,0.706
+Front_Plant_Sci_by_section.csv,Crop and Product Physiology,58,54.5,35.25,73.75,28.0,91.60000000000001,0.483,0.69
+Front_Plant_Sci_by_section.csv,Plant Pathogen Interactions,31,65,45.5,75.5,31.0,92.0,0.355,0.677
+Front_Plant_Sci_by_section.csv,Plant Physiology,21,64,47.0,94.0,38.0,120.0,0.333,0.571
+Front_Plant_Sci_by_section.csv,Plant Nutrition,35,55,45.5,85.0,26.0,101.60000000000001,0.4,0.657
+Front_Plant_Sci_by_section.csv,Plant Development and EvoDevo,11,56,40.5,83.0,33.0,83.0,0.455,0.636
+Front_Plant_Sci_by_section.csv,Plant Symbiotic Interactions,24,62.0,38.25,84.25,31.6,125.39999999999999,0.292,0.542
+Front_Plant_Sci_by_section.csv,Plant Systematics and Evolution,18,53.5,42.0,82.25,37.0,108.30000000000003,0.5,0.611
+Front_Plant_Sci_by_section.csv,Plant Bioinformatics,21,69,47.0,84.0,30.0,121.0,0.286,0.524
+Front_Plant_Sci_by_section.csv,Aquatic Photosynthetic Organisms,2,122.0,96.0,148.0,80.4,163.60000000000002,0.0,0.5
+Front_Plant_Sci_by_section.csv,Functional and Applied Plant Genomics,25,52,42.0,68.0,27.8,102.80000000000003,0.4,0.76
+Front_Plant_Sci_by_section.csv,Plant Systems and Synthetic Biology,1,73,73.0,73.0,73.0,73.0,0.0,0.0
+Front_Plant_Sci_by_section.csv,Plant Cell Biology,4,96.5,78.75,112.75,74.7,114.1,0.0,0.0
+Front_Plant_Sci_by_section.csv,Plant Biophysics and Modeling,3,59,51.0,63.0,46.2,65.4,0.333,1.0
+Front_Plant_Sci_by_section.csv,Plant Proteomics and Protein Structural Biology,1,123,123.0,123.0,123.0,123.0,0.0,0.0
+Front_Plant_Sci_by_section.csv,Photosynthesis and Photobiology,4,64.5,52.0,76.5,41.2,86.4,0.25,0.5
+Front_Plant_Sci_by_section.csv,Plant Membrane Traffic and Transport,1,57,57.0,57.0,57.0,57.0,0.0,1.0
+Front_Plant_Sci_by_section.csv,__ALL__,599,59,43.0,83.0,32.0,113.40000000000009,0.379,0.633
+Front_Soil_Sci_by_section.csv,Pedometrics,10,58.0,53.5,83.0,30.1,113.0,0.2,0.7
+Front_Soil_Sci_by_section.csv,Soil Organic Matter Dynamics and Carbon Sequestration,12,71.0,59.75,80.25,55.1,134.10000000000002,0.0,0.5
+Front_Soil_Sci_by_section.csv,Soil Management,18,96.0,77.0,121.25,64.60000000000001,144.20000000000005,0.056,0.167
+Front_Soil_Sci_by_section.csv,Plant-Soil Interactions,19,73,57.5,94.0,43.8,123.19999999999999,0.158,0.421
+Front_Soil_Sci_by_section.csv,"Soil Biology, Ecosystems and Biodiversity",15,56,46.5,99.0,42.4,118.6,0.4,0.6
+Front_Soil_Sci_by_section.csv,Soils and Human Health,3,94,61.5,120.5,42.0,136.4,0.333,0.333
+Front_Soil_Sci_by_section.csv,Soil Pollution Remediation,1,102,102.0,102.0,102.0,102.0,0.0,0.0
+Front_Soil_Sci_by_section.csv,__ALL__,78,75.5,56.0,102.0,42.7,131.3,0.167,0.436
+Front_Sustain_Cities_by_section.csv,Innovation and Governance,13,95,66.0,103.0,61.2,133.4,0.0,0.385
+Front_Sustain_Cities_by_section.csv,Planning Sustainable Cities in the Global South,2,78.5,72.75,84.25,69.3,87.7,0.0,0.5
+Front_Sustain_Cities_by_section.csv,Urban Transportation Systems and Mobility,18,63.0,56.0,89.5,43.400000000000006,122.60000000000004,0.167,0.556
+Front_Sustain_Cities_by_section.csv,Urban Economics,4,71.0,49.25,111.5,31.700000000000003,162.8,0.25,0.5
+Front_Sustain_Cities_by_section.csv,Climate Change and Cities,11,102,70.5,107.5,60.0,120.0,0.0,0.273
+Front_Sustain_Cities_by_section.csv,Urban Energy End-Use,2,51.5,44.25,58.75,39.9,63.1,0.5,1.0
+Front_Sustain_Cities_by_section.csv,Social Inclusion in Cities,5,46,45.0,85.0,39.0,107.2,0.6,0.6
+Front_Sustain_Cities_by_section.csv,Smart Technologies and Cities,5,70,64.0,99.0,58.6,150.0,0.0,0.6
+Front_Sustain_Cities_by_section.csv,Urban Greening,6,50.0,41.5,78.75,33.0,115.5,0.5,0.667
+Front_Sustain_Cities_by_section.csv,Sustainable Infrastructure,11,81,47.5,101.5,46.0,121.0,0.364,0.455
+Front_Sustain_Cities_by_section.csv,Health and Cities,3,45,42.0,86.5,40.2,111.4,0.667,0.667
+Front_Sustain_Cities_by_section.csv,Cities in the Global South,2,111.0,95.0,127.0,85.4,136.6,0.0,0.0
+Front_Sustain_Cities_by_section.csv,Urban Resource Management,5,69,64.0,129.0,53.8,173.4,0.2,0.6
+Front_Sustain_Cities_by_section.csv,__ALL__,87,71,54.5,103.0,42.2,140.00000000000003,0.207,0.494
