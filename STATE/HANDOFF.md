@@ -19,6 +19,7 @@
 - Session 1: 4 CPU, 15 GB RAM, no GPU, Python 3.13; no R (pyreadr available via pip).
 
 ## Known problems
+- Git tag pushes are refused (HTTP 403 from proxy); milestones recorded in STATE/milestones.md instead. Local tags exist only in this container.
 - Crossref API rate-limits (429) under parallel use; Semantic Scholar API returns 429.
 
 ## HUMAN BLOCKERS
