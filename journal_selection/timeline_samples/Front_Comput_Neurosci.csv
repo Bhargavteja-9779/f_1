@@ -1,0 +1,62 @@
+doi,pmid,title,first_pub,received,accepted,revised,days_sub_to_acc
+10.3389/fncom.2026.1717379,42440829,Structured sampling of molecularly classified mossy fiber inputs by cerebellar granule cells.,2026-06-22,2025-10-01,2026-03-24,2026-03-24,174
+10.3389/fncom.2026.1895688,42564399,Neural-network-inspired federated coordination for noise-tolerant distributed optimization in cyber-physical demand-side management.,2026-07-23,2026-05-30,2026-06-26,2026-06-21,27
+10.3389/fncom.2026.1904220,42787385,Going deeper with morphologically detailed neural networks by simulation-based gradient propagation.,2026-09-10,2026-06-09,2026-08-18,2026-08-04,70
+10.3389/fncom.2026.1807958,42466445,Design of dynamic adaptive control framework for exoskeleton robot driven by neuromuscular signal based on deep reinforcement learning.,2026-06-25,2026-02-10,2026-03-27,2026-03-19,45
+10.3389/fncom.2026.1943064,42835013,Locality and weight sharing shape Hebbian principal-component learning in biologically constrained visual models.,2026-09-21,2026-07-20,2026-08-28,2026-08-14,39
+10.3389/fncom.2026.1972923,43022197,Efficient neuroanalytic local-global learning with dual-branch CNN-lightweight Swin Transformer for Alzheimer's disease analysis.,2026-10-29,2026-08-19,2026-10-12,2026-10-07,54
+10.3389/fncom.2026.1949040,42903277,An attention-enhanced hybrid CNN-BiLSTM framework for multiclass epileptic seizure recognition using EEG signals.,2026-10-06,2026-07-26,2026-09-10,2026-09-07,46
+10.3389/fncom.2026.1886601,42978839,Are cortical microcircuits optimized for information flux?-A simulation-based reverse engineering study.,2026-10-20,2026-05-20,2026-09-30,2026-09-21,133
+10.3389/fncom.2026.1837263,42416137,Detection and localization of conspecifics in ghost knifefish are influenced by the relationship between the spatial organization of receptors and signals.,2026-06-23,2026-03-23,2026-05-30,2026-05-25,68
+10.3389/fncom.2026.1737750,42460389,Extraction of brainprint by means of autoencoder with attention mechanism.,2026-07-01,2025-11-02,2026-06-08,2026-06-03,218
+10.3389/fncom.2026.1777273,42602287,Dopamine modulation of spike-timing-dependent plasticity for spatio-temporal spike pattern detection in single neurons.,2026-07-31,2025-12-29,2026-07-07,2026-06-06,190
+10.3389/fncom.2026.1833027,42553156,"A proposal for realizing cognitive functions using traveling waves, phase-locked and synchronized patterns, holography, neural mixing, and single sideband communications.",2026-07-21,2026-03-17,2026-06-29,2026-06-05,104
+10.3389/fncom.2026.1831476,42488763,EEG criticality as a prognostic tool for functional outcomes in sedated pediatric intensive care patients.,2026-07-08,2026-03-16,2026-06-12,2026-06-01,88
+10.3389/fncom.2026.1857116,42564175,A nullcline-guided discrete-time map for neurons with subcritical Hopf bifurcation dynamics.,2026-07-23,2026-04-15,2026-07-01,2026-06-17,77
+10.3389/fncom.2026.1812909,42935595,Wave-function formalism for evolving neural dynamics: a mathematical framework informed by EEG.,2026-10-12,2026-02-17,2026-09-21,2026-08-12,216
+10.3389/fncom.2026.1899952,42724173,Reduced dynamical variability in depression: evidence from EEG and QIF-E network simulation.,2026-08-27,2026-06-04,2026-08-10,2026-08-04,67
+10.3389/fncom.2026.1938329,42991290,Different modes of stimulation at the Neiguan acupoint (PC6) regulate different EEG microstates under VR immersion conditions.,2026-10-22,2026-07-15,2026-10-10,2026-09-23,87
+10.3389/fncom.2026.1875657,42827930,"A subject-specific mechanistic model of affect links electroencephalography, cardiorespiratory feedback, and monoaminergic dynamics.",2026-09-18,2026-05-08,2026-08-25,2026-08-24,109
+10.3389/fncom.2026.1775449,42344184,Modeling multiscale neural dynamics for EEG-based emotion recognition using an attentive wavelet-transformer framework.,2026-06-09,2025-12-25,2026-03-25,2026-03-25,90
+10.3389/fncom.2026.1953352,42889214,Network-level restoration of impaired memory function in early Alzheimer's disease via GluN2B modulation: insights from a hippocampal CA1-CA3 model.,2026-10-01,2026-07-30,2026-09-15,2026-08-31,47
+10.3389/fncom.2026.1773922,42656717,Explicit encoding of temporal dynamics for interpretable melody similarity modeling: insight into machine learning models.,2026-08-12,2025-12-23,2026-07-27,2026-07-23,216
+10.3389/fncom.2026.1738326,42422235,The goo that binds us: how field resonance solves neuroscience's binding and criticality problems.,2026-06-24,2025-11-03,2026-01-06,2026-01-01,64
+10.3389/fncom.2026.1902258,42889096,MEMOIR-VLM-a multimodal vision-language model for Alzheimer's disease classification and question answering.,2026-10-01,2026-06-07,2026-08-27,2026-07-30,81
+10.3389/fncom.2026.1825378,42909012,Constrained Hebbian learning supports efficient representational allocation under structural constraints.,2026-10-07,2026-03-07,2026-09-20,2026-09-12,197
+10.3389/fncom.2026.1851416,42375820,AI-driven neuroanalytic modeling for mental health: multichannel CNN-based autism spectrum disorder detection via facial pattern analysis.,2026-06-15,2026-04-09,2026-05-20,2026-05-18,41
+10.3389/fncom.2026.1751744,42639007,Study on the cognitive effects of eye movement desensitization and reprocessing: proposed active mechanisms.,2026-08-10,2025-11-24,2026-04-27,2025-11-22,154
+10.3389/fncom.2026.1810942,42422232,The structural grammar of integration and competition in the human connectome.,2026-06-24,2026-02-13,2026-05-27,2026-05-16,103
+10.3389/fncom.2026.1850896,42460390,A sub-Riemannian model of the motor cortex with Wasserstein distance.,2026-07-01,2026-04-08,2026-05-25,2026-05-22,47
+10.3389/fncom.2026.1865388,42824118,Neural state reduction: a quantum-inspired framework for how latent conscious thought becomes reportable.,2026-09-17,2026-04-25,2026-08-21,2026-08-19,118
+10.3389/fncom.2026.1799705,42548786,Structural synaptogenesis superior to functional modulation in a pruning-based recurrent network model of OCD.,2026-07-20,2026-01-30,2026-06-30,2026-06-24,151
+10.3389/fncom.2026.1923602,42996676,Short-term synaptic plasticity modulates the outcome of neurodegenerative diseases.,2026-10-23,2026-06-30,2026-09-18,2026-08-27,80
+10.3389/fncom.2026.1870593,42597573,Conductance-based reversal potentials in spiking recurrent neural networks enhance energy efficiency and task performance.,2026-07-30,2026-05-01,2026-07-13,2026-07-03,73
+10.3389/fncom.2026.1885975,42694192,On the optimal temporal resolution for information representation in neural activity: a theoretical analysis.,2026-08-20,2026-05-19,2026-07-28,2026-07-19,70
+10.3389/fncom.2026.1821002,42483305,Interpretable deep learning for functional MRI-based auxiliary diagnosis of major depressive disorder with suicidal ideation.,2026-07-07,2026-03-02,2026-06-22,2026-06-12,112
+10.3389/fncom.2026.1828972,42495179,StudentNet: an edge-deployable approach for student behavior detection in smart classrooms.,2026-07-09,2026-03-12,2026-05-19,2026-05-18,68
+10.3389/fncom.2026.1973333,43094768,SDCL-AD: a structure-aware dual-graph contrastive learning framework for Alzheimer's disease prediction using multi-omics data.,2026-11-11,2026-08-20,2026-10-20,2026-10-17,61
+10.3389/fncom.2026.1753444,42318008,NMDA receptor kinetics drive distinct routes to chaotic firing in pyramidal neurons.,2026-06-03,2025-11-24,2026-04-21,2026-04-19,148
+10.3389/fncom.2026.1869519,42483304,Perceptual distortions in PredNet and quantification of top-down/bottom-up flow.,2026-07-07,2026-04-30,2026-06-17,2026-06-11,48
+10.3389/fncom.2026.1868455,42621000,Sex differences in early brain development in a multi-site ASD likelihood cohort.,2026-08-05,2026-04-29,2026-07-09,2026-07-06,71
+10.3389/fncom.2026.1822722,42609398,A feasible probability and graph model for memory engrams.,2026-08-03,2026-03-04,2026-07-09,2026-07-08,127
+10.3389/fncom.2026.1844662,42707506,Quantifying cortex-wide traveling brain waves of complex patterns with a graph-based algorithm.,2026-08-24,2026-04-01,2026-07-28,2026-07-26,118
+10.3389/fncom.2026.1835559,42876975,An innovative framework based on GMV-ALFF multi-modal MRI and Gaussian data augmentation for psychiatric disorder classification.,2026-09-30,2026-03-21,2026-09-16,2026-09-14,179
+10.3389/fncom.2026.1845213,43047485,Persistent memory through triple-loop consolidation under stochastic unit turnover.,2026-11-03,2026-04-01,2026-09-24,2026-09-23,176
+10.3389/fncom.2026.1826455,42952814,Cross-modal alignment with language tokens for unified multilingual image-to-text generation.,2026-10-14,2026-03-09,2026-09-24,2026-09-20,199
+10.3389/fncom.2026.1876230,42666294,Linking spatially distributed neuronal activation overlap to the limits of perceptual discrimination in rodent primary somatosensory cortex.,2026-08-14,2026-05-08,2026-07-31,2026-07-06,84
+10.3389/fncom.2026.1878557,42996334,Orientation detection for self-calibrating neuromorphic systems.,2026-10-23,2026-05-11,2026-09-23,2026-09-22,135
+10.3389/fncom.2026.1786996,42312247,Schumann-anchored golden ratio organization of human neural oscillations.,2026-06-02,2026-01-13,2026-04-10,2026-04-08,87
+10.3389/fncom.2026.1869643,42549212,Spiking neurons-based facial emotion recognition: a comparative analysis of leaky and a quadratic integrated neuron for the unprocessed dataset.,2026-07-17,2026-04-30,2026-06-16,2026-06-15,47
+10.3389/fncom.2026.1900553,42920808,HQML-ICU: hybrid quantum-classical machine learning for ICU mortality prediction using MIMIC-IV electronic health records.,2026-10-09,2026-06-04,2026-09-17,2026-08-23,105
+10.3389/fncom.2026.1845003,42388383,MsGCN: a multi-stream graph convolutional network for multiband PLV graph fusion in EEG-based biometric identification.,2026-06-17,2026-04-01,2026-06-01,2026-05-31,61
+10.3389/fncom.2026.1816522,42460388,MEG state dynamics of sentence generation: evidence for a compensatory segmentation mechanism in healthy aging.,2026-07-01,2026-02-24,2026-06-11,2026-05-29,107
+10.3389/fncom.2026.1834764,42518978,Topology-aware hybrid graph-transformer network for Alzheimer's disease diagnosis from structural magnetic resonance imaging.,2026-07-06,2026-03-19,2026-06-17,2026-06-15,90
+10.3389/fncom.2026.1947069,42845720,A high-precision synchronization and centroid-based framework for single-trial decoding of perceived natural speech.,2026-09-23,2026-07-24,2026-08-31,2026-08-27,38
+10.3389/fncom.2026.1862383,42718645,Microstructural spine alterations increase neuronal excitability in focal cortical dysplasia Type I.,2026-08-26,2026-04-22,2026-07-30,2026-07-29,99
+10.3389/fncom.2026.1940507,43047431,Exploratory evaluation of electroencephalogram-derived features for classification of mild cognitive impairment in two independent datasets.,2026-11-03,2026-07-17,2026-10-13,2026-10-28,88
+10.3389/fncom.2026.1843591,42422233,Hilbert-domain sub-band feature framework for EEG-based seizure detection.,2026-06-24,2026-03-31,2026-06-05,2026-06-04,66
+10.3389/fncom.2026.1877135,42948028,Implementing the ILAE 2025 seizure taxonomy in medical software.,2026-10-13,2026-05-09,2026-08-31,2026-08-24,114
+10.3389/fncom.2026.1897214,42839939,"How to train your neuron: developing a detailed, up-to-date, multipurpose model of hippocampal CA1 pyramidal cells.",2026-09-22,2026-06-01,2026-08-19,2026-08-15,79
+10.3389/fncom.2026.1846697,42488762,Spikes as perturbations of resonant neural circuits: an RLC framework with testable predictions.,2026-07-08,2026-04-03,2026-06-03,2026-05-28,61
+10.3389/fncom.2026.1865557,42719068,How light reshapes the mind. An active inference framework for the cognitive and emotional effects of indoor lighting.,2026-08-26,2026-04-26,2026-07-30,2026-07-17,95
+10.3389/fncom.2026.1965686,43047680,Short excitatory projections promote burst activity and modular functional organization in neural networks.,2026-11-03,2026-08-12,2026-10-11,2026-09-27,60
