@@ -1,17 +1,20 @@
 {
  "phase": "P1_topic_discovery",
- "step": "E.1_landscape",
+ "step": "E.4_literature_matrix",
  "status": "in_progress",
  "completed_steps": [
   "C.1",
   "D.1-5",
-  "D.6"
+  "D.6",
+  "E.1",
+  "E.2",
+  "E.3"
  ],
- "next_action": "E.1/E.2: build literature/candidates.md with >=15 directions fitting Frontiers in Plant Science (computational, public data, CPU); kill test top 3 (E.3); recheck siblings",
+ "next_action": "E.4: build literature/matrix.csv (>=40 papers: conformal selection theory, GP UQ, GP under relatedness shift, decision-level GP evaluation); E.5 novelty_map.md",
  "target_journal": "Frontiers in Plant Science (section TBD with topic)",
- "topic": null,
- "method": null,
- "datasets": null,
+ "topic": "Error-controlled (FDR) selection of breeding candidates from genomic predictions via conformal selection, robust to relatedness/population shift between training and candidate sets",
+ "method": "Conformal selection (conformal p-values + Benjamini-Hochberg) with relatedness-aware calibration; score models GBLUP/rrBLUP, BayesB-type, LightGBM; baselines truncation selection and Bayesian posterior-probability selection",
+ "datasets": "EasyGeSe collection (Zenodo 15348871, CC-BY-4.0): barley, common bean, lentil, loblolly pine, maize, rice, soybean, wheat (+ oyster, pig as non-plant external checks); semi-synthetic phenotypes on real genotypes",
  "review_round": 0,
  "open_fatal": 0,
  "open_major": 0,
@@ -24,5 +27,5 @@
  "session_seq": 1,
  "working_branch": "claude/gallant-tesla-g295m2",
  "last_commit": null,
- "updated_utc": "2026-11-29T21:37:54Z"
+ "updated_utc": "2026-11-29T21:41:29Z"
 }
