@@ -1,0 +1,22 @@
+{
+ "dataset": "rice",
+ "n_lines": 352,
+ "n_markers": 27232,
+ "near_duplicate_pairs_ge_0_99": 2,
+ "exact_duplicate_pairs": 0,
+ "near_duplicate_pairs_crossing_dev_locked": 0,
+ "examples": [
+  [
+   "081216-D04",
+   "090415-F04",
+   0.9901219153936546
+  ],
+  [
+   "090209-B05",
+   "090209-C07",
+   0.9910766745005876
+  ]
+ ],
+ "groups_in_both_dev_and_locked": 6,
+ "n_groups": 6
+}

@@ -1,26 +1,28 @@
-# HANDOFF (updated 2026-11-29T21:37:54Z)
+# HANDOFF (updated 2026-11-29T21:55:54Z)
 
 ## Done
-- C.1 bootstrap.
-- D.1–D.6: target journal = **Frontiers in Plant Science** (JIF 5.9, Q1 Plant Sciences, median sub→acc 56 d, n=150). Files: journal_selection/*.md, timeline_samples/*.csv, d4_scores.csv. Tag journal-selected.
+- C.1; D.1–D.6 (Frontiers in Plant Science, section Plant Breeding); E.1–E.3 (topic C1: conformal FDR-controlled selection of breeding candidates under relatedness shift).
+- Test-set lock defined (data/LOCK.md) BEFORE modelling; locked line IDs in data/splits/.
+- Data: EasyGeSe (10 datasets) downloaded + checksums; real group labels rice subpopulations + pine families (scripts/get_groups.py).
+- Code: src/gscs/{conformal,models,selection,shift,data}.py; tests pass (10).
+- Literature matrix: literature/matrix.csv (64 verified papers). Benchmark reference set: benchmark/reference_set.csv (22 Plant Breeding GP papers).
+- Leakage audit for dev datasets: data/leakage_audit_*.json.
 
-## Running
-- Nothing.
+## Running (may be lost if session ends — just re-run)
+- scripts/dev_explore2.py and dev_explore3.py (EXPLORATORY, dev pool only) → results/exploratory/.
+- Agents: rubric scoring of reference papers (→ /tmp, will need re-run if lost), real-review patterns (→ /tmp).
+
+## Exploratory findings so far (dev pool only, NOT final results)
+- Truncation (top 20%) FDP ≈ 0.53–0.60; plug-in ≈ 0.16–0.31; conformal selection (CS) average FDR ≤ α incl. leave-cluster-out; density-ratio weighted CS → zero power under cluster shift; power of CS low (≈0.05–0.15).
 
 ## Next three actions
-1. E.1: broad landscape searches for Plant-Science-compatible computational topics (log via scripts/lit_search.py → literature/search_log.csv).
-2. E.2: write literature/candidates.md with ≥15 directions + score table; recheck siblings (STATE/siblings.md).
-3. E.3: kill test top 3 → literature/kill_test.md; choose topic; push topic to state.json immediately.
-
-## Leading idea (not yet validated by E.2/E.3)
-- Conformal selection with false-discovery-rate control for choosing genomic-selection candidates, under realistic relatedness shift (new families / subpopulations), evaluated across the EasyGeSe public datasets (Zenodo 15348871, CC-BY-4.0, md5 checksums). Prior-art probes so far found conformal selection in drug discovery (JCIM 2025; TxConformal 2026) but not in breeding.
-
-## Environment
-- Session 1: 4 CPU, 15 GB RAM, no GPU, Python 3.13; no R (pyreadr available via pip).
+1. Read v2 (cluster-conditional FDR, local calibration) and v3 (relatedness-aware z-score) → decide method.
+2. Write literature/gap_statement.md, literature/novelty_map.md; benchmark gate on planned study (E.6, needs rubric_scores.csv).
+3. Write experiments/PREREGISTRATION.md (primary α, q, scenarios, seeds, metrics, tests) → commit → milestone prereg-v1.
 
 ## Known problems
-- Git tag pushes are refused (HTTP 403 from proxy); milestones recorded in STATE/milestones.md instead. Local tags exist only in this container.
-- Crossref API rate-limits (429) under parallel use; Semantic Scholar API returns 429.
+- Git tag pushes refused (403) → STATE/milestones.md.
+- Crossref 429 under load.
 
 ## HUMAN BLOCKERS
 - None.

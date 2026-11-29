@@ -1,0 +1,11 @@
+{
+ "dataset": "pine",
+ "n_lines": 926,
+ "n_markers": 4782,
+ "near_duplicate_pairs_ge_0_99": 0,
+ "exact_duplicate_pairs": 0,
+ "near_duplicate_pairs_crossing_dev_locked": 0,
+ "examples": [],
+ "groups_in_both_dev_and_locked": 62,
+ "n_groups": 71
+}

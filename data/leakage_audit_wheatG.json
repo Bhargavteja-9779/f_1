@@ -1,0 +1,25 @@
+{
+ "dataset": "wheatG",
+ "n_lines": 371,
+ "n_markers": 12546,
+ "near_duplicate_pairs_ge_0_99": 3,
+ "exact_duplicate_pairs": 1,
+ "near_duplicate_pairs_crossing_dev_locked": 0,
+ "examples": [
+  [
+   "GW0005",
+   "GW0117",
+   0.9981667463733461
+  ],
+  [
+   "GW0050",
+   "GW0104",
+   0.9913916786226685
+  ],
+  [
+   "GW0105",
+   "GW0145",
+   1.0
+  ]
+ ]
+}
