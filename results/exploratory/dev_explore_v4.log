@@ -1,0 +1,39 @@
+wheatG EW
+wheatG GH
+wheatG GPE
+wheatG GY
+wheatG HAG
+wheatG HD
+rice Flowering_time_at_Arkansas
+rice Flowering_time_at_Aberdeen
+rice FT_ratio_of_Arkansas_Aberdeen
+rice Culm_habit
+rice Flag_leaf_length
+rice Flag_leaf_width
+pine HTLC
+pine BA
+pine BD
+pine BLC
+pine CWAC
+pine CWAL
+Traceback (most recent call last):
+  File "/home/user/f_1/scripts/dev_explore4.py", line 52, in <module>
+    out = g.groupby(["alpha", "rule", "mloc"]).apply(lambda d: pd.Series({"mean_fdr": d.fdr.mean(), "share_viol": (d.fdr > d.alpha.iloc[0] + 0.08).mean(),
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          "p90_fdr": d.fdr.quantile(.9), "max_fdr": d.fdr.max(), "power": d.power.mean()})).round(3)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pandas/core/groupby/groupby.py", line 1650, in apply
+    return self._python_apply_general(f, self._obj_with_exclusions)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pandas/core/groupby/groupby.py", line 1687, in _python_apply_general
+    values, mutated = self._grouper.apply_groupwise(f, data)
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pandas/core/groupby/ops.py", line 1035, in apply_groupwise
+    res = f(group)
+  File "/home/user/f_1/scripts/dev_explore4.py", line 52, in <lambda>
+    out = g.groupby(["alpha", "rule", "mloc"]).apply(lambda d: pd.Series({"mean_fdr": d.fdr.mean(), "share_viol": (d.fdr > d.alpha.iloc[0] + 0.08).mean(),
+                                                                                                                           ^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pandas/core/generic.py", line 6194, in __getattr__
+    return object.__getattribute__(self, name)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AttributeError: 'DataFrame' object has no attribute 'alpha'
