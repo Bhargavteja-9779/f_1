@@ -1,0 +1,15 @@
+{
+ "pine_trees": 926,
+ "pine_families": 71,
+ "pine_families_ge3": 63,
+ "rice_lines": 352,
+ "rice_unassigned": 2,
+ "rice_subpops": {
+  "TRJ": 83,
+  "TEJ": 81,
+  "IND": 75,
+  "ADMIX": 52,
+  "AUS": 50,
+  "AROMATIC": 9
+ }
+}
