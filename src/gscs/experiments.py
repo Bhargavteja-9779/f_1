@@ -146,3 +146,27 @@ def simulate_genetic(X, rng, h2, arch, nqtl=100):
     g = (g - g.mean()) / g.std()
     y = g + rng.normal(scale=np.sqrt((1 - h2) / h2), size=len(g))
     return g, y
+
+
+def lgo_rows(b, y, N, te, grp, rng, c_by_q, alphas=ALPHAS, K=10, tag=None, y_eval=None, ce_by_q=None):
+    """LGO-CS (Amendment 1): leave-group-out cross-conformal selection using all non-target lines N.
+    grp=None -> folds over near-duplicate atoms (random)."""
+    from .conformal import cross_conformal_selection
+    Kmat = b["K"]; units = grp[N] if grp is not None else b["atoms"][N]
+    ug = rng.permutation(np.unique(units)); k = min(K, len(ug))
+    fold_of_group = {g: i % k for i, g in enumerate(ug)}
+    fold = np.array([fold_of_group[u] for u in units])
+    mu_own = np.zeros(len(N)); mu_te = np.zeros((k, len(te)))
+    for f in range(k):
+        tr = N[fold != f]; ca = N[fold == f]
+        m = GBLUPK().fit(Kmat[np.ix_(tr, tr)], y[tr])
+        mu_own[fold == f] = m.predict(Kmat[np.ix_(ca, tr)]); mu_te[f] = m.predict(Kmat[np.ix_(te, tr)])
+    ye = y if y_eval is None else y_eval; rows = []
+    for q, c in c_by_q.items():
+        ce = c if ce_by_q is None else ce_by_q[q]
+        for a in alphas:
+            sel, _ = cross_conformal_selection(y[N], mu_own, mu_te, fold, c, a)
+            f_, p_, n_, sd_ = metrics(sel, ye[te], ce, ye[te])
+            rows.append(dict(rule="LGO-CS", alpha=a, q=q, fdp=f_, power=p_, nsel=n_, seldiff=sd_, n_sup=int((ye[te] > ce).sum()),
+                             m=len(te), n_cal=len(N), n_tr=int(np.mean([np.sum(fold != f) for f in range(k)])), model="GBLUP", **(tag or {})))
+    return rows

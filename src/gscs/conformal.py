@@ -108,3 +108,20 @@ def conformal_pvalues_score(y_cal, s_cal, s_test, c):
 def conformal_selection_score(y_cal, s_cal, s_test, c, alpha):
     p = conformal_pvalues_score(y_cal, s_cal, s_test, c)
     return bh(p, alpha), p
+
+
+def cross_conformal_selection(y_cal, mu_cal_own, mu_test_by_fold, fold_of_cal, c, alpha):
+    """Cross-conformal (CV+-style) selection.
+    y_cal: labels of all calibration lines; mu_cal_own[i] = prediction of line i from the model that did not see
+    its fold; mu_test_by_fold[k, j] = prediction of candidate j from model k; fold_of_cal[i] = k(i).
+    p_j = (1 + #{i : y_i <= c and mu_{k(i)}(x_i) > mu_{k(i)}(x_j)}) / (n + 1); BH at alpha."""
+    y_cal = np.asarray(y_cal); null = y_cal <= c; n = y_cal.size
+    m = mu_test_by_fold.shape[1]; cnt = np.zeros(m)
+    for k in np.unique(fold_of_cal):
+        sel = null & (fold_of_cal == k)
+        if not sel.any():
+            continue
+        v = np.sort(np.asarray(mu_cal_own)[sel])
+        cnt += sel.sum() - np.searchsorted(v, mu_test_by_fold[k], side="right")   # #{mu_i > mu_k(x_j)}
+    p = (1.0 + cnt) / (n + 1.0)
+    return bh(p, alpha), p

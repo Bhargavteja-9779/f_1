@@ -68,3 +68,11 @@ def test_score_version_matches_unweighted_for_mu_score():
     from gscs.conformal import conformal_pvalues_score
     rng = np.random.default_rng(5); y = rng.normal(size=100); mu = y + rng.normal(size=100); mt = rng.normal(size=20)
     assert np.allclose(conformal_pvalues(y, mu, mt, 0.3), conformal_pvalues_score(y, 0.3 - mu, 0.3 - mt, 0.3))
+
+
+def test_cross_conformal_matches_split_when_one_fold():
+    from gscs.conformal import cross_conformal_selection
+    rng = np.random.default_rng(7); y = rng.normal(size=80); mu = y + rng.normal(size=80); mt = rng.normal(size=15)
+    s1, p1 = conformal_selection(y, mu, mt, 0.4, 0.2)
+    s2, p2 = cross_conformal_selection(y, mu, mt[None, :], np.zeros(80, int), 0.4, 0.2)
+    assert np.allclose(p1, p2) and (s1 == s2).all()

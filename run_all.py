@@ -84,7 +84,7 @@ def _write(unitdir, rows, cfg, log, t0):
 def run_unit(u):
     exp, ds, release, S, mode = u["exp"], u["ds"], u["release"], u["cfg"], u["mode"]
     reason = u.get("reason", "")
-    cfg = dict(exp=exp, ds=ds, release=release, mode=mode, settings=S, alphas=E.ALPHAS, qs=E.QS, prereg="v1")
+    cfg = dict(exp=exp, ds=ds, release=release, mode=mode, settings=S, alphas=E.ALPHAS, qs=E.QS, prereg="v1+amendment1")
     h = chash(cfg); root = RUNS if mode == "full" else ROOT / "results" / "quick"
     base = root / exp / h / ("release" if release else "dev") / ds
     part = "full" if release else "dev"
@@ -136,6 +136,7 @@ def _run_e12(exp, ds, ti, y, ok, b, grp, gname, S, locked_mask):
             tr, ca, te = E.e1_split(b, ok, rng, locked_mask=locked_mask)
             if exp != "E6":
                 rows += E.run_replicate(b, y, tr, ca, te, tag=dict(rep=r, design="random"))
+                rows += _lgo(b, y, np.r_[tr, ca], te, None, e_idx, ds, ti, r, tr, dict(rep=r, design="random"))
             if exp == "E6":
                 tr, ca, te = E.e1_split(b, ok, rng, frac_cal=0.4)
                 rows += E.run_replicate(b, y, tr, ca, te, tag=dict(rep=r, design="random_cal40"))
@@ -145,7 +146,15 @@ def _run_e12(exp, ds, ti, y, ok, b, grp, gname, S, locked_mask):
                 continue
             tr, ca, sh, te, tg = sp
             rows += E.run_replicate(b, y, tr, ca, te, shared_ca=sh, tag=dict(rep=r, design="newgroup", target=tg))
+            rows += _lgo(b, y, np.r_[tr, ca, sh], te, grp, e_idx, ds, ti, r, tr, dict(rep=r, design="newgroup", target=tg))
     return rows
+
+
+def _lgo(b, y, N, te, grp, e_idx, ds, ti, r, tr, tag):
+    """LGO-CS rows (Amendment 1); separate RNG stream so pre-existing rules are unaffected."""
+    rng = np.random.default_rng(E.seed_for(e_idx, ds, ti, r) + 555_555)
+    c_by_q = {q: float(np.quantile(y[tr], 1 - q)) for q in E.QS}
+    return E.lgo_rows(b, y, N, te, grp, rng, c_by_q, tag=tag)
 
 
 def _run_e3(ds, ti, y, ok, b, grp, gname, S, locked_mask):
@@ -174,6 +183,7 @@ def _run_e3(ds, ti, y, ok, b, grp, gname, S, locked_mask):
             tr, sh = pool_tr[nsh:], pool_tr[:nsh]
             tag = dict(rep=r, target="|".join(map(str, tg)), design="newgroup")
             rows += E.run_replicate(b, y, tr, ca, te_all, shared_ca=sh, weights=False, tag=tag)
+            rows += _lgo(b, y, np.r_[tr, ca, sh], te_all, grp, 3, ds, ti, 100 * k + r, tr, tag)
             for m in S["m_local"]:
                 if len(te_all) < m + 10:
                     continue
