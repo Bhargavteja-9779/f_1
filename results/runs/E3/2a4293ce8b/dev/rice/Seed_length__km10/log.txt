@@ -1,2 +1,0 @@
-unit E3/rice/Seed_length/km10: 22680 rows
-wall_seconds: 3.7

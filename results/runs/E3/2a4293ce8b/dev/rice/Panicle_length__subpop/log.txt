@@ -1,2 +1,0 @@
-unit E3/rice/Panicle_length/subpop: 16092 rows
-wall_seconds: 2.9

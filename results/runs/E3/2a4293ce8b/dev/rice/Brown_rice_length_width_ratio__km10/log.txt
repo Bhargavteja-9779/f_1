@@ -1,2 +1,0 @@
-unit E3/rice/Brown_rice_length_width_ratio/km10: 24624 rows
-wall_seconds: 4.0

@@ -1,2 +1,0 @@
-unit E3/wheatG/FHB/km10: 23868 rows
-wall_seconds: 3.9

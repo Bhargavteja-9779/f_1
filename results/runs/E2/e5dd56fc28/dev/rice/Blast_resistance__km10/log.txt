@@ -1,2 +1,0 @@
-unit E2/rice/Blast_resistance/km10: 10368 rows
-wall_seconds: 1.4

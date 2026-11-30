@@ -1,2 +1,0 @@
-unit E6/rice/Culm_habit/km5: 10800 rows
-wall_seconds: 2.0

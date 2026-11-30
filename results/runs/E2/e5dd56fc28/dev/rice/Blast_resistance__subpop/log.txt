@@ -1,2 +1,0 @@
-unit E2/rice/Blast_resistance/subpop: 5940 rows
-wall_seconds: 0.9

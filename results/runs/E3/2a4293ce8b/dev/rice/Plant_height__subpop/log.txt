@@ -1,2 +1,0 @@
-unit E3/rice/Plant_height/subpop: 16416 rows
-wall_seconds: 2.8

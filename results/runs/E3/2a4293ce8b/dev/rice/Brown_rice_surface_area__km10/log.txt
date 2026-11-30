@@ -1,2 +1,0 @@
-unit E3/rice/Brown_rice_surface_area/km10: 23544 rows
-wall_seconds: 3.7

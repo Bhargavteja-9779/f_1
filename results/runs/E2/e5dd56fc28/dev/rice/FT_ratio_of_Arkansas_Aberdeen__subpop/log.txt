@@ -1,2 +1,0 @@
-unit E2/rice/FT_ratio_of_Arkansas_Aberdeen/subpop: 5832 rows
-wall_seconds: 1.1

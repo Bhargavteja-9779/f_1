@@ -1,2 +1,0 @@
-unit E3/pine/DBH/km10: 47412 rows
-wall_seconds: 12.9

@@ -1,2 +1,0 @@
-unit E3/rice/Plant_height/km10: 24732 rows
-wall_seconds: 3.9

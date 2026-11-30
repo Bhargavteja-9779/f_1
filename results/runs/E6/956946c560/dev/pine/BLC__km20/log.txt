@@ -1,2 +1,0 @@
-unit E6/pine/BLC/km20: 10692 rows
-wall_seconds: 2.3

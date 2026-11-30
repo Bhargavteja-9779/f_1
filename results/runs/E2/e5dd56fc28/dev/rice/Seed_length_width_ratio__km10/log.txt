@@ -1,2 +1,0 @@
-unit E2/rice/Seed_length_width_ratio/km10: 9180 rows
-wall_seconds: 1.3

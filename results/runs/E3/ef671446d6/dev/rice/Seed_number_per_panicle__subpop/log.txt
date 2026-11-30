@@ -1,0 +1,2 @@
+unit E3/rice/Seed_number_per_panicle/subpop: 18840 rows
+wall_seconds: 8.6

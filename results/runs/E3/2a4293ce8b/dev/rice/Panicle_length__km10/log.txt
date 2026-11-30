@@ -1,2 +1,0 @@
-unit E3/rice/Panicle_length/km10: 23328 rows
-wall_seconds: 3.8

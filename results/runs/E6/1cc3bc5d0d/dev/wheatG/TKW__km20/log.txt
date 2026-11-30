@@ -1,2 +1,0 @@
-unit E6/wheatG/TKW/km20: 10800 rows
-wall_seconds: 1.3

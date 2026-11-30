@@ -1,2 +1,0 @@
-unit E3/pine/HTLC/km10: 47304 rows
-wall_seconds: 12.3

@@ -1,2 +1,0 @@
-unit E3/rice/Panicle_number_per_plant/km10: 23868 rows
-wall_seconds: 3.8

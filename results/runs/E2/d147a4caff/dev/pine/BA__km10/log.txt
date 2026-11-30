@@ -1,2 +1,0 @@
-unit E2/pine/BA/km10: 10476 rows
-wall_seconds: 2.8

@@ -1,0 +1,2 @@
+unit E2/rice/Seed_length/km10: 9960 rows
+wall_seconds: 6.2

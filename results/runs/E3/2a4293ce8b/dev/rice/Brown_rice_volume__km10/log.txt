@@ -1,2 +1,0 @@
-unit E3/rice/Brown_rice_volume/km10: 23868 rows
-wall_seconds: 3.7

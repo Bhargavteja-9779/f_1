@@ -1,0 +1,2 @@
+unit E3/rice/Flag_leaf_width/km10: 26520 rows
+wall_seconds: 18.3

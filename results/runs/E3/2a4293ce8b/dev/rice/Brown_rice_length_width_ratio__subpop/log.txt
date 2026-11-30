@@ -1,2 +1,0 @@
-unit E3/rice/Brown_rice_length_width_ratio/subpop: 14580 rows
-wall_seconds: 2.4

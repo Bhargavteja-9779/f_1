@@ -1,2 +1,0 @@
-unit E3/pine/gall/family: 53400 rows
-wall_seconds: 15.4

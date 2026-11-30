@@ -1,2 +1,0 @@
-unit E3/rice/Seed_length_width_ratio/subpop: 14472 rows
-wall_seconds: 2.3

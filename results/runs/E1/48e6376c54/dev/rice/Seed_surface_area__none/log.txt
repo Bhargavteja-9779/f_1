@@ -1,2 +1,0 @@
-unit E1/rice/Seed_surface_area/none: 9600 rows
-wall_seconds: 2.3

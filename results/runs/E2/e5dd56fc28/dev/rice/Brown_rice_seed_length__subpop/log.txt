@@ -1,2 +1,0 @@
-unit E2/rice/Brown_rice_seed_length/subpop: 6372 rows
-wall_seconds: 1.0

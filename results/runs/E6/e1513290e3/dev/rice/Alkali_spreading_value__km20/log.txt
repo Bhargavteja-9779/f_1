@@ -1,2 +1,0 @@
-unit E6/rice/Alkali_spreading_value/km20: 10800 rows
-wall_seconds: 1.3

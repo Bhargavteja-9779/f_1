@@ -1,2 +1,0 @@
-unit E2/wheatG/STC/km10: 9180 rows
-wall_seconds: 1.8

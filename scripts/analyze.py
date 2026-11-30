@@ -106,6 +106,10 @@ def main():
                     r = paired(dd, ["dataset", "trait", "grouping"], "RM-CS", other, rng)
                     key = f"{exp}|alpha={alpha}|RM-CS vs {other}"
                     comps[key] = r; ps[key] = None if r is None else r.get("p")
+                for a_rule, b_rule in (("LGO-CS", "RM-CS"), ("LGO-CS", "bayesFDR")):   # Amendment 1 (H2b)
+                    r = paired(dd, ["dataset", "trait", "grouping"], a_rule, b_rule, rng)
+                    key = f"{exp}|alpha={alpha}|{a_rule} vs {b_rule}"
+                    comps[key] = r; ps[key] = None if r is None else r.get("p")
         adj = holm(ps)
         for k, v in comps.items():
             if v is not None:

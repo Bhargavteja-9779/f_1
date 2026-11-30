@@ -1,2 +1,0 @@
-unit E3/pine/BA/family: 53400 rows
-wall_seconds: 17.2

@@ -1,2 +1,0 @@
-unit E3/rice/Protein_content/subpop: 15552 rows
-wall_seconds: 2.4

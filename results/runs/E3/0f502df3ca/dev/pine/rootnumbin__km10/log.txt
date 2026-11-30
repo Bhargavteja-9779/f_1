@@ -1,2 +1,0 @@
-unit E3/pine/rootnumbin/km10: 47952 rows
-wall_seconds: 13.5

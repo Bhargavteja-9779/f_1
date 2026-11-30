@@ -1,2 +1,0 @@
-unit E6/rice/Flag_leaf_length/km20: 10800 rows
-wall_seconds: 1.3

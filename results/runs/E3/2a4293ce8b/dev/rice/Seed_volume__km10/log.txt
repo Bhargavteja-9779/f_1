@@ -1,2 +1,0 @@
-unit E3/rice/Seed_volume/km10: 23544 rows
-wall_seconds: 3.7

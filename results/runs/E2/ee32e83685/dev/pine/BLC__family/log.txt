@@ -1,0 +1,2 @@
+unit E2/pine/BLC/family: 12000 rows
+wall_seconds: 67.0

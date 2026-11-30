@@ -1,0 +1,2 @@
+unit E1/pine/CWAL/none: 10800 rows
+wall_seconds: 38.9

@@ -1,2 +1,0 @@
-unit E3/rice/Flowering_time_at_Arkansas/km10: 23868 rows
-wall_seconds: 3.6

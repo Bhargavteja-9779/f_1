@@ -1,0 +1,2 @@
+unit E2/pine/DBH/family: 12000 rows
+wall_seconds: 65.9

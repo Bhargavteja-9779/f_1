@@ -1,2 +1,0 @@
-unit E3/pine/lignin/km10: 48492 rows
-wall_seconds: 14.2

@@ -1,28 +1,23 @@
-# HANDOFF (updated 2026-11-29T21:55:54Z)
+# HANDOFF (updated 2026-11-30T03:26:38Z)
 
 ## Done
-- C.1; D.1–D.6 (Frontiers in Plant Science, section Plant Breeding); E.1–E.3 (topic C1: conformal FDR-controlled selection of breeding candidates under relatedness shift).
-- Test-set lock defined (data/LOCK.md) BEFORE modelling; locked line IDs in data/splits/.
-- Data: EasyGeSe (10 datasets) downloaded + checksums; real group labels rice subpopulations + pine families (scripts/get_groups.py).
-- Code: src/gscs/{conformal,models,selection,shift,data}.py; tests pass (10).
-- Literature matrix: literature/matrix.csv (64 verified papers). Benchmark reference set: benchmark/reference_set.csv (22 Plant Breeding GP papers).
-- Leakage audit for dev datasets: data/leakage_audit_*.json.
+- Journal: Frontiers in Plant Science (Plant Breeding). Topic frozen: FDR-controlled selection of breeding candidates via conformal selection under relatedness shift.
+- Pre-registration v1 + Deviation 1 (70/30 group split) + Deviation 2 (maize dropped: sibling f_3 overlap) + Amendment 1 (LGO-CS cross-conformal rule).
+- Pipeline: run_all.py (E1–E6), src/gscs/*, scripts/analyze.py; 17 tests pass; quick mode ~1 min.
+- Dev results v1 (results/dev/, before amendment): RM-CS valid at α=0.2 in E2 (FDR 0.197, power 0.295) but not at α=0.1 (0.125); validity improves with number of calibration groups (k=5→0.168, k=10→0.125, k=20→0.086 at α=0.1).
 
-## Running (may be lost if session ends — just re-run)
-- scripts/dev_explore2.py and dev_explore3.py (EXPLORATORY, dev pool only) → results/exploratory/.
-- Agents: rubric scoring of reference papers (→ /tmp, will need re-run if lost), real-review patterns (→ /tmp).
-
-## Exploratory findings so far (dev pool only, NOT final results)
-- Truncation (top 20%) FDP ≈ 0.53–0.60; plug-in ≈ 0.16–0.31; conformal selection (CS) average FDR ≤ α incl. leave-cluster-out; density-ratio weighted CS → zero power under cluster shift; power of CS low (≈0.05–0.15).
+## Running
+- results/full_dev_run2.log: E1,E2,E3,E6 re-run with LGO-CS (dev pool). results/full_dev_run_E4.log: E4 models (slow, LightGBM).
+- If the session dies: just re-run the same commands; DONE markers skip finished units:
+  python run_all.py --mode full --exp E1 E2 E3 E6 --workers 3 ; python run_all.py --mode full --exp E4 --workers 3
 
 ## Next three actions
-1. Read v2 (cluster-conditional FDR, local calibration) and v3 (relatedness-aware z-score) → decide method.
-2. Write literature/gap_statement.md, literature/novelty_map.md; benchmark gate on planned study (E.6, needs rubric_scores.csv).
-3. Write experiments/PREREGISTRATION.md (primary α, q, scenarios, seeds, metrics, tests) → commit → milestone prereg-v1.
+1. python scripts/analyze.py --scope dev → check LGO-CS validity/power (H2b).
+2. Commit results/runs + results/dev; regenerate benchmark? (after experiments-v1).
+3. Release run: python run_all.py --mode full --exp E1 E2 E3 E5 --release --reason "confirmatory release v1 (prereg v1 + amendment 1)"; then analyze --scope release.
 
 ## Known problems
-- Git tag pushes refused (403) → STATE/milestones.md.
-- Crossref 429 under load.
+- Git tags cannot be pushed (403) → STATE/milestones.md.
 
 ## HUMAN BLOCKERS
 - None.

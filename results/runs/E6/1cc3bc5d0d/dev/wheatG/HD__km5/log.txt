@@ -1,2 +1,0 @@
-unit E6/wheatG/HD/km5: 10800 rows
-wall_seconds: 2.0

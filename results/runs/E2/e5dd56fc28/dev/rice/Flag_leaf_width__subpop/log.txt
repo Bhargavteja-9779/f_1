@@ -1,2 +1,0 @@
-unit E2/rice/Flag_leaf_width/subpop: 6480 rows
-wall_seconds: 1.1

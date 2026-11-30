@@ -1,2 +1,0 @@
-unit E2/pine/stiffnessTree/km10: 10800 rows
-wall_seconds: 2.9

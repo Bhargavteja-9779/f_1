@@ -1,2 +1,0 @@
-unit E2/rice/Alkali_spreading_value/subpop: 6588 rows
-wall_seconds: 1.1

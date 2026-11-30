@@ -1,0 +1,2 @@
+unit E2/rice/Seed_volume/subpop: 6600 rows
+wall_seconds: 3.4

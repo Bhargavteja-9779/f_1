@@ -1,2 +1,0 @@
-unit E3/rice/Year07Flowering_time_at_Arkansas/subpop: 16956 rows
-wall_seconds: 2.8
