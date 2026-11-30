@@ -1,0 +1,2 @@
+unit E1/wheatG/STC/none: 10800 rows
+wall_seconds: 8.1

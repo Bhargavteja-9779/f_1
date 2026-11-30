@@ -1,0 +1,74 @@
+key,doi_or_arxiv,expected_title,expected_year
+Benjamini1995,10.1111/j.2517-6161.1995.tb02031.x,Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing,1995
+Benjamini2001,10.1214/aos/1013699998,The control of the false discovery rate in multiple testing under dependency,2001
+Lei2018,10.1080/01621459.2017.1307116,Distribution-Free Predictive Inference for Regression,2018
+Angelopoulos2023,10.1561/2200000101,Conformal Prediction: A Gentle Introduction,2023
+Bates2023,10.1214/22-AOS2244,Testing for outliers with conformal p-values,2023
+Jin2023,arXiv:2210.01408,Selection by Prediction with Conformal p-values,2023
+Jin2025,10.1093/biomet/asaf066,Model-free selective inference under covariate shift via weighted conformal p-values,2025
+Bai2026,10.1093/jrsssb/qkag139,Optimized conformal selection: powerful selective inference after data-dependent score construction,2026
+Choi2026,arXiv:2606.22336,Conformal Selection under Prevalence Shift: FDR Bounds and Finite Calibration,2026
+Yu2026,arXiv:2607.22985,Robust Conformalized Selection with Noisy Responses,2026
+Bai2025,arXiv:2505.00917,Multivariate Conformal Selection,2025
+Tibshirani2019,arXiv:1904.06019,Conformal Prediction Under Covariate Shift,2019
+Barber2023,10.1214/23-AOS2276,Conformal prediction beyond exchangeability,2023
+Romano2020,10.1162/99608f92.03f00592,With Malice Toward None: Assessing Uncertainty via Equalized Coverage,2020
+Bai2025b,10.1021/acs.jcim.5c01633,Conformal Selection for Efficient and Accurate Compound Screening in Drug Discovery,2025
+Jin2026,10.64898/2026.04.27.721076,TxConformal: Controlling False Discoveries in AI-Driven Therapeutic Discovery,2026
+Boger2025,10.1038/s41467-024-55676-y,Functional protein mining with conformal guarantees,2025
+López-De-Castro2025,10.1093/bioinformatics/btaf521,Conformal inference for reliable single cell RNA-seq annotation,2025
+Hou2024,10.1038/s41588-024-01792-w,Calibrated prediction intervals for polygenic scores across diverse contexts,2024
+Xu2025,10.1038/s41588-025-02360-6,Statistical construction of calibrated prediction intervals for polygenic score-based phenotype prediction,2025
+Meuwissen2001,10.1093/genetics/157.4.1819,Prediction of total genetic value using genome-wide dense marker maps,2001
+VanRaden2008,10.3168/jds.2007-0980,Efficient methods to compute genomic predictions,2008
+Endelman2011,10.3835/plantgenome2011.08.0024,Ridge Regression and Other Kernels for Genomic Selection with R Package rrBLUP,2011
+Habier2011,10.1186/1471-2105-12-186,Extension of the bayesian alphabet for genomic selection,2011
+Rincent2012,10.1534/genetics.112.141473,Maximizing the reliability of genomic selection by optimizing the calibration set of reference individuals: comparison of methods in two diverse groups of maize inbreds (Zea mays L.),2012
+Pérez2014,10.1534/genetics.114.164442,Genome-wide regression and prediction with the BGLR statistical package,2014
+Blondel2015,10.1371/journal.pone.0128570,A Ranking Approach to Genomic Selection,2015
+Crossa2017,10.1016/j.tplants.2017.08.011,"Genomic Selection in Plant Breeding: Methods, Models, and Perspectives",2017
+Azodi2019,10.1534/g3.119.400498,Benchmarking Parametric and Machine Learning Models for Genomic Prediction of Complex Traits,2019
+Werner2020,10.3389/fpls.2020.592977,How Population Structure Impacts Genomic Selection Accuracy in Cross-Validation: Implications for Practical Breeding,2020
+Montesinos-López2021,10.1186/s12864-020-07319-x,A review of deep learning applications for genomic selection,2021
+Rio2022,10.1007/s00122-021-03972-2,Assessment of genomic prediction reliability and optimization of experimental designs in multi-environment trials,2022
+Montesinos-López2023,10.1186/s12864-023-09294-5,Two simple methods to improve the accuracy of the genomic selection methodology,2023
+Montesinos-López2024,10.3389/fpls.2024.1324090,Deep learning methods improve genomic prediction of wheat breeding,2024
+Montesinos-López2025,10.3390/plants14030308,Balancing Sensitivity and Specificity Enhances Top and Bottom Ranking in Genomic Prediction of Cultivars,2025
+Montesinos-López2025b,10.3389/fgene.2025.1568705,Artificial intelligence meets genomic selection: comparing deep learning and GBLUP across diverse plant datasets,2025
+Quesada-Traver2025,10.1186/s12864-025-12129-0,EasyGeSe - a resource for benchmarking genomic prediction methods,2025
+Cuevas2025,10.3389/fpls.2025.1605202,Enhancing wheat genomic prediction by a hybrid kernel approach,2025
+Kaur2026,10.3390/plants15223537,"Genomic Prediction for Powdery Mildew Resistance in Wheat: A Thirty-Model Benchmark of Conventional, Machine-Learning, and Deep-Learning Approaches",2026
+Aguate2026,10.1093/g3journal/jkag001,G2P datasets: a hub for genomic datasets for predictive modeling in plants and animals,2026
+Sun2026,10.1007/s00122-025-05127-z,Bayesian neural networks for genomic prediction: uncertainty quantification and SNP interpretation with SHAP and GWAS,2026
+Wang2026,10.3389/fpls.2026.1951182,Selection-aware metrics provide complementary decision-level information in plant genomic prediction,2026
+Montesinos-López2026,10.3389/fpls.2026.1870471,Statistics and data science unlock the predictive power of quantitative genetics,2026
+Habier2007,10.1534/genetics.107.081190,The Impact of Genetic Relationship Information on Genome-Assisted Breeding Values,2007
+Habier2010,10.1186/1297-9686-42-5,The impact of genetic relationship information on genomic breeding values in German Holstein cattle,2010
+Clark2012,10.1186/1297-9686-44-4,The importance of information on relatives for the prediction of genomic breeding values and the implications for the makeup of reference data sets in livestock breeding schemes,2012
+Pszczola2012,10.3168/jds.2011-4338,Reliability of direct genomic values for animals with different relationships within and to the reference population,2012
+Riedelsheimer2013,10.1534/genetics.113.150227,Genomic Predictability of Interconnected Biparental Maize Populations,2013
+Lehermeier2014,10.1534/genetics.114.161943,Usefulness of Multiparental Populations of Maize (Zea mays L.) for Genome-Based Prediction,2014
+Alagarasan2026,10.1093/g3journal/jkag124,Evolutionary structure constrains genomic prediction accuracy more than model complexity in mango (Mangifera indica L.),2026
+Guo2014,10.1007/s00122-013-2255-x,The impact of population structure on genomic prediction in stratified populations,2014
+Isidro2015,10.1007/s00122-014-2418-4,Training set optimization under population structure in genomic selection,2015
+Zhao2011,10.1038/ncomms1467,Genome-wide association mapping reveals a rich genetic architecture of complex traits in Oryza sativa,2011
+Spindel2015,10.1371/journal.pgen.1004982,"Genomic Selection and Association Mapping in Rice (Oryza sativa): Effect of Trait Genetic Architecture, Training Population Composition, Marker Number and Statistical Model on Accuracy of Rice Genomic Selection in Elite, Tropical Rice Breeding Lines",2015
+Burgueño2012,10.2135/cropsci2011.06.0299,Genomic Prediction of Breeding Values when Modeling Genotype x Environment Interaction using Pedigree and Dense Molecular Markers,2012
+Jarquín2017,10.3835/plantgenome2016.12.0130,Increasing Genomic-Enabled Prediction Accuracy by Modeling Genotype x Environment Interactions in Kansas Wheat,2017
+Schrauf2021,10.3389/fpls.2021.734512,Comparing Genomic Prediction Models by Means of Cross Validation,2021
+Michel2016,10.1007/s00122-016-2694-2,Genomic selection across multiple breeding cycles in applied bread wheat breeding,2016
+Auinger2016,10.1007/s00122-016-2756-5,Model training across multiple breeding cycles significantly improves genomic prediction accuracy in rye (Secale cereale L.),2016
+Crossa2014,10.1038/hdy.2013.16,Genomic prediction in CIMMYT maize and wheat breeding programs,2014
+Ankamah-Yeboah2020,10.3389/fpls.2020.00539,Genomic Selection Using Pedigree and Marker-by-Environment Interaction for Barley Seed Quality Traits From Two Commercial Breeding Programs,2020
+Cleveland2012,10.1534/g3.111.001453,A Common Dataset for Genomic Analysis of Livestock Populations,2012
+Resende2012,10.1534/genetics.111.137026,Accuracy of Genomic Selection Methods in a Standard Data Set of Loblolly Pine (Pinus taeda L.),2012
+Qian2023,10.1101/2023.10.03.560782,The Bias of Using Cross-Validation in Genomic Predictions and Its Correction,2023
+Kang2008,10.1534/genetics.107.080101,Efficient control of population structure in model organism association mapping,2008
+Muller2004,10.1198/016214504000001646,Optimal sample size for multiple testing: the case of gene expression microarrays,2004
+Barber2021,10.1214/20-AOS1965,Predictive inference with the jackknife+,2021
+Haile2020,10.1002/tpg2.20002,Genomic selection for lentil breeding: Empirical evidence,2020
+Gonzalez2021,10.1007/s00122-021-03815-0,Genomic prediction models trained with historical records enable populating the German ex situ genebank bio-digital resource center of barley (Hordeum sp.) with information on resistances to soilborne barley mosaic viruses,2021
+Xie2021,10.1111/age.13121,Accurate prediction and genome-wide association analysis of digital intramuscular fat content in longissimus muscle of pigs,2021
+Diaz2020,10.1186/s12864-020-07213-6,Genetic mapping for agronomic traits in a MAGIC population of common bean (Phaseolus vulgaris L.) under drought conditions,2020
+Kaler2017,10.1007/s00122-017-2951-z,Genome-wide association mapping of canopy wilting in diverse soybean genotypes,2017
+Gogna2022,10.1038/s41597-022-01651-5,GABI wheat a panel of European elite lines as central stock for wheat genetic research,2022

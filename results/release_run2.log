@@ -1,1 +1,7 @@
 36 jobs; workers=4
+OK E1 wheatG 138s
+OK E1 bean 56s
+OK E1 rice 224s
+OK E1 lentil 34s
+OK E1 soybean 15s
+OK E1 oyster 8s
