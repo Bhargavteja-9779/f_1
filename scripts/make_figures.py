@@ -65,7 +65,7 @@ def fig2_calibration(res, out):
     pl = pd.read_csv(res / "pooled_E1E2_allgroupings.csv"); pl = pl[pl.q == 0.2]
     fig, axes = plt.subplots(1, 2, figsize=(180 * MM, 75 * MM), sharey=True)
     for ax, (exp, title) in zip(axes, [("E1", "(A) Random split (exchangeable)"), ("E2", "(B) New genetic group (shift)")]):
-        ax.plot([0, 0.32], [0, 0.32], color=INK2, lw=1, ls="--", zorder=1); ax.text(0.27, 0.29, "FDR = α", color=INK2, fontsize=7)
+        ax.plot([0, 0.32], [0, 0.32], color=INK2, lw=1, ls="--", zorder=1); ax.text(0.30, 0.255, "FDR = α", color=INK2, fontsize=7, ha="right")
         d = pl[pl.exp == exp]
         for r in RULES:
             s = d[d.rule == r].sort_values("alpha")
@@ -79,7 +79,7 @@ def fig2_calibration(res, out):
             ax.text(0.04, 0.33, f"Truncation (top 20%): FDR = {tr.fdr.iloc[0]:.2f} (off scale)", fontsize=6.5, color=INK2)
         ax.set_ylim(0, 0.35); ax.set_xlim(0.03, 0.32)
     axes[0].set_ylabel("Empirical FDR (pooled over units)")
-    h, l = axes[1].get_legend_handles_labels(); fig.legend(h, l, loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.12), fontsize=7)
+    h, l = axes[1].get_legend_handles_labels(); fig.legend(h, l, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 0.0), fontsize=7)
     save(fig, out, "Fig2_fdr_calibration")
 
 
@@ -97,10 +97,11 @@ def fig3_power(res, out):
             ax.errorbar(x, s[metric], yerr=[s[metric] - s[f"{metric}_lo"], s[f"{metric}_hi"] - s[metric]], fmt="none", ecolor=INK2, lw=0.7, capsize=1)
         ax.set_xticks(np.arange(len(ds))); ax.set_xticklabels(ds, rotation=30, ha="right"); ax.set_ylabel(lab)
         if metric == "fdr":
-            ax.axhline(0.2, color=INK, lw=1, ls="--"); ax.text(len(ds) - 0.6, 0.215, "α = 0.2", fontsize=7, color=INK)
+            ax.axhline(0.2, color=INK, lw=1, ls="--"); ax.text(-0.45, 0.215, "α = 0.2", fontsize=7, color=INK)
+    fig.subplots_adjust(wspace=0.32)
     axes[0].set_title("(A) FDR, new-group scenario, α = 0.2", loc="left", fontsize=8)
     axes[1].set_title("(B) Power", loc="left", fontsize=8)
-    h, l = axes[0].get_legend_handles_labels(); fig.legend(h, l, loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.16), fontsize=7)
+    h, l = axes[0].get_legend_handles_labels(); fig.legend(h, l, loc="upper center", ncol=3, bbox_to_anchor=(0.5, -0.02), fontsize=7)
     save(fig, out, "Fig3_by_dataset")
 
 
@@ -122,7 +123,7 @@ def fig4_groups(res, out):
         ax.axhline(a, color=INK, lw=1, ls="--"); ax.set_xticks([5, 10, 20]); ax.set_xlabel("Number of genetic clusters (k-means)")
         ax.set_title(f"({'A' if a == 0.1 else 'B'}) α = {a}", loc="left", fontsize=8)
     axes[0].set_ylabel("Empirical FDR, new-group scenario")
-    h, l = axes[0].get_legend_handles_labels(); fig.legend(h, l, loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.1), fontsize=7)
+    h, l = axes[0].get_legend_handles_labels(); fig.legend(h, l, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 0.0), fontsize=7)
     save(fig, out, "Fig4_number_of_groups")
 
 
@@ -130,9 +131,9 @@ def fig5_conditional(res, out):
     f = res / "unit_summary_E3.csv"
     if not f.exists():
         return
-    u = pd.read_csv(f); u = u[(u.alpha == 0.2) & (u.q == 0.2)]
+    u = pd.read_csv(f, low_memory=False); u = u[(u.alpha == 0.2) & (u.q == 0.2)]
     order = [("newgroup", "LGO-CS"), ("newgroup", "RM-CS"), ("newgroup", "CS-shared"), ("newgroup", "bayesFDR"), ("local10", "RM-CS"), ("local20", "RM-CS")]
-    labs = ["LGO-CS", "RM-CS", "CS shared", "Bayesian FDR", "Local calib.\nm = 10", "Local calib.\nm = 20"]
+    labs = ["LGO-CS", "RM-CS", "CS\nshared", "Bayesian\nFDR", "Local\nm = 10", "Local\nm = 20"]
     cols = [COL["LGO-CS"], COL["RM-CS"], COL["CS-shared"], COL["bayesFDR"], "#6a4ce2", "#6a4ce2"]
     fig, axes = plt.subplots(1, 2, figsize=(180 * MM, 70 * MM))
     data_f = [u[(u.design == d) & (u.rule == r)].fdr.dropna().values for d, r in order]
@@ -162,7 +163,7 @@ def fig6_h2(res, out):
         ax.axhline(0.2, color=INK, lw=1, ls="--"); ax.set_xlabel("Heritability h²"); ax.set_xticks([0.2, 0.5, 0.8])
         ax.set_title(f"({'A' if des == 'random' else 'B'}) {'Random split' if des == 'random' else 'New genetic group'} — RM-CS, α = 0.2", loc="left", fontsize=8)
     axes[0].set_ylabel("Empirical FDR")
-    h, l = axes[0].get_legend_handles_labels(); fig.legend(h, l, loc="lower center", ncol=2, bbox_to_anchor=(0.5, -0.13), fontsize=7)
+    h, l = axes[0].get_legend_handles_labels(); fig.legend(h, l, loc="upper center", ncol=2, bbox_to_anchor=(0.5, 0.0), fontsize=7)
     save(fig, out, "Fig6_heritability")
 
 
