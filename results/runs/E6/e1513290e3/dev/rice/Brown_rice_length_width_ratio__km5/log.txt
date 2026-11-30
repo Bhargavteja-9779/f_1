@@ -1,0 +1,2 @@
+unit E6/rice/Brown_rice_length_width_ratio/km5: 10800 rows
+wall_seconds: 1.9

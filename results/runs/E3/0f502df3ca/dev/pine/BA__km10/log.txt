@@ -1,0 +1,2 @@
+unit E3/pine/BA/km10: 47520 rows
+wall_seconds: 13.1

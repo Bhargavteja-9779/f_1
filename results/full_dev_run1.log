@@ -1,0 +1,16 @@
+15 jobs; workers=4
+OK E2 wheatG 26s
+OK E1 wheatG 39s
+OK E1 rice 67s
+OK E1 pine 97s
+OK E2 rice 73s
+OK E2 pine 87s
+OK E3 wheatG 62s
+OK E5 wheatG 14s
+OK E5 pine 22s
+OK E5 rice 51s
+OK E6 wheatG 90s
+OK E3 rice 188s
+OK E6 rice 158s
+OK E6 pine 199s
+OK E3 pine 509s

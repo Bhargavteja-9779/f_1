@@ -1,0 +1,2 @@
+unit E3/pine/lignin/family: 54000 rows
+wall_seconds: 17.6

@@ -1,0 +1,2 @@
+unit E3/rice/Primary_panicle_branch_number/subpop: 16308 rows
+wall_seconds: 2.7

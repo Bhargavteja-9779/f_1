@@ -1,0 +1,2 @@
+unit E1/rice/Flag_leaf_length/none: 9600 rows
+wall_seconds: 2.2

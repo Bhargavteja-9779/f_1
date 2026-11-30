@@ -1,0 +1,2 @@
+unit E6/pine/lignin/km20: 10800 rows
+wall_seconds: 2.5

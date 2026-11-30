@@ -1,0 +1,2 @@
+unit E6/wheatG/PH/none: 9600 rows
+wall_seconds: 2.5

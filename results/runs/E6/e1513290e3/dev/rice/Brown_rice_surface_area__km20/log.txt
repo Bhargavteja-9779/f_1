@@ -1,0 +1,2 @@
+unit E6/rice/Brown_rice_surface_area/km20: 10800 rows
+wall_seconds: 1.4

@@ -1,0 +1,2 @@
+unit E6/rice/Panicle_number_per_plant/km20: 10800 rows
+wall_seconds: 1.3

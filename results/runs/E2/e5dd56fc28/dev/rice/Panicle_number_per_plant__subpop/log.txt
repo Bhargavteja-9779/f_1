@@ -1,0 +1,2 @@
+unit E2/rice/Panicle_number_per_plant/subpop: 6048 rows
+wall_seconds: 1.0

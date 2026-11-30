@@ -1,0 +1,2 @@
+unit E3/pine/stiffnessTree/km10: 48384 rows
+wall_seconds: 13.8

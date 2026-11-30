@@ -1,0 +1,2 @@
+unit E2/rice/Amylose_content/subpop: 8100 rows
+wall_seconds: 1.3

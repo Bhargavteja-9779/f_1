@@ -1,0 +1,2 @@
+unit E6/rice/Protein_content/km5: 10800 rows
+wall_seconds: 1.9

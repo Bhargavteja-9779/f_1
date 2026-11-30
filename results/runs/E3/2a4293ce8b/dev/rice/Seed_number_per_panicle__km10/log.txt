@@ -1,0 +1,2 @@
+unit E3/rice/Seed_number_per_panicle/km10: 22788 rows
+wall_seconds: 3.7

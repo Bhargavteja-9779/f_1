@@ -1,0 +1,2 @@
+unit E3/rice/Straighthead_suseptability/subpop: 13824 rows
+wall_seconds: 2.0

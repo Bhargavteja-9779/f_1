@@ -1,0 +1,2 @@
+unit E6/wheatG/HAG/none: 9600 rows
+wall_seconds: 2.2
