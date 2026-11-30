@@ -8,3 +8,4 @@
 - 2026-11-30T02:43:09Z [F.2] PREREGISTRATION.md v1 committed (prereg-v1)
 - 2026-11-30T02:51:22Z [E.6/E.2b] benchmark gate v1 PASSED on planned study; sibling check 3; maize removed (Deviation 2); topic-frozen
 - 2026-11-30T02:51:32Z [G.exp] launched full dev runs E1,E2,E3,E5,E6 (results/full_dev_run1.log)
+- 2026-11-30T04:36:57Z [G.release] launching confirmatory release run v1 (E1,E2,E3,E5; commit 8ee82db)
