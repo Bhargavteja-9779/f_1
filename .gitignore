@@ -9,3 +9,4 @@ data/cache/
 .ipynb_checkpoints/
 .DS_Store
 scratch/
+results/quick/

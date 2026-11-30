@@ -1,0 +1,250 @@
+#!/usr/bin/env python3
+"""Run the pre-registered study (experiments/PREREGISTRATION.md).
+
+  python run_all.py --mode quick                      # minutes on CPU, exercises every code path (dev pool only)
+  python run_all.py --mode full --exp E1 E2 ...       # development pool (dev datasets only)
+  python run_all.py --mode full --release --reason "confirmatory release v1"   # locked lines + locked datasets
+
+Each unit (experiment x dataset x grouping x trait) writes results/runs/<exp>/<config_hash>/<unit>/ with
+config.yaml, metrics.csv.gz (one row per replicate x rule x alpha x q), log.txt, env.json and a DONE marker.
+Units with DONE are skipped (resume is the default)."""
+from __future__ import annotations
+import argparse, gzip, hashlib, json, os, platform, subprocess, sys, time, traceback
+os.environ.setdefault("OMP_NUM_THREADS", "1"); os.environ.setdefault("OPENBLAS_NUM_THREADS", "1"); os.environ.setdefault("MKL_NUM_THREADS", "1")
+from multiprocessing import Pool
+from pathlib import Path
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "src"))
+from gscs import data, bundle, __version__
+from gscs import experiments as E
+
+RUNS = ROOT / "results" / "runs"
+FULL = dict(E1=dict(R=100), E2=dict(R=100), E3=dict(R=50, m_local=(10, 20)), E4=dict(R=20, ntraits=6, models=("GBLUP", "RKHS", "LightGBM")),
+            E5=dict(R=50, h2=(0.2, 0.5, 0.8), arch=("qtl", "poly")), E6=dict(R=100))
+QUICK = dict(E1=dict(R=2), E2=dict(R=2), E3=dict(R=2, m_local=(10,)), E4=dict(R=1, ntraits=1, models=("GBLUP", "RKHS", "LightGBM")),
+             E5=dict(R=1, h2=(0.5,), arch=("qtl",)), E6=dict(R=2))
+
+
+def commit():
+    try:
+        return subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "--short", "HEAD"], text=True).strip()
+    except Exception:
+        return "unknown"
+
+
+def env_info():
+    try:
+        mem = os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES") / 1e9
+    except Exception:
+        mem = None
+    return dict(cpu=platform.processor() or platform.machine(), n_cpu=os.cpu_count(), ram_gb=mem, gpu=None,
+                python=platform.python_version(), numpy=np.__version__, commit=commit(), gscs=__version__)
+
+
+def chash(cfg):
+    return hashlib.sha1(json.dumps(cfg, sort_keys=True).encode()).hexdigest()[:10]
+
+
+def groupings(ds, b, exp):
+    g = {"km10": b["clusters"]["km10"]}
+    if exp == "E6":
+        g = {"none": None, "km5": b["clusters"]["km5"], "km20": b["clusters"]["km20"]}
+    else:
+        g.update(bundle.real_groups(ds, b["ids"]))
+    return g
+
+
+def units(mode, exps, release):
+    S = QUICK if mode == "quick" else FULL
+    out = []
+    dsets = list(data.DEV) if not release else list(data.DEV) + list(data.LOCKED) + list(data.EXTERNAL)
+    if mode == "quick":
+        dsets = ["wheatG"]
+    for exp in exps:
+        if exp in ("E4", "E6") and release:
+            continue                                         # dev-only experiments
+        for ds in dsets:
+            out.append(dict(exp=exp, ds=ds, release=release, cfg=S[exp], mode=mode))
+    return out
+
+
+def _write(unitdir, rows, cfg, log, t0):
+    unitdir.mkdir(parents=True, exist_ok=True)
+    df = pd.DataFrame(rows) if rows else pd.DataFrame(columns=["rule", "alpha", "q", "fdp", "power", "nsel", "rep"])
+    df.to_csv(unitdir / "metrics.csv.gz", index=False, compression="gzip")
+    (unitdir / "config.yaml").write_text("\n".join(f"{k}: {json.dumps(v)}" for k, v in cfg.items()) + "\n")
+    (unitdir / "env.json").write_text(json.dumps(env_info(), indent=1))
+    (unitdir / "log.txt").write_text(log + f"\nwall_seconds: {time.time() - t0:.1f}\n")
+    (unitdir / "DONE").write_text(time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()) + "\n")
+
+
+def run_unit(u):
+    exp, ds, release, S, mode = u["exp"], u["ds"], u["release"], u["cfg"], u["mode"]
+    reason = u.get("reason", "")
+    cfg = dict(exp=exp, ds=ds, release=release, mode=mode, settings=S, alphas=E.ALPHAS, qs=E.QS, prereg="v1")
+    h = chash(cfg); root = RUNS if mode == "full" else ROOT / "results" / "quick"
+    base = root / exp / h / ("release" if release else "dev") / ds
+    part = "full" if release else "dev"
+    b = None; done_all = True
+    t0 = time.time(); logs = []
+    try:
+        b = bundle.build(ds, part=part, release=release, reason=reason, method_version=f"gscs {__version__} @ {commit()}")
+        locked_mask = None
+        if release and ds in data.DEV:
+            lock = data.locked_lines(ds, b["ids"]); locked_mask = np.array([i in lock for i in b["ids"]])
+        traits = data.trait_list(b["Y"])
+        if exp == "E4" or mode == "quick":
+            traits = traits[: S.get("ntraits", 2)]
+        X = None
+        if exp in ("E4", "E5"):
+            X = bundle.X_for(ds, b["ids"])
+        if exp == "E5":
+            traits = ["simulated"]
+        for ti, t in enumerate(traits):
+            for gname, grp in ([("none", None)] if exp in ("E1", "E4", "E5") else list(groupings(ds, b, exp).items())):
+                unitdir = base / f"{t}__{gname}"
+                if (unitdir / "DONE").exists():
+                    continue
+                t1 = time.time()
+                y = b["Y"][t].values.astype(float) if t in b["Y"] else np.zeros(len(b["ids"])); ok = ~np.isnan(y)
+                rows = []
+                if exp in ("E1", "E2", "E6"):
+                    rows = _run_e12(exp, ds, ti, y, ok, b, grp, gname, S, locked_mask)
+                elif exp == "E3":
+                    rows = _run_e3(ds, ti, y, ok, b, grp, gname, S, locked_mask)
+                elif exp == "E4":
+                    rows = _run_e4(ds, ti, y, ok, b, X, S)
+                elif exp == "E5":
+                    rows = _run_e5(ds, ti, y, ok, b, X, S, locked_mask)
+                for r in rows:
+                    r.update(dataset=ds, trait=t, grouping=gname, exp=exp)
+                _write(unitdir, rows, cfg | dict(trait=t, grouping=gname), f"unit {exp}/{ds}/{t}/{gname}: {len(rows)} rows", t1)
+        return f"OK {exp} {ds} {time.time() - t0:.0f}s"
+    except Exception:
+        return f"FAIL {exp} {ds}\n{traceback.format_exc()}"
+
+
+def _run_e12(exp, ds, ti, y, ok, b, grp, gname, S, locked_mask):
+    rows = []
+    e_idx = {"E1": 1, "E2": 2, "E6": 6}[exp]
+    for r in range(S["R"]):
+        rng = np.random.default_rng(E.seed_for(e_idx, ds, ti, r))
+        if exp == "E1" or grp is None:
+            tr, ca, te = E.e1_split(b, ok, rng, locked_mask=locked_mask)
+            if exp != "E6":
+                rows += E.run_replicate(b, y, tr, ca, te, tag=dict(rep=r, design="random"))
+            if exp == "E6":
+                tr, ca, te = E.e1_split(b, ok, rng, frac_cal=0.4)
+                rows += E.run_replicate(b, y, tr, ca, te, tag=dict(rep=r, design="random_cal40"))
+        else:
+            sp = E.e2_split(grp, ok, rng, "family" if gname == "family" else "group", locked_mask=locked_mask)
+            if sp is None:
+                continue
+            tr, ca, sh, te, tg = sp
+            rows += E.run_replicate(b, y, tr, ca, te, shared_ca=sh, tag=dict(rep=r, design="newgroup", target=tg))
+    return rows
+
+
+def _run_e3(ds, ti, y, ok, b, grp, gname, S, locked_mask):
+    rows = []; idx = np.nonzero(ok)[0]
+    if gname == "family":
+        rng0 = np.random.default_rng(E.seed_for(3, ds, ti, 99)); G = np.unique(grp[idx])
+        targets = [list(rng0.choice(G, 4, replace=False)) for _ in range(10)]
+    else:
+        targets = [[g] for g in np.unique(grp[idx]) if (grp[idx] == g).sum() >= 30]
+    for k, tg in enumerate(targets):
+        te_all = idx[np.isin(grp[idx], tg)]
+        if locked_mask is not None:
+            te_all = te_all[locked_mask[te_all]]
+            if len(te_all) < 15:
+                continue
+        others = [g for g in np.unique(grp[idx]) if g not in tg]
+        for r in range(S["R"]):
+            rng = np.random.default_rng(E.seed_for(3, ds, ti, 100 * k + r) + 7)
+            o = rng.permutation(others); ntr = int(round(0.7 * len(o)))
+            pool_tr = idx[np.isin(grp[idx], o[:ntr])]; ca = idx[np.isin(grp[idx], o[ntr:])]
+            if locked_mask is not None:
+                pool_tr = pool_tr[~locked_mask[pool_tr]]; ca = ca[~locked_mask[ca]]
+            pool_tr = rng.permutation(pool_tr); nsh = len(ca)
+            if len(ca) < 15 or len(pool_tr) - nsh < 30:
+                continue
+            tr, sh = pool_tr[nsh:], pool_tr[:nsh]
+            tag = dict(rep=r, target="|".join(map(str, tg)), design="newgroup")
+            rows += E.run_replicate(b, y, tr, ca, te_all, shared_ca=sh, weights=False, tag=tag)
+            for m in S["m_local"]:
+                if len(te_all) < m + 10:
+                    continue
+                perm = rng.permutation(te_all); loc, te = perm[:m], perm[m:]
+                rr = E.run_replicate(b, y, tr, loc, te, weights=False, tag=dict(tag, design=f"local{m}"))
+                rows += [x for x in rr if x["rule"] == "RM-CS"]
+    return rows
+
+
+def _run_e4(ds, ti, y, ok, b, X, S):
+    rows = []
+    for r in range(S["R"]):
+        rng = np.random.default_rng(E.seed_for(4, ds, ti, r))
+        tr, ca, te = E.e1_split(b, ok, rng)
+        for mdl in S["models"]:
+            rows += E.run_replicate(b, y, tr, ca, te, model=mdl, X=X, weights=False, tag=dict(rep=r, design="random"))
+        grp = b["clusters"]["km10"]
+        sp = E.e2_split(grp, ok, rng, "group")
+        if sp is not None:
+            tr, ca, sh, te, tg = sp
+            for mdl in S["models"]:
+                rows += E.run_replicate(b, y, tr, ca, te, model=mdl, X=X, shared_ca=sh, weights=False,
+                                        tag=dict(rep=r, design="newgroup", target=tg))
+    return rows
+
+
+def _run_e5(ds, ti, y, ok, b, X, S, locked_mask):
+    rows = []; ok_all = np.ones(len(b["ids"]), bool)
+    for hi, h2 in enumerate(S["h2"]):
+        for ai, arch in enumerate(S["arch"]):
+            for r in range(S["R"]):
+                rng = np.random.default_rng(E.seed_for(5, ds, 10 * hi + ai, r))
+                g, ysim = E.simulate_genetic(X, rng, h2, arch)
+                for design in ("random", "newgroup"):
+                    if design == "random":
+                        tr, ca, te = E.e1_split(b, ok_all, rng, locked_mask=locked_mask); sh = None
+                    else:
+                        sp = E.e2_split(b["clusters"]["km10"], ok_all, rng, "group", locked_mask=locked_mask)
+                        if sp is None:
+                            continue
+                        tr, ca, sh, te, _ = sp
+                    tag = dict(rep=r, design=design, h2=h2, arch=arch)
+                    rows += [dict(x, truth="phenotype") for x in E.run_replicate(b, ysim, tr, ca, te, shared_ca=sh, weights=False, tag=tag, qs=(0.2,))]
+                    rows += [dict(x, truth="genetic") for x in E.run_replicate(b, ysim, tr, ca, te, shared_ca=sh, weights=False, tag=tag, qs=(0.2,),
+                                                                              y_eval=g, c_from=g[tr])]
+    return rows
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--mode", choices=["quick", "full"], default="quick")
+    ap.add_argument("--exp", nargs="*", default=["E1", "E2", "E3", "E4", "E5", "E6"])
+    ap.add_argument("--datasets", nargs="*", default=None)
+    ap.add_argument("--release", action="store_true"); ap.add_argument("--reason", default="")
+    ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2)))
+    ap.add_argument("--no-resume", action="store_true")
+    a = ap.parse_args()
+    if a.release and not a.reason:
+        sys.exit("refusing: --release requires --reason (test-set lock, PREREGISTRATION.md §8)")
+    U = units(a.mode, a.exp, a.release)
+    if a.datasets:
+        U = [u for u in U if u["ds"] in a.datasets]
+    for u in U:
+        u["reason"] = a.reason
+    if a.no_resume:
+        print("note: --no-resume only affects units whose DONE you delete manually; DONE markers are never removed automatically")
+    print(f"{len(U)} jobs; workers={a.workers}", flush=True)
+    with Pool(a.workers) as p:
+        for msg in p.imap_unordered(run_unit, U):
+            print(msg, flush=True)
+
+
+if __name__ == "__main__":
+    main()

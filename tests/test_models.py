@@ -31,3 +31,12 @@ def test_rkhs_and_lgbm_run():
     for M in (RKHS(), LGBM()):
         pr = M.fit(X[:100], y[:100]).predict(X[100:])
         assert pr.shape == (50,) and np.isfinite(pr).all()
+
+
+def test_gblupk_matches_gblup():
+    from gscs.models import GBLUPK, vanraden
+    X, y, g = _sim(n=200)
+    m1 = GBLUP().fit(X[:150], y[:150]); a1, v1, _ = m1.predict(X[150:], return_var=True)
+    Ktr, Kte, kd = vanraden(X[:150], X[150:])
+    m2 = GBLUPK().fit(Ktr, y[:150]); a2, v2, _ = m2.predict(Kte, kd)
+    assert np.allclose(a1, a2, atol=1e-6) and np.allclose(v1, v2, rtol=1e-5)

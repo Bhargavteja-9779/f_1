@@ -63,3 +63,7 @@ Score model fitted on training lines only; calibration and candidate labels neve
 
 ## Deviations
 (none yet)
+
+### Deviation 1 — 2026-11-30T02:48:12Z (before any full or release run)
+- Change: E2/E3 partition of non-target groups from 60% training groups / 40% calibration groups to **70% / 30%**.
+- Reason: with the shared-calibration comparison (A1) a set of the same size as the relationship-matched calibration set is removed from training, so 60/40 left only ~20% of non-target lines for training and made splits infeasible for some wheat clusters in quick mode (results/quick, not analysed). 70/30 leaves ~40% for training and ~30% for each calibration set. Decided from feasibility only; no performance result was looked at.

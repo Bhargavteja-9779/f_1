@@ -141,3 +141,34 @@ class LGBM:
 
 
 MODELS = {"GBLUP": GBLUP, "RKHS": RKHS, "LightGBM": LGBM}
+
+
+class GBLUPK:
+    """GBLUP from a precomputed GRM. fit(K_tr, y); predict(K_te_tr, kdiag_te) -> mean, var_g, var_y."""
+    name = "GBLUP"
+
+    def fit(self, K, y):
+        y = np.asarray(y, float); n = y.size
+        d, U = np.linalg.eigh(K); d = np.clip(d, 0, None)
+        U1, Uy = U.T @ np.ones(n), U.T @ y
+
+        def nreml(ld):
+            h = d + np.exp(ld); w1 = U1 ** 2 / h
+            mu = (U1 * Uy / h).sum() / w1.sum(); s = ((Uy - U1 * mu) ** 2 / h).sum()
+            return (n - 1) * np.log(s / (n - 1)) + np.log(h).sum() + np.log(w1.sum())
+
+        ld = minimize_scalar(nreml, bounds=(-9, 9), method="bounded").x
+        self.delta = float(np.exp(ld)); h = d + self.delta; w1 = U1 ** 2 / h
+        self.mu = float((U1 * Uy / h).sum() / w1.sum())
+        self.s2g = float(((Uy - U1 * self.mu) ** 2 / h).sum() / (n - 1)); self.s2e = self.delta * self.s2g
+        self.U, self.h = U, h
+        self.alpha = U @ ((Uy - U1 * self.mu) / h)
+        return self
+
+    def predict(self, Kte, kdiag=None):
+        mean = self.mu + Kte @ self.alpha
+        if kdiag is None:
+            return mean
+        A = Kte @ self.U
+        vg = self.s2g * np.clip(kdiag - np.einsum("ij,ij->i", A / self.h, A), 1e-12, None)
+        return mean, vg, vg + self.s2e
