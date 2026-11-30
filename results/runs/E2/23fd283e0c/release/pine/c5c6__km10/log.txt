@@ -1,0 +1,2 @@
+unit E2/pine/c5c6/km10: 12000 rows
+wall_seconds: 34.9

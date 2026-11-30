@@ -1,0 +1,2 @@
+unit E2/rice/Alkali_spreading_value/km10: 9960 rows
+wall_seconds: 4.0

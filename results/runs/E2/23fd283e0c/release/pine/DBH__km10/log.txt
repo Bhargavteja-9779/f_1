@@ -1,0 +1,2 @@
+unit E2/pine/DBH/km10: 12000 rows
+wall_seconds: 30.8

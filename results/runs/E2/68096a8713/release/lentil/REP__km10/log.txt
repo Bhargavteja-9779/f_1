@@ -1,0 +1,2 @@
+unit E2/lentil/REP/km10: 11280 rows
+wall_seconds: 5.7

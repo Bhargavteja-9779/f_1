@@ -1,0 +1,2 @@
+unit E3/wheatG/GPE/km10: 4032 rows
+wall_seconds: 2.0

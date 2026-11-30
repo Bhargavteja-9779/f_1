@@ -1,0 +1,2 @@
+unit E3/bean/Yd/km10: 60000 rows
+wall_seconds: 57.1

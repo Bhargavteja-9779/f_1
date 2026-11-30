@@ -1,0 +1,2 @@
+unit E3/bean/DPM/km10: 60000 rows
+wall_seconds: 59.1

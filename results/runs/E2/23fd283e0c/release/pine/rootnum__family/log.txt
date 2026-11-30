@@ -1,0 +1,2 @@
+unit E2/pine/rootnum/family: 11280 rows
+wall_seconds: 46.1

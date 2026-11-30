@@ -1,0 +1,2 @@
+unit E3/rice/Year06Flowering_time_at_Arkansas/km10: 0 rows
+wall_seconds: 0.0

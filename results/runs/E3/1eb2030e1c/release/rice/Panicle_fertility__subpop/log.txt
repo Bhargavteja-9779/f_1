@@ -1,0 +1,2 @@
+unit E3/rice/Panicle_fertility/subpop: 10392 rows
+wall_seconds: 2.8
