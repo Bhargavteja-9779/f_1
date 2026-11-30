@@ -1,0 +1,31 @@
+                         fdp  power    nsel
+kind   alpha rule                          
+lco    0.1   CS        0.041  0.073   4.611
+             CS-z      0.042  0.075   4.636
+             bayesFDR  0.003  0.009   0.567
+       0.2   CS        0.097  0.144   8.922
+             CS-z      0.108  0.159  10.028
+             bayesFDR  0.023  0.029   1.970
+random 0.1   CS        0.019  0.037   1.626
+             CS-z      0.018  0.038   1.657
+             bayesFDR  0.030  0.052   1.965
+       0.2   CS        0.119  0.143   6.411
+             CS-z      0.121  0.145   6.457
+             bayesFDR  0.084  0.118   4.957
+
+0.1                  share_viol  max_fdr  mean_power
+kind   rule                                     
+lco    CS             0.067    0.568       0.073
+       CS-z           0.067    0.539       0.075
+       bayesFDR       0.000    0.124       0.009
+random CS             0.000    0.075       0.037
+       CS-z           0.000    0.071       0.038
+       bayesFDR       0.000    0.109       0.052
+0.2                  share_viol  max_fdr  mean_power
+kind   rule                                     
+lco    CS             0.100    0.770       0.144
+       CS-z           0.133    0.785       0.159
+       bayesFDR       0.011    0.641       0.029
+random CS             0.000    0.182       0.143
+       CS-z           0.000    0.181       0.145
+       bayesFDR       0.000    0.223       0.118

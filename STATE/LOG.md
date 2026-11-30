@@ -3,3 +3,4 @@
 - 2026-11-29T21:37:54Z [D.1-D.6] Measured timelines for 27 Q1 Frontiers journals (PubMed + article pages), D.4 scoring; selected Frontiers in Plant Science; author_guidelines.md written
 - 2026-11-29T21:41:29Z [E.1-E.3] Landscape searches logged; 18 candidates; kill test -> C1 conformal selection for GS chosen; topic pushed to state.json
 - 2026-11-29T21:54:48Z [F.3] Real group labels: rice subpopulations (Zhao 2011, 407/409 matched), pine full-sib families (Resende 2012 pedigree, 71 families); scripts/get_groups.py; DATASETS.md
+- 2026-11-30T02:24:58Z [explore] v1/v3 read: CS conditional FDR violated for 10-13% of held-out clusters (max 0.77); z-score no gain; weighting zero power; reviewer patterns (30 sources) saved
