@@ -29,9 +29,11 @@ def _commit():
 
 
 def log_access(dataset: str, what: str, reason: str, method_version: str):
+    import fcntl
     ACCESS_LOG.parent.mkdir(parents=True, exist_ok=True)
-    new = not ACCESS_LOG.exists()
     with ACCESS_LOG.open("a", newline="") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        new = f.tell() == 0
         w = csv.writer(f)
         if new:
             w.writerow(["timestamp_utc", "commit", "method_version", "dataset", "what", "reason"])

@@ -1,0 +1,177 @@
+#!/usr/bin/env python3
+"""All figures, generated only from results/<scope>/ files (written by scripts/analyze.py).
+Usage: python scripts/make_figures.py --scope release   (or dev). Output: figures/<scope>/FigN_*.{pdf,tiff,png}
+Palette: validated categorical slots 1-6 (dataviz reference palette); every rule also has its own marker shape."""
+import argparse, json
+from pathlib import Path
+import numpy as np, pandas as pd
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.patches import FancyBboxPatch
+
+ROOT = Path(__file__).resolve().parents[1]
+RULES = ["LGO-CS", "RM-CS", "CS-shared", "bayesFDR", "truncation", "plugin"]
+LABEL = {"LGO-CS": "LGO-CS (leave-group-out cross-conformal)", "RM-CS": "RM-CS (relationship-matched split)",
+         "CS-shared": "CS, shared calibration", "bayesFDR": "Bayesian FDR (GBLUP)", "truncation": "Truncation (top 20%)",
+         "plugin": "Plug-in (ŷ > c)", "WBH-r": "Relatedness-weighted BH", "WCS-r": "Relatedness-weighted CS"}
+COL = dict(zip(RULES, ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17"]))
+MRK = dict(zip(RULES, ["o", "s", "^", "D", "v", "P"]))
+INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
+plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8, "axes.edgecolor": INK2, "axes.labelcolor": INK,
+                     "xtick.color": INK2, "ytick.color": INK2, "axes.spines.top": False, "axes.spines.right": False,
+                     "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.6, "legend.frameon": False,
+                     "savefig.dpi": 300, "figure.dpi": 150})
+MM = 1 / 25.4
+
+
+def save(fig, out, name):
+    out.mkdir(parents=True, exist_ok=True)
+    for ext in ("pdf", "png"):
+        fig.savefig(out / f"{name}.{ext}", bbox_inches="tight")
+    fig.savefig(out / f"{name}.tiff", bbox_inches="tight", pil_kwargs={"compression": "tiff_lzw"})
+    plt.close(fig)
+
+
+def fig1_design(out):
+    fig, axes = plt.subplots(1, 3, figsize=(180 * MM, 62 * MM))
+    titles = ["(A) Shared calibration", "(B) Relationship-matched split (RM-CS)", "(C) Leave-group-out cross-conformal (LGO-CS)"]
+    cols = {"train": "#9dc8f7", "cal": "#f2a600", "cand": "#ee7fac", "fold": "#00b894"}
+    for ax, t in zip(axes, titles):
+        ax.set_xlim(0, 10); ax.set_ylim(0, 10); ax.axis("off"); ax.set_title(t, fontsize=8, loc="left", color=INK)
+        for g in range(7):                                              # 7 genetic groups as columns
+            x = 0.3 + g * 1.38
+            role = "cand" if g == 6 else None
+            for row in range(4):
+                if ax is axes[0]:
+                    r = "cand" if g == 6 else ("cal" if (g < 4 and row == 3) else ("train" if g < 4 else None))
+                elif ax is axes[1]:
+                    r = "cand" if g == 6 else ("train" if g < 4 else "cal")
+                else:
+                    r = "cand" if g == 6 else ("fold" if g == 2 else "train")
+                if r is None:
+                    continue
+                ax.add_patch(FancyBboxPatch((x, 1.2 + row * 1.6), 1.1, 1.3, boxstyle="round,pad=0.02,rounding_size=0.15",
+                                            fc=cols[r], ec="white", lw=1.5))
+            ax.text(x + 0.55, 0.6, f"G{g + 1}" if g < 6 else "new", ha="center", fontsize=6.5, color=INK2)
+    axes[2].text(5, 8.9, "each fold of groups calibrated by a model\nthat never saw it (repeated over folds)", ha="center", fontsize=6.5, color=INK2)
+    handles = [plt.Rectangle((0, 0), 1, 1, fc=cols[k]) for k in ("train", "cal", "fold", "cand")]
+    fig.legend(handles, ["training lines", "calibration lines", "held-out fold (calibration)", "candidates (new group)"],
+               loc="lower center", ncol=4, bbox_to_anchor=(0.5, -0.04), fontsize=7)
+    save(fig, out, "Fig1_designs")
+
+
+def fig2_calibration(res, out):
+    pl = pd.read_csv(res / "pooled_E1E2_allgroupings.csv"); pl = pl[pl.q == 0.2]
+    fig, axes = plt.subplots(1, 2, figsize=(180 * MM, 75 * MM), sharey=True)
+    for ax, (exp, title) in zip(axes, [("E1", "(A) Random split (exchangeable)"), ("E2", "(B) New genetic group (shift)")]):
+        ax.plot([0, 0.32], [0, 0.32], color=INK2, lw=1, ls="--", zorder=1); ax.text(0.27, 0.29, "FDR = α", color=INK2, fontsize=7)
+        d = pl[pl.exp == exp]
+        for r in RULES:
+            s = d[d.rule == r].sort_values("alpha")
+            if s.empty or r == "truncation":
+                continue
+            ax.errorbar(s.alpha, s.fdr, yerr=[s.fdr - s.fdr_lo, s.fdr_hi - s.fdr], color=COL[r], marker=MRK[r], ms=5, lw=2,
+                        capsize=2, label=LABEL[r], markeredgecolor="white", markeredgewidth=0.8)
+        ax.set_title(title, loc="left", fontsize=8); ax.set_xlabel("Target FDR level α"); ax.set_xticks([0.05, 0.1, 0.2, 0.3])
+        tr = d[(d.rule == "truncation") & (d.alpha == 0.2)]
+        if len(tr):
+            ax.text(0.04, 0.33, f"Truncation (top 20%): FDR = {tr.fdr.iloc[0]:.2f} (off scale)", fontsize=6.5, color=INK2)
+        ax.set_ylim(0, 0.35); ax.set_xlim(0.03, 0.32)
+    axes[0].set_ylabel("Empirical FDR (pooled over units)")
+    h, l = axes[1].get_legend_handles_labels(); fig.legend(h, l, loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.12), fontsize=7)
+    save(fig, out, "Fig2_fdr_calibration")
+
+
+def fig3_power(res, out):
+    pl = pd.read_csv(res / "pooled_E1E2_by_dataset.csv")
+    d = pl[(pl.exp == "E2") & (pl.alpha == 0.2) & (pl.q == 0.2) & pl.rule.isin(RULES)]
+    ds = list(dict.fromkeys(d.dataset))
+    fig, axes = plt.subplots(1, 2, figsize=(180 * MM, 72 * MM))
+    w = 0.8 / len(RULES)
+    for ax, metric, lab in [(axes[0], "fdr", "Empirical FDR"), (axes[1], "power", "Power (share of truly superior lines selected)")]:
+        for i, r in enumerate(RULES):
+            s = d[d.rule == r].set_index("dataset").reindex(ds)
+            x = np.arange(len(ds)) + (i - len(RULES) / 2 + 0.5) * w
+            ax.bar(x, s[metric], width=w * 0.92, color=COL[r], label=LABEL[r], edgecolor="white", linewidth=0.5)
+            ax.errorbar(x, s[metric], yerr=[s[metric] - s[f"{metric}_lo"], s[f"{metric}_hi"] - s[metric]], fmt="none", ecolor=INK2, lw=0.7, capsize=1)
+        ax.set_xticks(np.arange(len(ds))); ax.set_xticklabels(ds, rotation=30, ha="right"); ax.set_ylabel(lab)
+        if metric == "fdr":
+            ax.axhline(0.2, color=INK, lw=1, ls="--"); ax.text(len(ds) - 0.6, 0.215, "α = 0.2", fontsize=7, color=INK)
+    axes[0].set_title("(A) FDR, new-group scenario, α = 0.2", loc="left", fontsize=8)
+    axes[1].set_title("(B) Power", loc="left", fontsize=8)
+    h, l = axes[0].get_legend_handles_labels(); fig.legend(h, l, loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.16), fontsize=7)
+    save(fig, out, "Fig3_by_dataset")
+
+
+def fig4_groups(res, out):
+    p6 = res / "pooled_E6.csv"; p2 = pd.read_csv(res / "pooled_E1E2.csv")
+    rows = []
+    if p6.exists():
+        e6 = pd.read_csv(p6)
+        for g, k in (("km5", 5), ("km20", 20)):
+            rows.append(e6[(e6.grouping == g)].assign(k=k))
+    rows.append(p2[(p2.exp == "E2") & (p2.grouping == "km10")].assign(k=10))
+    d = pd.concat(rows); d = d[(d.q == 0.2) & d.rule.isin(["LGO-CS", "RM-CS", "CS-shared"])]
+    fig, axes = plt.subplots(1, 2, figsize=(180 * MM, 68 * MM))
+    for ax, a in zip(axes, (0.1, 0.2)):
+        for r in ["LGO-CS", "RM-CS", "CS-shared"]:
+            s = d[(d.rule == r) & (d.alpha == a)].sort_values("k")
+            ax.errorbar(s.k, s.fdr, yerr=[s.fdr - s.fdr_lo, s.fdr_hi - s.fdr], color=COL[r], marker=MRK[r], ms=5, lw=2, capsize=2,
+                        label=LABEL[r], markeredgecolor="white", markeredgewidth=0.8)
+        ax.axhline(a, color=INK, lw=1, ls="--"); ax.set_xticks([5, 10, 20]); ax.set_xlabel("Number of genetic clusters (k-means)")
+        ax.set_title(f"({'A' if a == 0.1 else 'B'}) α = {a}", loc="left", fontsize=8)
+    axes[0].set_ylabel("Empirical FDR, new-group scenario")
+    h, l = axes[0].get_legend_handles_labels(); fig.legend(h, l, loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.1), fontsize=7)
+    save(fig, out, "Fig4_number_of_groups")
+
+
+def fig5_conditional(res, out):
+    f = res / "unit_summary_E3.csv"
+    if not f.exists():
+        return
+    u = pd.read_csv(f); u = u[(u.alpha == 0.2) & (u.q == 0.2)]
+    order = [("newgroup", "LGO-CS"), ("newgroup", "RM-CS"), ("newgroup", "CS-shared"), ("newgroup", "bayesFDR"), ("local10", "RM-CS"), ("local20", "RM-CS")]
+    labs = ["LGO-CS", "RM-CS", "CS shared", "Bayesian FDR", "Local calib.\nm = 10", "Local calib.\nm = 20"]
+    cols = [COL["LGO-CS"], COL["RM-CS"], COL["CS-shared"], COL["bayesFDR"], "#6a4ce2", "#6a4ce2"]
+    fig, axes = plt.subplots(1, 2, figsize=(180 * MM, 70 * MM))
+    data_f = [u[(u.design == d) & (u.rule == r)].fdr.dropna().values for d, r in order]
+    data_p = [u[(u.design == d) & (u.rule == r)].power.dropna().values for d, r in order]
+    for ax, dat, lab in ((axes[0], data_f, "FDR within one new group"), (axes[1], data_p, "Power within one new group")):
+        bp = ax.boxplot(dat, patch_artist=True, widths=0.55, medianprops=dict(color=INK, lw=1.2), flierprops=dict(marker=".", ms=3, mec=INK2))
+        for patch, c in zip(bp["boxes"], cols):
+            patch.set_facecolor(c); patch.set_edgecolor("white")
+        ax.set_xticks(range(1, len(labs) + 1)); ax.set_xticklabels(labs, fontsize=6.5); ax.set_ylabel(lab)
+    axes[0].axhline(0.2, color=INK, lw=1, ls="--")
+    axes[0].set_title("(A) Group-conditional FDR, α = 0.2", loc="left", fontsize=8); axes[1].set_title("(B) Group-conditional power", loc="left", fontsize=8)
+    save(fig, out, "Fig5_conditional")
+
+
+def fig6_h2(res, out):
+    f = res / "summary_E5.csv"
+    if not f.exists():
+        return
+    d = pd.read_csv(f); d = d[(d.alpha == 0.2) & (d.rule == "LGO-CS") | (d.alpha == 0.2) & (d.rule == "RM-CS")]
+    fig, axes = plt.subplots(1, 2, figsize=(180 * MM, 68 * MM), sharey=True)
+    for ax, des in zip(axes, ("random", "newgroup")):
+        for r, ls in (("RM-CS", "-"),):
+            for truth, c in (("phenotype", COL["RM-CS"]), ("genetic", "#6a4ce2")):
+                for arch, m in (("qtl", "o"), ("poly", "s")):
+                    s = d[(d.design == des) & (d.rule == r) & (d.truth == truth) & (d.arch == arch)].sort_values("h2")
+                    ax.plot(s.h2, s.fdr, color=c, marker=m, lw=2, ms=5, ls=ls, label=f"truth = {truth}, {'100 QTL' if arch == 'qtl' else 'polygenic'}")
+        ax.axhline(0.2, color=INK, lw=1, ls="--"); ax.set_xlabel("Heritability h²"); ax.set_xticks([0.2, 0.5, 0.8])
+        ax.set_title(f"({'A' if des == 'random' else 'B'}) {'Random split' if des == 'random' else 'New genetic group'} — RM-CS, α = 0.2", loc="left", fontsize=8)
+    axes[0].set_ylabel("Empirical FDR")
+    h, l = axes[0].get_legend_handles_labels(); fig.legend(h, l, loc="lower center", ncol=2, bbox_to_anchor=(0.5, -0.13), fontsize=7)
+    save(fig, out, "Fig6_heritability")
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("--scope", default="dev"); a = ap.parse_args()
+    res = ROOT / "results" / a.scope; out = ROOT / "figures" / a.scope
+    fig1_design(out); fig2_calibration(res, out); fig3_power(res, out); fig4_groups(res, out); fig5_conditional(res, out); fig6_h2(res, out)
+    print("figures written to", out)
+
+
+if __name__ == "__main__":
+    main()
