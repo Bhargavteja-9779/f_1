@@ -1,0 +1,65 @@
+# Pre-registration — v1
+
+Project f_1 · target journal Frontiers in Plant Science (section Plant Breeding).
+Committed before any release (locked-data) run and before any full study run; the Git commit timestamp is the record.
+
+## 0. Disclosure of prior exploration
+Before this document, exploratory runs were performed on the **development pool only** (wheatG, rice, pine; 80% of lines, locked lines excluded) to choose the design: `results/exploratory/dev_explore_v1–v5` (scripts `scripts/dev_explore*.py`). They informed: the calibration designs compared, the use of group-disjoint ("relationship-matched") calibration, dropping PC-based density-ratio weights from the main method (zero power) and dropping anchored offsets (worse validity). Consequently, **results on the development pool are partly exploratory**; the **confirmatory** evidence is the single pre-registered release evaluation on (i) the locked 20% lines of wheatG/rice/pine and (ii) the five locked plant datasets (barley, bean, lentil, maize, soybean), plus pig and oyster as external non-plant checks. No locked phenotype has been opened (`results/test_access_log.csv` does not yet exist).
+
+## 1. Hypothesis and research questions
+**Main hypothesis.** When breeding candidates are selected from genomic predictions, commonly used rules do not control the proportion of selected lines that are not truly superior; conformal selection with a calibration set whose relatedness to the training set matches that of the candidates controls this false discovery rate (FDR) at the nominal level, including for candidates from new families/subpopulations, and has more power than a model-based Bayesian FDR rule.
+
+Definitions. Candidate j is *truly superior* if its observed phenotype y_j > c, where c is the (1−q) quantile of training-set phenotypes (top-q of the reference population). FDP = #selected non-superior / max(#selected,1); FDR = E[FDP]; power = #selected superior / #superior candidates.
+
+| RQ | Question | Experiment |
+|---|---|---|
+| RQ1 | How large is the FDP of standard selection rules (truncation top-q, plug-in ŷ>c, one-sided interval, Bayesian FDR) and what power do they have? | E1, E2 |
+| RQ2 | Does conformal selection control FDR at α under random splits and under new-group (family/subpopulation/genetic-cluster) shift, and how does the calibration design (shared vs relationship-matched) affect validity and power? | E1, E2, ablation A1–A3 |
+| RQ3 | How variable is FDR conditional on a particular new group, and how many phenotyped lines of that group (local calibration) are needed for an exact per-group guarantee, at what power? | E3 |
+| RQ4 | Does the choice of score model (GBLUP, RKHS, LightGBM) change validity or power? | E4 |
+| RQ5 | How does FDR defined on phenotypes relate to FDR on genetic values as heritability varies? | E5 (semi-synthetic) |
+
+## 2. Datasets, traits, groups
+- Datasets and roles: `data/LOCK.md`, `data/DATASETS.md` (EasyGeSe, Zenodo 15348871, CC-BY-4.0).
+- Traits: all traits passing the mechanical rule (≥10 distinct values, ≤20% missing; `gscs.data.trait_list`), in file order.
+- Groups for shift scenarios: (a) genetic clusters, k-means (k = 10, 20 initialisations, seed 0) on the top 10 genotype principal components, computed per dataset on the analysed lines (genotype-only); (b) real groups where available: pine full-sib families (Resende et al. 2012 pedigree), rice subpopulations (Zhao et al. 2011). For locked datasets only (a) is used (no labels verified).
+- Genomic relationship matrix (GRM): VanRaden method 1 computed once per dataset from all analysed lines' genotypes (allele frequencies from all lines; genotype-only, no phenotypes). Marker QC: MAF ≥ 0.05 on analysed lines.
+
+## 3. Splits and replicates
+- Seeds: replicate r of dataset d (index in fixed list DEV+LOCKED+EXTERNAL), trait t (index in trait list), experiment e (index 1..5): seed = 10^6·e + 10^4·d + 100·t + r.
+- Near-duplicate genotype pairs (≥ 99% identical calls) are always in the same partition (assigned via union-find before splitting).
+- **E1 random (exchangeable):** lines randomly split 50% training / 25% calibration / 25% candidates. R = 100 replicates per dataset–trait.
+- **E2 new group:** target group(s) = candidates: one random genetic cluster with ≥ 20 lines; for pine families, 4 random families pooled ("a new set of crosses"); for rice subpopulations, one random subpopulation with ≥ 20 lines. Remaining groups randomly split 60% training groups / 40% calibration groups (relationship-matched calibration = lines of calibration groups). For the comparison A1, a *shared* calibration set of equal size is drawn at random from the training groups' lines and removed from training, so training and calibration sizes are identical between designs. R = 100.
+- **E3 conditional:** for every eligible target group (≥ 30 lines; pine: each of 10 fixed random 4-family sets), 50 replicates of the E2 partition of the other groups; per-group FDR. Local calibration: m ∈ {10, 20} random lines of the target group phenotyped and used as the only calibration set (exact exchangeability), remaining target lines as candidates.
+- **E4 models:** E1 and E2 with GBLUP, RKHS, LightGBM; development datasets only and the first 6 traits per dataset (compute budget), R = 50.
+- **E5 semi-synthetic:** real genotypes (all datasets); genetic values g = Zβ with (i) 100 random QTL with normal effects, (ii) all markers with normal effects; heritability h² ∈ {0.2, 0.5, 0.8}; y = g + e. Superior on genetic value: g > c_g, with c_g the (1−q) quantile of training g. FDR on y and on g for the E1 and E2 designs; R = 50 per setting.
+
+## 4. Methods compared
+Score model fitted on training lines only; calibration and candidate labels never used for fitting or tuning.
+- Score models: GBLUP (REML variance components, EMMA-type spectral algorithm); RKHS Gaussian kernel ridge (bandwidth × ridge grid 4×3, inner 3-fold CV on training lines); LightGBM (6 configurations, inner 3-fold CV). Same tuning budget principle: each model's only tuning is its inner CV on training lines.
+- Rules: truncation (top q fraction of candidates by ŷ); plug-in (ŷ > c); one-sided Gaussian interval (ŷ − z_{1−α}·sd > c, GBLUP predictive sd); Bayesian FDR (GBLUP Gaussian predictive distribution, largest top set with mean posterior null probability ≤ α); conformal selection (CS; Jin & Candès 2023) with relationship-matched calibration (**proposed main rule, "RM-CS"**); CS with shared calibration; weighted CS (Jin & Candès 2025 algorithm with deterministic pruning) and plain BH on weighted p-values, with 1-D relatedness density-ratio weights (relatedness = mean of the 5 largest GRM entries to training lines; logistic regression on (r, r²); weights capped at 20); local-calibration CS (E3).
+- Ablations: A1 shared vs relationship-matched calibration; A2 relatedness weights on/off; A3 score = ŷ vs standardised margin (c − ŷ)/sd; A4 pruning (WCS) vs plain BH (WBH).
+
+## 5. Endpoints
+- **Primary:** FDR and power of RM-CS with GBLUP at α = 0.2, q = 0.2 in E2 (new group), pooled over all datasets–traits–groupings, and per dataset.
+- **Secondary:** same at α = 0.1; E1; all rules; number selected; realised selection differential (mean phenotype of selected − mean of candidates, in candidate SD units); per-group FDR (E3); E4 and E5 metrics; runtime (seconds per replicate, hardware recorded).
+- Sensitivity (secondary, development datasets): α ∈ {0.05, 0.1, 0.2, 0.3}; q ∈ {0.1, 0.2, 0.3}; calibration fraction (E1) 0.25 vs 0.40; k ∈ {5, 10, 20} clusters.
+
+## 6. Statistical analysis
+- Unit of analysis for validity: dataset–trait(–grouping) unit; FDR estimate = mean FDP over its replicates, 95% CI by percentile bootstrap over replicates (2,000 resamples). Pooled estimates: mean over units with cluster bootstrap over units (2,000).
+- **Validity criterion (H2):** a rule "controls FDR" in a scenario if the pooled FDR ≤ α and the upper 95% CI ≤ α + 0.02 (Monte-Carlo tolerance), and the share of units with unit-level FDR > α whose 95% CI lower bound exceeds α is ≤ 5%.
+- **Power comparisons (H3, A1–A4):** paired by replicate (same splits); per unit compute the mean paired difference in power; test across units with the Wilcoxon signed-rank test; Holm correction over the family of pre-specified comparisons {RM-CS vs Bayesian FDR, RM-CS vs shared CS, RM-CS vs WCS_r, RM-CS vs WBH_r, ŷ vs z score} × {α=0.1, 0.2} × {E1, E2}. Effect size: median paired difference with bootstrap CI.
+- **H1:** truncation and plug-in pooled FDR with CI; claim "does not control" if lower CI > α.
+- **H5:** FDR_g − FDR_y per h² with bootstrap CIs; regression of FDR_g on h² (descriptive).
+- Unbiased reporting: all rules, all datasets, all traits, both α levels are reported (supplementary tables); failures are reported.
+
+## 7. What counts as failure
+- H2 fails if RM-CS does not meet the validity criterion in E2 on the confirmatory (locked) data; then the paper reports this as a negative result and does not claim FDR control under shift.
+- H3 fails if RM-CS power is not significantly higher than Bayesian FDR (Holm-adjusted p ≥ 0.05) on confirmatory data.
+- Stopping rule: the release evaluation is run once with the code version tagged `prereg-v1`-plus-implementation (commit recorded in the access log). Any re-run after seeing release results must be reported as a deviation with both results shown.
+
+## 8. Test-set lock
+`data/LOCK.md`. Release runs: `python run_all.py --mode full --release --reason "<text>"`; every locked access is logged in `results/test_access_log.csv`; the number of release evaluations will be reported in Methods.
+
+## Deviations
+(none yet)

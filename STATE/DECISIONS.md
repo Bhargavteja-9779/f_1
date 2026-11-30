@@ -18,3 +18,9 @@
 - Development: wheat, rice, pine (80% development pool each). Locked: 20% lines of those; whole datasets barley, bean, lentil, maize, soybean; external non-plant pig, oyster.
 - Alternatives: (a) per-dataset 20% locked lines only — rejected because unlimited improvement loops would still tune on all datasets; (b) single external dataset — rejected (G.8 asks ≥2 datasets incl. external; five locked plant datasets give a stronger confirmation).
 - Reason for choosing wheat/rice/pine as development: they span inbred diversity panel (rice, with known subpopulations), inbred breeding lines (wheat) and an outbred family-structured population (pine, 61 families) — covering the shift types the method must handle — and are small enough for fast iteration.
+
+## 2026-11-30T02:43:09Z — F.1/F.2 Method and pre-registration v1
+- Main rule: conformal selection with relationship-matched (group-disjoint) calibration (RM-CS), GBLUP score.
+- Alternatives considered (all on development pool, results/exploratory/): PC density-ratio weighting (zero power), relatedness z-score (no gain), anchored offsets (worse validity), local-only calibration (valid, low power; kept for RQ3), 1-D relatedness weights (kept as ablation/alternative).
+- Reason: v5 showed group-disjoint calibration achieves nominal marginal FDR under new-group shift with the highest power among valid rules, at equal training/calibration size; justified theoretically by group exchangeability.
+- Primary endpoint α=0.2, q=0.2, E2. Confirmatory evidence = locked lines + locked datasets.

@@ -5,3 +5,4 @@
 - 2026-11-29T21:54:48Z [F.3] Real group labels: rice subpopulations (Zhao 2011, 407/409 matched), pine full-sib families (Resende 2012 pedigree, 71 families); scripts/get_groups.py; DATASETS.md
 - 2026-11-30T02:24:58Z [explore] v1/v3 read: CS conditional FDR violated for 10-13% of held-out clusters (max 0.77); z-score no gain; weighting zero power; reviewer patterns (30 sources) saved
 - 2026-11-30T02:26:30Z [explore] v2: CS_hist 11.9% cluster units violate (max .72); local-only calibration valid but power .05-.07; launched v4 anchored CS
+- 2026-11-30T02:43:09Z [F.2] PREREGISTRATION.md v1 committed (prereg-v1)
