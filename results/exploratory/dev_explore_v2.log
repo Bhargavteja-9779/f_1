@@ -1,0 +1,27 @@
+                          mean_fdr  share_viol  max_fdr  p90_fdr  power
+alpha rule          mloc                                               
+0.1   CS_hist       0        0.050       0.357    0.641    0.170  0.081
+      CS_hist+local 10       0.033       0.321    0.258    0.139  0.061
+                    20       0.028       0.321    0.250    0.111  0.054
+      CS_local      10       0.001       0.024    0.030    0.000  0.002
+                    20       0.003       0.095    0.069    0.000  0.011
+0.2   CS_hist       0        0.109       0.536    0.722    0.343  0.148
+      CS_hist+local 10       0.097       0.536    0.662    0.293  0.133
+                    20       0.081       0.512    0.506    0.256  0.115
+      CS_local      10       0.029       0.512    0.160    0.079  0.052
+                    20       0.041       0.702    0.181    0.105  0.065
+CS_hist alpha=0.2: share of (ds,trait,cluster) with FDR > 0.2+MCerr(0.08): 0.119
+         ds                          trait  cluster  alpha     rule  mloc    fdr  power   prev   bias
+725  wheatG                             GY        0    0.2  CS_hist     0  0.722  0.895  0.179  2.679
+795  wheatG                            HAG        3    0.2  CS_hist     0  0.683  0.438  0.145  6.890
+815  wheatG                             HD        1    0.2  CS_hist     0  0.621  0.191  0.375  0.100
+335    rice                     Culm_habit        3    0.2  CS_hist     0  0.484  0.973  0.509 -0.240
+515    rice     Flowering_time_at_Aberdeen        1    0.2  CS_hist     0  0.463  0.555  0.257 -1.164
+325    rice                     Culm_habit        2    0.2  CS_hist     0  0.430  0.262  0.135  0.067
+385    rice  FT_ratio_of_Arkansas_Aberdeen        3    0.2  CS_hist     0  0.413  0.681  0.397 -0.059
+605  wheatG                             EW        0    0.2  CS_hist     0  0.359  0.316  0.254 -1.011
+195    pine                           CWAC        4    0.2  CS_hist     0  0.349  0.675  0.382 -5.230
+425    rice               Flag_leaf_length        2    0.2  CS_hist     0  0.327  0.341  0.190  0.984
+465    rice                Flag_leaf_width        1    0.2  CS_hist     0  0.278  0.362  0.173  0.071
+115    pine                            BLC        1    0.2  CS_hist     0  0.276  0.839  0.619 -0.125
+corr(fdr, bias) = 0.105
