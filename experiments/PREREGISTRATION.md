@@ -78,3 +78,7 @@ Score model fitted on training lines only; calibration and candidate labels neve
 - Hypothesis H2b (added): LGO-CS meets the validity criterion in E2 at α = 0.1 and 0.2 and has higher power than RM-CS (paired Wilcoxon, Holm within the existing family extended by {LGO-CS vs RM-CS, LGO-CS vs bayesFDR} × {α=0.1,0.2} × {E1,E2}).
 - Caveat recorded in advance: cross-conformal p-values do not carry the exact finite-sample guarantee of split-conformal p-values (analogous to CV+/jackknife+); validity is assessed empirically.
 - Runs: E1, E2, E3 (newgroup design), E6 re-run on the development pool with the added rule (seeds unchanged, so existing rules reproduce exactly); release evaluation will include it.
+
+### Deviation 3 — 2026-11-30T10:23:49Z (bug fix; E5 re-run on development and release data)
+- Bug: in run_replicate the GBLUP-estimated heritability (key "h2") overwrote the simulated-heritability tag "h2" of E5 rows, so E5 results could not be grouped by the simulated heritability. Fixed by renaming the estimate to "h2_hat".
+- Action: E5 outputs (dev and release) deleted unread for analysis purposes (only a garbled summary table was printed, which could not be interpreted by heritability) and re-run with identical seeds. This is a second access to locked data for E5 only; it is logged in results/test_access_log.csv with this reason. No other experiment is affected (for E1–E4 the column "h2" holds the estimate and is not used by any analysis).

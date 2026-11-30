@@ -47,7 +47,7 @@ def score_models(name, K, X, tr, others, y):
         out = {}
         for key, ix in others.items():
             mu, vg, vy = m.predict(K[np.ix_(ix, tr)], np.diag(K)[ix]); out[key] = (mu, np.sqrt(vy))
-        return out, {"h2": m.s2g / (m.s2g + m.s2e)}
+        return out, {"h2_hat": m.s2g / (m.s2g + m.s2e)}
     M = {"RKHS": RKHS, "LightGBM": LGBM}[name]().fit(X[tr], y[tr])
     return {key: (M.predict(X[ix]), None) for key, ix in others.items()}, {}
 

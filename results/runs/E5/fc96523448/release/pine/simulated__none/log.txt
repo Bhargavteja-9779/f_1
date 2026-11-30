@@ -1,2 +1,0 @@
-unit E5/pine/simulated/none: 31200 rows
-wall_seconds: 27.3

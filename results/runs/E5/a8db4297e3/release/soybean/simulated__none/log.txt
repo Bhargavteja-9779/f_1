@@ -1,2 +1,0 @@
-unit E5/soybean/simulated/none: 27672 rows
-wall_seconds: 13.9
