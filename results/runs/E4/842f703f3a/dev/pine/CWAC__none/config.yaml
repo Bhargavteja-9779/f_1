@@ -1,0 +1,10 @@
+exp: "E4"
+ds: "pine"
+release: false
+mode: "full"
+settings: {"R": 20, "ntraits": 6, "models": ["GBLUP", "RKHS", "LightGBM"]}
+alphas: [0.05, 0.1, 0.2, 0.3]
+qs: [0.1, 0.2, 0.3]
+prereg: "v1"
+trait: "CWAC"
+grouping: "none"

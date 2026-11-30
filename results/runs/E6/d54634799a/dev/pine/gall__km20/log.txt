@@ -1,0 +1,2 @@
+unit E6/pine/gall/km20: 11880 rows
+wall_seconds: 35.7

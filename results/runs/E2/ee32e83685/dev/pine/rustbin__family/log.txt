@@ -1,0 +1,2 @@
+unit E2/pine/rustbin/family: 12000 rows
+wall_seconds: 49.7

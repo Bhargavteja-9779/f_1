@@ -1,0 +1,2 @@
+unit E6/rice/Seed_length_width_ratio/km5: 12000 rows
+wall_seconds: 4.8

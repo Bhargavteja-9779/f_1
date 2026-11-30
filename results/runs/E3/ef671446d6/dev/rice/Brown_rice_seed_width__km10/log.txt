@@ -1,0 +1,2 @@
+unit E3/rice/Brown_rice_seed_width/km10: 26040 rows
+wall_seconds: 17.4

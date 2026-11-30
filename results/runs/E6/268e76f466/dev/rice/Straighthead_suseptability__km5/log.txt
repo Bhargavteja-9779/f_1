@@ -1,0 +1,2 @@
+unit E6/rice/Straighthead_suseptability/km5: 12000 rows
+wall_seconds: 4.0

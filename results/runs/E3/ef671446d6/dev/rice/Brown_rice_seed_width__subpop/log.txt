@@ -1,0 +1,2 @@
+unit E3/rice/Brown_rice_seed_width/subpop: 18960 rows
+wall_seconds: 9.9

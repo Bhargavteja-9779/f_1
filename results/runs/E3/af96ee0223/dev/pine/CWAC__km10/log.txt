@@ -1,0 +1,2 @@
+unit E3/pine/CWAC/km10: 52560 rows
+wall_seconds: 143.9

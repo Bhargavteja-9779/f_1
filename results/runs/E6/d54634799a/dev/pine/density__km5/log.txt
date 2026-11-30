@@ -1,0 +1,2 @@
+unit E6/pine/density/km5: 12000 rows
+wall_seconds: 14.9

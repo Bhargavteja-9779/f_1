@@ -10,3 +10,4 @@ data/cache/
 .DS_Store
 scratch/
 results/quick/
+results/*/raw_results_*.csv.gz

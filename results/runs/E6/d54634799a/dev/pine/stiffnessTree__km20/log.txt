@@ -1,0 +1,2 @@
+unit E6/pine/stiffnessTree/km20: 12000 rows
+wall_seconds: 49.3
