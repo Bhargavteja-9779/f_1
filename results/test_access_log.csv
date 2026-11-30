@@ -2,3 +2,6 @@ timestamp_utc,commit,method_version,dataset,what,reason,note
 2026-11-30T04:37:01Z,30f7fa3,gscs 0.1.0 @ 30f7fa3,wheatG,full,"confirmatory release v1: PREREGISTRATION v1 + deviations 1-2 + amendment 1, commit 30f7fa3",release attempt 1: aborted after 6 units because concurrent cache builds were unsafe; those units deleted unused; restarted with sequentially pre-built caches (deterministic seeds)
 2026-11-30T04:37:01Z,30f7fa3,gscs 0.1.0 @ 30f7fa3,rice,full,"confirmatory release v1: PREREGISTRATION v1 + deviations 1-2 + amendment 1, commit 30f7fa3",release attempt 1: aborted after 6 units because concurrent cache builds were unsafe; those units deleted unused; restarted with sequentially pre-built caches (deterministic seeds)
 2026-11-30T04:38:22Z,30f7fa3,gscs 0.1.0,wheatG,full,"confirmatory release v1: PREREGISTRATION v1 + deviations 1-2 + amendment 1, commit 30f7fa3 [cache build]"
+2026-11-30T04:38:54Z,a540f9f,gscs 0.1.0,rice,full,"confirmatory release v1: PREREGISTRATION v1 + deviations 1-2 + amendment 1, commit 30f7fa3 [cache build]"
+2026-11-30T04:40:09Z,a540f9f,gscs 0.1.0,pine,full,"confirmatory release v1: PREREGISTRATION v1 + deviations 1-2 + amendment 1, commit 30f7fa3 [cache build]"
+2026-11-30T04:41:06Z,a540f9f,gscs 0.1.0,barley,full,"confirmatory release v1: PREREGISTRATION v1 + deviations 1-2 + amendment 1, commit 30f7fa3 [cache build]"

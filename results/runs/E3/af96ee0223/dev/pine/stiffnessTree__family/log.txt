@@ -1,0 +1,2 @@
+unit E3/pine/stiffnessTree/family: 58800 rows
+wall_seconds: 248.5
