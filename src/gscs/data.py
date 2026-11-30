@@ -10,7 +10,8 @@ RAW = ROOT / "data" / "raw"
 SPLITS = ROOT / "data" / "splits"
 ACCESS_LOG = ROOT / "results" / "test_access_log.csv"
 DEV = ("wheatG", "rice", "pine")
-LOCKED = ("barley", "bean", "lentil", "maize", "soybean")
+LOCKED = ("barley", "bean", "lentil", "soybean")
+EXCLUDED = ("maize",)   # removed: sibling-project dataset overlap (PREREGISTRATION Deviation 2)
 EXTERNAL = ("pig", "oyster")
 LOCK_SEED = 20261129
 LOCK_FRAC = 0.20
@@ -65,7 +66,7 @@ def load(dataset: str, part: str = "dev", release: bool = False, reason: str = "
           'all'    -> all lines (release only for LOCKED/EXTERNAL datasets; dev datasets 'all' also release only)
     Marker QC (MAF filter, monomorphic removal) uses genotypes only (no phenotypes).
     """
-    if dataset not in DEV + LOCKED + EXTERNAL:
+    if dataset not in DEV + LOCKED + EXTERNAL or dataset in EXCLUDED:
         raise ValueError(dataset)
     needs_release = dataset in LOCKED + EXTERNAL or part in ("locked", "all")
     if needs_release:

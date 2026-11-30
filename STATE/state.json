@@ -1,6 +1,6 @@
 {
  "phase": "P2_prereg",
- "step": "F.2_preregistration",
+ "step": "G.exp_dev_runs",
  "status": "in_progress",
  "completed_steps": [
   "C.1",
@@ -13,26 +13,28 @@
   "E.5",
   "E.6.1",
   "E.6.2",
+  "E.6.gate",
   "F.2",
   "F.3",
-  "F.4"
+  "F.4",
+  "G.1"
  ],
- "next_action": "G.1: implement run_all.py (E1-E5, DONE markers, --release lock, quick mode), configs, precomputed GRM; then benchmark gate on planned study; then dev full runs",
+ "next_action": "Run full dev E1,E2,E3,E5,E6 then E4 (run_all.py --mode full); then statistics + figures on dev; then release run",
  "target_journal": "Frontiers in Plant Science (section TBD with topic)",
  "topic": "Error-controlled (FDR) selection of breeding candidates from genomic predictions via conformal selection, robust to relatedness/population shift between training and candidate sets",
  "method": "Conformal selection (Jin & Candes 2023) with relationship-matched (group-disjoint) calibration; GBLUP/RKHS/LightGBM scores; baselines truncation, plug-in, interval, Bayesian FDR, shared-calibration CS, relatedness-weighted CS",
- "datasets": "EasyGeSe collection (Zenodo 15348871, CC-BY-4.0): barley, common bean, lentil, loblolly pine, maize, rice, soybean, wheat (+ oyster, pig as non-plant external checks); semi-synthetic phenotypes on real genotypes",
+ "datasets": "EasyGeSe (Zenodo 15348871, CC-BY-4.0): development wheatG, rice, pine; locked barley, bean, lentil, soybean; external pig, oyster (maize excluded: sibling overlap); real groups rice subpopulations, pine families",
  "review_round": 0,
  "open_fatal": 0,
  "open_major": 0,
  "open_moderate": 0,
  "novelty_iteration": 0,
- "benchmark_score": null,
- "benchmark_gate_passed": false,
+ "benchmark_score": 40,
+ "benchmark_gate_passed": true,
  "consecutive_minor_only_rounds": 0,
  "stall_counter": 0,
  "session_seq": 1,
  "working_branch": "claude/gallant-tesla-g295m2",
  "last_commit": null,
- "updated_utc": "2026-11-30T02:43:09Z"
+ "updated_utc": "2026-11-30T02:51:22Z"
 }

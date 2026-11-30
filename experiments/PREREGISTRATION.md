@@ -67,3 +67,7 @@ Score model fitted on training lines only; calibration and candidate labels neve
 ### Deviation 1 — 2026-11-30T02:48:12Z (before any full or release run)
 - Change: E2/E3 partition of non-target groups from 60% training groups / 40% calibration groups to **70% / 30%**.
 - Reason: with the shared-calibration comparison (A1) a set of the same size as the relationship-matched calibration set is removed from training, so 60/40 left only ~20% of non-target lines for training and made splits infeasible for some wheat clusters in quick mode (results/quick, not analysed). 70/30 leaves ~40% for training and ~30% for each calibration set. Decided from feasibility only; no performance result was looked at.
+
+### Deviation 2 — 2026-11-30T02:51:22Z (before any release run; no locked data opened)
+- Change: **maize removed** from the locked confirmation datasets (now barley, bean, lentil, soybean; external pig, oyster).
+- Reason: sibling project f_3 (same journal) uses Genomes-to-Fields maize with conformal methods; EasyGeSe maize is G2F-derived. Removing it avoids any shared dataset between the two projects (MASTER_PROMPT E.2b). Decided without looking at any maize phenotype.
