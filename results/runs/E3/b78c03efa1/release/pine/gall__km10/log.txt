@@ -1,0 +1,2 @@
+unit E3/pine/gall/km10: 27000 rows
+wall_seconds: 67.5

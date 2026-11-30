@@ -1,0 +1,2 @@
+unit E5/rice/simulated/none: 29352 rows
+wall_seconds: 22.6

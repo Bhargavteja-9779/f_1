@@ -1,0 +1,2 @@
+unit E5/lentil/simulated/none: 30248 rows
+wall_seconds: 14.4
