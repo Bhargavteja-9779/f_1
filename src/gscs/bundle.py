@@ -12,7 +12,34 @@ CACHE = data.ROOT / "data" / "cache"
 
 
 def _read_X(ds, ids):
-    """Chunked read of <ds>X.csv into int8 (handles the 1.8 GB maize file)."""
+    """Streaming read of <ds>X.csv into int8: one line at a time, numeric parse with numpy.
+    Missing calls (empty/NA) are replaced by the rounded column mean over the selected lines
+    (EasyGeSe files are already imputed, so this is a guard only)."""
+    fn = data.RAW / f"{ds}X.csv"
+    want = {k: i for i, k in enumerate(ids)}; out = None; seen = 0; miss = []
+    with open(fn) as f:
+        header = f.readline().rstrip("\n").split(","); p = len(header) - 1
+        for line in f:
+            k, rest = line.split(",", 1)
+            k = k.strip('"')
+            if k not in want:
+                continue
+            if out is None:
+                out = np.zeros((len(ids), p), np.int8)
+            vals = np.array([v if v not in ("", "NA", "nan") else "nan" for v in rest.rstrip("\n").split(",")], dtype=np.float32)
+            if np.isnan(vals).any():
+                miss.append(want[k])
+            out[want[k]] = np.nan_to_num(np.rint(vals), nan=-1).astype(np.int8); seen += 1
+    if seen != len(ids):
+        raise ValueError(f"{ds}: found {seen} of {len(ids)} lines")
+    if miss:
+        X = out.astype(np.float32); X[X < 0] = np.nan
+        X = np.where(np.isnan(X), np.rint(np.nanmean(X, 0)), X); return X.astype(np.int8)
+    return out
+
+
+def _read_X_pandas(ds, ids):
+    """Previous chunked pandas reader (kept for the equivalence test)."""
     fn = data.RAW / f"{ds}X.csv"
     want = set(ids); rows, idx = [], []
     for ch in pd.read_csv(fn, index_col=0, chunksize=200, dtype={0: str}):

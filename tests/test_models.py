@@ -40,3 +40,12 @@ def test_gblupk_matches_gblup():
     Ktr, Kte, kd = vanraden(X[:150], X[150:])
     m2 = GBLUPK().fit(Ktr, y[:150]); a2, v2, _ = m2.predict(Kte, kd)
     assert np.allclose(a1, a2, atol=1e-6) and np.allclose(v1, v2, rtol=1e-5)
+
+
+def test_fast_reader_equals_pandas_reader():
+    from gscs import bundle, data
+    import pandas as pd
+    if not (data.RAW / "wheatGX.csv").exists():
+        return
+    ids = list(pd.read_csv(data.RAW / "wheatGY.csv", index_col=0).index.astype(str))[:30]
+    assert np.array_equal(bundle._read_X("wheatG", ids), bundle._read_X_pandas("wheatG", ids))
