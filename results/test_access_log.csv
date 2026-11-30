@@ -22,3 +22,5 @@ timestamp_utc,commit,method_version,dataset,what,reason,note
 2026-11-30T09:27:33Z,91c8f77,gscs 0.1.0 @ 91c8f77,pig,full,"confirmatory release v1: PREREGISTRATION v1 + deviations 1-2 + amendment 1, commit caf03ea"
 2026-11-30T09:27:44Z,91c8f77,gscs 0.1.0 @ 91c8f77,oyster,full,"confirmatory release v1: PREREGISTRATION v1 + deviations 1-2 + amendment 1, commit caf03ea"
 2026-11-30T09:27:52Z,91c8f77,gscs 0.1.0 @ 91c8f77,wheatG,full,"confirmatory release v1: PREREGISTRATION v1 + deviations 1-2 + amendment 1, commit caf03ea"
+2026-11-30T09:29:00Z,ea81425,gscs 0.1.0 @ ea81425,rice,full,"confirmatory release v1: PREREGISTRATION v1 + deviations 1-2 + amendment 1, commit caf03ea"
+2026-11-30T09:29:47Z,ea81425,gscs 0.1.0 @ ea81425,pine,full,"confirmatory release v1: PREREGISTRATION v1 + deviations 1-2 + amendment 1, commit caf03ea"

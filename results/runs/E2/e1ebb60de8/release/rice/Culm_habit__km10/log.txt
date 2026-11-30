@@ -1,0 +1,2 @@
+unit E2/rice/Culm_habit/km10: 11040 rows
+wall_seconds: 4.5
