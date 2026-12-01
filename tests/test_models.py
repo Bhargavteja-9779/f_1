@@ -49,3 +49,13 @@ def test_fast_reader_equals_pandas_reader():
         return
     ids = list(pd.read_csv(data.RAW / "wheatGY.csv", index_col=0).index.astype(str))[:30]
     assert np.array_equal(bundle._read_X("wheatG", ids), bundle._read_X_pandas("wheatG", ids))
+
+
+def test_fixed_like_reproduces_tuned_model():
+    """Amendment 2: refitting with the tuned hyperparameters on the same data gives the same predictions."""
+    from gscs.models import fixed_like
+    X, y, g = _sim(n=150, p=200)
+    for M in (RKHS(), LGBM()):
+        t = M.fit(X[:100], y[:100])
+        f = fixed_like(t).fit(X[:100], y[:100])
+        assert np.allclose(t.predict(X[100:]), f.predict(X[100:]), atol=1e-8)

@@ -128,6 +128,9 @@ def meta():
     envs = [json.loads(Path(p).read_text()) for p in glob.glob(str(R / "runs" / "*" / "*" / "release" / "*" / "*" / "env.json"))]
     e = envs[0] if envs else {}
     N["env.n_cpu"] = str(e.get("n_cpu", "NA")); N["env.python"] = str(e.get("python", "NA"))
+    for line in (ROOT / "requirements.txt").read_text().splitlines():   # pinned package versions
+        if "==" in line:
+            k, v = line.split("=="); N[f"ver.{k.strip().lower()}"] = v.strip()
     N["env.ram_gb"] = f"{e.get('ram_gb', 0):.0f}" if e.get("ram_gb") else "NA"
     N["prereg.R_main"] = "100"   # PREREGISTRATION.md §3 (R = 100 for E1 and E2); read from run_all.FULL below
     import importlib.util
