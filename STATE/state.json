@@ -1,6 +1,6 @@
 {
   "phase": "P5_figures_manuscript",
-  "step": "E.6_gate_v3_passed_fixing_manuscript",
+  "step": "K3_packaging_then_J_R0",
   "status": "in_progress",
   "completed_steps": [
     "C.1",
@@ -20,7 +20,7 @@
     "G.1",
     "G.exp"
   ],
-  "next_action": "1) python scripts/analyze.py --scope dev (2000 resamples, Deviation 6; was killed) ; 2) resume E4: python run_all.py --mode full --exp E4 --workers 2 (7 units left); 3) python scripts/manuscript_numbers.py && python scripts/render_manuscript.py (fix any unknown keys: new keys nrep.*, cand.*, units.E2.*) ; make_tables/make_figures --scope release; 4) verify the 16 scorer issues in benchmark_report_v3 context are all fixed; then Part J: R0 desk check",
+  "next_action": "1) when dev analysis finishes: python scripts/manuscript_numbers.py && python scripts/render_manuscript.py (0 unknowns), make_tables/make_figures --scope dev and release, build_references.py, build_supplementary.py; commit. 2) E4 running in background (results/full_dev_run_E4c.log); when done: analyze dev again, update E4 wording in 03_results.md (all 18 units), re-render. 3) Part J R0 desk check by fresh subagent on manuscript/build + supplementary + figures.",
   "target_journal": "Frontiers in Plant Science (section TBD with topic)",
   "topic": "Error-controlled (FDR) selection of breeding candidates from genomic predictions via conformal selection, robust to relatedness/population shift between training and candidate sets",
   "method": "Conformal selection (Jin & Candes 2023) with relationship-matched (group-disjoint) calibration; GBLUP/RKHS/LightGBM scores; baselines truncation, plug-in, interval, Bayesian FDR, shared-calibration CS, relatedness-weighted CS",
@@ -37,5 +37,5 @@
   "session_seq": 3,
   "working_branch": "claude/practical-keller-7zjib4",
   "last_commit": null,
-  "updated_utc": "2026-12-01T22:17:43Z"
+  "updated_utc": "2026-12-01T22:24:47Z"
 }

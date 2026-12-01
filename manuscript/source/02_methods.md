@@ -28,7 +28,7 @@ We compared rules that breeders use or that the literature proposes.
 
 p_j = (1 + |{i : V_i < V̂_j}|) / (n + 1),
 
-that is, one plus the number of calibration lines that are not superior yet are predicted above candidate j, divided by n + 1. The Benjamini–Hochberg procedure at level α applied to {p_j} controls the FDR in finite samples when calibration and candidate lines are exchangeable (Jin and Candès, 2023). The guarantee concerns the observed phenotype; we examine the genetic value separately.
+that is, one plus the number of calibration lines that are not superior yet are predicted above candidate j, divided by n + 1. The Benjamini–Hochberg procedure at level α applied to {p_j} controls the FDR in finite samples when calibration and candidate lines are exchangeable (Jin and Candès, 2023). This guarantee concerns the observed phenotype; we examine the genetic value separately.
 
 The rules differ in how the calibration set relates to the candidates (Figure 1). With *shared calibration* (CS-shared), calibration lines are a random subset of the training groups, which is what a random split of historical data gives. With a *relationship-matched split* (RM-CS), the groups other than the candidates' group are divided at random into training groups (70%) and calibration groups (30%), so calibration lines are as unrelated to the training set as the new candidates are; when groups are exchangeable, calibration and candidate scores are then exchangeable in distribution over the random assignment of groups. For comparison, a shared calibration set of the same size was drawn from the training groups and removed from training, so that RM-CS and CS-shared use identical numbers of training and calibration lines.
 

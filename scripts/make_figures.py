@@ -124,7 +124,7 @@ def fig4_groups(res, out):
         ax.errorbar(s.k, s.fdr, yerr=[s.fdr - s.fdr_lo, s.fdr_hi - s.fdr], color=COL[r], marker=MRK[r], ms=5, lw=2, capsize=2,
                     label=LABEL[r], markeredgecolor="white", markeredgewidth=0.8)
     ax.axhline(0.2, color=INK, lw=1, ls="--"); ax.set_xticks([5, 10, 20]); ax.set_xlabel("Number of genetic clusters (k-means)")
-    ax.set_ylabel("Empirical FDR, new-group scenario"); ax.set_title("(A) Marginal FDR vs number of groups, α = 0.2", loc="left", fontsize=8)
+    ax.set_ylabel("Empirical FDR, new-group scenario"); ax.set_title("(A) FDR vs number of clusters, α = 0.2", loc="left", fontsize=8)
     ax = axes[1]
     x1 = pd.read_csv(dev / "mechanism_X1.csv", dtype={"target": str})
     x1 = x1[x1.rule.isin(["LGO-CS", "RM-CS", "CS-shared"])]
@@ -135,9 +135,9 @@ def fig4_groups(res, out):
         se = [g.fdr[b == i].std() / np.sqrt((b == i).sum()) for i in range(3)]
         ax.errorbar(c, m, yerr=1.96 * np.array(se), color=COL[r], marker=MRK[r], ms=5, lw=2, capsize=2, markeredgecolor="white", markeredgewidth=0.8)
     ax.axhline(0.2, color=INK, lw=1, ls="--")
-    ax.set_xlabel("Phenotypic mean of new group − rest (SD units)"); ax.set_ylabel("Group-level FDR (mean within tercile, ±95% CI)")
-    ax.set_title("(B) Group-level FDR vs the group's mean shift, α = 0.2", loc="left", fontsize=8)
-    fig.subplots_adjust(wspace=0.3)
+    ax.set_xlabel("Phenotypic mean of new group − rest (SD units)"); ax.set_ylabel("Group-level FDR (tercile mean)")
+    ax.set_title("(B) FDR within a group vs its mean shift, α = 0.2", loc="left", fontsize=8)
+    fig.subplots_adjust(wspace=0.38)
     h, l = axes[0].get_legend_handles_labels(); fig.legend(h, l, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 0.0), fontsize=7)
     save(fig, out, "Fig4_number_of_groups")
 

@@ -1,4 +1,12 @@
-# HANDOFF (updated 2026-12-01, session 2)
+# HANDOFF (updated 2026-12-01, session 3)
+
+## Session 3 (branch claude/practical-keller-7zjib4) — read first
+- New cloud environment "f_1" (personal) allows zenodo.org, api.crossref.org, eutils.ncbi.nlm.nih.gov, export.arxiv.org, www.ebi.ac.uk, www.frontiersin.org. The Default environment blocks zenodo (data download fails there).
+- Done: captions (05_figure_captions.md), back matter (07_backmatter.md: keywords, DAS, ethics, COI, AI statement with model/version left for authors), scripts/build_references.py -> 06_references.md (52 refs, 0 unmatched; Jin&Candès 2023 JMLR, Tibshirani 2019 NeurIPS, Bai 2025 ICML now cited as published versions), scripts/build_supplementary.py -> supplementary/Supplementary_Material.md (Methods S1-S2, Results S1, Tables S1-S6), Deviation 7 (E5 cluster-bootstrap CIs; Fig 6 now has CIs), CS-z disclosed in Methods, Fig 1 cited, Fig 4 layout.
+- Release re-analysis reproduced committed results exactly (only E5 CIs added).
+- The 16-item scorer list from gate v3 was never saved; fixes were applied in session 2. Part J reviews will re-check.
+- Running: dev analysis (results/analyze_dev_2000.log); E4 (results/full_dev_run_E4c.log, ~7 h from 22:15 UTC). If killed: `python run_all.py --mode full --exp E4 --workers 2`.
+
 
 ## Done (sessions 1–2)
 - Journal: Frontiers in Plant Science (Plant Breeding). Topic frozen: FDR-controlled selection of breeding candidates via conformal selection under relatedness shift.

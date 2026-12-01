@@ -1,172 +1,172 @@
 **TableS_summary_E5.** Semi-synthetic FDR on phenotype vs genetic value (E5)
 
-| design   |   h2 | arch   | truth     | rule       |   alpha |    fdr |   power |
-|:---------|-----:|:-------|:----------|:-----------|--------:|-------:|--------:|
-| newgroup |  0.2 | poly   | genetic   | CS-shared  |     0.1 | 0.015  |  0.0314 |
-| newgroup |  0.2 | poly   | genetic   | CS-shared  |     0.2 | 0.0536 |  0.0903 |
-| newgroup |  0.2 | poly   | genetic   | RM-CS      |     0.1 | 0.1004 |  0.1315 |
-| newgroup |  0.2 | poly   | genetic   | RM-CS      |     0.2 | 0.1707 |  0.1898 |
-| newgroup |  0.2 | poly   | genetic   | bayesFDR   |     0.1 | 0      |  0      |
-| newgroup |  0.2 | poly   | genetic   | bayesFDR   |     0.2 | 0      |  0      |
-| newgroup |  0.2 | poly   | genetic   | truncation |     0.1 | 0.7113 |  0.3247 |
-| newgroup |  0.2 | poly   | genetic   | truncation |     0.2 | 0.7113 |  0.3247 |
-| newgroup |  0.2 | poly   | phenotype | CS-shared  |     0.1 | 0.0271 |  0.0217 |
-| newgroup |  0.2 | poly   | phenotype | CS-shared  |     0.2 | 0.077  |  0.0687 |
-| newgroup |  0.2 | poly   | phenotype | RM-CS      |     0.1 | 0.1236 |  0.1086 |
-| newgroup |  0.2 | poly   | phenotype | RM-CS      |     0.2 | 0.2004 |  0.161  |
-| newgroup |  0.2 | poly   | phenotype | bayesFDR   |     0.1 | 0      |  0      |
-| newgroup |  0.2 | poly   | phenotype | bayesFDR   |     0.2 | 0      |  0      |
-| newgroup |  0.2 | poly   | phenotype | truncation |     0.1 | 0.7582 |  0.253  |
-| newgroup |  0.2 | poly   | phenotype | truncation |     0.2 | 0.7582 |  0.253  |
-| newgroup |  0.2 | qtl    | genetic   | CS-shared  |     0.1 | 0.0258 |  0.0301 |
-| newgroup |  0.2 | qtl    | genetic   | CS-shared  |     0.2 | 0.0728 |  0.1066 |
-| newgroup |  0.2 | qtl    | genetic   | RM-CS      |     0.1 | 0.1037 |  0.1    |
-| newgroup |  0.2 | qtl    | genetic   | RM-CS      |     0.2 | 0.1826 |  0.1849 |
-| newgroup |  0.2 | qtl    | genetic   | bayesFDR   |     0.1 | 0      |  0      |
-| newgroup |  0.2 | qtl    | genetic   | bayesFDR   |     0.2 | 0      |  0      |
-| newgroup |  0.2 | qtl    | genetic   | truncation |     0.1 | 0.6946 |  0.3404 |
-| newgroup |  0.2 | qtl    | genetic   | truncation |     0.2 | 0.6946 |  0.3404 |
-| newgroup |  0.2 | qtl    | phenotype | CS-shared  |     0.1 | 0.0348 |  0.0244 |
-| newgroup |  0.2 | qtl    | phenotype | CS-shared  |     0.2 | 0.0878 |  0.0947 |
-| newgroup |  0.2 | qtl    | phenotype | RM-CS      |     0.1 | 0.1208 |  0.0833 |
-| newgroup |  0.2 | qtl    | phenotype | RM-CS      |     0.2 | 0.2047 |  0.1513 |
-| newgroup |  0.2 | qtl    | phenotype | bayesFDR   |     0.1 | 0      |  0      |
-| newgroup |  0.2 | qtl    | phenotype | bayesFDR   |     0.2 | 0      |  0      |
-| newgroup |  0.2 | qtl    | phenotype | truncation |     0.1 | 0.7532 |  0.239  |
-| newgroup |  0.2 | qtl    | phenotype | truncation |     0.2 | 0.7532 |  0.239  |
-| newgroup |  0.5 | poly   | genetic   | CS-shared  |     0.1 | 0.0192 |  0.0466 |
-| newgroup |  0.5 | poly   | genetic   | CS-shared  |     0.2 | 0.0615 |  0.1172 |
-| newgroup |  0.5 | poly   | genetic   | RM-CS      |     0.1 | 0.1137 |  0.1477 |
-| newgroup |  0.5 | poly   | genetic   | RM-CS      |     0.2 | 0.1825 |  0.2497 |
-| newgroup |  0.5 | poly   | genetic   | bayesFDR   |     0.1 | 0      |  0.0007 |
-| newgroup |  0.5 | poly   | genetic   | bayesFDR   |     0.2 | 0.0005 |  0.003  |
-| newgroup |  0.5 | poly   | genetic   | truncation |     0.1 | 0.6666 |  0.4126 |
-| newgroup |  0.5 | poly   | genetic   | truncation |     0.2 | 0.6666 |  0.4126 |
-| newgroup |  0.5 | poly   | phenotype | CS-shared  |     0.1 | 0.0331 |  0.0419 |
-| newgroup |  0.5 | poly   | phenotype | CS-shared  |     0.2 | 0.0755 |  0.1041 |
-| newgroup |  0.5 | poly   | phenotype | RM-CS      |     0.1 | 0.1237 |  0.1424 |
-| newgroup |  0.5 | poly   | phenotype | RM-CS      |     0.2 | 0.2033 |  0.2212 |
-| newgroup |  0.5 | poly   | phenotype | bayesFDR   |     0.1 | 0      |  0.0003 |
-| newgroup |  0.5 | poly   | phenotype | bayesFDR   |     0.2 | 0.0005 |  0.0033 |
-| newgroup |  0.5 | poly   | phenotype | truncation |     0.1 | 0.7211 |  0.3148 |
-| newgroup |  0.5 | poly   | phenotype | truncation |     0.2 | 0.7211 |  0.3148 |
-| newgroup |  0.5 | qtl    | genetic   | CS-shared  |     0.1 | 0.0281 |  0.0536 |
-| newgroup |  0.5 | qtl    | genetic   | CS-shared  |     0.2 | 0.0875 |  0.136  |
-| newgroup |  0.5 | qtl    | genetic   | RM-CS      |     0.1 | 0.1247 |  0.1663 |
-| newgroup |  0.5 | qtl    | genetic   | RM-CS      |     0.2 | 0.193  |  0.2443 |
-| newgroup |  0.5 | qtl    | genetic   | bayesFDR   |     0.1 | 0      |  0      |
-| newgroup |  0.5 | qtl    | genetic   | bayesFDR   |     0.2 | 0      |  0.0002 |
-| newgroup |  0.5 | qtl    | genetic   | truncation |     0.1 | 0.655  |  0.3685 |
-| newgroup |  0.5 | qtl    | genetic   | truncation |     0.2 | 0.655  |  0.3685 |
-| newgroup |  0.5 | qtl    | phenotype | CS-shared  |     0.1 | 0.0438 |  0.0482 |
-| newgroup |  0.5 | qtl    | phenotype | CS-shared  |     0.2 | 0.108  |  0.1177 |
-| newgroup |  0.5 | qtl    | phenotype | RM-CS      |     0.1 | 0.1445 |  0.1572 |
-| newgroup |  0.5 | qtl    | phenotype | RM-CS      |     0.2 | 0.2199 |  0.2313 |
-| newgroup |  0.5 | qtl    | phenotype | bayesFDR   |     0.1 | 0      |  0      |
-| newgroup |  0.5 | qtl    | phenotype | bayesFDR   |     0.2 | 0.0025 |  0      |
-| newgroup |  0.5 | qtl    | phenotype | truncation |     0.1 | 0.7317 |  0.302  |
-| newgroup |  0.5 | qtl    | phenotype | truncation |     0.2 | 0.7317 |  0.302  |
-| newgroup |  0.8 | poly   | genetic   | CS-shared  |     0.1 | 0.057  |  0.1005 |
-| newgroup |  0.8 | poly   | genetic   | CS-shared  |     0.2 | 0.1205 |  0.2063 |
-| newgroup |  0.8 | poly   | genetic   | RM-CS      |     0.1 | 0.1257 |  0.1758 |
-| newgroup |  0.8 | poly   | genetic   | RM-CS      |     0.2 | 0.2062 |  0.2913 |
-| newgroup |  0.8 | poly   | genetic   | bayesFDR   |     0.1 | 0.003  |  0.0048 |
-| newgroup |  0.8 | poly   | genetic   | bayesFDR   |     0.2 | 0.0088 |  0.023  |
-| newgroup |  0.8 | poly   | genetic   | truncation |     0.1 | 0.6093 |  0.4109 |
-| newgroup |  0.8 | poly   | genetic   | truncation |     0.2 | 0.6093 |  0.4109 |
-| newgroup |  0.8 | poly   | phenotype | CS-shared  |     0.1 | 0.0613 |  0.0972 |
-| newgroup |  0.8 | poly   | phenotype | CS-shared  |     0.2 | 0.1327 |  0.1902 |
-| newgroup |  0.8 | poly   | phenotype | RM-CS      |     0.1 | 0.1357 |  0.1613 |
-| newgroup |  0.8 | poly   | phenotype | RM-CS      |     0.2 | 0.2285 |  0.263  |
-| newgroup |  0.8 | poly   | phenotype | bayesFDR   |     0.1 | 0.0073 |  0.0038 |
-| newgroup |  0.8 | poly   | phenotype | bayesFDR   |     0.2 | 0.0184 |  0.0186 |
-| newgroup |  0.8 | poly   | phenotype | truncation |     0.1 | 0.6313 |  0.375  |
-| newgroup |  0.8 | poly   | phenotype | truncation |     0.2 | 0.6313 |  0.375  |
-| newgroup |  0.8 | qtl    | genetic   | CS-shared  |     0.1 | 0.0584 |  0.099  |
-| newgroup |  0.8 | qtl    | genetic   | CS-shared  |     0.2 | 0.1236 |  0.2084 |
-| newgroup |  0.8 | qtl    | genetic   | RM-CS      |     0.1 | 0.102  |  0.1645 |
-| newgroup |  0.8 | qtl    | genetic   | RM-CS      |     0.2 | 0.1939 |  0.2835 |
-| newgroup |  0.8 | qtl    | genetic   | bayesFDR   |     0.1 | 0.0014 |  0.0077 |
-| newgroup |  0.8 | qtl    | genetic   | bayesFDR   |     0.2 | 0.0116 |  0.023  |
-| newgroup |  0.8 | qtl    | genetic   | truncation |     0.1 | 0.6418 |  0.4193 |
-| newgroup |  0.8 | qtl    | genetic   | truncation |     0.2 | 0.6418 |  0.4193 |
-| newgroup |  0.8 | qtl    | phenotype | CS-shared  |     0.1 | 0.064  |  0.0965 |
-| newgroup |  0.8 | qtl    | phenotype | CS-shared  |     0.2 | 0.1352 |  0.2048 |
-| newgroup |  0.8 | qtl    | phenotype | RM-CS      |     0.1 | 0.1107 |  0.1552 |
-| newgroup |  0.8 | qtl    | phenotype | RM-CS      |     0.2 | 0.2114 |  0.2626 |
-| newgroup |  0.8 | qtl    | phenotype | bayesFDR   |     0.1 | 0.0041 |  0.0068 |
-| newgroup |  0.8 | qtl    | phenotype | bayesFDR   |     0.2 | 0.0186 |  0.0223 |
-| newgroup |  0.8 | qtl    | phenotype | truncation |     0.1 | 0.6566 |  0.3824 |
-| newgroup |  0.8 | qtl    | phenotype | truncation |     0.2 | 0.6566 |  0.3824 |
-| random   |  0.2 | poly   | genetic   | RM-CS      |     0.1 | 0.001  |  0.0026 |
-| random   |  0.2 | poly   | genetic   | RM-CS      |     0.2 | 0.0282 |  0.0201 |
-| random   |  0.2 | poly   | genetic   | bayesFDR   |     0.1 | 0      |  0      |
-| random   |  0.2 | poly   | genetic   | bayesFDR   |     0.2 | 0      |  0      |
-| random   |  0.2 | poly   | genetic   | truncation |     0.1 | 0.5297 |  0.4727 |
-| random   |  0.2 | poly   | genetic   | truncation |     0.2 | 0.5297 |  0.4727 |
-| random   |  0.2 | poly   | phenotype | RM-CS      |     0.1 | 0.0039 |  0.0013 |
-| random   |  0.2 | poly   | phenotype | RM-CS      |     0.2 | 0.0559 |  0.0127 |
-| random   |  0.2 | poly   | phenotype | bayesFDR   |     0.1 | 0      |  0      |
-| random   |  0.2 | poly   | phenotype | bayesFDR   |     0.2 | 0      |  0      |
-| random   |  0.2 | poly   | phenotype | truncation |     0.1 | 0.6943 |  0.3037 |
-| random   |  0.2 | poly   | phenotype | truncation |     0.2 | 0.6943 |  0.3037 |
-| random   |  0.2 | qtl    | genetic   | RM-CS      |     0.1 | 0.0007 |  0.0023 |
-| random   |  0.2 | qtl    | genetic   | RM-CS      |     0.2 | 0.0352 |  0.0219 |
-| random   |  0.2 | qtl    | genetic   | bayesFDR   |     0.1 | 0      |  0      |
-| random   |  0.2 | qtl    | genetic   | bayesFDR   |     0.2 | 0      |  0      |
-| random   |  0.2 | qtl    | genetic   | truncation |     0.1 | 0.5246 |  0.4719 |
-| random   |  0.2 | qtl    | genetic   | truncation |     0.2 | 0.5246 |  0.4719 |
-| random   |  0.2 | qtl    | phenotype | RM-CS      |     0.1 | 0.005  |  0.0012 |
-| random   |  0.2 | qtl    | phenotype | RM-CS      |     0.2 | 0.0681 |  0.0136 |
-| random   |  0.2 | qtl    | phenotype | bayesFDR   |     0.1 | 0      |  0      |
-| random   |  0.2 | qtl    | phenotype | bayesFDR   |     0.2 | 0      |  0      |
-| random   |  0.2 | qtl    | phenotype | truncation |     0.1 | 0.6835 |  0.314  |
-| random   |  0.2 | qtl    | phenotype | truncation |     0.2 | 0.6835 |  0.314  |
-| random   |  0.5 | poly   | genetic   | RM-CS      |     0.1 | 0.003  |  0.0099 |
-| random   |  0.5 | poly   | genetic   | RM-CS      |     0.2 | 0.0611 |  0.0782 |
-| random   |  0.5 | poly   | genetic   | bayesFDR   |     0.1 | 0      |  0.0003 |
-| random   |  0.5 | poly   | genetic   | bayesFDR   |     0.2 | 0.0073 |  0.0073 |
-| random   |  0.5 | poly   | genetic   | truncation |     0.1 | 0.4532 |  0.5539 |
-| random   |  0.5 | poly   | genetic   | truncation |     0.2 | 0.4532 |  0.5539 |
-| random   |  0.5 | poly   | phenotype | RM-CS      |     0.1 | 0.0111 |  0.0078 |
-| random   |  0.5 | poly   | phenotype | RM-CS      |     0.2 | 0.109  |  0.0595 |
-| random   |  0.5 | poly   | phenotype | bayesFDR   |     0.1 | 0.0012 |  0.0003 |
-| random   |  0.5 | poly   | phenotype | bayesFDR   |     0.2 | 0.0183 |  0.0056 |
-| random   |  0.5 | poly   | phenotype | truncation |     0.1 | 0.5766 |  0.4232 |
-| random   |  0.5 | poly   | phenotype | truncation |     0.2 | 0.5766 |  0.4232 |
-| random   |  0.5 | qtl    | genetic   | RM-CS      |     0.1 | 0.0026 |  0.0069 |
-| random   |  0.5 | qtl    | genetic   | RM-CS      |     0.2 | 0.0587 |  0.0594 |
-| random   |  0.5 | qtl    | genetic   | bayesFDR   |     0.1 | 0      |  0.0017 |
-| random   |  0.5 | qtl    | genetic   | bayesFDR   |     0.2 | 0.0007 |  0.0105 |
-| random   |  0.5 | qtl    | genetic   | truncation |     0.1 | 0.4572 |  0.5369 |
-| random   |  0.5 | qtl    | genetic   | truncation |     0.2 | 0.4572 |  0.5369 |
-| random   |  0.5 | qtl    | phenotype | RM-CS      |     0.1 | 0.0078 |  0.0053 |
-| random   |  0.5 | qtl    | phenotype | RM-CS      |     0.2 | 0.1016 |  0.0463 |
-| random   |  0.5 | qtl    | phenotype | bayesFDR   |     0.1 | 0.0017 |  0.0017 |
-| random   |  0.5 | qtl    | phenotype | bayesFDR   |     0.2 | 0.0287 |  0.0087 |
-| random   |  0.5 | qtl    | phenotype | truncation |     0.1 | 0.581  |  0.4121 |
-| random   |  0.5 | qtl    | phenotype | truncation |     0.2 | 0.581  |  0.4121 |
-| random   |  0.8 | poly   | genetic   | RM-CS      |     0.1 | 0.023  |  0.0549 |
-| random   |  0.8 | poly   | genetic   | RM-CS      |     0.2 | 0.0964 |  0.1824 |
-| random   |  0.8 | poly   | genetic   | bayesFDR   |     0.1 | 0.01   |  0.047  |
-| random   |  0.8 | poly   | genetic   | bayesFDR   |     0.2 | 0.0633 |  0.1403 |
-| random   |  0.8 | poly   | genetic   | truncation |     0.1 | 0.4046 |  0.5974 |
-| random   |  0.8 | poly   | genetic   | truncation |     0.2 | 0.4046 |  0.5974 |
-| random   |  0.8 | poly   | phenotype | RM-CS      |     0.1 | 0.0351 |  0.0487 |
-| random   |  0.8 | poly   | phenotype | RM-CS      |     0.2 | 0.1347 |  0.1638 |
-| random   |  0.8 | poly   | phenotype | bayesFDR   |     0.1 | 0.0494 |  0.0417 |
-| random   |  0.8 | poly   | phenotype | bayesFDR   |     0.2 | 0.1311 |  0.1239 |
-| random   |  0.8 | poly   | phenotype | truncation |     0.1 | 0.4641 |  0.5354 |
-| random   |  0.8 | poly   | phenotype | truncation |     0.2 | 0.4641 |  0.5354 |
-| random   |  0.8 | qtl    | genetic   | RM-CS      |     0.1 | 0.0212 |  0.0562 |
-| random   |  0.8 | qtl    | genetic   | RM-CS      |     0.2 | 0.1071 |  0.2022 |
-| random   |  0.8 | qtl    | genetic   | bayesFDR   |     0.1 | 0.014  |  0.0515 |
-| random   |  0.8 | qtl    | genetic   | bayesFDR   |     0.2 | 0.0699 |  0.146  |
-| random   |  0.8 | qtl    | genetic   | truncation |     0.1 | 0.4087 |  0.6106 |
-| random   |  0.8 | qtl    | genetic   | truncation |     0.2 | 0.4087 |  0.6106 |
-| random   |  0.8 | qtl    | phenotype | RM-CS      |     0.1 | 0.0305 |  0.0531 |
-| random   |  0.8 | qtl    | phenotype | RM-CS      |     0.2 | 0.1499 |  0.1801 |
-| random   |  0.8 | qtl    | phenotype | bayesFDR   |     0.1 | 0.0377 |  0.0467 |
-| random   |  0.8 | qtl    | phenotype | bayesFDR   |     0.2 | 0.1392 |  0.1286 |
-| random   |  0.8 | qtl    | phenotype | truncation |     0.1 | 0.4708 |  0.5417 |
-| random   |  0.8 | qtl    | phenotype | truncation |     0.2 | 0.4708 |  0.5417 |
+| design   |   h2 | arch   | truth     | rule       |   alpha |    fdr |   power |   fdr_lo |   fdr_hi |   power_lo |   power_hi |   datasets |
+|:---------|-----:|:-------|:----------|:-----------|--------:|-------:|--------:|---------:|---------:|-----------:|-----------:|-----------:|
+| newgroup |  0.2 | poly   | genetic   | CS-shared  |     0.1 | 0.015  |  0.0314 |   0.0066 |   0.0244 |     0.0095 |     0.0652 |          9 |
+| newgroup |  0.2 | poly   | genetic   | CS-shared  |     0.2 | 0.0536 |  0.0903 |   0.034  |   0.0782 |     0.0429 |     0.1586 |          9 |
+| newgroup |  0.2 | poly   | genetic   | RM-CS      |     0.1 | 0.1004 |  0.1315 |   0.0675 |   0.1292 |     0.0771 |     0.1921 |          9 |
+| newgroup |  0.2 | poly   | genetic   | RM-CS      |     0.2 | 0.1707 |  0.1898 |   0.1379 |   0.2097 |     0.1334 |     0.2536 |          9 |
+| newgroup |  0.2 | poly   | genetic   | bayesFDR   |     0.1 | 0      |  0      |   0      |   0      |     0      |     0      |          9 |
+| newgroup |  0.2 | poly   | genetic   | bayesFDR   |     0.2 | 0      |  0      |   0      |   0      |     0      |     0      |          9 |
+| newgroup |  0.2 | poly   | genetic   | truncation |     0.1 | 0.7113 |  0.3247 |   0.684  |   0.7426 |     0.2733 |     0.3689 |          9 |
+| newgroup |  0.2 | poly   | genetic   | truncation |     0.2 | 0.7113 |  0.3247 |   0.6842 |   0.7439 |     0.2745 |     0.3662 |          9 |
+| newgroup |  0.2 | poly   | phenotype | CS-shared  |     0.1 | 0.0271 |  0.0217 |   0.0127 |   0.0433 |     0.0022 |     0.0499 |          9 |
+| newgroup |  0.2 | poly   | phenotype | CS-shared  |     0.2 | 0.077  |  0.0687 |   0.0506 |   0.1118 |     0.0314 |     0.1187 |          9 |
+| newgroup |  0.2 | poly   | phenotype | RM-CS      |     0.1 | 0.1236 |  0.1086 |   0.0838 |   0.1534 |     0.0629 |     0.1507 |          9 |
+| newgroup |  0.2 | poly   | phenotype | RM-CS      |     0.2 | 0.2004 |  0.161  |   0.1639 |   0.2385 |     0.1095 |     0.2109 |          9 |
+| newgroup |  0.2 | poly   | phenotype | bayesFDR   |     0.1 | 0      |  0      |   0      |   0      |     0      |     0      |          9 |
+| newgroup |  0.2 | poly   | phenotype | bayesFDR   |     0.2 | 0      |  0      |   0      |   0      |     0      |     0      |          9 |
+| newgroup |  0.2 | poly   | phenotype | truncation |     0.1 | 0.7582 |  0.253  |   0.7415 |   0.7785 |     0.2324 |     0.2719 |          9 |
+| newgroup |  0.2 | poly   | phenotype | truncation |     0.2 | 0.7582 |  0.253  |   0.7419 |   0.7781 |     0.2328 |     0.2718 |          9 |
+| newgroup |  0.2 | qtl    | genetic   | CS-shared  |     0.1 | 0.0258 |  0.0301 |   0.013  |   0.0406 |     0.0123 |     0.0553 |          9 |
+| newgroup |  0.2 | qtl    | genetic   | CS-shared  |     0.2 | 0.0728 |  0.1066 |   0.0556 |   0.0968 |     0.0677 |     0.1624 |          9 |
+| newgroup |  0.2 | qtl    | genetic   | RM-CS      |     0.1 | 0.1037 |  0.1    |   0.0699 |   0.1381 |     0.0544 |     0.16   |          9 |
+| newgroup |  0.2 | qtl    | genetic   | RM-CS      |     0.2 | 0.1826 |  0.1849 |   0.1402 |   0.2263 |     0.1238 |     0.2469 |          9 |
+| newgroup |  0.2 | qtl    | genetic   | bayesFDR   |     0.1 | 0      |  0      |   0      |   0      |     0      |     0      |          9 |
+| newgroup |  0.2 | qtl    | genetic   | bayesFDR   |     0.2 | 0      |  0      |   0      |   0      |     0      |     0      |          9 |
+| newgroup |  0.2 | qtl    | genetic   | truncation |     0.1 | 0.6946 |  0.3404 |   0.6509 |   0.7409 |     0.2911 |     0.3829 |          9 |
+| newgroup |  0.2 | qtl    | genetic   | truncation |     0.2 | 0.6946 |  0.3404 |   0.6544 |   0.7433 |     0.2882 |     0.3818 |          9 |
+| newgroup |  0.2 | qtl    | phenotype | CS-shared  |     0.1 | 0.0348 |  0.0244 |   0.0199 |   0.0498 |     0.0108 |     0.0427 |          9 |
+| newgroup |  0.2 | qtl    | phenotype | CS-shared  |     0.2 | 0.0878 |  0.0947 |   0.0695 |   0.1114 |     0.0635 |     0.1318 |          9 |
+| newgroup |  0.2 | qtl    | phenotype | RM-CS      |     0.1 | 0.1208 |  0.0833 |   0.0854 |   0.1539 |     0.0468 |     0.1218 |          9 |
+| newgroup |  0.2 | qtl    | phenotype | RM-CS      |     0.2 | 0.2047 |  0.1513 |   0.1649 |   0.2424 |     0.1048 |     0.1941 |          9 |
+| newgroup |  0.2 | qtl    | phenotype | bayesFDR   |     0.1 | 0      |  0      |   0      |   0      |     0      |     0      |          9 |
+| newgroup |  0.2 | qtl    | phenotype | bayesFDR   |     0.2 | 0      |  0      |   0      |   0      |     0      |     0      |          9 |
+| newgroup |  0.2 | qtl    | phenotype | truncation |     0.1 | 0.7532 |  0.239  |   0.7349 |   0.7706 |     0.2104 |     0.2617 |          9 |
+| newgroup |  0.2 | qtl    | phenotype | truncation |     0.2 | 0.7532 |  0.239  |   0.7355 |   0.769  |     0.2113 |     0.2624 |          9 |
+| newgroup |  0.5 | poly   | genetic   | CS-shared  |     0.1 | 0.0192 |  0.0466 |   0.0081 |   0.0318 |     0.0257 |     0.0732 |          9 |
+| newgroup |  0.5 | poly   | genetic   | CS-shared  |     0.2 | 0.0615 |  0.1172 |   0.0429 |   0.0834 |     0.0784 |     0.1618 |          9 |
+| newgroup |  0.5 | poly   | genetic   | RM-CS      |     0.1 | 0.1137 |  0.1477 |   0.0857 |   0.1396 |     0.0876 |     0.2245 |          9 |
+| newgroup |  0.5 | poly   | genetic   | RM-CS      |     0.2 | 0.1825 |  0.2497 |   0.158  |   0.2051 |     0.1843 |     0.3286 |          9 |
+| newgroup |  0.5 | poly   | genetic   | bayesFDR   |     0.1 | 0      |  0.0007 |   0      |   0      |     0      |     0.0021 |          9 |
+| newgroup |  0.5 | poly   | genetic   | bayesFDR   |     0.2 | 0.0005 |  0.003  |   0      |   0.0015 |     0.0008 |     0.0063 |          9 |
+| newgroup |  0.5 | poly   | genetic   | truncation |     0.1 | 0.6666 |  0.4126 |   0.631  |   0.705  |     0.3686 |     0.4515 |          9 |
+| newgroup |  0.5 | poly   | genetic   | truncation |     0.2 | 0.6666 |  0.4126 |   0.6287 |   0.7047 |     0.3677 |     0.4553 |          9 |
+| newgroup |  0.5 | poly   | phenotype | CS-shared  |     0.1 | 0.0331 |  0.0419 |   0.0148 |   0.0538 |     0.0206 |     0.0687 |          9 |
+| newgroup |  0.5 | poly   | phenotype | CS-shared  |     0.2 | 0.0755 |  0.1041 |   0.0517 |   0.1005 |     0.069  |     0.1407 |          9 |
+| newgroup |  0.5 | poly   | phenotype | RM-CS      |     0.1 | 0.1237 |  0.1424 |   0.093  |   0.1539 |     0.0874 |     0.2035 |          9 |
+| newgroup |  0.5 | poly   | phenotype | RM-CS      |     0.2 | 0.2033 |  0.2212 |   0.1775 |   0.2273 |     0.1658 |     0.2872 |          9 |
+| newgroup |  0.5 | poly   | phenotype | bayesFDR   |     0.1 | 0      |  0.0003 |   0      |   0      |     0      |     0.0009 |          9 |
+| newgroup |  0.5 | poly   | phenotype | bayesFDR   |     0.2 | 0.0005 |  0.0033 |   0      |   0.0014 |     0.0004 |     0.0072 |          9 |
+| newgroup |  0.5 | poly   | phenotype | truncation |     0.1 | 0.7211 |  0.3148 |   0.6911 |   0.75   |     0.2771 |     0.3547 |          9 |
+| newgroup |  0.5 | poly   | phenotype | truncation |     0.2 | 0.7211 |  0.3148 |   0.6918 |   0.7499 |     0.2745 |     0.3527 |          9 |
+| newgroup |  0.5 | qtl    | genetic   | CS-shared  |     0.1 | 0.0281 |  0.0536 |   0.014  |   0.0462 |     0.0208 |     0.1011 |          9 |
+| newgroup |  0.5 | qtl    | genetic   | CS-shared  |     0.2 | 0.0875 |  0.136  |   0.0617 |   0.1191 |     0.0876 |     0.1997 |          9 |
+| newgroup |  0.5 | qtl    | genetic   | RM-CS      |     0.1 | 0.1247 |  0.1663 |   0.0913 |   0.1582 |     0.1016 |     0.2423 |          9 |
+| newgroup |  0.5 | qtl    | genetic   | RM-CS      |     0.2 | 0.193  |  0.2443 |   0.1644 |   0.221  |     0.1788 |     0.3123 |          9 |
+| newgroup |  0.5 | qtl    | genetic   | bayesFDR   |     0.1 | 0      |  0      |   0      |   0      |     0      |     0      |          9 |
+| newgroup |  0.5 | qtl    | genetic   | bayesFDR   |     0.2 | 0      |  0.0002 |   0      |   0      |     0      |     0.0005 |          9 |
+| newgroup |  0.5 | qtl    | genetic   | truncation |     0.1 | 0.655  |  0.3685 |   0.6114 |   0.6918 |     0.3276 |     0.408  |          9 |
+| newgroup |  0.5 | qtl    | genetic   | truncation |     0.2 | 0.655  |  0.3685 |   0.61   |   0.6933 |     0.327  |     0.4092 |          9 |
+| newgroup |  0.5 | qtl    | phenotype | CS-shared  |     0.1 | 0.0438 |  0.0482 |   0.0257 |   0.0678 |     0.0162 |     0.1007 |          9 |
+| newgroup |  0.5 | qtl    | phenotype | CS-shared  |     0.2 | 0.108  |  0.1177 |   0.0793 |   0.1416 |     0.0732 |     0.1792 |          9 |
+| newgroup |  0.5 | qtl    | phenotype | RM-CS      |     0.1 | 0.1445 |  0.1572 |   0.1083 |   0.1802 |     0.0983 |     0.223  |          9 |
+| newgroup |  0.5 | qtl    | phenotype | RM-CS      |     0.2 | 0.2199 |  0.2313 |   0.191  |   0.2496 |     0.1713 |     0.2986 |          9 |
+| newgroup |  0.5 | qtl    | phenotype | bayesFDR   |     0.1 | 0      |  0      |   0      |   0      |     0      |     0      |          9 |
+| newgroup |  0.5 | qtl    | phenotype | bayesFDR   |     0.2 | 0.0025 |  0      |   0      |   0.0074 |     0      |     0      |          9 |
+| newgroup |  0.5 | qtl    | phenotype | truncation |     0.1 | 0.7317 |  0.302  |   0.7006 |   0.7588 |     0.2879 |     0.316  |          9 |
+| newgroup |  0.5 | qtl    | phenotype | truncation |     0.2 | 0.7317 |  0.302  |   0.7009 |   0.7583 |     0.2879 |     0.3154 |          9 |
+| newgroup |  0.8 | poly   | genetic   | CS-shared  |     0.1 | 0.057  |  0.1005 |   0.0322 |   0.0862 |     0.0533 |     0.1562 |          9 |
+| newgroup |  0.8 | poly   | genetic   | CS-shared  |     0.2 | 0.1205 |  0.2063 |   0.081  |   0.1692 |     0.128  |     0.2947 |          9 |
+| newgroup |  0.8 | poly   | genetic   | RM-CS      |     0.1 | 0.1257 |  0.1758 |   0.0839 |   0.1643 |     0.1132 |     0.2429 |          9 |
+| newgroup |  0.8 | poly   | genetic   | RM-CS      |     0.2 | 0.2062 |  0.2913 |   0.1624 |   0.2548 |     0.2046 |     0.3899 |          9 |
+| newgroup |  0.8 | poly   | genetic   | bayesFDR   |     0.1 | 0.003  |  0.0048 |   0      |   0.0076 |     0.0007 |     0.0108 |          9 |
+| newgroup |  0.8 | poly   | genetic   | bayesFDR   |     0.2 | 0.0088 |  0.023  |   0.0017 |   0.0177 |     0.0088 |     0.0386 |          9 |
+| newgroup |  0.8 | poly   | genetic   | truncation |     0.1 | 0.6093 |  0.4109 |   0.5566 |   0.6626 |     0.3611 |     0.4501 |          9 |
+| newgroup |  0.8 | poly   | genetic   | truncation |     0.2 | 0.6093 |  0.4109 |   0.556  |   0.6629 |     0.3608 |     0.451  |          9 |
+| newgroup |  0.8 | poly   | phenotype | CS-shared  |     0.1 | 0.0613 |  0.0972 |   0.0334 |   0.0944 |     0.053  |     0.1485 |          9 |
+| newgroup |  0.8 | poly   | phenotype | CS-shared  |     0.2 | 0.1327 |  0.1902 |   0.0936 |   0.1819 |     0.1147 |     0.2722 |          9 |
+| newgroup |  0.8 | poly   | phenotype | RM-CS      |     0.1 | 0.1357 |  0.1613 |   0.0938 |   0.1739 |     0.0995 |     0.2329 |          9 |
+| newgroup |  0.8 | poly   | phenotype | RM-CS      |     0.2 | 0.2285 |  0.263  |   0.1855 |   0.2729 |     0.1829 |     0.3459 |          9 |
+| newgroup |  0.8 | poly   | phenotype | bayesFDR   |     0.1 | 0.0073 |  0.0038 |   0.0011 |   0.0154 |     0.0006 |     0.0088 |          9 |
+| newgroup |  0.8 | poly   | phenotype | bayesFDR   |     0.2 | 0.0184 |  0.0186 |   0.0066 |   0.033  |     0.0054 |     0.0331 |          9 |
+| newgroup |  0.8 | poly   | phenotype | truncation |     0.1 | 0.6313 |  0.375  |   0.5783 |   0.6903 |     0.3147 |     0.4183 |          9 |
+| newgroup |  0.8 | poly   | phenotype | truncation |     0.2 | 0.6313 |  0.375  |   0.5768 |   0.6878 |     0.32   |     0.4174 |          9 |
+| newgroup |  0.8 | qtl    | genetic   | CS-shared  |     0.1 | 0.0584 |  0.099  |   0.0443 |   0.073  |     0.057  |     0.1666 |          9 |
+| newgroup |  0.8 | qtl    | genetic   | CS-shared  |     0.2 | 0.1236 |  0.2084 |   0.0984 |   0.1518 |     0.1457 |     0.29   |          9 |
+| newgroup |  0.8 | qtl    | genetic   | RM-CS      |     0.1 | 0.102  |  0.1645 |   0.0788 |   0.1244 |     0.1122 |     0.2273 |          9 |
+| newgroup |  0.8 | qtl    | genetic   | RM-CS      |     0.2 | 0.1939 |  0.2835 |   0.1627 |   0.2181 |     0.2129 |     0.3624 |          9 |
+| newgroup |  0.8 | qtl    | genetic   | bayesFDR   |     0.1 | 0.0014 |  0.0077 |   0      |   0.0035 |     0.0015 |     0.0191 |          9 |
+| newgroup |  0.8 | qtl    | genetic   | bayesFDR   |     0.2 | 0.0116 |  0.023  |   0.0036 |   0.0231 |     0.01   |     0.0391 |          9 |
+| newgroup |  0.8 | qtl    | genetic   | truncation |     0.1 | 0.6418 |  0.4193 |   0.6067 |   0.674  |     0.3615 |     0.4757 |          9 |
+| newgroup |  0.8 | qtl    | genetic   | truncation |     0.2 | 0.6418 |  0.4193 |   0.6052 |   0.6741 |     0.3587 |     0.4793 |          9 |
+| newgroup |  0.8 | qtl    | phenotype | CS-shared  |     0.1 | 0.064  |  0.0965 |   0.0493 |   0.0802 |     0.0555 |     0.1521 |          9 |
+| newgroup |  0.8 | qtl    | phenotype | CS-shared  |     0.2 | 0.1352 |  0.2048 |   0.1092 |   0.1618 |     0.1365 |     0.2894 |          9 |
+| newgroup |  0.8 | qtl    | phenotype | RM-CS      |     0.1 | 0.1107 |  0.1552 |   0.0881 |   0.1289 |     0.1045 |     0.2096 |          9 |
+| newgroup |  0.8 | qtl    | phenotype | RM-CS      |     0.2 | 0.2114 |  0.2626 |   0.1831 |   0.2392 |     0.1957 |     0.3336 |          9 |
+| newgroup |  0.8 | qtl    | phenotype | bayesFDR   |     0.1 | 0.0041 |  0.0068 |   0.0008 |   0.0095 |     0.0013 |     0.0175 |          9 |
+| newgroup |  0.8 | qtl    | phenotype | bayesFDR   |     0.2 | 0.0186 |  0.0223 |   0.0079 |   0.0348 |     0.0094 |     0.0402 |          9 |
+| newgroup |  0.8 | qtl    | phenotype | truncation |     0.1 | 0.6566 |  0.3824 |   0.6277 |   0.6848 |     0.3492 |     0.416  |          9 |
+| newgroup |  0.8 | qtl    | phenotype | truncation |     0.2 | 0.6566 |  0.3824 |   0.628  |   0.6847 |     0.3486 |     0.4179 |          9 |
+| random   |  0.2 | poly   | genetic   | RM-CS      |     0.1 | 0.001  |  0.0026 |   0      |   0.003  |     0.0007 |     0.0053 |          9 |
+| random   |  0.2 | poly   | genetic   | RM-CS      |     0.2 | 0.0282 |  0.0201 |   0.0172 |   0.0395 |     0.0124 |     0.0308 |          9 |
+| random   |  0.2 | poly   | genetic   | bayesFDR   |     0.1 | 0      |  0      |   0      |   0      |     0      |     0      |          9 |
+| random   |  0.2 | poly   | genetic   | bayesFDR   |     0.2 | 0      |  0      |   0      |   0      |     0      |     0      |          9 |
+| random   |  0.2 | poly   | genetic   | truncation |     0.1 | 0.5297 |  0.4727 |   0.4782 |   0.5752 |     0.4247 |     0.5309 |          9 |
+| random   |  0.2 | poly   | genetic   | truncation |     0.2 | 0.5297 |  0.4727 |   0.4786 |   0.5756 |     0.4256 |     0.5294 |          9 |
+| random   |  0.2 | poly   | phenotype | RM-CS      |     0.1 | 0.0039 |  0.0013 |   0      |   0.008  |     0      |     0.0026 |          9 |
+| random   |  0.2 | poly   | phenotype | RM-CS      |     0.2 | 0.0559 |  0.0127 |   0.0358 |   0.0754 |     0.0074 |     0.0191 |          9 |
+| random   |  0.2 | poly   | phenotype | bayesFDR   |     0.1 | 0      |  0      |   0      |   0      |     0      |     0      |          9 |
+| random   |  0.2 | poly   | phenotype | bayesFDR   |     0.2 | 0      |  0      |   0      |   0      |     0      |     0      |          9 |
+| random   |  0.2 | poly   | phenotype | truncation |     0.1 | 0.6943 |  0.3037 |   0.6723 |   0.7151 |     0.2823 |     0.3229 |          9 |
+| random   |  0.2 | poly   | phenotype | truncation |     0.2 | 0.6943 |  0.3037 |   0.672  |   0.7144 |     0.2844 |     0.3231 |          9 |
+| random   |  0.2 | qtl    | genetic   | RM-CS      |     0.1 | 0.0007 |  0.0023 |   0      |   0.0022 |     0      |     0.0056 |          9 |
+| random   |  0.2 | qtl    | genetic   | RM-CS      |     0.2 | 0.0352 |  0.0219 |   0.0241 |   0.0468 |     0.014  |     0.0296 |          9 |
+| random   |  0.2 | qtl    | genetic   | bayesFDR   |     0.1 | 0      |  0      |   0      |   0      |     0      |     0      |          9 |
+| random   |  0.2 | qtl    | genetic   | bayesFDR   |     0.2 | 0      |  0      |   0      |   0      |     0      |     0      |          9 |
+| random   |  0.2 | qtl    | genetic   | truncation |     0.1 | 0.5246 |  0.4719 |   0.4715 |   0.5742 |     0.4238 |     0.5261 |          9 |
+| random   |  0.2 | qtl    | genetic   | truncation |     0.2 | 0.5246 |  0.4719 |   0.4674 |   0.5756 |     0.4234 |     0.5283 |          9 |
+| random   |  0.2 | qtl    | phenotype | RM-CS      |     0.1 | 0.005  |  0.0012 |   0      |   0.0123 |     0      |     0.003  |          9 |
+| random   |  0.2 | qtl    | phenotype | RM-CS      |     0.2 | 0.0681 |  0.0136 |   0.0429 |   0.0949 |     0.0083 |     0.0186 |          9 |
+| random   |  0.2 | qtl    | phenotype | bayesFDR   |     0.1 | 0      |  0      |   0      |   0      |     0      |     0      |          9 |
+| random   |  0.2 | qtl    | phenotype | bayesFDR   |     0.2 | 0      |  0      |   0      |   0      |     0      |     0      |          9 |
+| random   |  0.2 | qtl    | phenotype | truncation |     0.1 | 0.6835 |  0.314  |   0.659  |   0.705  |     0.2958 |     0.3352 |          9 |
+| random   |  0.2 | qtl    | phenotype | truncation |     0.2 | 0.6835 |  0.314  |   0.6617 |   0.7059 |     0.2962 |     0.3334 |          9 |
+| random   |  0.5 | poly   | genetic   | RM-CS      |     0.1 | 0.003  |  0.0099 |   0.0011 |   0.0051 |     0.005  |     0.0158 |          9 |
+| random   |  0.5 | poly   | genetic   | RM-CS      |     0.2 | 0.0611 |  0.0782 |   0.0443 |   0.0804 |     0.0491 |     0.1105 |          9 |
+| random   |  0.5 | poly   | genetic   | bayesFDR   |     0.1 | 0      |  0.0003 |   0      |   0      |     0      |     0.0008 |          9 |
+| random   |  0.5 | poly   | genetic   | bayesFDR   |     0.2 | 0.0073 |  0.0073 |   0.0006 |   0.0162 |     0.0022 |     0.015  |          9 |
+| random   |  0.5 | poly   | genetic   | truncation |     0.1 | 0.4532 |  0.5539 |   0.4073 |   0.4939 |     0.512  |     0.5998 |          9 |
+| random   |  0.5 | poly   | genetic   | truncation |     0.2 | 0.4532 |  0.5539 |   0.409  |   0.4942 |     0.511  |     0.5975 |          9 |
+| random   |  0.5 | poly   | phenotype | RM-CS      |     0.1 | 0.0111 |  0.0078 |   0.0061 |   0.0173 |     0.0039 |     0.0125 |          9 |
+| random   |  0.5 | poly   | phenotype | RM-CS      |     0.2 | 0.109  |  0.0595 |   0.0819 |   0.1363 |     0.036  |     0.0844 |          9 |
+| random   |  0.5 | poly   | phenotype | bayesFDR   |     0.1 | 0.0012 |  0.0003 |   0      |   0.0036 |     0      |     0.0007 |          9 |
+| random   |  0.5 | poly   | phenotype | bayesFDR   |     0.2 | 0.0183 |  0.0056 |   0.0022 |   0.0421 |     0.0019 |     0.0111 |          9 |
+| random   |  0.5 | poly   | phenotype | truncation |     0.1 | 0.5766 |  0.4232 |   0.5533 |   0.5991 |     0.3974 |     0.4503 |          9 |
+| random   |  0.5 | poly   | phenotype | truncation |     0.2 | 0.5766 |  0.4232 |   0.5529 |   0.6001 |     0.3971 |     0.4509 |          9 |
+| random   |  0.5 | qtl    | genetic   | RM-CS      |     0.1 | 0.0026 |  0.0069 |   0.0007 |   0.005  |     0.0023 |     0.0131 |          9 |
+| random   |  0.5 | qtl    | genetic   | RM-CS      |     0.2 | 0.0587 |  0.0594 |   0.0438 |   0.0723 |     0.0484 |     0.0708 |          9 |
+| random   |  0.5 | qtl    | genetic   | bayesFDR   |     0.1 | 0      |  0.0017 |   0      |   0      |     0.0002 |     0.0036 |          9 |
+| random   |  0.5 | qtl    | genetic   | bayesFDR   |     0.2 | 0.0007 |  0.0105 |   0      |   0.0018 |     0.0044 |     0.0173 |          9 |
+| random   |  0.5 | qtl    | genetic   | truncation |     0.1 | 0.4572 |  0.5369 |   0.4123 |   0.4987 |     0.4926 |     0.5833 |          9 |
+| random   |  0.5 | qtl    | genetic   | truncation |     0.2 | 0.4572 |  0.5369 |   0.4121 |   0.4985 |     0.4941 |     0.5835 |          9 |
+| random   |  0.5 | qtl    | phenotype | RM-CS      |     0.1 | 0.0078 |  0.0053 |   0.0036 |   0.0123 |     0.0013 |     0.0106 |          9 |
+| random   |  0.5 | qtl    | phenotype | RM-CS      |     0.2 | 0.1016 |  0.0463 |   0.0909 |   0.1129 |     0.0382 |     0.0546 |          9 |
+| random   |  0.5 | qtl    | phenotype | bayesFDR   |     0.1 | 0.0017 |  0.0017 |   0      |   0.0043 |     0.0002 |     0.0038 |          9 |
+| random   |  0.5 | qtl    | phenotype | bayesFDR   |     0.2 | 0.0287 |  0.0087 |   0.0113 |   0.0481 |     0.0033 |     0.0152 |          9 |
+| random   |  0.5 | qtl    | phenotype | truncation |     0.1 | 0.581  |  0.4121 |   0.5578 |   0.6064 |     0.3882 |     0.4364 |          9 |
+| random   |  0.5 | qtl    | phenotype | truncation |     0.2 | 0.581  |  0.4121 |   0.5563 |   0.6076 |     0.3879 |     0.4377 |          9 |
+| random   |  0.8 | poly   | genetic   | RM-CS      |     0.1 | 0.023  |  0.0549 |   0.0183 |   0.0271 |     0.0282 |     0.0945 |          9 |
+| random   |  0.8 | poly   | genetic   | RM-CS      |     0.2 | 0.0964 |  0.1824 |   0.084  |   0.1092 |     0.1324 |     0.2463 |          9 |
+| random   |  0.8 | poly   | genetic   | bayesFDR   |     0.1 | 0.01   |  0.047  |   0.005  |   0.015  |     0.0228 |     0.0825 |          9 |
+| random   |  0.8 | poly   | genetic   | bayesFDR   |     0.2 | 0.0633 |  0.1403 |   0.0439 |   0.085  |     0.0869 |     0.2053 |          9 |
+| random   |  0.8 | poly   | genetic   | truncation |     0.1 | 0.4046 |  0.5974 |   0.3626 |   0.4428 |     0.5543 |     0.6394 |          9 |
+| random   |  0.8 | poly   | genetic   | truncation |     0.2 | 0.4046 |  0.5974 |   0.3613 |   0.4467 |     0.5545 |     0.6396 |          9 |
+| random   |  0.8 | poly   | phenotype | RM-CS      |     0.1 | 0.0351 |  0.0487 |   0.0262 |   0.0454 |     0.0241 |     0.0844 |          9 |
+| random   |  0.8 | poly   | phenotype | RM-CS      |     0.2 | 0.1347 |  0.1638 |   0.1204 |   0.1488 |     0.1201 |     0.2204 |          9 |
+| random   |  0.8 | poly   | phenotype | bayesFDR   |     0.1 | 0.0494 |  0.0417 |   0.0256 |   0.0725 |     0.0207 |     0.0749 |          9 |
+| random   |  0.8 | poly   | phenotype | bayesFDR   |     0.2 | 0.1311 |  0.1239 |   0.1021 |   0.1568 |     0.075  |     0.1824 |          9 |
+| random   |  0.8 | poly   | phenotype | truncation |     0.1 | 0.4641 |  0.5354 |   0.4307 |   0.4944 |     0.5038 |     0.566  |          9 |
+| random   |  0.8 | poly   | phenotype | truncation |     0.2 | 0.4641 |  0.5354 |   0.4286 |   0.4951 |     0.5032 |     0.5704 |          9 |
+| random   |  0.8 | qtl    | genetic   | RM-CS      |     0.1 | 0.0212 |  0.0562 |   0.0124 |   0.0304 |     0.0355 |     0.091  |          9 |
+| random   |  0.8 | qtl    | genetic   | RM-CS      |     0.2 | 0.1071 |  0.2022 |   0.096  |   0.118  |     0.151  |     0.2686 |          9 |
+| random   |  0.8 | qtl    | genetic   | bayesFDR   |     0.1 | 0.014  |  0.0515 |   0.0061 |   0.0241 |     0.0283 |     0.0823 |          9 |
+| random   |  0.8 | qtl    | genetic   | bayesFDR   |     0.2 | 0.0699 |  0.146  |   0.0573 |   0.0829 |     0.098  |     0.2091 |          9 |
+| random   |  0.8 | qtl    | genetic   | truncation |     0.1 | 0.4087 |  0.6106 |   0.3687 |   0.4417 |     0.5668 |     0.6573 |          9 |
+| random   |  0.8 | qtl    | genetic   | truncation |     0.2 | 0.4087 |  0.6106 |   0.3705 |   0.444  |     0.5654 |     0.6536 |          9 |
+| random   |  0.8 | qtl    | phenotype | RM-CS      |     0.1 | 0.0305 |  0.0531 |   0.0172 |   0.0455 |     0.0337 |     0.0848 |          9 |
+| random   |  0.8 | qtl    | phenotype | RM-CS      |     0.2 | 0.1499 |  0.1801 |   0.1279 |   0.1712 |     0.137  |     0.2423 |          9 |
+| random   |  0.8 | qtl    | phenotype | bayesFDR   |     0.1 | 0.0377 |  0.0467 |   0.0242 |   0.053  |     0.0259 |     0.0739 |          9 |
+| random   |  0.8 | qtl    | phenotype | bayesFDR   |     0.2 | 0.1392 |  0.1286 |   0.1091 |   0.1689 |     0.0851 |     0.1807 |          9 |
+| random   |  0.8 | qtl    | phenotype | truncation |     0.1 | 0.4708 |  0.5417 |   0.4367 |   0.5032 |     0.5051 |     0.5796 |          9 |
+| random   |  0.8 | qtl    | phenotype | truncation |     0.2 | 0.4708 |  0.5417 |   0.4386 |   0.501  |     0.5063 |     0.5802 |          9 |
