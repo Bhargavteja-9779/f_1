@@ -87,7 +87,9 @@ class RKHS:
         self.scale = float(np.median(D[np.triu_indices_from(D, 1)]))
         rng = np.random.default_rng(self.seed); fold = rng.permutation(len(y)) % self.folds
         best, bestsc = None, np.inf
-        for th in self.grid_theta:
+        if len(self.grid_theta) == 1 and len(self.grid_lam) == 1:   # fixed hyperparameters: no inner CV
+            best = (self.grid_theta[0], self.grid_lam[0])
+        for th in (self.grid_theta if best is None else ()):
             Kfull = np.exp(-th * np.clip(D, 0, None) / self.scale)
             for lam in self.grid_lam:
                 err = 0.0
@@ -126,7 +128,9 @@ class LGBM:
         y = np.asarray(y, float)
         rng = np.random.default_rng(self.seed); fold = rng.permutation(len(y)) % self.folds
         best, bestsc = None, np.inf
-        for cfg in self.grid:
+        if len(self.grid) == 1:   # fixed hyperparameters: no inner CV
+            best = self.grid[0]
+        for cfg in (self.grid if best is None else ()):
             err = 0.0
             for f in range(self.folds):
                 tr, te = fold != f, fold == f
@@ -141,6 +145,15 @@ class LGBM:
 
 
 MODELS = {"GBLUP": GBLUP, "RKHS": RKHS, "LightGBM": LGBM}
+
+
+def fixed_like(model):
+    """A fresh model of the same class whose hyperparameters are fixed to those tuned by `model` (no inner CV)."""
+    if isinstance(model, RKHS):
+        return RKHS(grid_theta=(model.theta,), grid_lam=(model.lam,), folds=model.folds, seed=model.seed)
+    if isinstance(model, LGBM):
+        m = LGBM(folds=model.folds, seed=model.seed, n_jobs=model.n_jobs); m.grid = [model.cfg]; return m
+    raise TypeError(type(model))
 
 
 class GBLUPK:

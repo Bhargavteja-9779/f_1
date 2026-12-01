@@ -1,2 +1,0 @@
-unit E4/pine/HTLC/none: 6300 rows
-wall_seconds: 920.2

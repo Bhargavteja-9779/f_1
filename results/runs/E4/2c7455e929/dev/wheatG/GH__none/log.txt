@@ -1,2 +1,0 @@
-unit E4/wheatG/GH/none: 5940 rows
-wall_seconds: 2054.6

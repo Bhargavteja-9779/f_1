@@ -1,2 +1,0 @@
-unit E4/pine/BLC/none: 6300 rows
-wall_seconds: 864.8

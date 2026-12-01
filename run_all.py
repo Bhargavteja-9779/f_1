@@ -84,7 +84,8 @@ def _write(unitdir, rows, cfg, log, t0):
 def run_unit(u):
     exp, ds, release, S, mode = u["exp"], u["ds"], u["release"], u["cfg"], u["mode"]
     reason = u.get("reason", "")
-    cfg = dict(exp=exp, ds=ds, release=release, mode=mode, settings=S, alphas=E.ALPHAS, qs=E.QS, prereg="v1+amendment1")
+    cfg = dict(exp=exp, ds=ds, release=release, mode=mode, settings=S, alphas=E.ALPHAS, qs=E.QS,
+               prereg="v1+amendment1+amendment2" if exp == "E4" else "v1+amendment1")
     h = chash(cfg); root = RUNS if mode == "full" else ROOT / "results" / "quick"
     base = root / exp / h / ("release" if release else "dev") / ds
     part = "full" if release else "dev"
@@ -104,6 +105,8 @@ def run_unit(u):
         if exp == "E5":
             traits = ["simulated"]
         for ti, t in enumerate(traits):
+            if u.get("trait_idx") is not None and ti != u["trait_idx"]:
+                continue
             for gname, grp in ([("none", None)] if exp in ("E1", "E4", "E5") else list(groupings(ds, b, exp).items())):
                 unitdir = base / f"{t}__{gname}"
                 if (unitdir / "DONE").exists():
@@ -122,7 +125,7 @@ def run_unit(u):
                 for r in rows:
                     r.update(dataset=ds, trait=t, grouping=gname, exp=exp)
                 _write(unitdir, rows, cfg | dict(trait=t, grouping=gname), f"unit {exp}/{ds}/{t}/{gname}: {len(rows)} rows", t1)
-        return f"OK {exp} {ds} {time.time() - t0:.0f}s"
+        return f"OK {exp} {ds} trait_idx={u.get('trait_idx')} {time.time() - t0:.0f}s"
     except Exception:
         return f"FAIL {exp} {ds}\n{traceback.format_exc()}"
 
@@ -150,11 +153,11 @@ def _run_e12(exp, ds, ti, y, ok, b, grp, gname, S, locked_mask):
     return rows
 
 
-def _lgo(b, y, N, te, grp, e_idx, ds, ti, r, tr, tag):
+def _lgo(b, y, N, te, grp, e_idx, ds, ti, r, tr, tag, model="GBLUP", X=None):
     """LGO-CS rows (Amendment 1); separate RNG stream so pre-existing rules are unaffected."""
     rng = np.random.default_rng(E.seed_for(e_idx, ds, ti, r) + 555_555)
     c_by_q = {q: float(np.quantile(y[tr], 1 - q)) for q in E.QS}
-    return E.lgo_rows(b, y, N, te, grp, rng, c_by_q, tag=tag)
+    return E.lgo_rows(b, y, N, te, grp, rng, c_by_q, tag=tag, model=model, X=X)
 
 
 def _run_e3(ds, ti, y, ok, b, grp, gname, S, locked_mask):
@@ -194,12 +197,15 @@ def _run_e3(ds, ti, y, ok, b, grp, gname, S, locked_mask):
 
 
 def _run_e4(ds, ti, y, ok, b, X, S):
+    """E4 score models. Amendment 2 adds LGO-CS for every model (separate RNG stream, so the pre-existing rules
+    reproduce exactly with the same seeds)."""
     rows = []
     for r in range(S["R"]):
         rng = np.random.default_rng(E.seed_for(4, ds, ti, r))
         tr, ca, te = E.e1_split(b, ok, rng)
         for mdl in S["models"]:
             rows += E.run_replicate(b, y, tr, ca, te, model=mdl, X=X, weights=False, tag=dict(rep=r, design="random"))
+            rows += _lgo(b, y, np.r_[tr, ca], te, None, 4, ds, ti, r, tr, dict(rep=r, design="random"), model=mdl, X=X)
         grp = b["clusters"]["km10"]
         sp = E.e2_split(grp, ok, rng, "group")
         if sp is not None:
@@ -207,6 +213,7 @@ def _run_e4(ds, ti, y, ok, b, X, S):
             for mdl in S["models"]:
                 rows += E.run_replicate(b, y, tr, ca, te, model=mdl, X=X, shared_ca=sh, weights=False,
                                         tag=dict(rep=r, design="newgroup", target=tg))
+                rows += _lgo(b, y, np.r_[tr, ca, sh], te, grp, 4, ds, ti, r, tr, dict(rep=r, design="newgroup", target=tg), model=mdl, X=X)
     return rows
 
 
@@ -240,12 +247,15 @@ def main():
     ap.add_argument("--release", action="store_true"); ap.add_argument("--reason", default="")
     ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2)))
     ap.add_argument("--no-resume", action="store_true")
+    ap.add_argument("--split-traits", action="store_true", help="E4: one job per trait (needs settings ntraits)")
     a = ap.parse_args()
     if a.release and not a.reason:
         sys.exit("refusing: --release requires --reason (test-set lock, PREREGISTRATION.md §8)")
     U = units(a.mode, a.exp, a.release)
     if a.datasets:
         U = [u for u in U if u["ds"] in a.datasets]
+    if a.split_traits:   # one job per (dataset, trait index); unit outputs and seeds are unchanged
+        U = [dict(u, trait_idx=i) for u in U for i in range(u["cfg"].get("ntraits", 1))]
     for u in U:
         u["reason"] = a.reason
     if a.no_resume:

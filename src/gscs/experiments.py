@@ -148,10 +148,15 @@ def simulate_genetic(X, rng, h2, arch, nqtl=100):
     return g, y
 
 
-def lgo_rows(b, y, N, te, grp, rng, c_by_q, alphas=ALPHAS, K=10, tag=None, y_eval=None, ce_by_q=None):
+def lgo_rows(b, y, N, te, grp, rng, c_by_q, alphas=ALPHAS, K=10, tag=None, y_eval=None, ce_by_q=None, model="GBLUP", X=None):
     """LGO-CS (Amendment 1): leave-group-out cross-conformal selection using all non-target lines N.
-    grp=None -> folds over near-duplicate atoms (random)."""
+    grp=None -> folds over near-duplicate atoms (random).
+    model != GBLUP (Amendment 2, E4 only): hyperparameters are tuned once by the model's inner CV on all of N
+    (never on candidates) and the K fold models are refitted with those fixed hyperparameters."""
     from .conformal import cross_conformal_selection
+    if model != "GBLUP":
+        from .models import MODELS, fixed_like
+        tuned = MODELS[model]().fit(X[N], y[N])
     Kmat = b["K"]; units = grp[N] if grp is not None else b["atoms"][N]
     ug = rng.permutation(np.unique(units)); k = min(K, len(ug))
     fold_of_group = {g: i % k for i, g in enumerate(ug)}
@@ -159,8 +164,12 @@ def lgo_rows(b, y, N, te, grp, rng, c_by_q, alphas=ALPHAS, K=10, tag=None, y_eva
     mu_own = np.zeros(len(N)); mu_te = np.zeros((k, len(te)))
     for f in range(k):
         tr = N[fold != f]; ca = N[fold == f]
-        m = GBLUPK().fit(Kmat[np.ix_(tr, tr)], y[tr])
-        mu_own[fold == f] = m.predict(Kmat[np.ix_(ca, tr)]); mu_te[f] = m.predict(Kmat[np.ix_(te, tr)])
+        if model == "GBLUP":
+            m = GBLUPK().fit(Kmat[np.ix_(tr, tr)], y[tr])
+            mu_own[fold == f] = m.predict(Kmat[np.ix_(ca, tr)]); mu_te[f] = m.predict(Kmat[np.ix_(te, tr)])
+        else:
+            m = fixed_like(tuned).fit(X[tr], y[tr])
+            mu_own[fold == f] = m.predict(X[ca]); mu_te[f] = m.predict(X[te])
     ye = y if y_eval is None else y_eval; rows = []
     for q, c in c_by_q.items():
         ce = c if ce_by_q is None else ce_by_q[q]
@@ -168,5 +177,5 @@ def lgo_rows(b, y, N, te, grp, rng, c_by_q, alphas=ALPHAS, K=10, tag=None, y_eva
             sel, _ = cross_conformal_selection(y[N], mu_own, mu_te, fold, c, a)
             f_, p_, n_, sd_ = metrics(sel, ye[te], ce, ye[te])
             rows.append(dict(rule="LGO-CS", alpha=a, q=q, fdp=f_, power=p_, nsel=n_, seldiff=sd_, n_sup=int((ye[te] > ce).sum()),
-                             m=len(te), n_cal=len(N), n_tr=int(np.mean([np.sum(fold != f) for f in range(k)])), model="GBLUP", **(tag or {})))
+                             m=len(te), n_cal=len(N), n_tr=int(np.mean([np.sum(fold != f) for f in range(k)])), model=model, **(tag or {})))
     return rows
