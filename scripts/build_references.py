@@ -69,7 +69,10 @@ def entry(r):
         link = f"arXiv:{rid.replace('arXiv:', '')} [Preprint]"
     else:   # peer-reviewed version without DOI (JMLR, NeurIPS, PMLR); arXiv id kept for access
         link = f"arXiv:{rid.replace('arXiv:', '')}"
-    title = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", str(r.resolved_title))).replace(" -values", "-values").strip().rstrip(".")
+    title = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", str(r.resolved_title))).replace(" -values", "-values").strip().rstrip(".")
+    title = re.sub(r"\(\s+", "(", re.sub(r"\s+\)", ")", title))
+    title = re.sub(r"\b([A-Z][a-z]+ [a-z]+)\s*L\.", r"\1 L.", title)          # 'Pinus taedaL.' -> 'Pinus taeda L.'
+    venue = VENUE.get(venue, venue)
     return f"{names} ({yr}). {title}. *{venue}*{vol}{pages}. {link}"
 
 
@@ -91,6 +94,13 @@ def citations(text):
     return out
 
 
+VENUE = {"G3 Genes|Genomes|Genetics": "G3: Genes, Genomes, Genetics", "G3: Genes|Genomes|Genetics": "G3: Genes, Genomes, Genetics",
+         "G3: Genes Genomes Genetics": "G3: Genes, Genomes, Genetics"}
+
+# In-text label + year that match several verified entries: which entry the text means.
+DISAMBIG = {("baietal", "2025"): "Bai2025b", ("montesinoslopezetal", "2025"): "Montesinos-López2025"}
+
+
 def main():
     v = pd.read_csv(ROOT / "manuscript" / "references" / "verification.csv")
     v = v[v.verified.astype(str) == "True"].copy()
@@ -104,12 +114,21 @@ def main():
     text = "\n".join(p.read_text() for p in TEXT_FILES)
     for lab, y in citations(text):
         key = (norm(lab), y[:4])
+        if key in DISAMBIG:
+            cited.update(v.index[v.key == DISAMBIG[key]]); continue
         hits = index.get(key) or index.get((norm(lab.split(" et al.")[0].split(" and ")[0]), y[:4]))
         if hits:
             cited.update(hits)
         else:
             missing.append(f"{lab}, {y}")
     uncited = [v.loc[i, "key"] for i in v.index if i not in cited]
+    seen = defaultdict(list)
+    for i in cited:
+        au = [a for a in str(v.loc[i, "authors"]).split(";") if a.strip()]
+        seen[(norm(label(au)), cite_year(v.loc[i]))].append(v.loc[i, "key"])
+    clash = {k: x for k, x in seen.items() if len(x) > 1}
+    for k, x in clash.items():
+        print("  AMBIGUOUS author-year (needs a/b suffixes):", k, x)
     refs = sorted((entry(v.loc[i]) for i in cited), key=lambda s: norm(s[:60]))
     (SRC / "06_references.md").write_text("# References\n\n" + "\n\n".join(refs) + "\n")
     print(f"{len(refs)} references written; {len(set(missing))} unmatched in-text citations; {len(uncited)} verified entries never cited")
@@ -117,7 +136,7 @@ def main():
         print("  UNMATCHED:", m)
     for u in uncited:
         print("  UNCITED:", u)
-    return 1 if missing else 0
+    return 1 if (missing or clash) else 0
 
 
 if __name__ == "__main__":

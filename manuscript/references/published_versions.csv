@@ -1,0 +1,4 @@
+key,venue,volume,pages,resolved_year,source
+Jin2023,Journal of Machine Learning Research,24,1-41,2023,"arXiv API (authors, title) + publisher page jmlr.org/papers/v24/22-1176.html (JMLR 24(244)), checked by web search 2026-12-01"
+Tibshirani2019,Advances in Neural Information Processing Systems,32,,2019,"arXiv API (authors, title) + publisher page papers.nips.cc/paper/8522, checked by web search 2026-12-01"
+Bai2025,Proceedings of the 42nd International Conference on Machine Learning (PMLR),267,2535-2559,2025,"arXiv API (authors, title) + publisher page proceedings.mlr.press/v267/bai25d.html, checked by web search 2026-12-01"
