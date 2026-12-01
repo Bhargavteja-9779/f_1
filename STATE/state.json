@@ -1,6 +1,6 @@
 {
  "phase": "P5_figures_manuscript",
- "step": "E.6.5_iteration2",
+ "step": "E.6_gate_v3_passed_fixing_manuscript",
  "status": "in_progress",
  "completed_steps": [
   "C.1",
@@ -20,7 +20,7 @@
   "G.1",
   "G.exp"
  ],
- "next_action": "Await independent rescoring v3 (full draft) and E4 completion (results/full_dev_run_E4b.log; rerun `python run_all.py --mode full --exp E4 --workers 2` if killed); then analyze --scope dev, numbers, render; gate v3; if passed -> Part J.2b/R0 reviews",
+ "next_action": "1) python scripts/analyze.py --scope dev (2000 resamples, Deviation 6; was killed) ; 2) resume E4: python run_all.py --mode full --exp E4 --workers 2 (7 units left); 3) python scripts/manuscript_numbers.py && python scripts/render_manuscript.py (fix any unknown keys: new keys nrep.*, cand.*, units.E2.*) ; make_tables/make_figures --scope release; 4) verify the 16 scorer issues in benchmark_report_v3 context are all fixed; then Part J: R0 desk check",
  "target_journal": "Frontiers in Plant Science (section TBD with topic)",
  "topic": "Error-controlled (FDR) selection of breeding candidates from genomic predictions via conformal selection, robust to relatedness/population shift between training and candidate sets",
  "method": "Conformal selection (Jin & Candes 2023) with relationship-matched (group-disjoint) calibration; GBLUP/RKHS/LightGBM scores; baselines truncation, plug-in, interval, Bayesian FDR, shared-calibration CS, relatedness-weighted CS",
@@ -30,12 +30,12 @@
  "open_major": 0,
  "open_moderate": 0,
  "novelty_iteration": 2,
- "benchmark_score": 36,
- "benchmark_gate_passed": false,
+ "benchmark_score": 39,
+ "benchmark_gate_passed": true,
  "consecutive_minor_only_rounds": 0,
  "stall_counter": 0,
  "session_seq": 2,
  "working_branch": "claude/great-mendel-8wbdv0",
  "last_commit": null,
- "updated_utc": "2026-12-01T21:58:48Z"
+ "updated_utc": "2026-12-01T22:05:55Z"
 }

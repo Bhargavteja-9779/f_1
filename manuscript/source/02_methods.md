@@ -42,7 +42,7 @@ We also evaluated two corrections for covariate shift: weighted conformal select
 
 ## Experiments
 
-Each experiment was replicated over random partitions with seeds fixed in advance ({{prereg.R_main}} partitions per dataset–trait in E1 and E2).
+Each experiment was replicated over random partitions with seeds fixed in advance ({{prereg.R_main}} partitions per dataset–trait in E1 and E2). In E2, partitions that left fewer than 15 calibration lines, 30 training lines or 5 candidates were skipped, so the effective number per unit was lower on the locked data (mean {{nrep.E2.km10.mean}} for genetic clusters, {{nrep.E2.family.mean}} for pine families and {{nrep.E2.subpop.mean}} for rice subpopulations, minimum {{nrep.E2.subpop.min}}). On the locked data of the development datasets, candidates were the locked lines of the target group only.
 
 *E1, random split.* Lines were split 50% training, 25% calibration and 25% candidates (near-identical genotype pairs, ≥ 99% identical calls, were kept in the same part).
 

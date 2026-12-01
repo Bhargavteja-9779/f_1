@@ -37,3 +37,11 @@
 
 ## HUMAN BLOCKERS
 - None.
+
+## STOP POINT (session 2 ended by user, usage limit) — read this first
+- Benchmark gate v3 PASSED (independent scorer, total 39 vs ref median 27; benchmark/benchmark_report_v3.md).
+- Scorer listed 16 manuscript errors/overclaims; text fixes applied in manuscript/source/* (E1 all-rule reporting, H2b power failure, paired-CI wording, LGO grouping order, heritability wording, partitions/candidate sizes, abstract overclaims). NOT yet rendered/verified.
+- Deviation 6 (unit bootstrap 500→2000): release re-analysis DONE and committed; dev re-analysis was KILLED → rerun `python scripts/analyze.py --scope dev`.
+- E4 run KILLED (pine 6/6, wheatG 4/6, rice 1/6 units DONE) → rerun `python run_all.py --mode full --exp E4 --workers 2` (~7 h).
+- Uncommitted-then: scripts/make_figures.py (Fig4B terciles) and manuscript_numbers.py (design_counts keys) — committed in this stop commit; regenerate figures/numbers.
+- Then: render_manuscript.py must report 0 unknown placeholders; then Part J (R0 desk check, J.2b patterns already in REVIEW/real_reviewer_patterns.md).

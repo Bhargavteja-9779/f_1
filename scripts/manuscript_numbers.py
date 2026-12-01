@@ -170,12 +170,33 @@ def sens_mech():
             N[f"{b}.fdr.{t}"] = f3(v["mean_fdr_by_shift_tercile"][t])
 
 
+def design_counts():
+    """Effective partitions per unit (infeasible E2 partitions are skipped) and candidate-set sizes (release)."""
+    u = pd.read_csv(R / "release" / "unit_summary_E1E2.csv")
+    u = u[(u.rule == "RM-CS") & (u.alpha == 0.2) & (u.q == 0.2)]
+    for (exp, g), d in u.groupby(["exp", "grouping"]):
+        N[f"nrep.{exp}.{g}.mean"] = f"{d.n_rep.mean():.0f}"; N[f"nrep.{exp}.{g}.min"] = str(int(d.n_rep.min()))
+    fn = R / "release" / "raw_results_E1E2.csv.gz"
+    if fn.exists():
+        import sys; sys.path.insert(0, str(ROOT / "src"))
+        from gscs import data
+        d = pd.read_csv(fn, usecols=["rule", "alpha", "q", "exp", "dataset", "m"])
+        d = d[(d.rule == "RM-CS") & (d.alpha == 0.2) & (d.q == 0.2)]
+        for exp, g in d.groupby("exp"):
+            for kind, h in (("dev", g[g.dataset.isin(data.DEV)]), ("locked", g[~g.dataset.isin(data.DEV)])):
+                if len(h):
+                    N[f"cand.{exp}.{kind}.median"] = f"{h.m.median():.0f}"; N[f"cand.{exp}.{kind}.min"] = str(int(h.m.min()))
+                    N[f"cand.{exp}.{kind}.max"] = str(int(h.m.max()))
+        u2 = pd.read_csv(R / "release" / "unit_summary_E1E2.csv"); u2 = u2[(u2.exp == "E2") & (u2.rule == "RM-CS") & (u2.alpha == 0.2) & (u2.q == 0.2)]
+        N["units.E2.dev"] = str(int(u2.dataset.isin(data.DEV).sum())); N["units.E2.locked"] = str(int((~u2.dataset.isin(data.DEV)).sum()))
+
+
 def main():
     for sc in ("dev", "release"):
         pooled(sc); s = paired(sc); e5(sc)
         if sc == "release":
             e3(s)
-    dev_only(); e1_strat(); meta(); runtime(); sens_mech()
+    dev_only(); e1_strat(); meta(); runtime(); sens_mech(); design_counts()
     OUT.write_text(json.dumps(dict(sorted(N.items())), indent=0, ensure_ascii=False))
     print(f"{len(N)} numbers -> {OUT.relative_to(ROOT)}")
 

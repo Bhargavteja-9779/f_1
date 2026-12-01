@@ -128,14 +128,14 @@ def fig4_groups(res, out):
     ax = axes[1]
     x1 = pd.read_csv(dev / "mechanism_X1.csv", dtype={"target": str})
     x1 = x1[x1.rule.isin(["LGO-CS", "RM-CS", "CS-shared"])]
-    edges = np.quantile(x1[x1.rule == "RM-CS"]["shift"], np.linspace(0, 1, 6)); mids = []
+    edges = np.quantile(x1[x1.rule == "RM-CS"]["shift"], np.linspace(0, 1, 4)); mids = []   # terciles (as in the text and mechanism_X1.json)
     for r in ["LGO-CS", "RM-CS", "CS-shared"]:
-        g = x1[x1.rule == r]; b = np.clip(np.searchsorted(edges, g["shift"], side="right") - 1, 0, 4)
-        m = [g.fdr[b == i].mean() for i in range(5)]; c = [0.5 * (edges[i] + edges[i + 1]) for i in range(5)]
-        se = [g.fdr[b == i].std() / np.sqrt((b == i).sum()) for i in range(5)]
+        g = x1[x1.rule == r]; b = np.clip(np.searchsorted(edges, g["shift"], side="right") - 1, 0, 2)
+        m = [g.fdr[b == i].mean() for i in range(3)]; c = [g["shift"][b == i].median() for i in range(3)]
+        se = [g.fdr[b == i].std() / np.sqrt((b == i).sum()) for i in range(3)]
         ax.errorbar(c, m, yerr=1.96 * np.array(se), color=COL[r], marker=MRK[r], ms=5, lw=2, capsize=2, markeredgecolor="white", markeredgewidth=0.8)
     ax.axhline(0.2, color=INK, lw=1, ls="--")
-    ax.set_xlabel("Phenotypic mean of new group − rest (SD units)"); ax.set_ylabel("Group-level FDR (mean within quintile)")
+    ax.set_xlabel("Phenotypic mean of new group − rest (SD units)"); ax.set_ylabel("Group-level FDR (mean within tercile, ±95% CI)")
     ax.set_title("(B) Group-level FDR vs the group's mean shift, α = 0.2", loc="left", fontsize=8)
     fig.subplots_adjust(wspace=0.3)
     h, l = axes[0].get_legend_handles_labels(); fig.legend(h, l, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 0.0), fontsize=7)
