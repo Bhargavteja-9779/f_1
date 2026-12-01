@@ -12,6 +12,8 @@ Bai, T., Tang, P., Xu, Y., Svetnik, V., Yang, B., Khalili, A., Yu, X., Yang, A. 
 
 Barber, R. F., Candès, E. J., Ramdas, A., Tibshirani, R. J. (2021). Predictive inference with the jackknife+. *The Annals of Statistics* 49, 486-507. doi: 10.1214/20-AOS1965
 
+Bates, S., Candès, E., Lei, L., Romano, Y., Sesia, M. (2023). Testing for outliers with conformal p-values. *The Annals of Statistics* 51, 149-178. doi: 10.1214/22-AOS2244
+
 Benjamini, Y., Hochberg, Y. (1995). Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing. *Journal of the Royal Statistical Society Series B: Statistical Methodology* 57, 289-300. doi: 10.1111/j.2517-6161.1995.tb02031.x
 
 Blondel, M., Onogi, A., Iwata, H., Ueda, N. (2015). A Ranking Approach to Genomic Selection. *PLOS ONE* 10, e0128570. doi: 10.1371/journal.pone.0128570
@@ -23,6 +25,8 @@ Clark, S. A., Hickey, J. M., Daetwyler, H. D., van der Werf, J. H. (2012). The i
 Crossa, J., Pérez-Rodríguez, P., Cuevas, J., Montesinos-López, O., Jarquín, D., de los Campos, G., Burgueño, J., González-Camacho, J. M., Pérez-Elizalde, S., Beyene, Y., et al. (2017). Genomic Selection in Plant Breeding: Methods, Models, and Perspectives. *Trends in Plant Science* 22, 961-975. doi: 10.1016/j.tplants.2017.08.011
 
 Diaz, S., Ariza-Suarez, D., Izquierdo, P., Lobaton, J. D., de la Hoz, J. F., Acevedo, F., Duitama, J., Guerrero, A. F., Cajiao, C., Mayor, V., et al. (2020). Genetic mapping for agronomic traits in a MAGIC population of common bean (Phaseolus vulgaris L.) under drought conditions. *BMC Genomics* 21, 799. doi: 10.1186/s12864-020-07213-6
+
+Dunn, R., Wasserman, L., Ramdas, A. (2023). Distribution-Free Prediction Sets for Two-Layer Hierarchical Models. *Journal of the American Statistical Association* 118, 2491-2502. doi: 10.1080/01621459.2022.2060112
 
 Gogna, A., Schulthess, A. W., Röder, M. S., Ganal, M. W., Reif, J. C. (2022). Gabi wheat a panel of European elite lines as central stock for wheat genetic research. *Scientific Data* 9, 538. doi: 10.1038/s41597-022-01651-5
 
@@ -82,6 +86,10 @@ Rincent, R., Laloë, D., Nicolas, S., Altmann, T., Brunel, D., Revilla, P., Rodr
 
 Rio, S., Akdemir, D., Carvalho, T., Sánchez, J. I. Y. (2022). Assessment of genomic prediction reliability and optimization of experimental designs in multi-environment trials. *Theoretical and Applied Genetics* 135, 405-419. doi: 10.1007/s00122-021-03972-2
 
+Storey, J. D. (2002). A Direct Approach to False Discovery Rates. *Journal of the Royal Statistical Society Series B: Statistical Methodology* 64, 479-498. doi: 10.1111/1467-9868.00346
+
+Storey, J. D. (2003). The positive false discovery rate: a Bayesian interpretation and the q-value. *The Annals of Statistics* 31, 2013-2035. doi: 10.1214/aos/1074290335
+
 Sun, J., Zhang, X., You, X., Montesinos-López, O. A., Montesinos-López, A., Crossa, J., Sorrells, M. E. (2026). Bayesian neural networks for genomic prediction: uncertainty quantification and SNP interpretation with SHAP and GWAS. *Theoretical and Applied Genetics* 139, 29. doi: 10.1007/s00122-025-05127-z
 
 Tibshirani, R. J., Barber, R. F., Candes, E. J., Ramdas, A. (2019). Conformal Prediction Under Covariate Shift. *Advances in Neural Information Processing Systems* 32. arXiv:1904.06019
@@ -89,6 +97,10 @@ Tibshirani, R. J., Barber, R. F., Candes, E. J., Ramdas, A. (2019). Conformal Pr
 VanRaden, P. M. (2008). Efficient Methods to Compute Genomic Predictions. *Journal of Dairy Science* 91, 4414-4423. doi: 10.3168/jds.2007-0980
 
 Villar-Hernández, B. D. J., Pérez-Elizalde, S., Crossa, J., Pérez-Rodríguez, P., Toledo, F. H., Burgueño, J. (2018). A Bayesian Decision Theory Approach for Genomic Selection. *G3: Genes, Genomes, Genetics* 8, 3019-3037. doi: 10.1534/g3.118.200430
+
+Vovk, V. (2015). Cross-conformal predictors. *Annals of Mathematics and Artificial Intelligence* 74, 9-28. doi: 10.1007/s10472-013-9368-4
+
+Vovk, V., Gammerman, A., Shafer, G. (2005). Algorithmic Learning in a Random World. *Springer*. doi: 10.1007/b106715
 
 Wang, X., Yan, J. (2026). Selection-aware metrics provide complementary decision-level information in plant genomic prediction. *Frontiers in Plant Science* 17, 1951182. doi: 10.3389/fpls.2026.1951182
 
