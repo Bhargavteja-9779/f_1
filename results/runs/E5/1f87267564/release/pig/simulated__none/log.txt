@@ -1,0 +1,2 @@
+unit E5/pig/simulated/none: 30528 rows
+wall_seconds: 249.0
