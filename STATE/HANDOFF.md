@@ -1,6 +1,15 @@
 # HANDOFF (updated 2026-12-01, session 3)
 
-## Session 3 (branch claude/practical-keller-7zjib4) — read first
+## Session 3, R0 revision in progress — read first
+- R0 desk check (REVIEW/review_R00.md, issues.csv): Desk reject; 2 FATAL, 7 MAJOR, 8 MODERATE, 10 MINOR.
+- KEY FINDING (R00-01, confirmed): conformal FDR control is marginal; lists actually returned have conditional FDR far above alpha (release E2 alpha=0.2: LGO-CS 0.444, RM-CS 0.587, CS-shared 0.518; even E1 random: LGO-CS 0.314) while Bayesian FDR lists are near target (E2 0.188) but rarely non-empty (5%). Paper framing must change: marginal vs conditional error is the central practical finding. Columns cfdr* in results/release/pooled_*.csv (Amendment 3, A3.1).
+- Running: E4 re-run with LGO-CS for all models (Amendment 2; results/full_dev_run_E4_amend2.log; 18 jobs, --split-traits, est. 7-9 h from 22:43 UTC). Release post hoc run E7+E8 (Amendment 3; results/release_run_amend3.log). If killed, rerun the same commands (DONE markers skip finished units):
+  `python run_all.py --mode full --exp E4 --split-traits --workers 4`
+  `python run_all.py --mode full --exp E8 E7 --release --reason "Amendment 3 (post hoc, review R00) ..." --workers 2`
+- Done for R0: Amendments 2-3 in PREREGISTRATION.md; references rebuilt (81 verified, full author lists, disambiguation, new refs Vovk 2005/2015, Dunn 2023, Storey 2002/2003 — still to be cited in text).
+- Next: task list = re-analysis (strata dev-lines vs independent datasets, plant-only, E3 by 64 distinct groups, dataset-level paired tests, unit-count seed stability) -> integrate E7/E8/E4 -> rewrite title/abstract/results/discussion around marginal vs conditional error -> fix remaining R00 items -> response_R00.md -> independent verifier closes issues -> next review cycle.
+
+## Session 3 (branch claude/practical-keller-7zjib4)
 - New cloud environment "f_1" (personal) allows zenodo.org, api.crossref.org, eutils.ncbi.nlm.nih.gov, export.arxiv.org, www.ebi.ac.uk, www.frontiersin.org. The Default environment blocks zenodo (data download fails there).
 - Done: captions (05_figure_captions.md), back matter (07_backmatter.md: keywords, DAS, ethics, COI, AI statement with model/version left for authors), scripts/build_references.py -> 06_references.md (52 refs, 0 unmatched; Jin&Candès 2023 JMLR, Tibshirani 2019 NeurIPS, Bai 2025 ICML now cited as published versions), scripts/build_supplementary.py -> supplementary/Supplementary_Material.md (Methods S1-S2, Results S1, Tables S1-S6), Deviation 7 (E5 cluster-bootstrap CIs; Fig 6 now has CIs), CS-z disclosed in Methods, Fig 1 cited, Fig 4 layout.
 - Release re-analysis reproduced committed results exactly (only E5 CIs added).
