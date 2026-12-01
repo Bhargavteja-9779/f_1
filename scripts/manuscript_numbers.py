@@ -51,6 +51,13 @@ def pooled(scope):
             N[f"{base}.empty"] = f"{100 * r.prop_empty:.0f}%"
             N[f"{base}.seldiff"] = f"{r.seldiff:.2f}"
             N[f"{base}.valid"] = "yes" if bool(r.valid) else "no"
+            N[f"{base}.ne"] = f"{100 * (1 - r.prop_empty):.0f}%"                       # share of partitions with a list
+            if "cfdr" in r and pd.notna(r.get("cfdr")):                                   # Amendment 3: error of returned lists
+                for k in ("cfdr", "cfdr_lo", "cfdr_hi"):
+                    N[f"{base}.{k}"] = f3(r[k])
+                N[f"{base}.cshare"] = f"{100 * r.share_units_cfdp_above_alpha:.0f}%"
+                N[f"{base}.nsel_ne"] = f"{r.nsel_nonempty_median:g}"
+                N[f"{base}.units_ne"] = str(int(r.units_nonempty))
 
 
 def paired(scope):
@@ -194,12 +201,55 @@ def design_counts():
         N["units.E2.dev"] = str(int(u2.dataset.isin(data.DEV).sum())); N["units.E2.locked"] = str(int((~u2.dataset.isin(data.DEV)).sum()))
 
 
+def revision():
+    """Amendment 3 / Deviation 8 outputs (release)."""
+    rel = R / "release"
+    if (rel / "strata_E1E2.csv").exists():
+        for _, r in pd.read_csv(rel / "strata_E1E2.csv").iterrows():
+            b = f"st.{r.exp}.{r.stratum}.{r.rule}.{ak(r.alpha)}"
+            for k in ("fdr", "fdr_lo", "fdr_hi", "fdr_lo2", "fdr_hi2", "cfdr", "cfdr_lo2", "cfdr_hi2", "power", "power_lo2", "power_hi2"):
+                if pd.notna(r[k]):
+                    N[f"{b}.{k}"] = f3(r[k])
+            N[f"{b}.units"] = str(int(r.units)); N[f"{b}.datasets"] = str(int(r.datasets)); N[f"{b}.ne"] = f"{100 * r.p_nonempty:.0f}%"
+            N[f"{b}.share"] = f"{100 * r.share_units_ci_above_alpha:.1f}%"
+    if (rel / "paired_E2_twostage.csv").exists():
+        for _, r in pd.read_csv(rel / "paired_E2_twostage.csv").iterrows():
+            b = f"p2.{ak(r.alpha)}.{r.comparison.replace(' - ', '_vs_')}"
+            for k in ("hl", "hl_lo", "hl_hi", "mean", "mean_lo", "mean_hi", "mean_lo2", "mean_hi2"):
+                N[f"{b}.{k}"] = f3(r[k])
+    if (rel / "e3_groups.csv").exists():
+        for _, r in pd.read_csv(rel / "e3_groups.csv").iterrows():
+            b = f"e3g.{r.design}.{r.rule.replace(' ', '_')}.{ak(r.alpha)}"
+            for k in ("evaluations", "groups", "evals_ever_selecting"):
+                if pd.notna(r.get(k)):
+                    N[f"{b}.{k}"] = str(int(r[k]))
+            for k in ("share_groups_fdr_above_alpha", "share_eval_fdr_above_alpha", "share_eval_never_selecting",
+                      "share_ever_selecting_fdr_above_alpha", "share_ever_selecting_cfdp_above_alpha", "p_nonempty"):
+                if pd.notna(r.get(k)):
+                    N[f"{b}.{k}"] = f"{100 * r[k]:.0f}%"
+            for k in ("mean_power", "median_power"):
+                N[f"{b}.{k}"] = f3(r[k])
+    if (rel / "revision_r00_summary.json").exists():
+        for k, v in json.loads((rel / "revision_r00_summary.json").read_text())["unit_count_stability_E2_a0.2"].items():
+            pool, rule = k.split("|"); b = f"stab.{pool}.{rule}"
+            for kk in ("min", "median", "max", "units", "allowed"):
+                N[f"{b}.{kk}"] = f"{v[kk]:g}"
+    fx = rel / "pooled_E1E2_allgroupings_with_external.csv"
+    if fx.exists():
+        for _, r in pd.read_csv(fx).iterrows():
+            b = f"poolx.{r.exp}.{r.rule}.{ak(r.alpha)}.q{r.q:g}"
+            for k in ("fdr", "fdr_lo", "fdr_hi", "power"):
+                N[f"{b}.{k}"] = f3(r[k])
+            N[f"{b}.share"] = f"{100 * r.share_units_ci_above_alpha:.1f}%"; N[f"{b}.units"] = str(int(r.units))
+            N[f"{b}.valid"] = "yes" if bool(r.valid) else "no"
+
+
 def main():
     for sc in ("dev", "release"):
         pooled(sc); s = paired(sc); e5(sc)
         if sc == "release":
             e3(s)
-    dev_only(); e1_strat(); meta(); runtime(); sens_mech(); design_counts()
+    dev_only(); e1_strat(); meta(); runtime(); sens_mech(); design_counts(); revision()
     OUT.write_text(json.dumps(dict(sorted(N.items())), indent=0, ensure_ascii=False))
     print(f"{len(N)} numbers -> {OUT.relative_to(ROOT)}")
 

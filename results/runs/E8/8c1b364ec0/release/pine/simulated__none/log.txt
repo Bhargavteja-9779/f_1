@@ -1,0 +1,2 @@
+unit E8/pine/simulated/none: 4800 rows
+wall_seconds: 609.3

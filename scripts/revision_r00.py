@@ -75,7 +75,7 @@ def hodges_lehmann(x):
 
 
 def paired(raw, rng):
-    d = raw[(raw.exp == "E2") & (raw.q == 0.2)]
+    d = raw[(raw.exp == "E2") & (raw.q == 0.2) & raw.dataset.isin(STRATA["plant"])]   # Deviation 8: plant pool
     keys = ["dataset", "trait", "grouping", "rep"]
     out = []
     for a, (r1, r2) in itertools.product([0.1, 0.2], [("LGO-CS", "bayesFDR"), ("LGO-CS", "RM-CS"), ("LGO-CS", "CS-shared")]):
@@ -94,7 +94,7 @@ def paired(raw, rng):
 
 def e3_groups():
     u = pd.read_csv(R / "unit_summary_E3.csv", low_memory=False)
-    u = u[(u.q == 0.2) & u.alpha.isin([0.1, 0.2])]
+    u = u[(u.q == 0.2) & u.alpha.isin([0.1, 0.2]) & u.dataset.isin(STRATA["plant"])]   # Deviation 8: plant pool
     rows = []
     for (design, rule, a), g in u.groupby(["design", "rule", "alpha"]):
         gg = g.groupby(["dataset", "grouping", "target"]).agg(fdr=("fdr", "mean"), power=("power", "mean"),

@@ -1,0 +1,2 @@
+unit E8/soybean/simulated/none: 4296 rows
+wall_seconds: 68.1
