@@ -36,7 +36,7 @@ def boot_mean(x, rng, b=B):
 def unit_summary(d, keys, rng):
     rows = []
     for k, g in d.groupby(keys, dropna=False):
-        f, lo, hi = boot_mean(g.fdp.values, rng, 500)
+        f, lo, hi = boot_mean(g.fdp.values, rng, B)   # B = 2,000 as pre-registered (was 500 until Deviation 6)
         rows.append(dict(zip(keys, k if isinstance(k, tuple) else (k,)), fdr=f, fdr_lo=lo, fdr_hi=hi,
                          power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
                          prop_empty=float((g.nsel == 0).mean()), n_rep=len(g)))
