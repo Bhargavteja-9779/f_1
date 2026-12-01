@@ -36,3 +36,7 @@
 - LGO-CS becomes the recommended rule in the paper, with the explicit statement that it was added by Amendment 1 after development results and before the release, and that RM-CS (the original main rule) failed.
 - Alternatives rejected: (a) presenting RM-CS as near-nominal (0.214 vs 0.2) — would contradict the pre-registered criterion; (b) re-running release with modified RM-CS — would require a fresh locked set (none left untouched) and violates the stopping rule.
 - Next: benchmark gate (E.6) re-run on experiments-v1; tables/figures from release scope.
+
+## 2026-12-01T21:58:27Z — H.2 Title
+- 25 candidates scored in manuscript/title_candidates.md. Top 5: (1) "How many genomically selected lines are truly superior? Controlling false discoveries when candidates come from new genetic groups" (34); (2) "How reliable is a list of genomically selected lines? False discovery rate control under genetic shift" (33); (3) "Conformal selection controls false discoveries among genomically selected candidates from new genetic groups, but not within every group" (33); (4) "Do genomic selection rules control false discoveries? Evidence from nine public datasets" (32); (5) "False discovery rates of genomic selection rules in plants and animals under population shift" (32).
+- Choice: (1). Question-led, names the decision and the shift, no hype, does not promise per-group control. Running title: "False discoveries in genomic selection". Re-check after every review round.
