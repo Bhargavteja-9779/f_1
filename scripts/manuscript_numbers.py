@@ -148,12 +148,34 @@ def runtime():
     N["runtime.max_sec_per_replicate"] = f"{d.sec.max():.1f}"
 
 
+def sens_mech():
+    s1 = pd.read_csv(R / "release" / "sensitivity_S1.csv")
+    for _, r in s1.iterrows():
+        b = f"s1.{r.exp}.{r.rule}.{ak(r.alpha)}"
+        for k in ("fdr_lo_s1", "fdr_hi_s1", "power_lo_s1", "power_hi_s1"):
+            N[f"{b}.{k.replace('_s1', '')}"] = f3(r[k])
+        N[f"{b}.valid"] = "yes" if bool(r.valid_s1) else "no"; N[f"{b}.datasets"] = str(int(r.datasets))
+    x = json.loads((R / "dev" / "mechanism_X1.json").read_text())
+    N["x1.n_groups"] = str(x["n_groups"])
+    lo, t1, t2, hi = x["shift_tercile_bounds"]; N["x1.t1"] = f"{t1:.2f}"; N["x1.t2"] = f"{t2:.2f}"
+    for rule, v in x["rules"].items():
+        b = f"x1.{rule}"
+        N[f"{b}.rho_shift"] = f"{v['spearman_shift']:.2f}"; N[f"{b}.rho_rel"] = f"{v['spearman_rel']:.2f}"
+        N[f"{b}.p_rel"] = fp(v["spearman_rel_p"]); N[f"{b}.p_shift"] = fp(v["spearman_shift_p"])
+        N[f"{b}.beta_shift"] = f3(v["beta_shift_per_sd"]); N[f"{b}.beta_shift_lo"] = f3(v["beta_shift_ci"][0]); N[f"{b}.beta_shift_hi"] = f3(v["beta_shift_ci"][1])
+        N[f"{b}.beta_rel"] = f3(v["beta_rel_per_sd"]); N[f"{b}.beta_rel_lo"] = f3(v["beta_rel_ci"][0]); N[f"{b}.beta_rel_hi"] = f3(v["beta_rel_ci"][1])
+        N[f"{b}.r2"] = f"{v['r2']:.2f}"
+        for t in ("low", "mid", "high"):
+            N[f"{b}.above.{t}"] = f"{100 * v['share_above_alpha_by_shift_tercile'][t]:.0f}%"
+            N[f"{b}.fdr.{t}"] = f3(v["mean_fdr_by_shift_tercile"][t])
+
+
 def main():
     for sc in ("dev", "release"):
         pooled(sc); s = paired(sc); e5(sc)
         if sc == "release":
             e3(s)
-    dev_only(); e1_strat(); meta(); runtime()
+    dev_only(); e1_strat(); meta(); runtime(); sens_mech()
     OUT.write_text(json.dumps(dict(sorted(N.items())), indent=0, ensure_ascii=False))
     print(f"{len(N)} numbers -> {OUT.relative_to(ROOT)}")
 

@@ -21,3 +21,4 @@
 - 2026-12-01T21:53:38Z [X1] mechanism analysis (dev E3, 698 groups): conformal group FDR rises with group phenotypic mean shift (LGO-CS rho 0.50; share>alpha 5%/14%/39% by shift tercile)
 - 2026-12-01T21:54:36Z [S1] dataset-level bootstrap: validity verdicts unchanged for LGO-CS/RM-CS/CS-shared in E2; power CIs wider
 - 2026-12-01T21:55:43Z [H.1] figure fixes: Fig1 titles, Fig3 density/order, Fig4 = dev E6 + X1 mechanism panel
+- 2026-12-01T21:56:40Z [G.exp] E4 found incomplete (11/18 units); deviation 5 (R=20 vs prereg 50, retrospective); resumed E4 in background (results/full_dev_run_E4b.log), est. ~7 h (rice 5 units x ~80 min)
