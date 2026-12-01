@@ -14,3 +14,4 @@
 - 2026-12-01T21:27:18Z [resume] session 2 on claude/great-mendel-8wbdv0 (=gallant-tesla e65b251); requirements.txt + setup_env.sh added; LEAKAGE_AUDIT.md generated; verify_state OK; 18 tests pass
 - 2026-12-01T21:30:16Z [G.exp] E5 dev re-run complete (deviation 3, h2 tag fix)
 - 2026-12-01T21:47:08Z [G.exp] release analysis complete (E5 corrected); G.7 decision recorded; milestone experiments-v1
+- 2026-12-01T21:48:02Z [H.1] release tables (T1–T4, S) and figures (Fig1–6) generated; Fig2 annotation overlap fixed

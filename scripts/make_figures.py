@@ -65,7 +65,7 @@ def fig2_calibration(res, out):
     pl = pd.read_csv(res / "pooled_E1E2_allgroupings.csv"); pl = pl[pl.q == 0.2]
     fig, axes = plt.subplots(1, 2, figsize=(180 * MM, 75 * MM), sharey=True)
     for ax, (exp, title) in zip(axes, [("E1", "(A) Random split (exchangeable)"), ("E2", "(B) New genetic group (shift)")]):
-        ax.plot([0, 0.32], [0, 0.32], color=INK2, lw=1, ls="--", zorder=1); ax.text(0.30, 0.255, "FDR = α", color=INK2, fontsize=7, ha="right")
+        ax.plot([0, 0.32], [0, 0.32], color=INK2, lw=1, ls="--", zorder=1); ax.text(0.285, 0.352, "FDR = α", color=INK2, fontsize=7, ha="right", va="bottom")
         d = pl[pl.exp == exp]
         for r in RULES:
             s = d[d.rule == r].sort_values("alpha")
@@ -76,8 +76,8 @@ def fig2_calibration(res, out):
         ax.set_title(title, loc="left", fontsize=8); ax.set_xlabel("Target FDR level α"); ax.set_xticks([0.05, 0.1, 0.2, 0.3])
         tr = d[(d.rule == "truncation") & (d.alpha == 0.2)]
         if len(tr):
-            ax.text(0.04, 0.33, f"Truncation (top 20%): FDR = {tr.fdr.iloc[0]:.2f} (off scale)", fontsize=6.5, color=INK2)
-        ax.set_ylim(0, 0.35); ax.set_xlim(0.03, 0.32)
+            ax.text(0.04, 0.395, f"Truncation (top 20%): FDR = {tr.fdr.iloc[0]:.2f} (off scale)", fontsize=6.5, color=INK2)
+        ax.set_ylim(0, 0.42); ax.set_xlim(0.03, 0.32)
     axes[0].set_ylabel("Empirical FDR (pooled over units)")
     h, l = axes[1].get_legend_handles_labels(); fig.legend(h, l, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 0.0), fontsize=7)
     save(fig, out, "Fig2_fdr_calibration")
