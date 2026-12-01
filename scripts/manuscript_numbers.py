@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+"""Every number quoted in the manuscript, computed from machine-generated result files (MASTER_PROMPT I.3).
+
+Writes results/manuscript_numbers.json: {key: formatted string}. The manuscript sources use {{key}} placeholders,
+which scripts/render_manuscript.py fills from this file. Key families:
+  pool.<scope>.<exp>.<grouping|all>.<rule>.a<alpha>.q<q>.<fdr|fdr_lo|fdr_hi|power|power_lo|power_hi|share|units|empty|seldiff>
+  pair.<scope>.<E1|E2>.a<alpha>.<A>_vs_<B>.<median|lo|hi|mean|p|p_holm|n>
+  e3.<design>.<rule>.<mean_fdr|p90_fdr|share_above|share_ci_above|power|groups>        (release, alpha 0.2, q 0.2)
+  e5.<scope>.<design>.h<h2>.<arch>.<truth>.<rule>.<fdr|power>                          (alpha 0.2, q 0.2)
+  e4.<design>.<model>.<rule>.<fdr|power|valid|units>                                    (development, alpha 0.2, q 0.2)
+  e6.<grouping>.<rule>.<fdr|power>                                                     (development, alpha 0.2, q 0.2)
+  e1s.<fixed|redrawn>.<rule>.a<alpha>.<units|fdr|share>   post hoc: E1 release units by candidate design
+  meta.*, groups.*, env.*, t1.*, release.*, prereg.*
+"""
+import json, glob
+from pathlib import Path
+import numpy as np, pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+R = ROOT / "results"
+OUT = R / "manuscript_numbers.json"
+N = {}
+
+
+def f3(x):
+    return f"{x:.3f}"
+
+
+def fp(p):
+    if p < 0.001:
+        return "< 0.001"
+    return f"= {p:.3f}" if p < 0.1 else f"= {p:.2f}"
+
+
+def ak(a):
+    return f"a{a:g}"
+
+
+def pooled(scope):
+    for fn, gcol in (("pooled_E1E2.csv", True), ("pooled_E1E2_allgroupings.csv", False)):
+        d = pd.read_csv(R / scope / fn)
+        for _, r in d.iterrows():
+            g = r["grouping"] if gcol else "all"
+            if gcol and r["exp"] == "E1":
+                g = "none"
+            base = f"pool.{scope}.{r.exp}.{g}.{r.rule}.{ak(r.alpha)}.q{r.q:g}"
+            for k in ("fdr", "fdr_lo", "fdr_hi", "power", "power_lo", "power_hi"):
+                N[f"{base}.{k}"] = f3(r[k])
+            N[f"{base}.share"] = f"{100 * r.share_units_ci_above_alpha:.1f}%"
+            N[f"{base}.units"] = str(int(r.units))
+            N[f"{base}.empty"] = f"{100 * r.prop_empty:.0f}%"
+            N[f"{base}.seldiff"] = f"{r.seldiff:.2f}"
+            N[f"{base}.valid"] = "yes" if bool(r.valid) else "no"
+
+
+def paired(scope):
+    s = json.loads((R / scope / "statistics.json").read_text())
+    for key, v in s["paired_power_comparisons"].items():
+        exp, a, comp = key.split("|")
+        A, B = [x.strip() for x in comp.split(" vs ")]
+        base = f"pair.{scope}.{exp}.{a.replace('alpha=', 'a')}.{A}_vs_{B}"
+        N[f"{base}.median"] = f3(v["median_diff"]); N[f"{base}.mean"] = f3(v["mean_diff"])
+        N[f"{base}.lo"] = f3(v["ci_lo"]); N[f"{base}.hi"] = f3(v["ci_hi"])
+        N[f"{base}.p"] = fp(v["p"]); N[f"{base}.p_holm"] = fp(v["p_holm"]); N[f"{base}.n"] = str(int(v["n_units"]))
+    return s
+
+
+def e3(s):
+    for r in s["E3_conditional"]:
+        b = f"e3.{r['design']}.{r['rule']}"
+        N[f"{b}.mean_fdr"] = f3(r["mean_fdr"]); N[f"{b}.p90_fdr"] = f3(r["p90_fdr"]); N[f"{b}.power"] = f3(r["power"])
+        N[f"{b}.share_above"] = f"{100 * r['share_groups_fdr_above_alpha']:.1f}%"
+        N[f"{b}.share_ci_above"] = f"{100 * r['share_groups_ci_above_alpha']:.1f}%"
+        N[f"{b}.groups"] = str(int(r["groups"]))
+
+
+def e5(scope):
+    d = pd.read_csv(R / scope / "summary_E5.csv"); d = d[d.alpha == 0.2]
+    for _, r in d.iterrows():
+        b = f"e5.{scope}.{r.design}.h{r.h2:g}.{r.arch}.{r.truth}.{r.rule}"
+        N[f"{b}.fdr"] = f3(r.fdr); N[f"{b}.power"] = f3(r.power)
+    # averaged over architectures, by design x h2 x truth (RM-CS, LGO-CS absent in E5)
+    for (des, h2, truth, rule), g in d.groupby(["design", "h2", "truth", "rule"]):
+        N[f"e5.{scope}.{des}.h{h2:g}.mean.{truth}.{rule}.fdr"] = f3(g.fdr.mean())
+    for (des, truth, rule), g in d.groupby(["design", "truth", "rule"]):
+        N[f"e5.{scope}.{des}.range.{truth}.{rule}.fdr"] = f"{g.fdr.min():.3f}–{g.fdr.max():.3f}"
+
+
+def dev_only():
+    for name, cols in (("E4", ["design", "model", "rule"]), ("E6", ["design", "grouping", "rule"])):
+        d = pd.read_csv(R / "dev" / f"pooled_{name}.csv"); d = d[(d.alpha == 0.2) & (d.q == 0.2)]
+        for _, r in d.iterrows():
+            b = (f"e4.{r.design}.{r.model}.{r.rule}" if name == "E4" else f"e6.{r.design}.{r.grouping}.{r.rule}")
+            N[f"{b}.fdr"] = f3(r.fdr); N[f"{b}.power"] = f3(r.power); N[f"{b}.units"] = str(int(r.units))
+            N[f"{b}.valid"] = "yes" if bool(r.valid) else "no"
+            N[f"{b}.share"] = f"{100 * r.share_units_ci_above_alpha:.1f}%"
+
+
+def e1_strat():
+    """Post hoc (explanatory, not pre-registered): E1 release units where the candidate cohort is the fixed locked 20%
+    of a development dataset (wheatG, rice, pine) versus locked datasets where candidates are re-drawn each replicate."""
+    import sys; sys.path.insert(0, str(ROOT / "src"))
+    from gscs import data
+    u = pd.read_csv(R / "release" / "unit_summary_E1E2.csv"); u = u[(u.exp == "E1") & (u.q == 0.2)]
+    u["kind"] = np.where(u.dataset.isin(data.DEV), "fixed", "redrawn")
+    for (kind, rule, a), g in u.groupby(["kind", "rule", "alpha"]):
+        b = f"e1s.{kind}.{rule}.{ak(a)}"
+        N[f"{b}.units"] = str(len(g)); N[f"{b}.fdr"] = f3(g.fdr.mean())
+        N[f"{b}.share"] = f"{100 * (g.fdr_lo > a).mean():.1f}%"
+        N[f"{b}.max"] = f3(g.fdr.max())
+
+
+def meta():
+    G = json.loads((R / "meta" / "groups.json").read_text())
+    for k, v in G.items():
+        if not isinstance(v, dict):
+            N[f"groups.{k}"] = str(v)
+    t1 = pd.read_csv(ROOT / "tables" / "release" / "Table1_datasets.csv")
+    tc = [c for c in t1.columns if c.lower().startswith("traits")][0]
+    N["t1.n_traits_total"] = str(int(t1[tc].sum())); N["t1.n_datasets"] = str(len(t1))
+    lc = [c for c in t1.columns if c.lower().startswith("lines")][0]
+    N["t1.n_lines_total"] = f"{int(t1[lc].sum()):,}"
+    for _, r in t1.iterrows():
+        N[f"t1.{r.Dataset}.traits"] = str(int(r[tc])); N[f"t1.{r.Dataset}.lines"] = f"{int(r[lc]):,}"
+    log = pd.read_csv(R / "test_access_log.csv")
+    N["release.n_access_log_rows"] = str(len(log))
+    N["release.n_e5_rerun_rows"] = str(int(log.reason.str.contains("E5 re-run").sum()))
+    envs = [json.loads(Path(p).read_text()) for p in glob.glob(str(R / "runs" / "*" / "*" / "release" / "*" / "*" / "env.json"))]
+    e = envs[0] if envs else {}
+    N["env.n_cpu"] = str(e.get("n_cpu", "NA")); N["env.python"] = str(e.get("python", "NA"))
+    N["env.ram_gb"] = f"{e.get('ram_gb', 0):.0f}" if e.get("ram_gb") else "NA"
+    N["prereg.R_main"] = "100"   # PREREGISTRATION.md §3 (R = 100 for E1 and E2); read from run_all.FULL below
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("run_all", ROOT / "run_all.py"); m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    for k, v in m.FULL.items():
+        N[f"prereg.R_{k}"] = str(v["R"])
+    N["prereg.R_main"] = str(m.FULL["E2"]["R"])
+
+
+def runtime():
+    fn = R / "release" / "raw_results_E1E2.csv.gz"
+    if not fn.exists():
+        return
+    d = pd.read_csv(fn, usecols=["rule", "alpha", "q", "sec", "exp", "dataset", "rep", "model", "trait", "grouping"])
+    d = d[(d.rule == "RM-CS") & (d.alpha == 0.2) & (d.q == 0.2)]
+    N["runtime.median_sec_per_replicate"] = f"{d.sec.median():.2f}"
+    N["runtime.max_sec_per_replicate"] = f"{d.sec.max():.1f}"
+
+
+def main():
+    for sc in ("dev", "release"):
+        pooled(sc); s = paired(sc); e5(sc)
+        if sc == "release":
+            e3(s)
+    dev_only(); e1_strat(); meta(); runtime()
+    OUT.write_text(json.dumps(dict(sorted(N.items())), indent=0, ensure_ascii=False))
+    print(f"{len(N)} numbers -> {OUT.relative_to(ROOT)}")
+
+
+if __name__ == "__main__":
+    main()
