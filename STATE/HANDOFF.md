@@ -13,7 +13,8 @@
 - E1 release: unit-level violations occur ONLY in dev datasets (wheatG, rice, pine), where the candidate set is the fixed locked 20% (conditional-on-cohort FDR); on locked datasets (fresh random candidates) RM-CS has no violating unit. Explanatory, post hoc stratification — label as such.
 
 ## Running
-- Nothing running.
+- E4 completion (7 dev units, LightGBM/RKHS; ~7 h est.): results/full_dev_run_E4b.log. If killed: `python run_all.py --mode full --exp E4 --workers 2` (DONE markers skip finished units). Then `python scripts/analyze.py --scope dev`, `scripts/manuscript_numbers.py`, `scripts/render_manuscript.py`, make_tables/figures.
+- Independent benchmark rescoring v3 of the full draft (subagent). If lost, rerun with the brief in benchmark_report_v2 'Proposed upgrades' context.
 
 ## Session 2 progress (2026-12-01)
 - E5 re-run dev+release complete (9/9); release analysis done; milestone experiments-v1; G.7 decision in DECISIONS.md.
@@ -22,7 +23,10 @@
 - Done from plan: prior-art update (Lee & Ren 2025 hierarchical conformal e-values; Villar-Hernandez 2018), Deviation 4, S1 dataset-level bootstrap (results/*/sensitivity_S1.csv: verdicts unchanged), X1 mechanism (results/dev/mechanism_X1.json: group FDR rises with group phenotypic mean shift).
 - arXiv/DataCite are blocked by this session's network policy; Crossref and web search work.
 
-## Next three actions (supersedes list below)
+## Session 2, later
+- Done: figure fixes (Fig1, Fig3, Fig4 = dev E6 + X1 panel), Results S1/X1, Methods fixes, Deviation 5 (E4 R=20; E4 found 11/18 complete), Discussion, Abstract (277 words), title (H.2).
+
+## Next three actions (older, partly done)
 1. Figure fixes: Fig1 overlapping panel titles; Fig3 density; Fig4 use dev E6 k=5/10/20; Fig6 CIs. Relabel E1 release design "random split; fixed candidate cohort (dev datasets)".
 2. Add S1/X1 keys to manuscript_numbers.py; Results paragraphs for S1 and X1; Discussion draft; Methods fixes (E4 partitions 20 vs prereg 50 → deviation note; release-evaluation count incl. E5 re-run); cite Lee & Ren, Villar-Hernandez.
 3. Independent rescoring v3 (fresh subagent) → gate; if passed, proceed to Part J reviews (R0...).
