@@ -38,7 +38,7 @@ p_j = (1 + |{i : y_i ≤ c, μ̂_{k(i)}(x_i) > μ̂_{k(i)}(x_j)}|) / (N + 1),
 
 followed by Benjamini–Hochberg at level α. With one fold this reduces to split-conformal selection. Like cross-validation-based prediction intervals (Barber et al., 2021), cross-conformal p-values lack the exact finite-sample guarantee of the split version, so we evaluated validity empirically.
 
-We also evaluated two corrections for covariate shift: weighted conformal selection with the pruning algorithm of Jin and Candès (2025) and plain Benjamini–Hochberg on weighted p-values. Weights were density ratios of a one-dimensional relatedness statistic (the mean of each line's five largest genomic relationships with the training set) estimated by logistic regression and capped at 20. Weights estimated from genotype principal components were tried during development and abandoned because they degenerated under group shift (Supplementary Results S1).
+We also evaluated two corrections for covariate shift: weighted conformal selection with the pruning algorithm of Jin and Candès (2025) and plain Benjamini–Hochberg on weighted p-values. Weights were density ratios of a one-dimensional relatedness statistic (the mean of each line's five largest genomic relationships with the training set) estimated by logistic regression and capped at 20. Weights estimated from genotype principal components were tried during development and abandoned because they degenerated under group shift (Supplementary Results S1). A variant of conformal selection that divides the GBLUP margin by its predictive standard deviation (CS-z) was carried over from the same exploratory work; it was not part of any hypothesis, and its results are reported only in Supplementary Tables S2 and S3.
 
 ## Experiments
 
