@@ -26,3 +26,4 @@
 - 2026-12-01T22:05:55Z [stop] user-requested stop: killed E4 and dev re-analysis; committed all progress
 - 2026-12-01T22:17:43Z [resume] session 3 on claude/practical-keller-7zjib4; ff-merged great-mendel-8wbdv0; new env 'f_1' (zenodo allowed); data re-downloaded; verify_state OK; 18 tests pass
 - 2026-12-01T22:24:47Z [K3] captions, back matter, reference list builder, supplementary builder, deviation 7 (E5 CIs); release re-analysis reproduced exactly
+- 2026-12-01T22:28:11Z [G.4] dev re-analysis (2000 resamples) done; LGO-CS primary unit-level criterion narrowly fails (5.6% vs 5%); text, S1 updated; render 0 unknowns

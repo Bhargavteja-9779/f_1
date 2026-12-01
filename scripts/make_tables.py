@@ -37,6 +37,9 @@ def t1(scope, out):
         role = "development" if ds in data.DEV else ("locked plant" if ds in data.LOCKED else "external non-plant")
         rows.append({"Dataset": ds, "Role": role, "Lines": len(z["ids"]), "Markers (MAF ≥ 0.05)": int(z["n_markers"]),
                      "Traits analysed": len(data.trait_list(Y)), "Near-duplicate pairs": int(len(z["near_dup_pairs"]))})
+    if len(rows) < len(list(data.DEV) + (list(data.LOCKED) + list(data.EXTERNAL) if scope == "release" else [])):
+        print(f"Table 1 ({scope}): data caches missing; keeping the committed table (building caches opens locked data)")
+        return
     write(pd.DataFrame(rows), out, "Table1_datasets", "Datasets analysed (counts computed from the analysed lines; locked lines included only in the release scope).")
 
 
