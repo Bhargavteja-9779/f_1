@@ -57,3 +57,12 @@ timestamp_utc,commit,method_version,dataset,what,reason,note
 2026-12-01T21:33:38Z,df8bfb4,gscs 0.1.0 @ df8bfb4,soybean,full,E5 re-run after h2-tag bug fix (PREREGISTRATION Deviation 3); identical seeds
 2026-12-01T21:33:43Z,df8bfb4,gscs 0.1.0 @ df8bfb4,pig,full,E5 re-run after h2-tag bug fix (PREREGISTRATION Deviation 3); identical seeds
 2026-12-01T21:33:55Z,df8bfb4,gscs 0.1.0 @ df8bfb4,oyster,full,E5 re-run after h2-tag bug fix (PREREGISTRATION Deviation 3); identical seeds
+2026-12-01T22:45:59Z,8212ff9,gscs 0.1.0 @ 8212ff9,wheatG,full,"Amendment 3 (post hoc, review R00): E7 intensity frontier / matched list size / threshold sensitivity; E8 E5+LGO-CS; commit 8212ff9 (sequential cache build)"
+2026-12-01T22:46:23Z,8212ff9,gscs 0.1.0 @ 8212ff9,rice,full,"Amendment 3 (post hoc, review R00): E7 intensity frontier / matched list size / threshold sensitivity; E8 E5+LGO-CS; commit 8212ff9 (sequential cache build)"
+2026-12-01T22:46:57Z,8212ff9,gscs 0.1.0 @ 8212ff9,pine,full,"Amendment 3 (post hoc, review R00): E7 intensity frontier / matched list size / threshold sensitivity; E8 E5+LGO-CS; commit 8212ff9 (sequential cache build)"
+2026-12-01T22:47:36Z,8212ff9,gscs 0.1.0 @ 8212ff9,barley,full,"Amendment 3 (post hoc, review R00): E7 intensity frontier / matched list size / threshold sensitivity; E8 E5+LGO-CS; commit 8212ff9 (sequential cache build)"
+2026-12-01T22:53:44Z,8212ff9,gscs 0.1.0 @ 8212ff9,bean,full,"Amendment 3 (post hoc, review R00): E7 intensity frontier / matched list size / threshold sensitivity; E8 E5+LGO-CS; commit 8212ff9 (sequential cache build)"
+2026-12-01T22:53:56Z,8212ff9,gscs 0.1.0 @ 8212ff9,lentil,full,"Amendment 3 (post hoc, review R00): E7 intensity frontier / matched list size / threshold sensitivity; E8 E5+LGO-CS; commit 8212ff9 (sequential cache build)"
+2026-12-01T22:54:10Z,8212ff9,gscs 0.1.0 @ 8212ff9,soybean,full,"Amendment 3 (post hoc, review R00): E7 intensity frontier / matched list size / threshold sensitivity; E8 E5+LGO-CS; commit 8212ff9 (sequential cache build)"
+2026-12-01T22:54:30Z,8212ff9,gscs 0.1.0 @ 8212ff9,pig,full,"Amendment 3 (post hoc, review R00): E7 intensity frontier / matched list size / threshold sensitivity; E8 E5+LGO-CS; commit 8212ff9 (sequential cache build)"
+2026-12-01T22:56:52Z,8212ff9,gscs 0.1.0 @ 8212ff9,oyster,full,"Amendment 3 (post hoc, review R00): E7 intensity frontier / matched list size / threshold sensitivity; E8 E5+LGO-CS; commit 8212ff9 (sequential cache build)"
