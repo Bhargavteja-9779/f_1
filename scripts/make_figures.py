@@ -99,7 +99,9 @@ def fig3_power(res, out):
             x = np.arange(len(ds)) + (i - len(R3) / 2 + 0.5) * w
             ax.bar(x, s[metric], width=w * 0.92, color=COL[r], label=LABEL[r], edgecolor="white", linewidth=0.5)
             ax.errorbar(x, s[metric], yerr=[s[metric] - s[f"{metric}_lo"], s[f"{metric}_hi"] - s[metric]], fmt="none", ecolor=INK2, lw=0.7, capsize=1)
-        ax.set_xticks(np.arange(len(ds))); ax.set_xticklabels(ds, rotation=30, ha="right"); ax.set_ylabel(lab)
+        names = {"wheatG": "Wheat", "rice": "Rice", "pine": "Loblolly pine", "barley": "Barley", "bean": "Common bean", "lentil": "Lentil",
+                 "soybean": "Soybean", "pig": "Pig*", "oyster": "Oyster*"}
+        ax.set_xticks(np.arange(len(ds))); ax.set_xticklabels([names[x] for x in ds], rotation=30, ha="right"); ax.set_ylabel(lab)
         if metric == "fdr":
             ax.axhline(0.2, color=INK, lw=1, ls="--"); ax.text(1.005, 0.2, "α", fontsize=7, color=INK, va="center", transform=ax.get_yaxis_transform())
     fig.subplots_adjust(wspace=0.32)
@@ -146,7 +148,7 @@ def fig5_conditional(res, out):
     f = res / "unit_summary_E3.csv"
     if not f.exists():
         return
-    u = pd.read_csv(f, low_memory=False); u = u[(u.alpha == 0.2) & (u.q == 0.2)]
+    u = pd.read_csv(f, low_memory=False); u = u[(u.alpha == 0.2) & (u.q == 0.2) & ~u.dataset.isin(["pig", "oyster"])]   # Deviation 8
     order = [("newgroup", "LGO-CS"), ("newgroup", "RM-CS"), ("newgroup", "CS-shared"), ("newgroup", "bayesFDR"), ("local10", "RM-CS"), ("local20", "RM-CS")]
     labs = ["LGO-CS", "RM-CS", "CS\nshared", "Bayesian\nFDR", "Local\nm = 10", "Local\nm = 20"]
     cols = [COL["LGO-CS"], COL["RM-CS"], COL["CS-shared"], COL["bayesFDR"], "#6a4ce2", "#6a4ce2"]

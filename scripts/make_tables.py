@@ -13,6 +13,11 @@ RULE_NAME = {"LGO-CS": "LGO-CS (cross-conformal, leave-group-out)", "RM-CS": "RM
              "plugin": "Plug-in (ŷ > c)", "truncation": "Truncation (top 20%)"}
 
 
+ALPHA_FREE = ("truncation", "plugin")
+DS_NAME = {"wheatG": "Wheat", "rice": "Rice", "pine": "Loblolly pine", "barley": "Barley", "bean": "Common bean", "lentil": "Lentil",
+           "soybean": "Soybean", "pig": "Pig (external)", "oyster": "Eastern oyster (external)"}
+
+
 def ci(v, lo, hi, d=3):
     return f"{v:.{d}f} [{lo:.{d}f}, {hi:.{d}f}]"
 
@@ -37,7 +42,7 @@ def t1(scope, out):
         z = np.load(fn, allow_pickle=True)
         Y = pd.read_csv(data.RAW / f"{ds}Y.csv", index_col=0); Y.index = Y.index.astype(str); Y = Y.loc[list(z["ids"])]
         role = "development" if ds in data.DEV else ("locked plant" if ds in data.LOCKED else "external non-plant")
-        rows.append({"Dataset": ds, "Role": role, "Lines": len(z["ids"]), "Markers (MAF ≥ 0.05)": int(z["n_markers"]),
+        rows.append({"Dataset": DS_NAME[ds].replace(" (external)", ""), "Role": role, "Lines": len(z["ids"]), "Markers (MAF ≥ 0.05)": int(z["n_markers"]),
                      "Traits analysed": len(data.trait_list(Y)), "Near-duplicate pairs": int(len(z["near_dup_pairs"]))})
     if len(rows) < len(list(data.DEV) + (list(data.LOCKED) + list(data.EXTERNAL) if scope == "release" else [])):
         print(f"Table 1 ({scope}): data caches missing; keeping the committed table (building caches opens locked data)")
@@ -51,34 +56,56 @@ def t2(res, out):
     for exp, des in (("E1", "Random split"), ("E2", "New genetic group")):
         for a in (0.1, 0.2):
             for r in RULE_ORDER:
-                s = pl[(pl.exp == exp) & (pl.alpha == a) & (pl.rule == r)]
+                s = pl[(pl.exp == exp) & (pl.alpha == (0.2 if r in ALPHA_FREE else a)) & (pl.rule == r)]
                 if s.empty:
                     continue
                 s = s.iloc[0]
-                rows.append({"Scenario": des, "α": a, "Rule": RULE_NAME[r], "FDR [95% CI]": ci(s.fdr, s.fdr_lo, s.fdr_hi),
-                             "Power [95% CI]": ci(s.power, s.power_lo, s.power_hi), "Sel. differential (SD)": f"{s.seldiff:.2f}",
-                             "Empty selections": f"{s.prop_empty:.2f}", "Units": int(s.units), "Meets validity criterion": "yes" if s.valid else "no"})
-    write(pd.DataFrame(rows), out, "Table2_main", "False discovery rate (FDR) and power of selection rules, top-20% target (q = 0.2), GBLUP scores. Means over dataset × trait × grouping units; 95% CIs by bootstrap over units. Validity criterion: pooled FDR ≤ α, upper CI ≤ α + 0.02 and ≤ 5% of units with CI entirely above α. Truncation and plug-in do not depend on α.")
+                rows.append({"Scenario": des, "α": "–" if r in ALPHA_FREE else a, "Rule": RULE_NAME[r],
+                             "FDR [95% CI]": ci(s.fdr, s.fdr_lo, s.fdr_hi),
+                             "Lists returned": f"{100 * (1 - s.prop_empty):.0f}%",
+                             "FDR of returned lists [95% CI]": ci(s.cfdr, s.cfdr_lo, s.cfdr_hi) if pd.notna(s.get("cfdr")) else "–",
+                             "Power [95% CI]": ci(s.power, s.power_lo, s.power_hi),
+                             "Meets validity criterion": "yes" if s.valid else "no"})
+    df = pd.DataFrame(rows).drop_duplicates(subset=["Scenario", "α", "Rule"])
+    units = {e: int(pl[pl.exp == e].units.max()) for e in ("E1", "E2")}
+    write(df, out, "Table2_main",
+          f"False discovery rate (FDR), share of partitions in which a list was returned, FDR of the returned lists (mean false discovery proportion over partitions with at least one selected line) and power of the selection rules, locked data of the seven plant datasets, top-20% target (q = 0.2), GBLUP scores. "
+          f"Means over dataset × trait × grouping units ({units['E1']} units with random splits, {units['E2']} with a new genetic group); 95% confidence intervals by bootstrap over units (2,000 resamples). "
+          "Validity criterion (pre-registered): pooled FDR ≤ α, upper confidence limit ≤ α + 0.02, and at most 5% of units whose own interval lies entirely above α. "
+          "Truncation selection (top 20% of candidates) and the plug-in rule do not depend on α and are shown once. The FDR of returned lists was added after the release (Amendment 3).")
 
 
 def t3(res, out):
     s = json.loads((res / "statistics.json").read_text())
     rows = []
     for k, v in s.get("paired_power_comparisons", {}).items():
-        if not v:
+        if not v or "hl" not in v:
             continue
         exp, a, comp = k.split("|")
-        rows.append({"Scenario": {"E1": "Random split", "E2": "New genetic group"}[exp], "α": a.split("=")[1], "Comparison (power)": comp,
-                     "Units": v.get("n_units"), "Median paired difference [95% CI]": ci(v["median_diff"], v.get("ci_lo", np.nan), v.get("ci_hi", np.nan)),
-                     "Wilcoxon p": f"{v['p']:.2g}" if v.get("p") == v.get("p") else "NA", "Holm-adjusted p": f"{v.get('p_holm', np.nan):.2g}"})
-    write(pd.DataFrame(rows), out, "Table3_paired", "Paired power comparisons (same partitions). Unit = dataset × trait × grouping; per-unit mean paired difference; Wilcoxon signed-rank test across units; Holm correction over the pre-registered family.")
+        rows.append({"Scenario": {"E1": "Random split", "E2": "New genetic group"}[exp], "α": a.split("=")[1],
+                     "Comparison (power)": comp.replace("bayesFDR", "Bayesian FDR").replace("CS-shared", "CS, shared calibration"),
+                     "Units": v.get("n_units"), "Hodges–Lehmann estimate [95% CI]": ci(v["hl"], v["hl_lo"], v["hl_hi"]),
+                     "Mean difference": f"{v['mean_diff']:.3f}",
+                     "Wilcoxon p": f"{v['p']:.2g}", "Holm-adjusted p": f"{v.get('p_holm', np.nan):.2g}"})
+    write(pd.DataFrame(rows), out, "Table3_paired",
+          "Paired comparisons of power on identical partitions, locked data of the seven plant datasets, q = 0.2. For each dataset × trait × grouping unit the paired difference in power is averaged over partitions; "
+          "the Hodges–Lehmann estimate (median of pairwise means of the unit differences) is the location estimate that corresponds to the Wilcoxon signed-rank test, with a 95% bootstrap interval over units. "
+          "Holm correction over the pre-registered family of comparisons. Units are treated as independent; intervals with resampling of datasets are given in the text for the comparisons involving LGO-CS.")
 
 
 def t4(res, out):
     pl = pd.read_csv(res / "pooled_E1E2_by_dataset.csv")
     d = pl[(pl.exp == "E2") & (pl.q == 0.2) & (pl.alpha == 0.2) & pl.rule.isin(["LGO-CS", "RM-CS", "CS-shared", "bayesFDR", "truncation"])]
-    rows = [{"Dataset": r.dataset, "Rule": RULE_NAME[r.rule], "FDR [95% CI]": ci(r.fdr, r.fdr_lo, r.fdr_hi), "Power": f"{r.power:.3f}", "Units": int(r.units)} for r in d.itertuples()]
-    write(pd.DataFrame(rows), out, "Table4_by_dataset", "New-genetic-group scenario by dataset, α = 0.2, q = 0.2.")
+    order = list(DS_NAME)
+    d = d.assign(o=d.dataset.map(order.index)).sort_values(["o", "rule"])
+    rows = [{"Dataset": DS_NAME[r.dataset], "Rule": RULE_NAME[r.rule], "Units": int(r.units),
+             "FDR [95% CI]": ci(r.fdr, r.fdr_lo, r.fdr_hi) if r.units >= 3 else f"{r.fdr:.3f} [n/a]",
+             "Lists returned": f"{100 * (1 - r.prop_empty):.0f}%",
+             "FDR of returned lists": f"{r.cfdr:.3f}" if pd.notna(getattr(r, "cfdr", np.nan)) else "–",
+             "Power": f"{r.power:.3f}"} for r in d.itertuples()]
+    write(pd.DataFrame(rows), out, "Table4_by_dataset",
+          "New-genetic-group scenario by dataset, locked data, α = 0.2, q = 0.2. Units are trait × grouping combinations; confidence intervals (bootstrap over units) are given only for datasets with at least three units. "
+          "Wheat, rice and pine contribute their locked 20% of lines; barley, common bean, lentil and soybean are locked plant datasets; pig and eastern oyster are external non-plant checks that are not part of the pooled estimates.")
 
 
 def supp(res, out):

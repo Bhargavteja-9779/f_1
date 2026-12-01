@@ -96,8 +96,15 @@ def paired(d, unit_keys, a_rule, b_rule, rng):
         return dict(n_units=len(u), median_diff=float(u.median()) if len(u) else np.nan, p=np.nan)
     stat, p = wilcoxon(u.values)
     bs = [np.median(rng.choice(u.values, len(u))) for _ in range(B)]
+    # Hodges-Lehmann estimate (the location estimate matching the Wilcoxon test); separate stream (review R00-15)
+    r2 = np.random.default_rng(20261205); x = u.values; i, j = np.triu_indices(len(x))
+    hl = float(np.median((x[i] + x[j]) / 2))
+    hb = []
+    for _ in range(500):
+        y = r2.choice(x, len(x)); hb.append(np.median((y[i] + y[j]) / 2))
     return dict(n_units=int(len(u)), median_diff=float(u.median()), mean_diff=float(u.mean()),
-                ci_lo=float(np.quantile(bs, .025)), ci_hi=float(np.quantile(bs, .975)), p=float(p))
+                ci_lo=float(np.quantile(bs, .025)), ci_hi=float(np.quantile(bs, .975)), p=float(p),
+                hl=hl, hl_lo=float(np.quantile(hb, .025)), hl_hi=float(np.quantile(hb, .975)))
 
 
 def holm(ps):
