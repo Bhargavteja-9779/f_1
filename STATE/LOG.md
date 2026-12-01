@@ -18,3 +18,4 @@
 - 2026-12-01T21:49:45Z [I.3] scripts/manuscript_numbers.py (all manuscript numbers from results) + render_manuscript.py
 - 2026-12-01T21:51:40Z [E.6] benchmark gate v2 (independent scorer): FAILED on clarity only (2<3); total 36; upgrade plan in benchmark_report_v2.md; Results draft written (03_results.md)
 - 2026-12-01T21:52:36Z [E.5] prior-art update: Lee & Ren 2025 (hierarchical conformal e-values), 2611.26328, Villar-Hernández 2018; novelty_map restricted
+- 2026-12-01T21:53:38Z [X1] mechanism analysis (dev E3, 698 groups): conformal group FDR rises with group phenotypic mean shift (LGO-CS rho 0.50; share>alpha 5%/14%/39% by shift tercile)
