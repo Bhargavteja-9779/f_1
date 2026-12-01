@@ -1,0 +1,7 @@
+18 jobs; workers=2
+OK E8 wheatG trait_idx=None 69s
+OK E8 rice trait_idx=None 77s
+OK E8 pine trait_idx=None 610s
+OK E8 bean trait_idx=None 131s
+OK E8 lentil trait_idx=None 73s
+OK E8 soybean trait_idx=None 69s

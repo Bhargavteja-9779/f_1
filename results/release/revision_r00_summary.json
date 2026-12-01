@@ -1,19 +1,46 @@
 {
  "unit_count_stability_E2_a0.2": {
-  "CS-shared": {
-   "min": 2.0,
-   "50%": 2.0,
-   "max": 3.0
+  "all|CS-shared": {
+   "min": 2,
+   "median": 2.0,
+   "max": 3,
+   "units": 126,
+   "allowed": 6
   },
-  "LGO-CS": {
-   "min": 7.0,
-   "50%": 8.0,
-   "max": 8.0
+  "all|LGO-CS": {
+   "min": 7,
+   "median": 8.0,
+   "max": 8,
+   "units": 126,
+   "allowed": 6
   },
-  "RM-CS": {
-   "min": 19.0,
-   "50%": 21.0,
-   "max": 21.0
+  "all|RM-CS": {
+   "min": 19,
+   "median": 21.0,
+   "max": 21,
+   "units": 126,
+   "allowed": 6
+  },
+  "plant|CS-shared": {
+   "min": 2,
+   "median": 2.0,
+   "max": 3,
+   "units": 124,
+   "allowed": 6
+  },
+  "plant|LGO-CS": {
+   "min": 6,
+   "median": 7.0,
+   "max": 7,
+   "units": 124,
+   "allowed": 6
+  },
+  "plant|RM-CS": {
+   "min": 19,
+   "median": 20.0,
+   "max": 21,
+   "units": 124,
+   "allowed": 6
   }
  }
 }

@@ -1,0 +1,8 @@
+                 min  median  max  units  allowed
+pool  rule                                       
+all   CS-shared    2     2.0    3    126        6
+      LGO-CS       7     8.0    8    126        6
+      RM-CS       19    21.0   21    126        6
+plant CS-shared    2     2.0    3    124        6
+      LGO-CS       6     7.0    7    124        6
+      RM-CS       19    20.0   21    124        6
