@@ -1,6 +1,6 @@
 {
  "phase": "P5_figures_manuscript",
- "step": "H.1_tables_figures_release",
+ "step": "E.6.5_iteration2",
  "status": "in_progress",
  "completed_steps": [
   "C.1",
@@ -20,7 +20,7 @@
   "G.1",
   "G.exp"
  ],
- "next_action": "make_tables/make_figures on release scope; benchmark gate re-run (E.6, after experiments-v1); Results draft",
+ "next_action": "Implement upgrades 1-5 in benchmark/benchmark_report_v2.md (Results/Discussion done in draft; next: cluster bootstrap, E3 mechanism analysis, figure fixes, Lee & Ren prior-art check), then rescore (v3)",
  "target_journal": "Frontiers in Plant Science (section TBD with topic)",
  "topic": "Error-controlled (FDR) selection of breeding candidates from genomic predictions via conformal selection, robust to relatedness/population shift between training and candidate sets",
  "method": "Conformal selection (Jin & Candes 2023) with relationship-matched (group-disjoint) calibration; GBLUP/RKHS/LightGBM scores; baselines truncation, plug-in, interval, Bayesian FDR, shared-calibration CS, relatedness-weighted CS",
@@ -29,13 +29,13 @@
  "open_fatal": 0,
  "open_major": 0,
  "open_moderate": 0,
- "novelty_iteration": 1,
- "benchmark_score": 40,
- "benchmark_gate_passed": true,
+ "novelty_iteration": 2,
+ "benchmark_score": 36,
+ "benchmark_gate_passed": false,
  "consecutive_minor_only_rounds": 0,
  "stall_counter": 0,
  "session_seq": 2,
  "working_branch": "claude/great-mendel-8wbdv0",
  "last_commit": null,
- "updated_utc": "2026-12-01T21:47:08Z"
+ "updated_utc": "2026-12-01T21:51:40Z"
 }
