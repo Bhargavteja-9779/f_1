@@ -34,7 +34,7 @@ Phenotyping a few lines of the new group and using only them for calibration res
 
 ## Score model
 
-On the development data (Supplementary Table S1), the choice of score model barely changed the behaviour of conformal selection under random splits: RM-CS had FDRs of 0.119, 0.114 and 0.127 with GBLUP, RKHS and LightGBM at α = 0.2. Under new-group shift the model mattered. With the Gaussian-kernel RKHS model RM-CS reached an FDR of 0.355, compared with 0.175 for GBLUP and 0.168 for LightGBM, and shared calibration rose from 0.077 with GBLUP to 0.144 with RKHS. Truncation was poor with every model (0.632–0.657). This experiment was run before the amendment and did not include LGO-CS.
+On the development data (Supplementary Table S1; 11 of 18 planned dataset × trait units completed at the time of writing, Supplementary Methods S2), the choice of score model barely changed the behaviour of conformal selection under random splits: RM-CS had FDRs of 0.119, 0.114 and 0.127 with GBLUP, RKHS and LightGBM at α = 0.2. Under new-group shift the model mattered. With the Gaussian-kernel RKHS model RM-CS reached an FDR of 0.355, compared with 0.175 for GBLUP and 0.168 for LightGBM, and shared calibration rose from 0.077 with GBLUP to 0.144 with RKHS. Truncation was poor with every model (0.632–0.657). This experiment was run before the amendment and did not include LGO-CS.
 
 ## Phenotype versus genetic value
 
