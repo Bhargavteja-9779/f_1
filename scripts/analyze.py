@@ -37,9 +37,13 @@ def unit_summary(d, keys, rng):
     rows = []
     for k, g in d.groupby(keys, dropna=False):
         f, lo, hi = boot_mean(g.fdp.values, rng, B)   # B = 2,000 as pre-registered (was 500 until Deviation 6)
+        ne = g[g.nsel > 0]
         rows.append(dict(zip(keys, k if isinstance(k, tuple) else (k,)), fdr=f, fdr_lo=lo, fdr_hi=hi,
                          power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
-                         prop_empty=float((g.nsel == 0).mean()), n_rep=len(g)))
+                         prop_empty=float((g.nsel == 0).mean()), n_rep=len(g),
+                         # Amendment 3 (post hoc, review R00-01): error of the lists actually returned
+                         cfdp=float(ne.fdp.mean()) if len(ne) else np.nan,
+                         nsel_nonempty=float(ne.nsel.median()) if len(ne) else np.nan))
     return pd.DataFrame(rows)
 
 
@@ -51,9 +55,15 @@ def pooled(us, by, rng):
         a = g.alpha.iloc[0]
         viol = float((g.fdr_lo > a).mean())
         valid = bool(f <= a and hi <= a + 0.02 and viol <= 0.05)
+        extra = {}
+        if "cfdp" in g:   # Amendment 3: conditional (positive) FDR over units that ever returned a list
+            cf, clo, chi = boot_mean(g.cfdp.values, np.random.default_rng(20261202))   # own stream: existing intervals unchanged
+            extra = dict(cfdr=cf, cfdr_lo=clo, cfdr_hi=chi, units_nonempty=int(g.cfdp.notna().sum()),
+                         share_units_cfdp_above_alpha=float((g.cfdp.dropna() > a).mean()) if g.cfdp.notna().any() else np.nan,
+                         nsel_nonempty_median=float(np.nanmedian(g.nsel_nonempty)) if g.nsel_nonempty.notna().any() else np.nan)
         out.append(dict(zip(by, k if isinstance(k, tuple) else (k,)), units=len(g), fdr=f, fdr_lo=lo, fdr_hi=hi, power=p, power_lo=plo,
                         power_hi=phi, share_units_ci_above_alpha=viol, valid=valid, seldiff=float(g.seldiff.mean()),
-                        prop_empty=float(g.prop_empty.mean())))
+                        prop_empty=float(g.prop_empty.mean()), **extra))
     return pd.DataFrame(out)
 
 

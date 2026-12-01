@@ -23,9 +23,11 @@ from gscs import experiments as E
 
 RUNS = ROOT / "results" / "runs"
 FULL = dict(E1=dict(R=100), E2=dict(R=100), E3=dict(R=50, m_local=(10, 20)), E4=dict(R=20, ntraits=6, models=("GBLUP", "RKHS", "LightGBM")),
-            E5=dict(R=50, h2=(0.2, 0.5, 0.8), arch=("qtl", "poly")), E6=dict(R=100))
+            E5=dict(R=50, h2=(0.2, 0.5, 0.8), arch=("qtl", "poly")), E6=dict(R=100),
+            # Amendment 3 (post hoc, review R00): same partitions as E1/E2 (E7) and E5 (E8)
+            E7=dict(R=100, fracs=(0.01, 0.02, 0.05, 0.1, 0.2)), E8=dict(R=50, h2=(0.2, 0.5, 0.8), arch=("qtl", "poly")))
 QUICK = dict(E1=dict(R=2), E2=dict(R=2), E3=dict(R=2, m_local=(10,)), E4=dict(R=1, ntraits=1, models=("GBLUP", "RKHS", "LightGBM")),
-             E5=dict(R=1, h2=(0.5,), arch=("qtl",)), E6=dict(R=2))
+             E5=dict(R=1, h2=(0.5,), arch=("qtl",)), E6=dict(R=2), E7=dict(R=2, fracs=(0.05, 0.2)), E8=dict(R=1, h2=(0.5,), arch=("qtl",)))
 
 
 def commit():
@@ -85,7 +87,7 @@ def run_unit(u):
     exp, ds, release, S, mode = u["exp"], u["ds"], u["release"], u["cfg"], u["mode"]
     reason = u.get("reason", "")
     cfg = dict(exp=exp, ds=ds, release=release, mode=mode, settings=S, alphas=E.ALPHAS, qs=E.QS,
-               prereg="v1+amendment1+amendment2" if exp == "E4" else "v1+amendment1")
+               prereg={"E4": "v1+amendment1+amendment2", "E7": "v1+amendment3", "E8": "v1+amendment3"}.get(exp, "v1+amendment1"))
     h = chash(cfg); root = RUNS if mode == "full" else ROOT / "results" / "quick"
     base = root / exp / h / ("release" if release else "dev") / ds
     part = "full" if release else "dev"
@@ -100,14 +102,17 @@ def run_unit(u):
         if exp == "E4" or mode == "quick":
             traits = traits[: S.get("ntraits", 2)]
         X = None
-        if exp in ("E4", "E5"):
+        if exp in ("E4", "E5", "E8"):
             X = bundle.X_for(ds, b["ids"])
-        if exp == "E5":
+        if exp in ("E5", "E8"):
             traits = ["simulated"]
         for ti, t in enumerate(traits):
             if u.get("trait_idx") is not None and ti != u["trait_idx"]:
                 continue
-            for gname, grp in ([("none", None)] if exp in ("E1", "E4", "E5") else list(groupings(ds, b, exp).items())):
+            gl = ([("none", None)] if exp in ("E1", "E4", "E5", "E8") else list(groupings(ds, b, exp).items()))
+            if exp == "E7":
+                gl = [("none", None)] + gl
+            for gname, grp in gl:
                 unitdir = base / f"{t}__{gname}"
                 if (unitdir / "DONE").exists():
                     continue
@@ -122,6 +127,10 @@ def run_unit(u):
                     rows = _run_e4(ds, ti, y, ok, b, X, S)
                 elif exp == "E5":
                     rows = _run_e5(ds, ti, y, ok, b, X, S, locked_mask)
+                elif exp == "E7":
+                    rows = _run_e7(ds, ti, y, ok, b, grp, gname, S, locked_mask)
+                elif exp == "E8":
+                    rows = _run_e8(ds, ti, y, ok, b, X, S, locked_mask)
                 for r in rows:
                     r.update(dataset=ds, trait=t, grouping=gname, exp=exp)
                 _write(unitdir, rows, cfg | dict(trait=t, grouping=gname), f"unit {exp}/{ds}/{t}/{gname}: {len(rows)} rows", t1)
@@ -239,10 +248,85 @@ def _run_e5(ds, ti, y, ok, b, X, S, locked_mask):
     return rows
 
 
+def _topk(mu, k):
+    sel = np.zeros(len(mu), bool)
+    if k > 0:
+        sel[np.argsort(-np.asarray(mu))[:k]] = True
+    return sel
+
+
+def _run_e7(ds, ti, y, ok, b, grp, gname, S, locked_mask):
+    """Amendment 3 (post hoc; review R00-07, R00-19). Exactly the E1 (gname 'none') or E2 partitions and seeds.
+    Adds (i) truncation at fixed fractions (intensity frontier), (ii) truncation of the same number of lines as each
+    alpha-controlled rule selected (matched list size), (iii) RM-CS and LGO-CS with the threshold c computed from all
+    non-candidate lines (selection and evaluation)."""
+    from gscs import selection as SEL
+    rows = []; e_idx = 1 if grp is None else 2
+    for r in range(S["R"]):
+        rng = np.random.default_rng(E.seed_for(e_idx, ds, ti, r))
+        if grp is None:
+            tr, ca, te = E.e1_split(b, ok, rng, locked_mask=locked_mask); sh = None; tag = dict(rep=r, design="random"); N = np.r_[tr, ca]
+        else:
+            sp = E.e2_split(grp, ok, rng, "family" if gname == "family" else "group", locked_mask=locked_mask)
+            if sp is None:
+                continue
+            tr, ca, sh, te, tg = sp; tag = dict(rep=r, design="newgroup", target=tg); N = np.r_[tr, ca, sh]
+        base = E.run_replicate(b, y, tr, ca, te, shared_ca=sh, weights=False, tag=tag)
+        base += _lgo(b, y, N, te, grp, e_idx, ds, ti, r, tr, tag)
+        P, _ = E.score_models("GBLUP", b["K"], None, tr, {"te": te, "ca": ca}, y)
+        mu_te, mu_ca = P["te"][0], P["ca"][0]; m = len(te)
+        for q in E.QS:
+            c = float(np.quantile(y[tr], 1 - q))
+            for f in S["fracs"]:
+                f_, p_, n_, sd_ = E.metrics(_topk(mu_te, max(1, int(round(f * m)))), y[te], c, y[te])
+                rows.append(dict(rule=f"trunc{f:g}", alpha=np.nan, q=q, fdp=f_, power=p_, nsel=n_, seldiff=sd_, m=m, **tag))
+            for x in base:
+                if x["q"] != q or x["rule"] not in ("RM-CS", "LGO-CS", "bayesFDR", "CS-shared", "interval"):
+                    continue
+                rows.append(dict(x, rule=x["rule"]))                       # the rule itself (identical to E1/E2)
+                f_, p_, n_, sd_ = E.metrics(_topk(mu_te, x["nsel"]), y[te], c, y[te])
+                rows.append(dict(rule=f"matched:{x['rule']}", alpha=x["alpha"], q=q, fdp=f_, power=p_, nsel=n_, seldiff=sd_, m=m, **tag))
+            cN = float(np.quantile(y[N], 1 - q))
+            for a in E.ALPHAS:
+                f_, p_, n_, sd_ = E.metrics(SEL.cs(y[ca], mu_ca, mu_te, cN, a), y[te], cN, y[te])
+                rows.append(dict(rule="RM-CS_cN", alpha=a, q=q, fdp=f_, power=p_, nsel=n_, seldiff=sd_, m=m, **tag))
+        rng2 = np.random.default_rng(E.seed_for(e_idx, ds, ti, r) + 555_555)
+        cNq = {q: float(np.quantile(y[N], 1 - q)) for q in E.QS}
+        rows += [dict(x, rule="LGO-CS_cN") for x in E.lgo_rows(b, y, N, te, grp, rng2, cNq, tag=tag)]
+    return rows
+
+
+def _run_e8(ds, ti, y, ok, b, X, S, locked_mask):
+    """Amendment 3 (post hoc; review R00-11): E5 partitions and simulated traits (same seeds), LGO-CS added for
+    phenotype and genetic truth."""
+    rows = []; ok_all = np.ones(len(b["ids"]), bool)
+    for hi, h2 in enumerate(S["h2"]):
+        for ai, arch in enumerate(S["arch"]):
+            for r in range(S["R"]):
+                rng = np.random.default_rng(E.seed_for(5, ds, 10 * hi + ai, r))
+                g, ysim = E.simulate_genetic(X, rng, h2, arch)
+                for di, design in enumerate(("random", "newgroup")):
+                    if design == "random":
+                        tr, ca, te = E.e1_split(b, ok_all, rng, locked_mask=locked_mask); N = np.r_[tr, ca]; grp = None
+                    else:
+                        grp = b["clusters"]["km10"]
+                        sp = E.e2_split(grp, ok_all, rng, "group", locked_mask=locked_mask)
+                        if sp is None:
+                            continue
+                        tr, ca, sh, te, _ = sp; N = np.r_[tr, ca, sh]
+                    tag = dict(rep=r, design=design, h2=h2, arch=arch)
+                    c = {0.2: float(np.quantile(ysim[tr], 0.8))}; cg = {0.2: float(np.quantile(g[tr], 0.8))}
+                    seed = E.seed_for(5, ds, 10 * hi + ai, r) + 555_555 + di
+                    rows += [dict(x, truth="phenotype") for x in E.lgo_rows(b, ysim, N, te, grp, np.random.default_rng(seed), c, tag=tag)]
+                    rows += [dict(x, truth="genetic") for x in E.lgo_rows(b, ysim, N, te, grp, np.random.default_rng(seed), c, tag=tag,
+                                                                         y_eval=g, ce_by_q=cg)]
+    return rows
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", choices=["quick", "full"], default="quick")
-    ap.add_argument("--exp", nargs="*", default=["E1", "E2", "E3", "E4", "E5", "E6"])
+    ap.add_argument("--exp", nargs="*", default=["E1", "E2", "E3", "E4", "E5", "E6"])   # E7, E8: Amendment 3 (post hoc)
     ap.add_argument("--datasets", nargs="*", default=None)
     ap.add_argument("--release", action="store_true"); ap.add_argument("--reason", default="")
     ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2)))
