@@ -1,0 +1,28 @@
+id,round,severity,summary,status,fix_commit,evidence_file
+R00-01,R00,FATAL,FDR control comes from empty lists (71%); FDP given a non-empty LGO-CS list is 0.405 at alpha 0.2; median group power 0; abstract's breeder claim unsupported,open,,REVIEW/review_R00.md
+R00-02,R00,FATAL,"E4 score-model experiment unfinished (11/18 units), R=20 vs pre-registered 50, LGO-CS never tested beyond GBLUP; RKHS RM-CS FDR 0.355",open,,REVIEW/review_R00.md
+R00-03,R00,MAJOR,Title/abstract claim control; LGO-CS failed pre-registered criterion at alpha 0.2 (H2b validity also rejected); RM-CS excess at alpha 0.05 unreported,open,,REVIEW/review_R00.md
+R00-04,R00,MAJOR,Abstract omits E1 validity failure of all conformal rules (11.4%/13.9% units vs 5%); explanation is post hoc,open,,REVIEW/review_R00.md
+R00-05,R00,MAJOR,"Confirmation mostly from development datasets (110/126 E2 units, same training/calibration lines); only 16 independent units",open,,REVIEW/review_R00.md
+R00-06,R00,MAJOR,'360 individual new groups' are 64 groups x traits; 59% never select; 48% of non-empty evaluations exceed alpha,open,,REVIEW/review_R00.md
+R00-07,R00,MAJOR,Truncation (20% fixed) vs alpha-controlled rules compared at unmatched selection intensity; need FDR-power frontier,open,,REVIEW/review_R00.md
+R00-08,R00,MAJOR,Pre-registration not deposited/verifiable (repo URL placeholder); pig/oyster moved from supplementary to primary pool without a deviation,open,,REVIEW/review_R00.md
+R00-09,R00,MAJOR,Sibling conformal project f_3 in same journal disclosed only in supplement; redundant-publication/text-recycling risk needs disclosure,open,,REVIEW/review_R00.md
+R00-10,R00,MODERATE,"Supplement contains internal artefacts ('(none yet)', MASTER_PROMPT, novelty iteration, benchmark scorer)",open,,REVIEW/review_R00.md
+R00-11,R00,MODERATE,E5 heritability tests only rejected RM-CS; text says genetic FDR below alpha but range reaches 0.206,open,,REVIEW/review_R00.md
+R00-12,R00,MODERATE,Local calibration m=10 result driven by p-value granularity (min p 1/11); unmatched comparison with LGO-CS,open,,REVIEW/review_R00.md
+R00-13,R00,MODERATE,References: author lists truncated at 6 without et al.; ambiguous Bai 2025 and Montesinos-Lopez 2025 keys; typography errors,open,,REVIEW/review_R00.md
+R00-14,R00,MODERATE,"Missing key literature: cross-conformal (Vovk), Mondrian, hierarchical conformal (Dunn et al.), pFDR (Storey), Bates et al.",open,,REVIEW/review_R00.md
+R00-15,R00,MODERATE,Correlated units treated as independent; unit-level verdict hinges on one unit; post-release bootstrap change; Table 3 CI vs p mismatch,open,,REVIEW/review_R00.md
+R00-16,R00,MODERATE,"Missing page-1 word/figure/table counts, title-page block, keywords placement, structured abstract, Supplementary Material section, proper table captions",open,,REVIEW/review_R00.md
+R00-17,R00,MODERATE,"Animal datasets (pig, oyster) pooled into primary estimates of a Plant Breeding submission",open,,REVIEW/review_R00.md
+R00-18,R00,MINOR,Table 4 and Supplementary Tables S4-S6 uncited; Figure 3 not cited in Results; duplicate TableS files,open,,REVIEW/review_R00.md
+R00-19,R00,MINOR,Superiority threshold is quantile of RM-CS training subset not 'training population'; admixed rice class treated as group,open,,REVIEW/review_R00.md
+R00-20,R00,MINOR,Question-form title discouraged by guidelines,open,,REVIEW/review_R00.md
+R00-21,R00,MINOR,Pine family count (71/63) vs original 61 unexplained,open,,REVIEW/review_R00.md
+R00-22,R00,MINOR,Software versions missing; AI-written code not disclosed in Methods,open,,REVIEW/review_R00.md
+R00-23,R00,MINOR,Inconsistent CIs for same truncation estimate; degenerate single-unit CIs in Table 4; plug-in E2 FDR without CI,open,,REVIEW/review_R00.md
+R00-24,R00,MINOR,"Wording/labels: nonexistent section numbers, 'dataset-trait units', code names wheatG/bean, Fig 4 'exploratory' label",open,,REVIEW/review_R00.md
+R00-25,R00,MINOR,"Access-log description vs log (3 barley cache builds, 5 HEAD commits during release) needs mapping table",open,,REVIEW/review_R00.md
+R00-26,R00,MINOR,Figure 4B intervals treat group x trait as independent; relatedness coefficient sign not discussed,open,,REVIEW/review_R00.md
+R00-27,R00,MINOR,"Placeholders to fill: repository DOI, CRediT, funding, AI model version, authors/affiliations, page-1 counts",open,,REVIEW/review_R00.md
