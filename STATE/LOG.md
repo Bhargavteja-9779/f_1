@@ -11,3 +11,4 @@
 - 2026-11-30T04:36:57Z [G.release] launching confirmatory release run v1 (E1,E2,E3,E5; commit 8ee82db)
 - 2026-11-30T09:23:43Z [G.release] confirmatory release run (attempt 2, full) at commit ed228ad
 - 2026-11-30T10:23:49Z [deviation 3] E5 h2 tag bug fixed; E5 re-run dev+release
+- 2026-12-01T21:27:18Z [resume] session 2 on claude/great-mendel-8wbdv0 (=gallant-tesla e65b251); requirements.txt + setup_env.sh added; LEAKAGE_AUDIT.md generated; verify_state OK; 18 tests pass

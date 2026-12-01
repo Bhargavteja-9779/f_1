@@ -19,7 +19,7 @@
   "F.4",
   "G.1"
  ],
- "next_action": "Wait for dev runs (results/full_dev_run2.log, full_dev_run_E4.log); python scripts/analyze.py --scope dev; decide; then release run with --release --reason",
+ "next_action": "Re-run E5 (dev then release, deviation 3) after data download; analyze --scope dev/release; experiments-v1; manuscript Results",
  "target_journal": "Frontiers in Plant Science (section TBD with topic)",
  "topic": "Error-controlled (FDR) selection of breeding candidates from genomic predictions via conformal selection, robust to relatedness/population shift between training and candidate sets",
  "method": "Conformal selection (Jin & Candes 2023) with relationship-matched (group-disjoint) calibration; GBLUP/RKHS/LightGBM scores; baselines truncation, plug-in, interval, Bayesian FDR, shared-calibration CS, relatedness-weighted CS",
@@ -33,8 +33,8 @@
  "benchmark_gate_passed": true,
  "consecutive_minor_only_rounds": 0,
  "stall_counter": 0,
- "session_seq": 1,
- "working_branch": "claude/gallant-tesla-g295m2",
+ "session_seq": 2,
+ "working_branch": "claude/great-mendel-8wbdv0",
  "last_commit": null,
- "updated_utc": "2026-11-30T03:26:38Z"
+ "updated_utc": "2026-12-01T21:27:18Z"
 }
