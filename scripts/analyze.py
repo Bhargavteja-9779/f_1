@@ -57,6 +57,21 @@ def pooled(us, by, rng):
     return pd.DataFrame(out)
 
 
+def add_e5_ci(d5, g5, rng, b=B):
+    """95% CIs for the E5 summary by a cluster bootstrap over datasets: resample datasets with replacement and
+    recompute the row-weighted mean FDP (power) of the setting. Point estimates are those of the plain mean."""
+    keys = ["design", "h2", "arch", "truth", "rule", "alpha"]
+    ci = []
+    for k, g in d5[d5.rule.isin(g5.rule.unique())].groupby(keys):
+        per = g.groupby("dataset").agg(sf=("fdp", "sum"), sp=("power", "sum"), n=("fdp", "size"), npow=("power", "count"))
+        idx = rng.integers(0, len(per), (b, len(per)))
+        sf, sp, n, npw = (per[c].to_numpy()[idx].sum(1) for c in ("sf", "sp", "n", "npow"))
+        bf, bp = sf / n, np.divide(sp, npw, out=np.full(b, np.nan), where=npw > 0)
+        ci.append(dict(zip(keys, k), fdr_lo=np.quantile(bf, .025), fdr_hi=np.quantile(bf, .975),
+                       power_lo=np.nanquantile(bp, .025), power_hi=np.nanquantile(bp, .975), datasets=len(per)))
+    return g5.merge(pd.DataFrame(ci), on=keys, how="left")
+
+
 def paired(d, unit_keys, a_rule, b_rule, rng):
     x = d[d.rule == a_rule].set_index(unit_keys + ["rep"])["power"]
     y = d[d.rule == b_rule].set_index(unit_keys + ["rep"])["power"]
@@ -134,6 +149,7 @@ def main():
         d5.to_csv(out / "raw_results_E5.csv.gz", index=False, compression="gzip")
         g5 = d5[d5.rule.isin(["RM-CS", "bayesFDR", "truncation", "CS-shared"])].groupby(
             ["design", "h2", "arch", "truth", "rule", "alpha"]).agg(fdr=("fdp", "mean"), power=("power", "mean")).reset_index()
+        g5 = add_e5_ci(d5, g5, rng)   # Deviation 7: cluster-bootstrap CIs over datasets (point estimates unchanged)
         g5.to_csv(out / "summary_E5.csv", index=False)
         stats["E5_semisynthetic_alpha0.2"] = g5[g5.alpha == 0.2].to_dict("records")
     for e in ("E4", "E6"):

@@ -167,17 +167,23 @@ def fig6_h2(res, out):
     f = res / "summary_E5.csv"
     if not f.exists():
         return
-    d = pd.read_csv(f); d = d[(d.alpha == 0.2) & (d.rule == "LGO-CS") | (d.alpha == 0.2) & (d.rule == "RM-CS")]
+    d = pd.read_csv(f); d = d[(d.alpha == 0.2) & (d.rule == "RM-CS")]
     fig, axes = plt.subplots(1, 2, figsize=(180 * MM, 68 * MM), sharey=True)
     for ax, des in zip(axes, ("random", "newgroup")):
         for r, ls in (("RM-CS", "-"),):
             for truth, c in (("phenotype", COL["RM-CS"]), ("genetic", "#6a4ce2")):
                 for arch, m in (("qtl", "o"), ("poly", "s")):
                     s = d[(d.design == des) & (d.rule == r) & (d.truth == truth) & (d.arch == arch)].sort_values("h2")
-                    ax.plot(s.h2, s.fdr, color=c, marker=m, lw=2, ms=5, ls=ls, label=f"truth = {truth}, {'100 QTL' if arch == 'qtl' else 'polygenic'}")
+                    lab = f"truth = {truth}, {'100 QTL' if arch == 'qtl' else 'polygenic'}"
+                    dx = {"qtl": -0.012, "poly": 0.012}[arch]   # small horizontal offset so the CIs do not overlap
+                    if "fdr_lo" in s:
+                        ax.errorbar(s.h2 + dx, s.fdr, yerr=[s.fdr - s.fdr_lo, s.fdr_hi - s.fdr], color=c, marker=m, lw=2, ms=5, ls=ls,
+                                    capsize=2, label=lab, markeredgecolor="white", markeredgewidth=0.8)
+                    else:
+                        ax.plot(s.h2, s.fdr, color=c, marker=m, lw=2, ms=5, ls=ls, label=lab)
         ax.axhline(0.2, color=INK, lw=1, ls="--"); ax.set_xlabel("Heritability h²"); ax.set_xticks([0.2, 0.5, 0.8])
         ax.set_title(f"({'A' if des == 'random' else 'B'}) {'Random split' if des == 'random' else 'New genetic group'} — RM-CS, α = 0.2", loc="left", fontsize=8)
-    axes[0].set_ylabel("Empirical FDR")
+    axes[0].set_ylabel("Empirical FDR (95% CI over datasets)")
     h, l = axes[0].get_legend_handles_labels(); fig.legend(h, l, loc="upper center", ncol=2, bbox_to_anchor=(0.5, 0.0), fontsize=7)
     save(fig, out, "Fig6_heritability")
 

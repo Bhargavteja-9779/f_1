@@ -95,3 +95,6 @@ Score model fitted on training lines only; calibration and candidate labels neve
 ### Deviation 6 — 2026-12-01T22:02:50Z (analysis code corrected to the pre-registration)
 - The analysis script computed unit-level bootstrap intervals with 500 resamples instead of the pre-registered 2,000 (§6); found by the independent benchmark scorer. Corrected to 2,000 and both scopes re-analysed; point estimates are unchanged, intervals and the unit-level part of the validity criterion may change slightly. Both versions are in Git history.
 - Also disclosed (not a code change): E2 partitions that were infeasible under the pre-registered minimum sizes (§3, e2_split) were skipped, so the effective number of partitions per unit is below 100 (reported in Methods).
+
+### Deviation 7 — 2026-12-01T22:20:15Z (added uncertainty for E5; no effect on point estimates)
+- The pre-registration specified E5 metrics without an interval method, and the E5 summary and Figure 6 carried point estimates only. Added 95% CIs by a cluster bootstrap over datasets (2,000 resamples; datasets resampled with replacement, row-weighted mean FDP and power recomputed). Point estimates are unchanged. Reason: every plotted estimate needs an interval (pre-registered reporting standard). No new runs and no new access to locked data; the release E5 outputs are re-summarised from the committed run files.

@@ -4,15 +4,15 @@ Benjamini Y; Yekutieli D,2026-11-30,10.1214/aos/1013699998,Benjamini2001,1165-11
 Lei J; G’Sell M; Rinaldo A; Tibshirani R; Wasserman L,2026-11-30,10.1080/01621459.2017.1307116,Lei2018,1094-1111,Distribution-Free Predictive Inference for Regression,2018,Crossref,1.0,Journal of the American Statistical Association,True,113
 Angelopoulos A; Bates S,2026-11-30,10.1561/2200000101,Angelopoulos2023,494-591,Conformal Prediction: A Gentle Introduction,2023,Crossref,1.0,Foundations and Trends® in Machine Learning,True,16
 Bates S; Candès E; Lei L; Romano Y; Sesia M,2026-11-30,10.1214/22-AOS2244,Bates2023,149-178,Testing for outliers with conformal p-values,2023,Crossref,1.0,The Annals of Statistics,True,51
-Ying Jin; Emmanuel J. Candès,2026-11-30,arXiv:2210.01408,Jin2023,,Selection by Prediction with Conformal p-values,2022,arXiv API,1.0,arXiv,True,
+Ying Jin; Emmanuel J. Candès,2026-12-01,arXiv:2210.01408,Jin2023,1-41,Selection by Prediction with Conformal p-values,2023,jmlr.org/papers/v24/22-1176.html (JMLR 24(244)) via web search 2026-12-01; published version of arXiv:2210.01408,1.0,Journal of Machine Learning Research,True,24
 Jin Y; Candès E,2026-11-30,10.1093/biomet/asaf066,Jin2025,asaf066,"Model-free selective inference under covariate shift via weighted conformal
                     <i>p</i>
                     -values",2026,Crossref,1.0,Biometrika,True,113
 Bai T; Jin Y,2026-11-30,10.1093/jrsssb/qkag139,Bai2026,qkag139,Optimized conformal selection: powerful selective inference after data-dependent score construction,2026,Crossref,1.0,Journal of the Royal Statistical Society Series B: Statistical Methodology,True,
 Seungjin Choi,2026-11-30,arXiv:2606.22336,Choi2026,,Conformal Selection under Prevalence Shift: FDR Bounds and Finite Calibration,2026,arXiv API,1.0,arXiv,True,
 Chengyao Yu; Hongxin Wei; Bingyi Jing,2026-11-30,arXiv:2607.22985,Yu2026,,Robust Conformalized Selection with Noisy Responses,2026,arXiv API,1.0,arXiv,True,
-Tian Bai; Yue Zhao; Xiang Yu; Archer Y. Yang,2026-11-30,arXiv:2505.00917,Bai2025,,Multivariate Conformal Selection,2025,arXiv API,1.0,arXiv,True,
-Ryan J. Tibshirani; Rina Foygel Barber; Emmanuel J. Candes; Aaditya Ramdas,2026-11-30,arXiv:1904.06019,Tibshirani2019,,Conformal Prediction Under Covariate Shift,2019,arXiv API,1.0,arXiv,True,
+Tian Bai; Yue Zhao; Xiang Yu; Archer Y. Yang,2026-12-01,arXiv:2505.00917,Bai2025,2535-2559,Multivariate Conformal Selection,2025,proceedings.mlr.press/v267/bai25d.html via web search 2026-12-01; published version of arXiv:2505.00917,1.0,Proceedings of the 42nd International Conference on Machine Learning (PMLR),True,267
+Ryan J. Tibshirani; Rina Foygel Barber; Emmanuel J. Candes; Aaditya Ramdas,2026-12-01,arXiv:1904.06019,Tibshirani2019,,Conformal Prediction Under Covariate Shift,2019,papers.nips.cc/paper/8522 via web search 2026-12-01; published version of arXiv:1904.06019,1.0,Advances in Neural Information Processing Systems,True,32
 Barber R; Candès E; Ramdas A; Tibshirani R,2026-11-30,10.1214/23-AOS2276,Barber2023,816-845,Conformal prediction beyond exchangeability,2023,Crossref,1.0,The Annals of Statistics,True,51
 Romano Y; Barber R; Sabatti C; Candès E,2026-11-30,10.1162/99608f92.03f00592,Romano2020,,With Malice Toward None: Assessing Uncertainty via Equalized Coverage,2020,Crossref,1.0,Harvard Data Science Review,True,2
 Bai T; Tang P; Xu Y; Svetnik V; Yang B; Khalili A,2026-11-30,10.1021/acs.jcim.5c01633,Bai2025b,13070-13085,Conformal Selection for Efficient and Accurate Compound Screening in Drug Discovery,2025,Crossref,1.0,Journal of Chemical Information and Modeling,True,65
