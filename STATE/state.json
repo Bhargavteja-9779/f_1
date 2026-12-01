@@ -1,6 +1,6 @@
 {
- "phase": "P4_experiments",
- "step": "G.exp_E5_rerun_release",
+ "phase": "P5_figures_manuscript",
+ "step": "H.1_tables_figures_release",
  "status": "in_progress",
  "completed_steps": [
   "C.1",
@@ -17,9 +17,10 @@
   "F.2",
   "F.3",
   "F.4",
-  "G.1"
+  "G.1",
+  "G.exp"
  ],
- "next_action": "analyze --scope release; experiments-v1; G.7 results decision; tables/figures; Results draft",
+ "next_action": "make_tables/make_figures on release scope; benchmark gate re-run (E.6, after experiments-v1); Results draft",
  "target_journal": "Frontiers in Plant Science (section TBD with topic)",
  "topic": "Error-controlled (FDR) selection of breeding candidates from genomic predictions via conformal selection, robust to relatedness/population shift between training and candidate sets",
  "method": "Conformal selection (Jin & Candes 2023) with relationship-matched (group-disjoint) calibration; GBLUP/RKHS/LightGBM scores; baselines truncation, plug-in, interval, Bayesian FDR, shared-calibration CS, relatedness-weighted CS",
@@ -36,5 +37,5 @@
  "session_seq": 2,
  "working_branch": "claude/great-mendel-8wbdv0",
  "last_commit": null,
- "updated_utc": "2026-12-01T21:43:44Z"
+ "updated_utc": "2026-12-01T21:47:08Z"
 }

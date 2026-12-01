@@ -24,3 +24,15 @@
 - Alternatives considered (all on development pool, results/exploratory/): PC density-ratio weighting (zero power), relatedness z-score (no gain), anchored offsets (worse validity), local-only calibration (valid, low power; kept for RQ3), 1-D relatedness weights (kept as ablation/alternative).
 - Reason: v5 showed group-disjoint calibration achieves nominal marginal FDR under new-group shift with the highest power among valid rules, at equal training/calibration size; justified theoretically by group exchangeability.
 - Primary endpoint α=0.2, q=0.2, E2. Confirmatory evidence = locked lines + locked datasets.
+
+## 2026-12-01T21:47:08Z — G.7 Results decision after the confirmatory release (experiments-v1)
+- Evidence (results/release/statistics.json, pooled_E1E2.csv, E3_conditional; all read from files):
+  - Primary endpoint (E2, α=0.2, q=0.2, 126 units): RM-CS FDR 0.214 (95% CI 0.202–0.227), power 0.350 → **H2 fails** (prereg §7). Reported as a negative result; no claim of FDR control for RM-CS under new-group shift.
+  - LGO-CS (Amendment 1, pre-registered before any release run): FDR 0.121 (0.107–0.136), power 0.312, meets the validity criterion; power vs Bayesian FDR +0.276 (mean paired, Holm p < 0.001); vs RM-CS −0.039 (Holm p = 0.03).
+  - CS-shared also valid (FDR 0.124, power 0.257); Bayesian FDR and interval rules valid but power 0.036 / 0.028; truncation FDR 0.680.
+  - E3 (per new group, 360 groups): every marginal rule with useful power exceeds α in a sizeable share of groups (RM-CS 45%, LGO-CS 20%, CS-shared 19%); local calibration with 10/20 phenotyped lines of the group gives 0%/1.5% groups above α at power 0.08/0.10.
+  - E1 release: unit-level violations appear only where the candidate cohort is fixed (locked 20% of wheatG/rice/pine); none on locked whole datasets with re-drawn candidates (post hoc explanatory stratification).
+- Decision: G.7 option 2. The honest contribution is (i) a pre-registered multi-species demonstration that standard truncation selection and plug-in rules give FDR far above any useful level, (ii) that group-disjoint split calibration (RM-CS, our pre-registered main rule) does not achieve control under relatedness shift while leave-group-out cross-conformal selection (LGO-CS) does marginally, with ~9× the power of model-based Bayesian FDR, and (iii) that marginal control does not transfer to a particular new family/subpopulation; local phenotyping restores it at a quantified power cost.
+- LGO-CS becomes the recommended rule in the paper, with the explicit statement that it was added by Amendment 1 after development results and before the release, and that RM-CS (the original main rule) failed.
+- Alternatives rejected: (a) presenting RM-CS as near-nominal (0.214 vs 0.2) — would contradict the pre-registered criterion; (b) re-running release with modified RM-CS — would require a fresh locked set (none left untouched) and violates the stopping rule.
+- Next: benchmark gate (E.6) re-run on experiments-v1; tables/figures from release scope.
