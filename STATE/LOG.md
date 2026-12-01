@@ -20,3 +20,4 @@
 - 2026-12-01T21:52:36Z [E.5] prior-art update: Lee & Ren 2025 (hierarchical conformal e-values), 2611.26328, Villar-Hernández 2018; novelty_map restricted
 - 2026-12-01T21:53:38Z [X1] mechanism analysis (dev E3, 698 groups): conformal group FDR rises with group phenotypic mean shift (LGO-CS rho 0.50; share>alpha 5%/14%/39% by shift tercile)
 - 2026-12-01T21:54:36Z [S1] dataset-level bootstrap: validity verdicts unchanged for LGO-CS/RM-CS/CS-shared in E2; power CIs wider
+- 2026-12-01T21:55:43Z [H.1] figure fixes: Fig1 titles, Fig3 density/order, Fig4 = dev E6 + X1 mechanism panel

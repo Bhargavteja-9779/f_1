@@ -35,7 +35,7 @@ def save(fig, out, name):
 
 def fig1_design(out):
     fig, axes = plt.subplots(1, 3, figsize=(180 * MM, 62 * MM))
-    titles = ["(A) Shared calibration", "(B) Relationship-matched split (RM-CS)", "(C) Leave-group-out cross-conformal (LGO-CS)"]
+    titles = ["(A) Shared calibration\n(CS-shared)", "(B) Relationship-matched\nsplit (RM-CS)", "(C) Leave-group-out\ncross-conformal (LGO-CS)"]
     cols = {"train": "#9dc8f7", "cal": "#f2a600", "cand": "#ee7fac", "fold": "#00b894"}
     for ax, t in zip(axes, titles):
         ax.set_xlim(0, 10); ax.set_ylim(0, 10); ax.axis("off"); ax.set_title(t, fontsize=8, loc="left", color=INK)
@@ -54,7 +54,9 @@ def fig1_design(out):
                 ax.add_patch(FancyBboxPatch((x, 1.2 + row * 1.6), 1.1, 1.3, boxstyle="round,pad=0.02,rounding_size=0.15",
                                             fc=cols[r], ec="white", lw=1.5))
             ax.text(x + 0.55, 0.6, f"G{g + 1}" if g < 6 else "new", ha="center", fontsize=6.5, color=INK2)
-    axes[2].text(5, 8.9, "each fold of groups calibrated by a model\nthat never saw it (repeated over folds)", ha="center", fontsize=6.5, color=INK2)
+    axes[0].text(5, 8.6, "random training lines held out;\nG5–G6 not used (size-matched to B)", ha="center", fontsize=6, color=INK2)
+    axes[1].text(5, 8.6, "whole groups held out\nfor calibration", ha="center", fontsize=6, color=INK2)
+    axes[2].text(5, 8.6, "each fold of groups calibrated by a model\nthat never saw it (repeated over K folds)", ha="center", fontsize=6, color=INK2)
     handles = [plt.Rectangle((0, 0), 1, 1, fc=cols[k]) for k in ("train", "cal", "fold", "cand")]
     fig.legend(handles, ["training lines", "calibration lines", "held-out fold (calibration)", "candidates (new group)"],
                loc="lower center", ncol=4, bbox_to_anchor=(0.5, -0.04), fontsize=7)
@@ -85,19 +87,21 @@ def fig2_calibration(res, out):
 
 def fig3_power(res, out):
     pl = pd.read_csv(res / "pooled_E1E2_by_dataset.csv")
-    d = pl[(pl.exp == "E2") & (pl.alpha == 0.2) & (pl.q == 0.2) & pl.rule.isin(RULES)]
-    ds = list(dict.fromkeys(d.dataset))
+    R3 = [r for r in RULES if r != "plugin"]
+    d = pl[(pl.exp == "E2") & (pl.alpha == 0.2) & (pl.q == 0.2) & pl.rule.isin(R3)]
+    order = ["wheatG", "rice", "pine", "barley", "bean", "lentil", "soybean", "pig", "oyster"]
+    ds = [x for x in order if x in set(d.dataset)]
     fig, axes = plt.subplots(1, 2, figsize=(180 * MM, 72 * MM))
-    w = 0.8 / len(RULES)
+    w = 0.8 / len(R3)
     for ax, metric, lab in [(axes[0], "fdr", "Empirical FDR"), (axes[1], "power", "Power (share of truly superior lines selected)")]:
-        for i, r in enumerate(RULES):
+        for i, r in enumerate(R3):
             s = d[d.rule == r].set_index("dataset").reindex(ds)
-            x = np.arange(len(ds)) + (i - len(RULES) / 2 + 0.5) * w
+            x = np.arange(len(ds)) + (i - len(R3) / 2 + 0.5) * w
             ax.bar(x, s[metric], width=w * 0.92, color=COL[r], label=LABEL[r], edgecolor="white", linewidth=0.5)
             ax.errorbar(x, s[metric], yerr=[s[metric] - s[f"{metric}_lo"], s[f"{metric}_hi"] - s[metric]], fmt="none", ecolor=INK2, lw=0.7, capsize=1)
         ax.set_xticks(np.arange(len(ds))); ax.set_xticklabels(ds, rotation=30, ha="right"); ax.set_ylabel(lab)
         if metric == "fdr":
-            ax.axhline(0.2, color=INK, lw=1, ls="--"); ax.text(-0.45, 0.215, "α = 0.2", fontsize=7, color=INK)
+            ax.axhline(0.2, color=INK, lw=1, ls="--"); ax.text(1.005, 0.2, "α", fontsize=7, color=INK, va="center", transform=ax.get_yaxis_transform())
     fig.subplots_adjust(wspace=0.32)
     axes[0].set_title("(A) FDR, new-group scenario, α = 0.2", loc="left", fontsize=8)
     axes[1].set_title("(B) Power", loc="left", fontsize=8)
@@ -106,23 +110,34 @@ def fig3_power(res, out):
 
 
 def fig4_groups(res, out):
-    p6 = res / "pooled_E6.csv"; p2 = pd.read_csv(res / "pooled_E1E2.csv")
-    rows = []
-    if p6.exists():
-        e6 = pd.read_csv(p6)
-        for g, k in (("km5", 5), ("km20", 20)):
-            rows.append(e6[(e6.grouping == g)].assign(k=k))
+    """Development data only (E6 and X1 exist only there): (A) FDR vs number of clusters; (B) group-level FDR vs the
+    new group's phenotypic mean shift (exploratory analysis X1)."""
+    dev = ROOT / "results" / "dev"
+    e6 = pd.read_csv(dev / "pooled_E6.csv"); p2 = pd.read_csv(dev / "pooled_E1E2.csv")
+    rows = [e6[(e6.grouping == g)].assign(k=k) for g, k in (("km5", 5), ("km20", 20))]
     rows.append(p2[(p2.exp == "E2") & (p2.grouping == "km10")].assign(k=10))
-    d = pd.concat(rows); d = d[(d.q == 0.2) & d.rule.isin(["LGO-CS", "RM-CS", "CS-shared"])]
+    d = pd.concat(rows); d = d[(d.q == 0.2) & (d.alpha == 0.2) & d.rule.isin(["LGO-CS", "RM-CS", "CS-shared"])]
     fig, axes = plt.subplots(1, 2, figsize=(180 * MM, 68 * MM))
-    for ax, a in zip(axes, (0.1, 0.2)):
-        for r in ["LGO-CS", "RM-CS", "CS-shared"]:
-            s = d[(d.rule == r) & (d.alpha == a)].sort_values("k")
-            ax.errorbar(s.k, s.fdr, yerr=[s.fdr - s.fdr_lo, s.fdr_hi - s.fdr], color=COL[r], marker=MRK[r], ms=5, lw=2, capsize=2,
-                        label=LABEL[r], markeredgecolor="white", markeredgewidth=0.8)
-        ax.axhline(a, color=INK, lw=1, ls="--"); ax.set_xticks([5, 10, 20]); ax.set_xlabel("Number of genetic clusters (k-means)")
-        ax.set_title(f"({'A' if a == 0.1 else 'B'}) α = {a}", loc="left", fontsize=8)
-    axes[0].set_ylabel("Empirical FDR, new-group scenario")
+    ax = axes[0]
+    for r in ["LGO-CS", "RM-CS", "CS-shared"]:
+        s = d[d.rule == r].sort_values("k")
+        ax.errorbar(s.k, s.fdr, yerr=[s.fdr - s.fdr_lo, s.fdr_hi - s.fdr], color=COL[r], marker=MRK[r], ms=5, lw=2, capsize=2,
+                    label=LABEL[r], markeredgecolor="white", markeredgewidth=0.8)
+    ax.axhline(0.2, color=INK, lw=1, ls="--"); ax.set_xticks([5, 10, 20]); ax.set_xlabel("Number of genetic clusters (k-means)")
+    ax.set_ylabel("Empirical FDR, new-group scenario"); ax.set_title("(A) Marginal FDR vs number of groups, α = 0.2", loc="left", fontsize=8)
+    ax = axes[1]
+    x1 = pd.read_csv(dev / "mechanism_X1.csv", dtype={"target": str})
+    x1 = x1[x1.rule.isin(["LGO-CS", "RM-CS", "CS-shared"])]
+    edges = np.quantile(x1[x1.rule == "RM-CS"]["shift"], np.linspace(0, 1, 6)); mids = []
+    for r in ["LGO-CS", "RM-CS", "CS-shared"]:
+        g = x1[x1.rule == r]; b = np.clip(np.searchsorted(edges, g["shift"], side="right") - 1, 0, 4)
+        m = [g.fdr[b == i].mean() for i in range(5)]; c = [0.5 * (edges[i] + edges[i + 1]) for i in range(5)]
+        se = [g.fdr[b == i].std() / np.sqrt((b == i).sum()) for i in range(5)]
+        ax.errorbar(c, m, yerr=1.96 * np.array(se), color=COL[r], marker=MRK[r], ms=5, lw=2, capsize=2, markeredgecolor="white", markeredgewidth=0.8)
+    ax.axhline(0.2, color=INK, lw=1, ls="--")
+    ax.set_xlabel("Phenotypic mean of new group − rest (SD units)"); ax.set_ylabel("Group-level FDR (mean within quintile)")
+    ax.set_title("(B) Group-level FDR vs the group's mean shift, α = 0.2", loc="left", fontsize=8)
+    fig.subplots_adjust(wspace=0.3)
     h, l = axes[0].get_legend_handles_labels(); fig.legend(h, l, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 0.0), fontsize=7)
     save(fig, out, "Fig4_number_of_groups")
 
