@@ -24,3 +24,4 @@
 - 2026-12-01T21:56:40Z [G.exp] E4 found incomplete (11/18 units); deviation 5 (R=20 vs prereg 50, retrospective); resumed E4 in background (results/full_dev_run_E4b.log), est. ~7 h (rice 5 units x ~80 min)
 - 2026-12-01T21:57:47Z [I] Discussion draft (04_discussion.md); style_lint 0 errors
 - 2026-12-01T22:05:55Z [stop] user-requested stop: killed E4 and dev re-analysis; committed all progress
+- 2026-12-01T22:17:43Z [resume] session 3 on claude/practical-keller-7zjib4; ff-merged great-mendel-8wbdv0; new env 'f_1' (zenodo allowed); data re-downloaded; verify_state OK; 18 tests pass
