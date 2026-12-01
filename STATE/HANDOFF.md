@@ -16,7 +16,19 @@
 - E5 release re-run: results/release_run_E5b.log (barley last). If killed: rerun
   python run_all.py --mode full --exp E5 --release --workers 3 --reason "E5 re-run after h2-tag bug fix (PREREGISTRATION Deviation 3); identical seeds"
 
-## Next three actions
+## Session 2 progress (2026-12-01)
+- E5 re-run dev+release complete; release analysis done; milestone experiments-v1; G.7 decision in DECISIONS.md.
+- Release tables/figures; scripts/manuscript_numbers.py + render_manuscript.py (all numbers via {{key}}); Results draft manuscript/source/03_results.md.
+- Benchmark gate v2 (independent subagent): FAILED on clarity only (2 < 3); total 36. Upgrade plan in benchmark/benchmark_report_v2.md.
+- Done from plan: prior-art update (Lee & Ren 2025 hierarchical conformal e-values; Villar-Hernandez 2018), Deviation 4, S1 dataset-level bootstrap (results/*/sensitivity_S1.csv: verdicts unchanged), X1 mechanism (results/dev/mechanism_X1.json: group FDR rises with group phenotypic mean shift).
+- arXiv/DataCite are blocked by this session's network policy; Crossref and web search work.
+
+## Next three actions (supersedes list below)
+1. Figure fixes: Fig1 overlapping panel titles; Fig3 density; Fig4 use dev E6 k=5/10/20; Fig6 CIs. Relabel E1 release design "random split; fixed candidate cohort (dev datasets)".
+2. Add S1/X1 keys to manuscript_numbers.py; Results paragraphs for S1 and X1; Discussion draft; Methods fixes (E4 partitions 20 vs prereg 50 → deviation note; release-evaluation count incl. E5 re-run); cite Lee & Ren, Villar-Hernandez.
+3. Independent rescoring v3 (fresh subagent) → gate; if passed, proceed to Part J reviews (R0...).
+
+## Next three actions (older)
 1. python scripts/analyze.py --scope release; commit results/release + runs; milestone experiments-v1.
 2. Write the results decision (G.7): reframe around the honest outcome (RM-CS fails under group shift; which rules are valid; cohort-conditional failures) in DECISIONS.md; re-run benchmark gate (E.6) after experiments-v1.
 3. make_tables.py / make_figures.py on release scope; draft Results and Discussion.

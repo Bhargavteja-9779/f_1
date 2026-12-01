@@ -20,7 +20,7 @@
   "G.1",
   "G.exp"
  ],
- "next_action": "Implement upgrades 1-5 in benchmark/benchmark_report_v2.md (Results/Discussion done in draft; next: cluster bootstrap, E3 mechanism analysis, figure fixes, Lee & Ren prior-art check), then rescore (v3)",
+ "next_action": "Novelty iteration 2 remaining upgrades: (1) figure fixes Fig1/3/4/6 + relabel E1 release design, (2) add S1 + X1 to manuscript_numbers/Results, Discussion draft, Methods fixes (E4 partitions, release evaluation count), (3) cite Lee&Ren 2025, Villar-Hernandez 2018; then independent rescoring v3",
  "target_journal": "Frontiers in Plant Science (section TBD with topic)",
  "topic": "Error-controlled (FDR) selection of breeding candidates from genomic predictions via conformal selection, robust to relatedness/population shift between training and candidate sets",
  "method": "Conformal selection (Jin & Candes 2023) with relationship-matched (group-disjoint) calibration; GBLUP/RKHS/LightGBM scores; baselines truncation, plug-in, interval, Bayesian FDR, shared-calibration CS, relatedness-weighted CS",
@@ -37,5 +37,5 @@
  "session_seq": 2,
  "working_branch": "claude/great-mendel-8wbdv0",
  "last_commit": null,
- "updated_utc": "2026-12-01T21:51:40Z"
+ "updated_utc": "2026-12-01T21:54:36Z"
 }
