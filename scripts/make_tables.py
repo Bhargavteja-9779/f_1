@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """All tables, generated only from results/<scope>/ (scripts/analyze.py) and data bundles.
 Usage: python scripts/make_tables.py --scope release   -> tables/<scope>/Table*.csv and .md"""
-import argparse, json
+import argparse, re, json
 from pathlib import Path
 import numpy as np, pandas as pd
 
@@ -20,7 +20,9 @@ def ci(v, lo, hi, d=3):
 def write(df, out, name, caption):
     out.mkdir(parents=True, exist_ok=True)
     df.to_csv(out / f"{name}.csv", index=False)
-    (out / f"{name}.md").write_text(f"**{name}.** {caption}\n\n" + df.to_markdown(index=False) + "\n")
+    m = re.match(r"Table(\d+)_", name)
+    label = f"Table {m.group(1)}" if m else name.replace("TableS_", "Supplementary table: ")
+    (out / f"{name}.md").write_text(f"**{label}.** {caption}\n\n" + df.to_markdown(index=False) + "\n")
 
 
 def t1(scope, out):

@@ -11,6 +11,9 @@ import argparse, glob, json, sys
 from pathlib import Path
 import numpy as np, pandas as pd
 from scipy.stats import wilcoxon
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from gscs import data as gdata  # noqa: E402
+EXTERNAL = []
 
 ROOT = Path(__file__).resolve().parents[1]
 B = 2000
@@ -106,7 +109,9 @@ def holm(ps):
 
 
 def main():
+    global EXTERNAL
     ap = argparse.ArgumentParser(); ap.add_argument("--scope", default="dev"); a = ap.parse_args()
+    EXTERNAL = list(gdata.EXTERNAL) if a.scope == "release" else []
     rng = np.random.default_rng(20261130)
     out = ROOT / "results" / a.scope; out.mkdir(parents=True, exist_ok=True)
     stats = {"scope": a.scope, "bootstrap": B}
@@ -115,10 +120,16 @@ def main():
         d12["grouping"] = d12["grouping"].fillna("none")
         d12.to_csv(out / "raw_results_E1E2.csv.gz", index=False, compression="gzip")
         uk = ["exp", "dataset", "trait", "grouping", "design", "model", "rule", "alpha", "q"]
-        us = unit_summary(d12, uk, rng); us.to_csv(out / "unit_summary_E1E2.csv", index=False)
+        us_full = unit_summary(d12, uk, rng); us_full.to_csv(out / "unit_summary_E1E2.csv", index=False)
+        # Deviation 8: the pre-registered lock (data/LOCK.md) makes pig and oyster external, supplementary checks;
+        # pooled (primary) estimates use the plant datasets only. Unit summaries above keep all datasets.
+        us = us_full[~us_full.dataset.isin(EXTERNAL)]; d12 = d12[~d12.dataset.isin(EXTERNAL)]
         pl = pooled(us, ["exp", "design", "grouping", "rule", "alpha", "q"], rng); pl.to_csv(out / "pooled_E1E2.csv", index=False)
         pl_all = pooled(us, ["exp", "design", "rule", "alpha", "q"], rng); pl_all.to_csv(out / "pooled_E1E2_allgroupings.csv", index=False)
-        pl_ds = pooled(us, ["exp", "design", "dataset", "rule", "alpha", "q"], rng); pl_ds.to_csv(out / "pooled_E1E2_by_dataset.csv", index=False)
+        pl_ds = pooled(us_full, ["exp", "design", "dataset", "rule", "alpha", "q"], rng); pl_ds.to_csv(out / "pooled_E1E2_by_dataset.csv", index=False)
+        if EXTERNAL:   # all nine datasets, as reported before Deviation 8 (supplementary)
+            pooled(us_full, ["exp", "design", "rule", "alpha", "q"], np.random.default_rng(20261204)).to_csv(
+                out / "pooled_E1E2_allgroupings_with_external.csv", index=False)
         prim = pl_all[(pl_all.exp == "E2") & (pl_all.alpha == 0.2) & (pl_all.q == 0.2)]
         stats["primary_E2_alpha0.2_q0.2"] = prim.set_index("rule")[["fdr", "fdr_lo", "fdr_hi", "power", "power_lo", "power_hi", "valid", "units"]].to_dict("index")
         comps, ps = {}, {}
@@ -148,7 +159,7 @@ def main():
         us3 = unit_summary(d3, ["dataset", "trait", "grouping", "target", "design", "rule", "alpha", "q"], rng)
         us3.to_csv(out / "unit_summary_E3.csv", index=False)
         s3 = []
-        for k, g in us3.groupby(["design", "rule", "alpha", "q"]):
+        for k, g in us3[~us3.dataset.isin(EXTERNAL)].groupby(["design", "rule", "alpha", "q"]):   # Deviation 8
             s3.append(dict(design=k[0], rule=k[1], alpha=k[2], q=k[3], groups=len(g), mean_fdr=g.fdr.mean(),
                            p90_fdr=g.fdr.quantile(.9), share_groups_ci_above_alpha=float((g.fdr_lo > k[2]).mean()),
                            share_groups_fdr_above_alpha=float((g.fdr > k[2]).mean()), power=g.power.mean()))
@@ -157,6 +168,7 @@ def main():
     d5 = load(a.scope, ["E5"])
     if len(d5):
         d5.to_csv(out / "raw_results_E5.csv.gz", index=False, compression="gzip")
+        d5 = d5[~d5.dataset.isin(EXTERNAL)]   # Deviation 8
         g5 = d5[d5.rule.isin(["RM-CS", "bayesFDR", "truncation", "CS-shared"])].groupby(
             ["design", "h2", "arch", "truth", "rule", "alpha"]).agg(fdr=("fdp", "mean"), power=("power", "mean")).reset_index()
         g5 = add_e5_ci(d5, g5, rng)   # Deviation 7: cluster-bootstrap CIs over datasets (point estimates unchanged)

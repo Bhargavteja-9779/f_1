@@ -46,3 +46,7 @@
 - Development RM-CS at α = 0.2 moved from fail (6.4%) to pass (4.5%) on the unit part; at α = 0.1 it still fails clearly (pooled FDR 0.125 > 0.1), so the motivation for Amendment 1 stands.
 - Action: Results, Discussion and Abstract rewritten to state the narrow unit-level failure; S1 sensitivity re-run (LGO-CS α = 0.2 valid_s1 now False for the same reason). Title still question-led ("How many ... truly superior? Controlling false discoveries ..."); re-check at R13.
 - Alternatives considered: keeping the 500-resample verdict (rejected: contradicts the pre-registration); changing the 5% allowance (rejected: post hoc).
+
+## 2026-12-01T23:16:59Z — Deviation 8: plant-only primary pool (restoring LOCK.md roles)
+- R00-08/R00-17: pig and oyster were "external, supplementary" in the lock but pooled in primary estimates. Restore the lock. Alternatives: keep all-dataset pool and record a deviation (rejected: the lock is the pre-registered document); report both as co-primary (rejected: no pre-registered basis).
+- Integrity safeguard: the change makes the LGO-CS unit-level verdict at alpha 0.2 pass with the primary seed (6/124) although seed stability gives 6-7 (median 7); we report the verdict as borderline / not met regardless. Both pools reported.

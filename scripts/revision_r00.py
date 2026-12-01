@@ -121,8 +121,10 @@ def e3_groups():
     return pd.DataFrame(rows)
 
 
-def unit_count_stability(raw):
+def unit_count_stability(raw, dsets=None):
     d = raw[(raw.exp == "E2") & (raw.q == 0.2) & (raw.alpha == 0.2) & raw.rule.isin(["LGO-CS", "CS-shared", "RM-CS"])]
+    if dsets is not None:
+        d = d[d.dataset.isin(dsets)]
     units = {k: g.fdp.to_numpy() for k, g in d.groupby(["rule", "dataset", "trait", "grouping"])}
     out = []
     for seed in range(20):
@@ -143,9 +145,12 @@ def main():
     strata(u, rng).to_csv(R / "strata_E1E2.csv", index=False)
     paired(raw, rng).to_csv(R / "paired_E2_twostage.csv", index=False)
     e3_groups().to_csv(R / "e3_groups.csv", index=False)
-    s = unit_count_stability(raw); s.to_csv(R / "unit_count_stability.csv", index=False)
-    summ = s.groupby("rule").units_ci_above_alpha.describe()[["min", "50%", "max"]]
-    (R / "revision_r00_summary.json").write_text(json.dumps({"unit_count_stability_E2_a0.2": summ.to_dict("index")}, indent=1))
+    s = pd.concat([unit_count_stability(raw).assign(pool="all"), unit_count_stability(raw, STRATA["plant"]).assign(pool="plant")])
+    s.to_csv(R / "unit_count_stability.csv", index=False)
+    summ = s.groupby(["pool", "rule"]).agg(min=("units_ci_above_alpha", "min"), median=("units_ci_above_alpha", "median"),
+                                          max=("units_ci_above_alpha", "max"), units=("units", "first"), allowed=("allowed", "first"))
+    out = {f"{k[0]}|{k[1]}": v for k, v in summ.to_dict("index").items()}
+    (R / "revision_r00_summary.json").write_text(json.dumps({"unit_count_stability_E2_a0.2": out}, indent=1))
     print(summ)
 
 

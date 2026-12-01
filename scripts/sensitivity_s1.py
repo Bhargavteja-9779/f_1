@@ -24,6 +24,8 @@ def two_stage(df, col, rng):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--scope", default="release"); a = ap.parse_args()
     u = pd.read_csv(ROOT / "results" / a.scope / "unit_summary_E1E2.csv")
+    if a.scope == "release":   # Deviation 8: primary pool = plant datasets (pig and oyster are external checks)
+        u = u[~u.dataset.isin(["pig", "oyster"])]
     u = u[(u.q == 0.2) & (u.model == "GBLUP")]
     rng = np.random.default_rng(20261201); rows = []
     for (exp, rule, alpha), g in u.groupby(["exp", "rule", "alpha"]):
