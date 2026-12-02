@@ -1,4 +1,10 @@
-# HANDOFF (updated 2026-12-02, session 6)
+# HANDOFF (updated 2026-12-02, session 7)
+
+## Session 7 (branch claude/practical-keller-7zjib4) — read first
+- Fast-forwarded to charming-gates-2kr5y3 (session 6). Data and caches present; verify_state OK; 19 tests pass.
+- E4 restarted from checkpoints at ~15:47Z (results/full_dev_run_E4_s7.log), commit_loop pushes every 10 min; 4/18 units DONE at 16:10Z.
+- Verifier pass 2 (REVIEW/verification_R00.md): R00-01 closed; R00-03/10/12/23 partial; 5 new problems. All fixed in session 7 (see REVIEW/response_R00.md Addendum 2): Table 2 per-alpha verdicts for truncation/plug-in (plug-in E2 fails at alpha 0.1), matched local-vs-LGO comparisons with CIs (scripts/e3_returned_lists.py), wording/labels/notes. Statuses still 'partial' until verifier pass 3.
+
 
 ## Session 6 (branch claude/charming-gates-2kr5y3) — read first
 - Fast-forwarded to optimistic-faraday-koc24m (session 5). The Default environment of this account allows zenodo.org; data re-downloaded, checksums OK, verify_state OK, 19 tests pass.
