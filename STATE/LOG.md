@@ -30,3 +30,4 @@
 - 2026-12-01T23:12:36Z [J.R0] R0 desk check: reject (2 FATAL). Amendments 2-3; E4 re-run + release E7/E8 launched; conditional FDR re-analysis confirms R00-01
 - 2026-12-02T03:58:59Z [stop] user stop (usage limit): processes ended; E7 plant complete, E8 complete, E4 0/18 (restart needed); manuscript rewritten; see HANDOFF STOP POINT session 3
 - 2026-12-02T07:53:53Z [resume] session 4 on claude/quirky-darwin-5wygza; ff-merged practical-keller-7zjib4; recreated personal env 'f_1' (zenodo allowed); data re-downloaded (checksums ok); verify_state OK; 19 tests pass
+- 2026-12-02T07:54:07Z [G.exp] E4 (Amendment 2) restarted: run_all.py --mode full --exp E4 --split-traits --workers 4 (results/full_dev_run_E4_s4.log), est. 8-10 h

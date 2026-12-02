@@ -5,7 +5,7 @@
 - R0 desk check (REVIEW/review_R00.md, REVIEW/issues.csv): reject, 2 FATAL / 7 MAJOR / 8 MODERATE / 10 MINOR. All issues still status=open (no verifier yet); REVIEW/response_R00.md NOT yet written.
 - Done for R0: Amendments 2-3 and Deviations 7-8 in experiments/PREREGISTRATION.md; conditional-FDR (returned lists) re-analysis; strata/two-stage/HL/E3-by-group/seed stability (scripts/revision_r00.py); E7 (release, plant datasets complete; pig 1 unit missing, external only) and E8 complete, analysed by scripts/analyze_e7e8.py; plant-only primary pool; manuscript rewritten (new title, structured abstract, Results, Discussion, Figure 7, captions, cover letter 09_cover_letter.md); references rebuilt (81 verified); supplement S1-S9; assemble_manuscript.py.
 - KEY FINDINGS now in text: conformal rules control average FDR mostly by abstaining; returned lists' error ~0.44 (LGO-CS, shift) / ~0.31 (random) at alpha 0.2; lists equal size-matched truncation (split CS selects top-k by construction); LGO-CS unit-level criterion at alpha 0.2 borderline (6-7 of 124 vs 6 allowed) -> reported as not met.
-- NOT done: E4 (Amendment 2) — killed twice by worker restarts, 0/18 units finished. Render has exactly 2 unknown placeholders ({{e4.text}}, {{e4.cs_shared_sentence}}) waiting for E4.
+- E4 (Amendment 2) RESTARTED in session 4 at 2026-12-02T07:54:07Z (results/full_dev_run_E4_s4.log). If killed, rerun the same command; DONE markers skip finished units.
 - Remaining R0 items after E4: response_R00.md; R00-16 check abstract format against template (structured abstract written); human placeholders (R00-27) in AUTHOR_VERIFICATION_CHECKLIST.md.
 
 
