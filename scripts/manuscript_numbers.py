@@ -69,6 +69,8 @@ def paired(scope):
         N[f"{base}.median"] = f3(v["median_diff"]); N[f"{base}.mean"] = f3(v["mean_diff"])
         N[f"{base}.lo"] = f3(v["ci_lo"]); N[f"{base}.hi"] = f3(v["ci_hi"])
         N[f"{base}.p"] = fp(v["p"]); N[f"{base}.p_holm"] = fp(v["p_holm"]); N[f"{base}.n"] = str(int(v["n_units"]))
+        if "hl" in v:
+            N[f"{base}.hl"] = f3(v["hl"]); N[f"{base}.hl_lo"] = f3(v["hl_lo"]); N[f"{base}.hl_hi"] = f3(v["hl_hi"])
     return s
 
 
@@ -91,6 +93,10 @@ def e5(scope):
         N[f"e5.{scope}.{des}.h{h2:g}.mean.{truth}.{rule}.fdr"] = f3(g.fdr.mean())
     for (des, truth, rule), g in d.groupby(["design", "truth", "rule"]):
         N[f"e5.{scope}.{des}.range.{truth}.{rule}.fdr"] = f"{g.fdr.min():.3f}–{g.fdr.max():.3f}"
+        words = ["none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"]
+        n_above = int((g.fdr > 0.2).sum())
+        N[f"e5.{scope}.{des}.n_above.{truth}.{rule}"] = words[n_above] if n_above < len(words) else str(n_above)
+        N[f"e5.{scope}.{des}.n_settings.{truth}.{rule}"] = words[len(g)] if len(g) < len(words) else str(len(g))
 
 
 def dev_only():
@@ -125,6 +131,8 @@ def meta():
     t1 = pd.read_csv(ROOT / "tables" / "release" / "Table1_datasets.csv")
     tc = [c for c in t1.columns if c.lower().startswith("traits")][0]
     N["t1.n_traits_total"] = str(int(t1[tc].sum())); N["t1.n_datasets"] = str(len(t1))
+    plant = ~t1["Role"].str.contains("non-plant")
+    N["t1.n_traits_plant"] = str(int(t1.loc[plant, tc].sum())); N["t1.n_datasets_plant"] = str(int(plant.sum()))
     lc = [c for c in t1.columns if c.lower().startswith("lines")][0]
     N["t1.n_lines_total"] = f"{int(t1[lc].sum()):,}"
     for _, r in t1.iterrows():
@@ -244,12 +252,45 @@ def revision():
             N[f"{b}.valid"] = "yes" if bool(r.valid) else "no"
 
 
+def e7e8():
+    """Amendment 3 E7/E8 (release, plant pool)."""
+    rel = R / "release"
+    if (rel / "e7_frontier.csv").exists():
+        for _, r in pd.read_csv(rel / "e7_frontier.csv").iterrows():
+            b = f"e7f.{r.design}.{r.rule}" + ("" if pd.isna(r.alpha) else f".{ak(r.alpha)}")
+            for k in ("fdr", "fdr_lo", "fdr_hi", "power", "cfdr"):
+                N[f"{b}.{k}"] = f3(r[k])
+            N[f"{b}.ne"] = f"{100 * r.p_nonempty:.0f}%"; N[f"{b}.nsel"] = f"{r.mean_nsel:.1f}"; N[f"{b}.units"] = str(int(r.units))
+    if (rel / "e7_matched.csv").exists():
+        for _, r in pd.read_csv(rel / "e7_matched.csv").iterrows():
+            b = f"e7m.{r.design}.{r.rule}.{ak(r.alpha)}"
+            for k in ("fdr_rule", "fdr_trunc", "cfdp_rule", "cfdp_trunc", "d_cfdp", "d_cfdp_lo", "d_cfdp_hi", "d_cfdp_lo2", "d_cfdp_hi2",
+                      "d_power", "d_power_lo2", "d_power_hi2"):
+                N[f"{b}.{k}"] = f3(r[k])
+            N[f"{b}.units_ne"] = str(int(r.units_ne))
+    if (rel / "e7_threshold.csv").exists():
+        for _, r in pd.read_csv(rel / "e7_threshold.csv").iterrows():
+            b = f"e7t.{r.design}.{r.rule}.{ak(r.alpha)}"
+            for k in ("fdr", "fdr_lo", "fdr_hi", "power", "cfdr"):
+                N[f"{b}.{k}"] = f3(r[k])
+            N[f"{b}.share"] = f"{100 * r.share_units_ci_above_alpha:.1f}%"; N[f"{b}.valid"] = "yes" if bool(r.valid) else "no"
+    if (rel / "e8_summary.csv").exists():
+        e = pd.read_csv(rel / "e8_summary.csv")
+        for _, r in e.iterrows():
+            b = f"e8.{r.design}.h{r.h2:g}.{r.arch}.{r.truth}.{r.rule}"
+            for k in ("fdr", "fdr_lo", "fdr_hi", "power", "cfdr"):
+                N[f"{b}.{k}"] = f3(r[k])
+        for (des, truth, rule), g in e.groupby(["design", "truth", "rule"]):
+            N[f"e8.{des}.{truth}.{rule}.fdr_min"] = f3(g.fdr.min()); N[f"e8.{des}.{truth}.{rule}.fdr_max"] = f3(g.fdr.max())
+            N[f"e8.{des}.{truth}.{rule}.fdrhi_max"] = f3(g.fdr_hi.max())
+
+
 def main():
     for sc in ("dev", "release"):
         pooled(sc); s = paired(sc); e5(sc)
         if sc == "release":
             e3(s)
-    dev_only(); e1_strat(); meta(); runtime(); sens_mech(); design_counts(); revision()
+    dev_only(); e1_strat(); meta(); runtime(); sens_mech(); design_counts(); revision(); e7e8()
     OUT.write_text(json.dumps(dict(sorted(N.items())), indent=0, ensure_ascii=False))
     print(f"{len(N)} numbers -> {OUT.relative_to(ROOT)}")
 

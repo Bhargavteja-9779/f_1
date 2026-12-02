@@ -190,10 +190,48 @@ def fig6_h2(res, out):
     save(fig, out, "Fig6_heritability")
 
 
+def fig7_lists(res, out):
+    """Post hoc (Amendment 3): (A, B) FDR-power frontier of truncation at fixed fractions with the alpha-controlled rules;
+    (C) average FDR against the FDR of returned lists, alpha = 0.2."""
+    f = res / "e7_frontier.csv"
+    if not f.exists():
+        return
+    fr = pd.read_csv(f)
+    pl = pd.read_csv(res / "pooled_E1E2_allgroupings.csv"); pl = pl[(pl.q == 0.2) & (pl.alpha == 0.2)]
+    fig, axes = plt.subplots(1, 3, figsize=(180 * MM, 66 * MM), gridspec_kw=dict(width_ratios=[1, 1, 1.15]))
+    rules = ["LGO-CS", "RM-CS", "CS-shared", "bayesFDR"]
+    for ax, (des, title) in zip(axes[:2], [("random", "(A) Random candidates"), ("newgroup", "(B) New genetic group")]):
+        t = fr[(fr.design == des) & (fr.kind == "truncation")].copy()
+        t["frac"] = t.rule.str.replace("trunc", "").astype(float); t = t.sort_values("frac")
+        ax.plot(t.power, t.fdr, color=COL["truncation"], lw=2, marker=MRK["truncation"], ms=5, label="Truncation, top 1–20%", zorder=2)
+        lab = t[t.frac.isin([0.01, 0.05, 0.2])] if des == "random" else t[t.frac.isin([0.01, 0.2])]
+        for _, r in lab.iterrows():
+            ax.annotate(f"top {100 * r.frac:g}%", (r.power, r.fdr), textcoords="offset points", xytext=(-6, 7), fontsize=6, color=INK2)
+        for r in rules:
+            x = fr[(fr.design == des) & (fr.kind == "rule") & (fr.rule == r) & fr.alpha.isin([0.1, 0.2])].sort_values("alpha")
+            if len(x):
+                ax.plot(x.power, x.fdr, color=COL[r], marker=MRK[r], ms=5, lw=1, ls=":", label=LABEL[r], markeredgecolor="white", zorder=3)
+        ax.set_xlabel("Power"); ax.set_title(title, loc="left", fontsize=8); ax.set_ylim(0, 0.75); ax.set_xlim(0, None)
+    axes[0].set_ylabel("FDR (average over partitions)")
+    ax = axes[2]; w = 0.38; x = np.arange(len(rules))
+    for k, (des, hatch) in enumerate((("E1", ""), ("E2", "///"))):
+        d = pl[pl.exp == des].set_index("rule").reindex(rules)
+        ax.bar(x + (k - 0.5) * w, d.fdr, width=w * 0.9, color=[COL[r] for r in rules], alpha=0.35, hatch=hatch, edgecolor="white")
+        ax.bar(x + (k - 0.5) * w, d.cfdr - d.fdr, bottom=d.fdr, width=w * 0.9, color=[COL[r] for r in rules], hatch=hatch, edgecolor="white")
+        ax.errorbar(x + (k - 0.5) * w, d.cfdr, yerr=[d.cfdr - d.cfdr_lo, d.cfdr_hi - d.cfdr], fmt="none", ecolor=INK2, lw=0.7, capsize=1.5)
+    ax.axhline(0.2, color=INK, lw=1, ls="--"); ax.set_xticks(x)
+    ax.set_xticklabels(["LGO-CS", "RM-CS", "CS\nshared", "Bayesian\nFDR"], fontsize=6.5)
+    ax.set_ylabel("Error rate")
+    ax.set_title("(C) Returned lists, α = 0.2", loc="left", fontsize=8)
+    h, l = axes[1].get_legend_handles_labels(); fig.legend(h, l, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 0.0), fontsize=7)
+    fig.subplots_adjust(wspace=0.4)
+    save(fig, out, "Fig7_returned_lists")
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--scope", default="dev"); a = ap.parse_args()
     res = ROOT / "results" / a.scope; out = ROOT / "figures" / a.scope
-    fig1_design(out); fig2_calibration(res, out); fig3_power(res, out); fig4_groups(res, out); fig5_conditional(res, out); fig6_h2(res, out)
+    fig1_design(out); fig2_calibration(res, out); fig3_power(res, out); fig4_groups(res, out); fig5_conditional(res, out); fig6_h2(res, out); fig7_lists(res, out)
     print("figures written to", out)
 
 
