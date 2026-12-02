@@ -1,6 +1,11 @@
 # HANDOFF (updated 2026-12-02, session 7)
 
-## Session 7 (branch claude/practical-keller-7zjib4) — read first
+## STOP POINT session 7 (user stop; continuing in a new account) — read first
+- Branch: claude/practical-keller-7zjib4, all work pushed. E4 stopped by the user at 6/18 units DONE, 140 replicate checkpoints committed; restart resumes from them (command in state.json next_action).
+- Environment: a new account needs a cloud environment that allows zenodo.org (plus api.crossref.org, eutils.ncbi.nlm.nih.gov, export.arxiv.org, www.ebi.ac.uk, www.frontiersin.org) and runs scripts/setup_env.sh.
+- Only unknown placeholders in render: {{e4.text}}, {{e4.cs_shared_sentence}}. R00 statuses: see REVIEW/issues.csv; session-7 fixes (Addendum 2 in REVIEW/response_R00.md) await verifier pass 3.
+
+## Session 7 (branch claude/practical-keller-7zjib4)
 - Fast-forwarded to charming-gates-2kr5y3 (session 6). Data and caches present; verify_state OK; 19 tests pass.
 - E4 restarted from checkpoints at ~15:47Z (results/full_dev_run_E4_s7.log), commit_loop pushes every 10 min; 4/18 units DONE at 16:10Z.
 - Verifier pass 2 (REVIEW/verification_R00.md): R00-01 closed; R00-03/10/12/23 partial; 5 new problems. All fixed in session 7 (see REVIEW/response_R00.md Addendum 2): Table 2 per-alpha verdicts for truncation/plug-in (plug-in E2 fails at alpha 0.1), matched local-vs-LGO comparisons with CIs (scripts/e3_returned_lists.py), wording/labels/notes. Statuses still 'partial' until verifier pass 3.
