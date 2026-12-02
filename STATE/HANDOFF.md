@@ -1,7 +1,7 @@
 # HANDOFF (updated 2026-12-02, session 3 — user stop, usage limit)
 
 ## STOP POINT session 3 — read this first
-- Branch: claude/practical-keller-7zjib4 (all work pushed). Environment: use the personal cloud environment "f_1" (allows zenodo.org etc.); the Default environment blocks zenodo, so data download fails there.
+- Branch: claude/practical-keller-7zjib4 (session 3); session 4 continues on claude/peaceful-tesla-s0dyt1. Environment: personal cloud environment "f_1" (re-created in session 4) (allows zenodo.org etc.); the Default environment blocks zenodo, so data download fails there.
 - R0 desk check (REVIEW/review_R00.md, REVIEW/issues.csv): reject, 2 FATAL / 7 MAJOR / 8 MODERATE / 10 MINOR. All issues still status=open (no verifier yet); REVIEW/response_R00.md NOT yet written.
 - Done for R0: Amendments 2-3 and Deviations 7-8 in experiments/PREREGISTRATION.md; conditional-FDR (returned lists) re-analysis; strata/two-stage/HL/E3-by-group/seed stability (scripts/revision_r00.py); E7 (release, plant datasets complete; pig 1 unit missing, external only) and E8 complete, analysed by scripts/analyze_e7e8.py; plant-only primary pool; manuscript rewritten (new title, structured abstract, Results, Discussion, Figure 7, captions, cover letter 09_cover_letter.md); references rebuilt (81 verified); supplement S1-S9; assemble_manuscript.py.
 - KEY FINDINGS now in text: conformal rules control average FDR mostly by abstaining; returned lists' error ~0.44 (LGO-CS, shift) / ~0.31 (random) at alpha 0.2; lists equal size-matched truncation (split CS selects top-k by construction); LGO-CS unit-level criterion at alpha 0.2 borderline (6-7 of 124 vs 6 allowed) -> reported as not met.

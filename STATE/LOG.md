@@ -29,3 +29,4 @@
 - 2026-12-01T22:28:11Z [G.4] dev re-analysis (2000 resamples) done; LGO-CS primary unit-level criterion narrowly fails (5.6% vs 5%); text, S1 updated; render 0 unknowns
 - 2026-12-01T23:12:36Z [J.R0] R0 desk check: reject (2 FATAL). Amendments 2-3; E4 re-run + release E7/E8 launched; conditional FDR re-analysis confirms R00-01
 - 2026-12-02T03:58:59Z [stop] user stop (usage limit): processes ended; E7 plant complete, E8 complete, E4 0/18 (restart needed); manuscript rewritten; see HANDOFF STOP POINT session 3
+- 2026-12-02T04:59:48Z [resume] session 4 on claude/peaceful-tesla-s0dyt1; ff-merged practical-keller-7zjib4; env 'f_1' recreated (zenodo allowed); data re-downloaded; verify_state OK; 19 tests pass
