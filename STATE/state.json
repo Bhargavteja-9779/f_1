@@ -20,7 +20,7 @@
   "G.1",
   "G.exp"
  ],
- "next_action": "Read STATE/HANDOFF.md Session 5. E4 running (results/full_dev_run_E4_s5.log); if not running, restart: python run_all.py --mode full --exp E4 --split-traits --workers 4. After E4: analyze.py --scope dev; fill {{e4.text}}, {{e4.cs_shared_sentence}}; numbers/render/tables/figures/supplement/assemble/style_lint; response_R00 R00-02; independent verifier; R1.",
+ "next_action": "Read STATE/HANDOFF.md Session 6. E4 running with per-replicate checkpoints (results/full_dev_run_E4_s6.log; scripts/commit_loop.sh pushes every 10 min). If not running, restart: python run_all.py --mode full --exp E4 --split-traits --workers 4 (resumes from committed .reps checkpoints) and bash scripts/commit_loop.sh <pid> <log>. Meanwhile: independent verifier on R00 issues (all but R00-02). After E4: analyze.py --scope dev; fill {{e4.text}}, {{e4.cs_shared_sentence}}; numbers/render/tables/figures/supplement/assemble/style_lint; response_R00 R00-02; verifier for R00-02; R1.",
  "target_journal": "Frontiers in Plant Science (section TBD with topic)",
  "topic": "Error-controlled (FDR) selection of breeding candidates from genomic predictions via conformal selection, robust to relatedness/population shift between training and candidate sets",
  "method": "Conformal selection (Jin & Candes 2023) with relationship-matched (group-disjoint) calibration; GBLUP/RKHS/LightGBM scores; baselines truncation, plug-in, interval, Bayesian FDR, shared-calibration CS, relatedness-weighted CS",
@@ -37,5 +37,5 @@
  "session_seq": 6,
  "working_branch": "claude/charming-gates-2kr5y3",
  "last_commit": null,
- "updated_utc": "2026-12-02T10:55:52Z"
+ "updated_utc": "2026-12-02T10:57:22Z"
 }

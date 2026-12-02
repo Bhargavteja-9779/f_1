@@ -1,4 +1,10 @@
-# HANDOFF (updated 2026-12-02, session 5)
+# HANDOFF (updated 2026-12-02, session 6)
+
+## Session 6 (branch claude/charming-gates-2kr5y3) — read first
+- Fast-forwarded to optimistic-faraday-koc24m (session 5). The Default environment of this account allows zenodo.org; data re-downloaded, checksums OK, verify_state OK, 19 tests pass.
+- Why E4 never finished before: each unit (trait x 20 reps x 3 models) takes 1.5-2 h without checkpoints, and every session ended first. Deviation 9: run_all.py now writes per-replicate checkpoints `results/runs/E4/<hash>/dev/<ds>/<trait>__none.reps/rep_<r>.pkl.gz` (identical rows verified).
+- E4 restarted (results/full_dev_run_E4_s6.log); scripts/commit_loop.sh commits+pushes checkpoints every 10 min. If killed: `python run_all.py --mode full --exp E4 --split-traits --workers 4 > results/full_dev_run_E4_s7.log 2>&1 &` then `bash scripts/commit_loop.sh $! results/full_dev_run_E4_s7.log &`. Finished replicates are skipped.
+- Next while E4 runs: independent verifier on R00 issues (REVIEW/issues.csv, all except R00-02).
 
 ## Session 5 (branch claude/optimistic-faraday-koc24m) — read first
 - Merged quirky-darwin-5wygza (ff) and peaceful-tesla-s0dyt1 (parallel session-4 branch; quirky versions kept on conflicts; its response draft saved as REVIEW/response_R00_alt_draft_peaceful.md).
