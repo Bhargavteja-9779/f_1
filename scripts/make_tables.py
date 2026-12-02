@@ -93,7 +93,7 @@ def t3(res, out):
             continue
         exp, a, comp = k.split("|")
         rows.append({"Scenario": {"E1": "Random split", "E2": "New genetic group"}[exp], "α": a.split("=")[1],
-                     "Comparison (power)": comp.replace("bayesFDR", "Bayesian FDR").replace("CS-shared", "CS, shared calibration"),
+                     "Comparison (power)": comp.replace("bayesFDR", "Bayesian FDR").replace("CS-shared", "CS, shared calibration").replace("WCS-r", "relatedness-weighted CS").replace("WBH-r", "relatedness-weighted BH").replace("CS-z", "CS, standardised-margin score"),
                      "Units": v.get("n_units"), "Hodges–Lehmann estimate [95% CI]": ci(v["hl"], v["hl_lo"], v["hl_hi"]),
                      "Mean difference": f"{v['mean_diff']:.3f}",
                      "Mean difference, dataset-level 95% CI": (f"[{tw.loc[k, 'mean_lo2']:.3f}, {tw.loc[k, 'mean_hi2']:.3f}]" if tw is not None and k in tw.index else "–"),
