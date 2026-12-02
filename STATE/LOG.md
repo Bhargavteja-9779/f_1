@@ -58,3 +58,4 @@
 - 2026-12-02T20:42:13Z [G.exp] E4 restarted after worker restart (6/18 DONE, 140 replicate checkpoints)
 - 2026-12-02T20:52:09Z [stop] user stop (new account): E4 stopped at 6/18 DONE, 140 checkpoints; see HANDOFF STOP POINT session 7
 - 2026-12-02T22:38:13Z [resume] session 8 on claude/pensive-faraday-mkp7ty; ff-merged practical-keller-7zjib4; env f_1; data checksums ok; verify_state OK; 19 tests pass
+- 2026-12-02T22:38:22Z [G.exp] E4 restarted from 140 checkpoints (results/full_dev_run_E4_s8.log)
