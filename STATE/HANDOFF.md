@@ -1,4 +1,4 @@
-# HANDOFF (updated 2026-12-02, session 3 — user stop, usage limit)
+# HANDOFF (updated 2026-12-02, session 4 — resumed on claude/quirky-darwin-5wygza; see STOP POINT session 3 for open work)
 
 ## STOP POINT session 3 — read this first
 - Branch: claude/practical-keller-7zjib4 (all work pushed). Environment: use the personal cloud environment "f_1" (allows zenodo.org etc.); the Default environment blocks zenodo, so data download fails there.
