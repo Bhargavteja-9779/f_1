@@ -66,13 +66,15 @@ def t2(res, out):
                 if s.empty:
                     continue
                 s = s.iloc[0]
-                rows.append({"Scenario": des, "α": "–" if r in ALPHA_FREE else a, "Rule": RULE_NAME[r],
+                # alpha-free rules: one estimate (alpha = 0.2 bootstrap) but the verdict is judged against each alpha
+                sv = pl[(pl.exp == exp) & (pl.alpha == a) & (pl.rule == r)].iloc[0]
+                rows.append({"Scenario": des, "α": a, "Rule": RULE_NAME[r] + (" (α-independent)" if r in ALPHA_FREE else ""),
                              "FDR [95% CI]": ci(s.fdr, s.fdr_lo, s.fdr_hi),
                              "Lists returned": f"{100 * (1 - s.prop_empty):.0f}%",
                              "FDR of returned lists [95% CI]": ("same as FDR" if s.prop_empty == 0 else ci(s.cfdr, s.cfdr_lo, s.cfdr_hi)) if pd.notna(s.get("cfdr")) else "–",
                              "Power [95% CI]": ci(s.power, s.power_lo, s.power_hi),
-                             "Meets validity criterion": ("no (borderline)" if (exp == "E2" and a == 0.2 and r in unstable) else ("yes" if s.valid else "no"))})
-    df = pd.DataFrame(rows).drop_duplicates(subset=["Scenario", "α", "Rule"])
+                             "Meets validity criterion": ("no (borderline)" if (exp == "E2" and a == 0.2 and r in unstable) else ("yes" if sv.valid else "no"))})
+    df = pd.DataFrame(rows)
     units = {e: int(pl[pl.exp == e].units.max()) for e in ("E1", "E2")}
     write(df, out, "Table2_main",
           f"False discovery rate (FDR), share of partitions in which a list was returned, FDR of the returned lists (mean false discovery proportion over partitions with at least one selected line) and power of the selection rules, locked data of the seven plant datasets, top-20% target (q = 0.2), GBLUP scores. "
@@ -80,7 +82,7 @@ def t2(res, out):
           "Validity criterion (pre-registered): pooled FDR ≤ α, upper confidence limit ≤ α + 0.02, and at most 5% of units whose own interval lies entirely above α. "
           "'Same as FDR': the rule returned a list in every partition, so both columns estimate the same quantity. "
           "'No (borderline)': the number of units above α equals the allowance with the primary bootstrap seed but exceeds it with other seeds (Deviation 8); reported as not met. "
-          "Truncation selection (top 20% of candidates) and the plug-in rule do not depend on α and are shown once. The FDR of returned lists was added after the release (Amendment 3).")
+          "Truncation selection (top 20% of candidates) and the plug-in rule do not depend on α: their estimates are identical in both blocks (one bootstrap), but the validity verdict is judged against each α. The FDR of returned lists was added after the release (Amendment 3).")
 
 
 def t3(res, out):

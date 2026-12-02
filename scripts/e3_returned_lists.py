@@ -20,21 +20,37 @@ u = u[(u.q == 0.2) & u.alpha.isin([0.1, 0.2]) & u.dataset.isin(PLANT)].copy()
 u["w"] = (1 - u.prop_empty) * u.n_rep
 u["wc"] = u.w * u.cfdp.fillna(0)
 u["cl"] = u.dataset + "|" + u.grouping + "|" + u.target.astype(str)
+KEYS = ["dataset", "trait", "grouping", "target"]
+
+
+def summarise(g, label, design, a, seed=20261202):
+    """Pooled FDR of returned lists (weighted by non-empty replicates) and mean power, cluster bootstrap over target groups."""
+    g = g.assign(p=g.power)
+    agg = g.groupby("cl").agg(w=("w", "sum"), wc=("wc", "sum"), ps=("p", "sum"), pn=("p", "count"))
+    W, C, PS, PN = (agg[c].to_numpy() for c in ("w", "wc", "ps", "pn"))
+    rng = np.random.default_rng(seed); bc, bp = [], []
+    for _ in range(2000):
+        i = rng.integers(0, len(agg), len(agg))
+        if W[i].sum() > 0:
+            bc.append(C[i].sum() / W[i].sum())
+        bp.append(PS[i].sum() / PN[i].sum())
+    return dict(design=design, rule=label, alpha=a, groups=len(agg), evaluations=len(g), nonempty_replicates=int(g.w.sum()),
+                replicates=int(g.n_rep.sum()), cfdr=C.sum() / W.sum() if W.sum() > 0 else np.nan,
+                cfdr_lo=np.quantile(bc, .025) if bc else np.nan, cfdr_hi=np.quantile(bc, .975) if bc else np.nan,
+                power=PS.sum() / PN.sum(), power_lo=np.quantile(bp, .025), power_hi=np.quantile(bp, .975))
+
+
 rows = []
 for (design, rule, a), g in u.groupby(["design", "rule", "alpha"]):
     if rule not in ("RM-CS", "LGO-CS"):
         continue
-    agg = g.groupby("cl")[["w", "wc"]].sum()
-    est = agg.wc.sum() / agg.w.sum() if agg.w.sum() > 0 else np.nan
-    rng = np.random.default_rng(20261202); bs = []
-    W, C = agg.w.to_numpy(), agg.wc.to_numpy()
-    for _ in range(2000):
-        i = rng.integers(0, len(agg), len(agg))
-        if W[i].sum() > 0:
-            bs.append(C[i].sum() / W[i].sum())
-    rows.append(dict(design=design, rule=rule, alpha=a, groups=len(agg), evaluations=len(g),
-                     nonempty_replicates=int(g.w.sum()), replicates=int(g.n_rep.sum()), cfdr=est,
-                     cfdr_lo=np.quantile(bs, 0.025) if bs else np.nan, cfdr_hi=np.quantile(bs, 0.975) if bs else np.nan))
+    rows.append(summarise(g, rule, design, a))
+# matched comparison (review R00-12): LGO-CS restricted to the group x trait evaluations each local design covers
+for m_ in ("local10", "local20"):
+    for a in (0.1, 0.2):
+        loc = u[(u.design == m_) & (u.rule == "RM-CS") & (u.alpha == a)]
+        lgo = u[(u.design == "newgroup") & (u.rule == "LGO-CS") & (u.alpha == a)].merge(loc[KEYS], on=KEYS)
+        rows.append(summarise(lgo, f"LGO-CS on {m_} evaluations", m_, a))
 out = pd.DataFrame(rows)
 out.to_csv(R / "e3_returned_lists.csv", index=False)
 print(out.round(3).to_string(index=False))

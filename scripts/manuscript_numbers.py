@@ -246,9 +246,11 @@ def revision():
                 N[f"{b}.{k}"] = f3(r[k])
     if (rel / "e3_returned_lists.csv").exists():   # R00-12: pooled FDR of returned lists in E3 (cluster bootstrap over groups)
         for _, r in pd.read_csv(rel / "e3_returned_lists.csv").iterrows():
-            b = f"e3rl.{r.design}.{r.rule}.{ak(r.alpha)}"
-            for k in ("cfdr", "cfdr_lo", "cfdr_hi"):
-                N[f"{b}.{k}"] = f3(r[k])
+            b = f"e3rl.{r.design}.{r.rule.replace(' ', '_')}.{ak(r.alpha)}"
+            for k in ("cfdr", "cfdr_lo", "cfdr_hi", "power", "power_lo", "power_hi"):
+                if k in r and pd.notna(r[k]):
+                    N[f"{b}.{k}"] = f3(r[k])
+            N[f"{b}.groups"] = str(int(r.groups)); N[f"{b}.evaluations"] = str(int(r.evaluations))
     if (rel / "revision_r00_summary.json").exists():
         for k, v in json.loads((rel / "revision_r00_summary.json").read_text())["unit_count_stability_E2_a0.2"].items():
             pool, rule = k.split("|"); b = f"stab.{pool}.{rule}"
