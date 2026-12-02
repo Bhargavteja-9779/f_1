@@ -31,3 +31,4 @@
 - 2026-12-02T03:58:59Z [stop] user stop (usage limit): processes ended; E7 plant complete, E8 complete, E4 0/18 (restart needed); manuscript rewritten; see HANDOFF STOP POINT session 3
 - 2026-12-02T04:59:48Z [resume] session 4 on claude/peaceful-tesla-s0dyt1; ff-merged practical-keller-7zjib4; env 'f_1' recreated (zenodo allowed); data re-downloaded; verify_state OK; 19 tests pass
 - 2026-12-02T05:00:14Z [G.exp] E4 (Amendment 2) relaunched, 18 jobs, 4 workers (results/full_dev_run_E4_amend2_s4.log), est. 6-9 h
+- 2026-12-02T05:01:42Z [J.R0] R00-25: Supplementary Table S10 (access log mapped to jobs, git-diff code check); R00-18: removed duplicate TableS_summary files; assemble lists S1-S9

@@ -71,6 +71,60 @@ def pooled_table(d, extra_keys):
     return md(d[cols])
 
 
+ACCESS_JOBS = [   # (substring of the logged reason, job label, commit whose analysis code the job ran)
+    ("[cache build", "Genotype cache construction before the confirmatory run (no model fitted)", None),
+    ("commit 30f7fa3", "Confirmatory run, attempt 1 (aborted after 6 units; outputs deleted unread)", "30f7fa3"),
+    ("commit caf03ea", "Confirmatory run E1–E3 and E5 (all reported pre-registered results)", "ed228ad"),
+    ("E5 re-run", "E5 re-run after the heritability-label fix (Deviation 3)", "df8bfb4"),
+    ("Amendment 3", "Post hoc run E7 and E8 (Amendment 3), incl. its cache build and one resumption", "8212ff9"),
+]
+
+
+def _code_diff(a, b):
+    """Files of analysis code (src/, run_all.py) that differ between two commits."""
+    try:
+        r = subprocess.run(["git", "diff", "--name-only", a, b, "--", "src", "run_all.py"], cwd=ROOT, capture_output=True, text=True, check=True)
+        return [f for f in r.stdout.split() if f]
+    except Exception:
+        return None
+
+
+def access_table():
+    f = R / "test_access_log.csv"
+    if not f.exists():
+        return []
+    log = pd.read_csv(f)
+    def job(reason):
+        for key, lab, code in ACCESS_JOBS:
+            if key in reason:
+                return lab, code
+        return "other", None
+    log[["job", "code"]] = log.reason.apply(lambda r: pd.Series(job(r)))
+    rows = []
+    for (lab, code), g in log.groupby(["job", "code"], dropna=False, sort=False):
+        heads = sorted(set(g.commit))
+        if isinstance(code, str):
+            diffs = {h: _code_diff(code, h) for h in heads}
+            if any(v is None for v in diffs.values()):
+                same = "not checked"
+            else:
+                ch = sorted({x for v in diffs.values() for x in v})
+                same = "yes" if not ch else "no: " + ", ".join(ch)
+        else:
+            same = "n/a (no analysis)"
+        rows.append({"Job": lab, "Log entries": len(g), "Datasets": g.dataset.nunique(),
+                     "First – last access (UTC)": f"{g.timestamp_utc.min()} – {g.timestamp_utc.max()}",
+                     "Repository HEAD at access": ", ".join(heads), "Analysis code of job": code if isinstance(code, str) else "–",
+                     "HEAD analysis code identical to job code": same})
+    t = pd.DataFrame(rows)
+    return ["## Supplementary Table S10. Accesses to the locked data, mapped to jobs", "",
+            f"Every access to locked lines or datasets was written automatically to an access log ({len(log)} entries). Jobs ran in the background "
+            "while other commits (text, figures, references) were made, so the repository HEAD recorded at an access can be later than the commit "
+            "whose analysis code the job loaded. The last column compares the analysis code (src/ and run_all.py) of each recorded HEAD with that "
+            "of the job, computed with git diff. Between the first and the second confirmatory attempt only the genotype reader changed "
+            "(a streaming reader shown by a unit test to give identical output) together with the locking of the access log.", "", md(t), ""]
+
+
 def main():
     out = ROOT / "supplementary"; out.mkdir(exist_ok=True)
     S = ["# Supplementary Material", ""]
@@ -234,6 +288,7 @@ def main():
         d["Scenario"] = d.exp.map({"E1": "random split", "E2": "new genetic group"})
         S += ["## Supplementary Table S9. All nine datasets pooled (pig and oyster included), locked data, q = 0.2", "",
               "As originally analysed before Deviation 8; shown for comparison. " + RULE_NOTE, "", pooled_table(d, ["Scenario"]), ""]
+    S += access_table()
     (out / "Supplementary_Material.md").write_text("\n".join(S) + "\n")
     print("wrote supplementary/Supplementary_Material.md")
 
