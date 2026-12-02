@@ -1,4 +1,25 @@
-# HANDOFF (updated 2026-12-02, session 3 — user stop, usage limit)
+# HANDOFF (updated 2026-12-02, session 4 — user stop, switching account)
+
+## STOP POINT session 4 — read this first
+- Branch: claude/peaceful-tesla-s0dyt1 (all work pushed; contains everything from practical-keller).
+- ENVIRONMENT (new account!): data download needs zenodo.org. The Default cloud environment blocks it. Create a personal environment
+  (e.g. "f_1") allowing: zenodo.org, api.crossref.org, eutils.ncbi.nlm.nih.gov, export.arxiv.org, www.ebi.ac.uk, www.frontiersin.org;
+  then `bash scripts/setup_env.sh` (get_groups failure is expected; group files are committed).
+- raw_results_*.csv.gz are gitignored: run `python scripts/analyze.py --scope release` (~3 min) before manuscript_numbers.py,
+  otherwise runtime.* placeholders are unknown. Session 4 verified it reproduces all committed release outputs exactly.
+- Done in session 4: Supplementary Table S10 (access log -> jobs, git-diff code check; R00-25), duplicate TableS files removed and
+  no longer generated (R00-18), dev table captions relabelled, REVIEW/response_R00.md drafted (all 27 items; R00-02 marked pending E4),
+  full re-render: only {{e4.text}} and {{e4.cs_shared_sentence}} unknown; style_lint 0 errors.
+- NOT done: E4 (Amendment 2) — relaunched, killed again at user stop after ~40 min, 0/18 units DONE (units only write at completion).
+  Restart: `python run_all.py --mode full --exp E4 --split-traits --workers 4` (~6-9 h, 4 CPUs). Consider running it as a foreground/
+  background job early in a fresh session and committing results/runs/E4 as units finish.
+- Independent verifier for R00 fixes was started and stopped before writing anything; rerun it (fresh subagent; inputs: review_R00.md,
+  issues.csv, response_R00.md, manuscript/build, supplementary, tables/release, results; must NOT read STATE/; writes
+  REVIEW/verification_R00.md and sets status in issues.csv; R00-02 stays open until E4 is in).
+- Next: E4 -> analyze --scope dev -> write E4 paragraph (03_results.md {{e4.text}}, 04_discussion.md {{e4.cs_shared_sentence}}; use
+  e4.<design>.<model>.<rule>.fdr keys incl. LGO-CS) -> update response_R00 R00-02 -> render/tables/figures/supplement/assemble/lint ->
+  verifier -> next full review cycle (R1..R13).
+
 
 ## STOP POINT session 3 — read this first
 - Branch: claude/practical-keller-7zjib4 (session 3); session 4 continues on claude/peaceful-tesla-s0dyt1. Environment: personal cloud environment "f_1" (re-created in session 4) (allows zenodo.org etc.); the Default environment blocks zenodo, so data download fails there.
