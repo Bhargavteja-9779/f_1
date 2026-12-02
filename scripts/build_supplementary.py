@@ -61,10 +61,12 @@ def pooled_table(d, extra_keys):
     d["Rule"] = d.rule.map(RULE).fillna(d.rule)
     d["FDR (95% CI)"] = [ci(*x) for x in zip(d.fdr, d.fdr_lo, d.fdr_hi)]
     d["Power (95% CI)"] = [ci(*x) for x in zip(d.power, d.power_lo, d.power_hi)]
+    d["Lists returned"] = (1 - d.prop_empty).map(lambda x: f"{100 * x:.0f}%")
+    d["FDR of returned lists"] = d["cfdr"].map(lambda x: "–" if pd.isna(x) else f"{x:.3f}") if "cfdr" in d else "–"
     d["Units with CI > α"] = d.share_units_ci_above_alpha.map(lambda x: f"{x:.3f}")
     d["Criterion met"] = d.valid.map({True: "yes", False: "no"})
     d["Empty selections"] = d.prop_empty.map(lambda x: f"{x:.2f}")
-    cols = extra_keys + ["Rule", "α", "Units", "FDR (95% CI)", "Power (95% CI)", "Units with CI > α", "Criterion met", "Empty selections"]
+    cols = extra_keys + ["Rule", "α", "Units", "FDR (95% CI)", "Lists returned", "FDR of returned lists", "Power (95% CI)", "Units with CI > α", "Criterion met"]
     d = d.rename(columns={"alpha": "α", "units": "Units"})
     return md(d[cols])
 
@@ -151,23 +153,35 @@ def main():
     S += ["## Supplementary Table S3. New-genetic-group scenario by grouping, locked data, q = 0.2", "", "As Supplementary Table S2. " + RULE_NOTE, "",
           pooled_table(d, ["Grouping"]), ""]
 
-    # Table S4: E3 group-conditional
-    s3 = pd.read_csv(R / "release" / "summary_E3.csv"); s3 = s3[(s3.q == 0.2) & s3.alpha.isin([0.1, 0.2])]
-    s3 = s3.assign(Rule=s3.rule.map(RULE).fillna(s3.rule), Design=s3.design.map({"newgroup": "new group", "local10": "local, m = 10", "local20": "local, m = 20"}).fillna(s3.design))
-    s3 = s3.rename(columns={"alpha": "α", "groups": "Groups", "mean_fdr": "Mean group FDR", "p90_fdr": "90th pct. group FDR",
-                            "share_groups_fdr_above_alpha": "Groups with FDR > α", "share_groups_ci_above_alpha": "Groups with CI > α", "power": "Mean power"})
-    S += ["## Supplementary Table S4. FDR within individual new groups (E3), locked data, q = 0.2", "",
-          "One value per target group = mean over 50 partitions of the remaining groups.", "",
-          md(s3[["Design", "Rule", "α", "Groups", "Mean group FDR", "90th pct. group FDR", "Groups with FDR > α", "Groups with CI > α", "Mean power"]].round(3)), ""]
+    # Table S4: E3 group-conditional, at the level of distinct groups (A3.2)
+    g3 = pd.read_csv(R / "release" / "e3_groups.csv")
+    g3 = g3[g3.scope == "all evaluations"].copy()
+    g3["Design"] = g3.design.map({"newgroup": "new group (historical calibration)", "local10": "local calibration, m = 10", "local20": "local calibration, m = 20"})
+    g3["Rule"] = g3.rule.map(RULE).fillna(g3.rule)
+    pct = lambda x: "–" if pd.isna(x) else f"{100 * x:.0f}%"
+    t = pd.DataFrame({"Design": g3.Design, "Rule": g3.Rule, "α": g3.alpha, "Groups": g3.groups, "Group × trait evaluations": g3.evaluations,
+                      "Groups with trait-averaged FDR > α": g3.share_groups_fdr_above_alpha.map(pct),
+                      "Evaluations never selecting": g3.share_eval_never_selecting.map(pct),
+                      "Of evaluations selecting: FDR > α": g3.share_ever_selecting_fdr_above_alpha.map(pct),
+                      "Of evaluations selecting: FDR of returned lists > α": g3.share_ever_selecting_cfdp_above_alpha.map(pct),
+                      "Mean power": g3.mean_power.round(3), "Median power": g3.median_power.round(3)})
+    S += ["## Supplementary Table S4. FDR within individual new groups (E3), locked data of the seven plant datasets, q = 0.2", "",
+          "A group-level value is the mean over 50 partitions of the remaining groups for one target group and trait; groups are summarised by averaging over their traits. A partition without a selected line counts as FDP = 0. "
+          "Local calibration was possible only in groups large enough to spare m lines, so it covers fewer evaluations; Results compare it with LGO-CS on the same evaluations.", "",
+          md(t.sort_values(["Design", "α", "Rule"])), ""]
 
     # Table S5: E5
-    s5 = pd.read_csv(R / "release" / "summary_E5.csv"); s5 = s5[s5.alpha == 0.2].sort_values(["design", "truth", "arch", "rule", "h2"])
+    s5 = pd.read_csv(R / "release" / "summary_E5.csv"); s5 = s5[s5.alpha == 0.2]
+    if (R / "release" / "e8_summary.csv").exists():
+        e8 = pd.read_csv(R / "release" / "e8_summary.csv"); e8 = e8[e8.rule == "LGO-CS"].assign(alpha=0.2)
+        s5 = pd.concat([s5, e8], ignore_index=True)
+    s5 = s5.sort_values(["design", "truth", "arch", "rule", "h2"])
     s5 = s5.assign(Rule=s5.rule.map(RULE).fillna(s5.rule), Architecture=s5.arch.map({"qtl": "100 QTL", "poly": "polygenic"}))
     s5["FDR (95% CI)"] = [ci(*x) for x in zip(s5.fdr, s5.get("fdr_lo", pd.Series(dtype=float)).reindex(s5.index), s5.get("fdr_hi", pd.Series(dtype=float)).reindex(s5.index))]
     s5["Power (95% CI)"] = [ci(*x) for x in zip(s5.power, s5.get("power_lo", pd.Series(dtype=float)).reindex(s5.index), s5.get("power_hi", pd.Series(dtype=float)).reindex(s5.index))]
     s5 = s5.rename(columns={"design": "Design", "truth": "Truth", "h2": "h²"})
     S += ["## Supplementary Table S5. Semi-synthetic experiment (E5), locked data, α = 0.2", "",
-          "Confidence intervals by cluster bootstrap over datasets (2,000 resamples; Deviation 7).", "",
+          "Seven plant datasets. Confidence intervals by cluster bootstrap over datasets (2,000 resamples; Deviation 7). LGO-CS rows come from the post hoc run E8 on the same partitions and simulated traits (Amendment 3).", "",
           md(s5[["Design", "Truth", "Architecture", "h²", "Rule", "FDR (95% CI)", "Power (95% CI)"]]), ""]
 
     # Table S6: E6 (development)
@@ -178,6 +192,48 @@ def main():
         S += ["## Supplementary Table S6. Sensitivity to the number of genetic clusters (E6), development data, α = 0.2, q = 0.2", "", "As Supplementary Table S2.", "",
               pooled_table(d, ["Grouping"]), ""]
 
+    rel = R / "release"
+    if (rel / "strata_E1E2.csv").exists():
+        st = pd.read_csv(rel / "strata_E1E2.csv"); st = st[st.rule.isin(["LGO-CS", "RM-CS", "CS-shared", "bayesFDR", "truncation"])]
+        lab = {"all": "all nine datasets", "plant": "seven plant datasets", "devlines": "locked lines of wheat, rice, pine", "independent": "barley, bean, lentil, soybean"}
+        t = pd.DataFrame({"Scenario": st.exp.map({"E1": "random split", "E2": "new genetic group"}), "Data": st.stratum.map(lab),
+                          "Rule": st.rule.map(RULE).fillna(st.rule), "α": st.alpha, "Units": st.units, "Datasets": st.datasets,
+                          "FDR (unit CI)": [ci(*x) for x in zip(st.fdr, st.fdr_lo, st.fdr_hi)],
+                          "FDR (dataset-level CI)": [ci(*x) for x in zip(st.fdr, st.fdr_lo2, st.fdr_hi2)],
+                          "Lists returned": st.p_nonempty.map(lambda x: f"{100 * x:.0f}%"),
+                          "FDR of returned lists (dataset-level CI)": [ci(*x) for x in zip(st.cfdr, st.cfdr_lo2, st.cfdr_hi2)],
+                          "Power (dataset-level CI)": [ci(*x) for x in zip(st.power, st.power_lo2, st.power_hi2)]})
+        S += ["## Supplementary Table S7. Primary endpoints by data stratum, locked data, q = 0.2 (post hoc, Amendment 3)", "",
+              "Unit CI: bootstrap over units; dataset-level CI: two-stage bootstrap over datasets and then units (2,000 resamples). Only the candidates are new for the locked lines of the development datasets; the four independent datasets were never used for any decision.", "",
+              md(t), ""]
+    if (rel / "e7_frontier.csv").exists():
+        fr = pd.read_csv(rel / "e7_frontier.csv")
+        fr = pd.DataFrame({"Scenario": fr.design.map({"random": "random split", "newgroup": "new genetic group"}),
+                           "Rule": fr.rule,
+                           "α": fr.alpha, "Units": fr.units, "FDR (95% CI)": [ci(*x) for x in zip(fr.fdr, fr.fdr_lo, fr.fdr_hi)],
+                           "Power (95% CI)": [ci(*x) for x in zip(fr.power, fr.power_lo, fr.power_hi)], "Lists returned": fr.p_nonempty.map(lambda x: f"{100 * x:.0f}%"),
+                           "FDR of returned lists": fr.cfdr.map(lambda x: "–" if pd.isna(x) else f"{x:.3f}"), "Mean list size": fr.mean_nsel.round(2)})
+        fr["Rule"] = fr.Rule.map(lambda r: f"Truncation, top {100 * float(r[5:]):g}%" if r.startswith("trunc") else RULE.get(r, r))
+        mt = pd.read_csv(rel / "e7_matched.csv")
+        mt = pd.DataFrame({"Scenario": mt.design.map({"random": "random split", "newgroup": "new genetic group"}), "Rule": mt.rule.map(RULE).fillna(mt.rule),
+                           "α": mt.alpha, "Units with a list": mt.units_ne,
+                           "FDR of returned lists: rule": mt.cfdp_rule.round(3), "FDR of returned lists: size-matched truncation": mt.cfdp_trunc.round(3),
+                           "Difference (dataset-level CI)": [ci(*x) for x in zip(mt.d_cfdp, mt.d_cfdp_lo2, mt.d_cfdp_hi2)],
+                           "Power difference (dataset-level CI)": [ci(*x) for x in zip(mt.d_power, mt.d_power_lo2, mt.d_power_hi2)]})
+        th = pd.read_csv(rel / "e7_threshold.csv")
+        th = pd.DataFrame({"Scenario": th.design.map({"random": "random split", "newgroup": "new genetic group"}),
+                           "Rule": th.rule.map(lambda r: RULE.get(r.replace("_cN", ""), r) + (", c from all non-candidate lines" if r.endswith("_cN") else ", c from training lines")),
+                           "α": th.alpha, "Units": th.units, "FDR (95% CI)": [ci(*x) for x in zip(th.fdr, th.fdr_lo, th.fdr_hi)], "Power": th.power.round(3),
+                           "Units with CI > α": th.share_units_ci_above_alpha.round(3), "Criterion met": th.valid.map({True: "yes", False: "no"})})
+        S += ["## Supplementary Table S8. Post hoc analyses E7 on the locked data (Amendment 3), seven plant datasets, q = 0.2", "",
+              "(a) Truncation of fixed fractions of the candidates and the α-controlled rules (FDR–power frontier). (b) Each rule against truncation of exactly as many lines in the same partition; with the GBLUP score, the split conformal rules select the top-ranked candidates, so their lists are identical to size-matched truncation. (c) Threshold c computed from all non-candidate lines instead of the training lines. Intervals: bootstrap over units unless stated.", "",
+              "(a)", "", md(fr), "", "(b)", "", md(mt), "", "(c)", "", md(th), ""]
+    fx = rel / "pooled_E1E2_allgroupings_with_external.csv"
+    if fx.exists():
+        d = pd.read_csv(fx); d = d[(d.q == 0.2) & d.alpha.isin([0.1, 0.2])].sort_values(["exp", "alpha", "rule"])
+        d["Scenario"] = d.exp.map({"E1": "random split", "E2": "new genetic group"})
+        S += ["## Supplementary Table S9. All nine datasets pooled (pig and oyster included), locked data, q = 0.2", "",
+              "As originally analysed before Deviation 8; shown for comparison. " + RULE_NOTE, "", pooled_table(d, ["Scenario"]), ""]
     (out / "Supplementary_Material.md").write_text("\n".join(S) + "\n")
     print("wrote supplementary/Supplementary_Material.md")
 
