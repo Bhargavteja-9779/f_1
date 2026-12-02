@@ -46,3 +46,4 @@
 - 2026-12-02T08:14:55Z [J.R0] R00-15: scripts/table3_twostage.py -> results/release/paired_twostage_all.csv; Table 3 gains dataset-level CI column for all 26 comparisons (post hoc); text uses same intervals
 - 2026-12-02T08:15:33Z [stop] user stop (usage limit, moving to new account): E4 killed at 0/18 units (~25 min in); list_sizes.py added (R00-01, not yet in text); all work committed
 - 2026-12-02T08:24:50Z [resume] session 5 on claude/optimistic-faraday-koc24m; ff-merged quirky-darwin-5wygza; merged peaceful-tesla-s0dyt1 (quirky versions on conflicts)
+- 2026-12-02T08:56:17Z [G.exp] env 'f_1' recreated (zenodo allowed, setup script saved); data re-downloaded (checksums ok); verify_state OK; 19 tests pass; E4 (Amendment 2) restarted: run_all.py --mode full --exp E4 --split-traits --workers 4 (results/full_dev_run_E4_s5.log), est. 8-10 h
