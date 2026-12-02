@@ -20,7 +20,7 @@
     "G.1",
     "G.exp"
   ],
-  "next_action": "Read STATE/HANDOFF.md 'STOP POINT session 7'. Restart E4 from checkpoints: python run_all.py --mode full --exp E4 --split-traits --workers 4 > results/full_dev_run_E4_s9.log 2>&1 & then bash scripts/commit_loop.sh $! results/full_dev_run_E4_s9.log & (6/18 units DONE, 140 replicate checkpoints). After E4: python scripts/analyze.py --scope dev; write {{e4.text}} (03_results.md) and {{e4.cs_shared_sentence}} (04_discussion.md) from e4.* keys incl. LGO-CS per model, cite Supp. Table S1; numbers/render (0 unknowns)/tables/figures/supplement/assemble/style_lint; response R00-02; verifier pass 3 on R00-02/03/10/12/23; then review cycle R1-R13.",
+  "next_action": "Read STATE/HANDOFF.md 'Session 8'. Restart E4 from checkpoints: python run_all.py --mode full --exp E4 --split-traits --workers 4 > results/full_dev_run_E4_s8.log 2>&1 & then bash scripts/commit_loop.sh $! results/full_dev_run_E4_s8.log & (6/18 units DONE, 140 replicate checkpoints). After E4: python scripts/analyze.py --scope dev; write {{e4.text}} (03_results.md) and {{e4.cs_shared_sentence}} (04_discussion.md) from e4.* keys incl. LGO-CS per model, cite Supp. Table S1; numbers/render (0 unknowns)/tables/figures/supplement/assemble/style_lint; response R00-02; verifier pass 3 on R00-02/03/10/12/23; then review cycle R1-R13.",
   "target_journal": "Frontiers in Plant Science (section TBD with topic)",
   "topic": "Error-controlled (FDR) selection of breeding candidates from genomic predictions via conformal selection, robust to relatedness/population shift between training and candidate sets",
   "method": "Conformal selection (Jin & Candes 2023) with relationship-matched (group-disjoint) calibration; GBLUP/RKHS/LightGBM scores; baselines truncation, plug-in, interval, Bayesian FDR, shared-calibration CS, relatedness-weighted CS",
@@ -34,8 +34,8 @@
   "benchmark_gate_passed": true,
   "consecutive_minor_only_rounds": 0,
   "stall_counter": 0,
-  "session_seq": 7,
-  "working_branch": "claude/practical-keller-7zjib4",
+  "session_seq": 8,
+  "working_branch": "claude/pensive-faraday-mkp7ty",
   "last_commit": null,
-  "updated_utc": "2026-12-02T20:52:09Z"
+  "updated_utc": "2026-12-02T22:38:13Z"
 }

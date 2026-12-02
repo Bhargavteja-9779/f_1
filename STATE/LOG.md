@@ -57,3 +57,4 @@
 - 2026-12-02T15:55:31Z [J.R0] verifier pass 2 + fixes (Table 2 plug-in verdicts, matched local comparisons, wording); E4 4/18
 - 2026-12-02T20:42:13Z [G.exp] E4 restarted after worker restart (6/18 DONE, 140 replicate checkpoints)
 - 2026-12-02T20:52:09Z [stop] user stop (new account): E4 stopped at 6/18 DONE, 140 checkpoints; see HANDOFF STOP POINT session 7
+- 2026-12-02T22:38:13Z [resume] session 8 on claude/pensive-faraday-mkp7ty; ff-merged practical-keller-7zjib4; env f_1; data checksums ok; verify_state OK; 19 tests pass
