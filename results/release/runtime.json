@@ -1,4 +1,4 @@
 {
- "runtime.max_sec_per_replicate": "0.4",
- "runtime.median_sec_per_replicate": "0.02"
+ "runtime.median_sec_per_replicate": "0.02",
+ "runtime.max_sec_per_replicate": "0.4"
 }
