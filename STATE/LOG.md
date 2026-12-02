@@ -35,3 +35,4 @@
 - 2026-12-02T08:09:52Z [J.R0] R00-01 (Bayesian conditional sentence), R00-08 (prereg wording + deposit in checklist), R00-09/27 checklist items, R00-12 (unmatched candidates stated), R00-21 (E3 eligibility in Methods), R00-24 (Fig 4 labels)
 - 2026-12-02T08:10:45Z [J.R0] R00-10: readable labels for exploratory runs in Supplementary Results S1; no repo paths there
 - 2026-12-02T08:11:55Z [J.R0] R00-25: release-v1 access-log entries assigned to jobs (6 attempt-1, 7 cache build, 36 = 4 exps x 9 datasets) in Supp. Methods S1
+- 2026-12-02T08:12:14Z [J.R0] R00-05: dataset-level interval labelled; Limitations justifies no post hoc datasets
