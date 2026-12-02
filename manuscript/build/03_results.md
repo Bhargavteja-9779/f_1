@@ -42,4 +42,4 @@ The conformal guarantee refers to the observed phenotype, whereas a breeder want
 
 ## Computation
 
-All rules are inexpensive once the score model is fitted. A full replicate of E1 or E2, comprising model fitting, all rules and all α and q levels, took a median of 0.02 s on a 4-core CPU (maximum 0.4 s). LGO-CS requires K = 10 GBLUP fits instead of one, which is negligible at these population sizes.
+All rules are inexpensive once the score model is fitted. A full replicate of E1 or E2, comprising model fitting, all rules and all α and q levels, took a median of {{runtime.median_sec_per_replicate}} s on a 4-core CPU (maximum {{runtime.max_sec_per_replicate}} s). LGO-CS requires K = 10 GBLUP fits instead of one, which is negligible at these population sizes.
