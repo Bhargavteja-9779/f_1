@@ -51,3 +51,4 @@
 - 2026-12-02T10:55:52Z [resume] session 6 on claude/charming-gates-2kr5y3; ff-merged optimistic-faraday-koc24m (session 5 ended; E4 0/18 DONE); Default env allows zenodo; data re-downloaded (checksums ok); verify_state OK; 19 tests pass
 - 2026-12-02T10:57:00Z [G.exp] Deviation 9: E4 per-replicate checkpoints (identical rows verified); scripts/commit_loop.sh
 - 2026-12-02T11:06:19Z [J.R0] verifier R00: 18 closed / 8 partial; fixed R00-01 (Supp. Table S10 list sizes), R00-03 (Conclusion), R00-10 (supplement residue), R00-12 (e3_returned_lists.py), R00-23 (abstract CIs, Methods interval statement), CS-z label; response_R00 addendum
+- 2026-12-02T11:07:38Z [I.2c] scripts/similarity_check.py (8-word runs vs titles/abstracts of 81 cited works via OpenAlex): 261 sentences, 0 flagged; detector tested on a copied 12-word run -> REVIEW/similarity_report.md
