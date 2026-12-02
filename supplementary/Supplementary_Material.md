@@ -675,7 +675,7 @@ Unit CI: bootstrap over units; dataset-level CI: two-stage bootstrap over datase
 
 ## Supplementary Table S8. Post hoc analyses E7 on the locked data (Amendment 3), seven plant datasets, q = 0.2
 
-(a) Truncation of fixed fractions of the candidates and the α-controlled rules (FDR–power frontier). (b) Each rule against truncation of exactly as many lines in the same partition; with the GBLUP score, the split conformal rules select the top-ranked candidates, so their lists are identical to size-matched truncation. (c) Threshold c computed from all non-candidate lines instead of the training lines. Intervals: bootstrap over units unless stated.
+(a) Truncation of fixed fractions of the candidates and the α-controlled rules (FDR–power frontier). (b) Each rule against truncation of exactly as many lines in the same partition; with the GBLUP score, the split conformal rules select the top-ranked candidates, so their lists are identical to size-matched truncation. (c) Threshold c computed from all non-candidate lines instead of the training lines. Intervals: bootstrap over units unless stated; the top-20% truncation row repeats the estimate of Table 2, but its interval comes from a separate bootstrap draw and can differ from Table 2 in the third decimal.
 
 (a)
 
