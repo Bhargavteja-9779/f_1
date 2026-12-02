@@ -55,3 +55,4 @@
 - 2026-12-02T15:11:47Z [G.exp] container restarted at ~15:10Z (E4 died at 79/360 reps); E4 restarted from checkpoints (results/full_dev_run_E4_s7.log)
 - 2026-12-02T15:46:14Z [resume] session 7 on claude/practical-keller-7zjib4; ff to charming-gates-2kr5y3 (session 6); verify_state OK; 19 tests pass; E4 restarted from 79 replicate checkpoints
 - 2026-12-02T15:55:31Z [J.R0] verifier pass 2 + fixes (Table 2 plug-in verdicts, matched local comparisons, wording); E4 4/18
+- 2026-12-02T20:42:13Z [G.exp] E4 restarted after worker restart (6/18 DONE, 140 replicate checkpoints)
