@@ -453,7 +453,7 @@ Seven plant datasets. Confidence intervals by cluster bootstrap over datasets (2
 | newgroup | genetic   | polygenic      |  0.2 | CS, shared calibration | 0.060 (0.037–0.088) | 0.104 (0.043–0.185) |
 | newgroup | genetic   | polygenic      |  0.5 | CS, shared calibration | 0.057 (0.038–0.083) | 0.119 (0.073–0.178) |
 | newgroup | genetic   | polygenic      |  0.8 | CS, shared calibration | 0.128 (0.080–0.189) | 0.214 (0.123–0.323) |
-| newgroup | genetic   | polygenic      |  0.2 | LGO-CS                 | 0.078 (0.052–0.101) | 0.137               |
+| newgroup | genetic   | polygenic      |  0.2 | LGO-CS                 | 0.078 (0.051–0.101) | 0.137               |
 | newgroup | genetic   | polygenic      |  0.5 | LGO-CS                 | 0.099 (0.078–0.117) | 0.209               |
 | newgroup | genetic   | polygenic      |  0.8 | LGO-CS                 | 0.118 (0.100–0.135) | 0.271               |
 | newgroup | genetic   | polygenic      |  0.2 | RM-CS                  | 0.170 (0.130–0.217) | 0.203 (0.133–0.278) |
@@ -468,9 +468,9 @@ Seven plant datasets. Confidence intervals by cluster bootstrap over datasets (2
 | newgroup | genetic   | 100 QTL        |  0.2 | CS, shared calibration | 0.077 (0.054–0.106) | 0.111 (0.065–0.171) |
 | newgroup | genetic   | 100 QTL        |  0.5 | CS, shared calibration | 0.095 (0.064–0.134) | 0.154 (0.105–0.224) |
 | newgroup | genetic   | 100 QTL        |  0.8 | CS, shared calibration | 0.122 (0.090–0.158) | 0.219 (0.138–0.318) |
-| newgroup | genetic   | 100 QTL        |  0.2 | LGO-CS                 | 0.090 (0.065–0.117) | 0.148               |
-| newgroup | genetic   | 100 QTL        |  0.5 | LGO-CS                 | 0.137 (0.094–0.186) | 0.225               |
-| newgroup | genetic   | 100 QTL        |  0.8 | LGO-CS                 | 0.135 (0.113–0.156) | 0.280               |
+| newgroup | genetic   | 100 QTL        |  0.2 | LGO-CS                 | 0.090 (0.066–0.117) | 0.148               |
+| newgroup | genetic   | 100 QTL        |  0.5 | LGO-CS                 | 0.137 (0.094–0.184) | 0.225               |
+| newgroup | genetic   | 100 QTL        |  0.8 | LGO-CS                 | 0.135 (0.113–0.155) | 0.280               |
 | newgroup | genetic   | 100 QTL        |  0.2 | RM-CS                  | 0.195 (0.147–0.241) | 0.192 (0.126–0.256) |
 | newgroup | genetic   | 100 QTL        |  0.5 | RM-CS                  | 0.195 (0.158–0.228) | 0.265 (0.199–0.335) |
 | newgroup | genetic   | 100 QTL        |  0.8 | RM-CS                  | 0.187 (0.148–0.219) | 0.283 (0.196–0.385) |
@@ -483,9 +483,9 @@ Seven plant datasets. Confidence intervals by cluster bootstrap over datasets (2
 | newgroup | phenotype | polygenic      |  0.2 | CS, shared calibration | 0.081 (0.047–0.123) | 0.080 (0.030–0.142) |
 | newgroup | phenotype | polygenic      |  0.5 | CS, shared calibration | 0.074 (0.046–0.104) | 0.101 (0.065–0.142) |
 | newgroup | phenotype | polygenic      |  0.8 | CS, shared calibration | 0.139 (0.094–0.199) | 0.195 (0.113–0.286) |
-| newgroup | phenotype | polygenic      |  0.2 | LGO-CS                 | 0.117 (0.088–0.146) | 0.109               |
+| newgroup | phenotype | polygenic      |  0.2 | LGO-CS                 | 0.117 (0.087–0.149) | 0.109               |
 | newgroup | phenotype | polygenic      |  0.5 | LGO-CS                 | 0.132 (0.107–0.161) | 0.176               |
-| newgroup | phenotype | polygenic      |  0.8 | LGO-CS                 | 0.142 (0.123–0.154) | 0.249               |
+| newgroup | phenotype | polygenic      |  0.8 | LGO-CS                 | 0.142 (0.122–0.154) | 0.249               |
 | newgroup | phenotype | polygenic      |  0.2 | RM-CS                  | 0.199 (0.155–0.249) | 0.169 (0.108–0.226) |
 | newgroup | phenotype | polygenic      |  0.5 | RM-CS                  | 0.203 (0.177–0.222) | 0.222 (0.155–0.297) |
 | newgroup | phenotype | polygenic      |  0.8 | RM-CS                  | 0.228 (0.180–0.279) | 0.265 (0.196–0.343) |
@@ -498,8 +498,8 @@ Seven plant datasets. Confidence intervals by cluster bootstrap over datasets (2
 | newgroup | phenotype | 100 QTL        |  0.2 | CS, shared calibration | 0.089 (0.066–0.120) | 0.102 (0.067–0.150) |
 | newgroup | phenotype | 100 QTL        |  0.5 | CS, shared calibration | 0.117 (0.084–0.155) | 0.136 (0.087–0.207) |
 | newgroup | phenotype | 100 QTL        |  0.8 | CS, shared calibration | 0.135 (0.103–0.170) | 0.214 (0.130–0.307) |
-| newgroup | phenotype | 100 QTL        |  0.2 | LGO-CS                 | 0.135 (0.103–0.166) | 0.113               |
-| newgroup | phenotype | 100 QTL        |  0.5 | LGO-CS                 | 0.170 (0.128–0.221) | 0.205               |
+| newgroup | phenotype | 100 QTL        |  0.2 | LGO-CS                 | 0.135 (0.099–0.166) | 0.113               |
+| newgroup | phenotype | 100 QTL        |  0.5 | LGO-CS                 | 0.170 (0.128–0.220) | 0.205               |
 | newgroup | phenotype | 100 QTL        |  0.8 | LGO-CS                 | 0.152 (0.136–0.169) | 0.262               |
 | newgroup | phenotype | 100 QTL        |  0.2 | RM-CS                  | 0.212 (0.171–0.253) | 0.161 (0.102–0.213) |
 | newgroup | phenotype | 100 QTL        |  0.5 | RM-CS                  | 0.222 (0.184–0.259) | 0.250 (0.185–0.322) |
@@ -510,9 +510,9 @@ Seven plant datasets. Confidence intervals by cluster bootstrap over datasets (2
 | newgroup | phenotype | 100 QTL        |  0.2 | Truncation (top q)     | 0.752 (0.731–0.772) | 0.243 (0.208–0.269) |
 | newgroup | phenotype | 100 QTL        |  0.5 | Truncation (top q)     | 0.734 (0.693–0.766) | 0.309 (0.294–0.323) |
 | newgroup | phenotype | 100 QTL        |  0.8 | Truncation (top q)     | 0.665 (0.634–0.695) | 0.384 (0.340–0.428) |
-| random   | genetic   | polygenic      |  0.2 | LGO-CS                 | 0.019 (0.008–0.030) | 0.017               |
-| random   | genetic   | polygenic      |  0.5 | LGO-CS                 | 0.037 (0.023–0.054) | 0.058               |
-| random   | genetic   | polygenic      |  0.8 | LGO-CS                 | 0.077 (0.067–0.087) | 0.195               |
+| random   | genetic   | polygenic      |  0.2 | LGO-CS                 | 0.019 (0.008–0.031) | 0.017               |
+| random   | genetic   | polygenic      |  0.5 | LGO-CS                 | 0.037 (0.024–0.053) | 0.058               |
+| random   | genetic   | polygenic      |  0.8 | LGO-CS                 | 0.077 (0.068–0.087) | 0.195               |
 | random   | genetic   | polygenic      |  0.2 | RM-CS                  | 0.028 (0.016–0.041) | 0.021 (0.011–0.033) |
 | random   | genetic   | polygenic      |  0.5 | RM-CS                  | 0.063 (0.039–0.088) | 0.081 (0.049–0.118) |
 | random   | genetic   | polygenic      |  0.8 | RM-CS                  | 0.094 (0.080–0.106) | 0.189 (0.136–0.262) |
@@ -522,8 +522,8 @@ Seven plant datasets. Confidence intervals by cluster bootstrap over datasets (2
 | random   | genetic   | polygenic      |  0.2 | Truncation (top q)     | 0.527 (0.461–0.579) | 0.478 (0.419–0.553) |
 | random   | genetic   | polygenic      |  0.5 | Truncation (top q)     | 0.451 (0.397–0.500) | 0.559 (0.513–0.608) |
 | random   | genetic   | polygenic      |  0.8 | Truncation (top q)     | 0.403 (0.354–0.449) | 0.601 (0.549–0.649) |
-| random   | genetic   | 100 QTL        |  0.2 | LGO-CS                 | 0.010 (0.005–0.016) | 0.012               |
-| random   | genetic   | 100 QTL        |  0.5 | LGO-CS                 | 0.022 (0.012–0.031) | 0.053               |
+| random   | genetic   | 100 QTL        |  0.2 | LGO-CS                 | 0.010 (0.004–0.016) | 0.012               |
+| random   | genetic   | 100 QTL        |  0.5 | LGO-CS                 | 0.022 (0.013–0.031) | 0.053               |
 | random   | genetic   | 100 QTL        |  0.8 | LGO-CS                 | 0.077 (0.061–0.091) | 0.211               |
 | random   | genetic   | 100 QTL        |  0.2 | RM-CS                  | 0.033 (0.019–0.048) | 0.022 (0.013–0.031) |
 | random   | genetic   | 100 QTL        |  0.5 | RM-CS                  | 0.056 (0.038–0.074) | 0.066 (0.054–0.076) |
@@ -535,8 +535,8 @@ Seven plant datasets. Confidence intervals by cluster bootstrap over datasets (2
 | random   | genetic   | 100 QTL        |  0.5 | Truncation (top q)     | 0.460 (0.407–0.506) | 0.535 (0.485–0.588) |
 | random   | genetic   | 100 QTL        |  0.8 | Truncation (top q)     | 0.404 (0.359–0.444) | 0.613 (0.562–0.668) |
 | random   | phenotype | polygenic      |  0.2 | LGO-CS                 | 0.053 (0.037–0.069) | 0.012               |
-| random   | phenotype | polygenic      |  0.5 | LGO-CS                 | 0.091 (0.064–0.119) | 0.044               |
-| random   | phenotype | polygenic      |  0.8 | LGO-CS                 | 0.121 (0.104–0.139) | 0.172               |
+| random   | phenotype | polygenic      |  0.5 | LGO-CS                 | 0.091 (0.063–0.119) | 0.044               |
+| random   | phenotype | polygenic      |  0.8 | LGO-CS                 | 0.121 (0.102–0.139) | 0.172               |
 | random   | phenotype | polygenic      |  0.2 | RM-CS                  | 0.052 (0.029–0.072) | 0.014 (0.008–0.022) |
 | random   | phenotype | polygenic      |  0.5 | RM-CS                  | 0.115 (0.081–0.149) | 0.062 (0.037–0.090) |
 | random   | phenotype | polygenic      |  0.8 | RM-CS                  | 0.132 (0.114–0.151) | 0.170 (0.120–0.237) |
@@ -546,9 +546,9 @@ Seven plant datasets. Confidence intervals by cluster bootstrap over datasets (2
 | random   | phenotype | polygenic      |  0.2 | Truncation (top q)     | 0.691 (0.664–0.714) | 0.306 (0.283–0.329) |
 | random   | phenotype | polygenic      |  0.5 | Truncation (top q)     | 0.576 (0.548–0.603) | 0.425 (0.396–0.457) |
 | random   | phenotype | polygenic      |  0.8 | Truncation (top q)     | 0.466 (0.423–0.501) | 0.535 (0.498–0.577) |
-| random   | phenotype | 100 QTL        |  0.2 | LGO-CS                 | 0.037 (0.022–0.054) | 0.007               |
-| random   | phenotype | 100 QTL        |  0.5 | LGO-CS                 | 0.083 (0.062–0.103) | 0.040               |
-| random   | phenotype | 100 QTL        |  0.8 | LGO-CS                 | 0.134 (0.109–0.158) | 0.190               |
+| random   | phenotype | 100 QTL        |  0.2 | LGO-CS                 | 0.037 (0.022–0.055) | 0.007               |
+| random   | phenotype | 100 QTL        |  0.5 | LGO-CS                 | 0.083 (0.062–0.102) | 0.040               |
+| random   | phenotype | 100 QTL        |  0.8 | LGO-CS                 | 0.134 (0.108–0.157) | 0.190               |
 | random   | phenotype | 100 QTL        |  0.2 | RM-CS                  | 0.060 (0.032–0.092) | 0.014 (0.008–0.020) |
 | random   | phenotype | 100 QTL        |  0.5 | RM-CS                  | 0.101 (0.088–0.113) | 0.051 (0.043–0.058) |
 | random   | phenotype | 100 QTL        |  0.8 | RM-CS                  | 0.153 (0.124–0.178) | 0.193 (0.141–0.266) |
@@ -679,98 +679,98 @@ Unit CI: bootstrap over units; dataset-level CI: two-stage bootstrap over datase
 
 (a)
 
-| Scenario          | Rule                   |      α |   Units | FDR (95% CI)        | Power (95% CI)      | Lists returned   |   FDR of returned lists |   Mean list size |
-|:------------------|:-----------------------|-------:|--------:|:--------------------|:--------------------|:-----------------|------------------------:|-----------------:|
-| new genetic group | Truncation, top 1%     | nan    |     122 | 0.655 (0.632–0.681) | 0.172 (0.154–0.190) | 100%             |                   0.655 |             1.01 |
-| new genetic group | Truncation, top 2%     | nan    |     122 | 0.655 (0.631–0.680) | 0.173 (0.155–0.192) | 100%             |                   0.655 |             1.04 |
-| new genetic group | Truncation, top 5%     | nan    |     122 | 0.657 (0.632–0.682) | 0.181 (0.164–0.198) | 100%             |                   0.657 |             1.23 |
-| new genetic group | Truncation, top 10%    | nan    |     122 | 0.664 (0.642–0.687) | 0.219 (0.202–0.236) | 100%             |                   0.664 |             1.89 |
-| new genetic group | Truncation, top 20%    | nan    |     122 | 0.681 (0.659–0.701) | 0.323 (0.301–0.347) | 100%             |                   0.681 |             3.43 |
-| random split      | Truncation, top 1%     | nan    |      76 | 0.298 (0.237–0.367) | 0.049 (0.043–0.054) | 100%             |                   0.298 |             1.29 |
-| random split      | Truncation, top 2%     | nan    |      76 | 0.303 (0.239–0.373) | 0.064 (0.056–0.071) | 100%             |                   0.303 |             1.82 |
-| random split      | Truncation, top 5%     | nan    |      76 | 0.367 (0.311–0.422) | 0.176 (0.160–0.192) | 100%             |                   0.367 |             5.39 |
-| random split      | Truncation, top 10%    | nan    |      76 | 0.426 (0.374–0.477) | 0.297 (0.273–0.322) | 100%             |                   0.426 |            10.28 |
-| random split      | Truncation, top 20%    | nan    |      76 | 0.513 (0.471–0.553) | 0.506 (0.470–0.539) | 100%             |                   0.513 |            20.88 |
-| new genetic group | CS, shared calibration |   0.05 |     122 | 0.019 (0.016–0.023) | 0.064 (0.051–0.078) | 6%               |                   0.396 |             0.53 |
-| new genetic group | CS, shared calibration |   0.1  |     122 | 0.048 (0.042–0.054) | 0.128 (0.107–0.150) | 13%              |                   0.448 |             1.12 |
-| new genetic group | CS, shared calibration |   0.2  |     122 | 0.125 (0.115–0.136) | 0.258 (0.229–0.286) | 25%              |                   0.52  |             2.46 |
-| new genetic group | CS, shared calibration |   0.3  |     122 | 0.205 (0.192–0.220) | 0.382 (0.351–0.416) | 37%              |                   0.571 |             4.01 |
-| new genetic group | LGO-CS                 |   0.05 |     122 | 0.020 (0.013–0.027) | 0.092 (0.070–0.114) | 9%               |                   0.21  |             0.56 |
-| new genetic group | LGO-CS                 |   0.1  |     122 | 0.048 (0.039–0.057) | 0.171 (0.142–0.201) | 17%              |                   0.296 |             1.21 |
-| new genetic group | LGO-CS                 |   0.2  |     122 | 0.120 (0.105–0.135) | 0.311 (0.271–0.350) | 29%              |                   0.443 |             2.34 |
-| new genetic group | LGO-CS                 |   0.3  |     122 | 0.208 (0.191–0.226) | 0.444 (0.403–0.489) | 41%              |                   0.533 |             3.83 |
-| new genetic group | RM-CS                  |   0.05 |     122 | 0.075 (0.067–0.083) | 0.150 (0.130–0.171) | 15%              |                   0.548 |             1.54 |
-| new genetic group | RM-CS                  |   0.1  |     122 | 0.133 (0.122–0.143) | 0.235 (0.210–0.261) | 25%              |                   0.555 |             2.27 |
-| new genetic group | RM-CS                  |   0.2  |     122 | 0.215 (0.203–0.227) | 0.351 (0.321–0.383) | 37%              |                   0.588 |             3.49 |
-| new genetic group | RM-CS                  |   0.3  |     122 | 0.285 (0.271–0.299) | 0.456 (0.424–0.490) | 47%              |                   0.616 |             4.81 |
-| new genetic group | Bayesian FDR           |   0.05 |     122 | 0.000 (0.000–0.001) | 0.007 (0.003–0.012) | 1%               |                   0.039 |             0.05 |
-| new genetic group | Bayesian FDR           |   0.1  |     122 | 0.002 (0.001–0.003) | 0.015 (0.009–0.023) | 2%               |                   0.141 |             0.1  |
-| new genetic group | Bayesian FDR           |   0.2  |     122 | 0.008 (0.005–0.010) | 0.035 (0.023–0.048) | 5%               |                   0.19  |             0.27 |
-| new genetic group | Bayesian FDR           |   0.3  |     122 | 0.023 (0.018–0.028) | 0.063 (0.047–0.080) | 9%               |                   0.33  |             0.54 |
-| new genetic group | Gaussian interval      |   0.05 |     122 | 0.000 (0.000–0.001) | 0.006 (0.003–0.009) | 1%               |                   0.028 |             0.03 |
-| new genetic group | Gaussian interval      |   0.1  |     122 | 0.002 (0.001–0.003) | 0.011 (0.006–0.018) | 2%               |                   0.146 |             0.07 |
-| new genetic group | Gaussian interval      |   0.2  |     122 | 0.006 (0.004–0.008) | 0.027 (0.018–0.038) | 5%               |                   0.169 |             0.17 |
-| new genetic group | Gaussian interval      |   0.3  |     122 | 0.018 (0.014–0.023) | 0.047 (0.034–0.062) | 9%               |                   0.275 |             0.32 |
-| random split      | LGO-CS                 |   0.05 |      76 | 0.012 (0.005–0.020) | 0.040 (0.014–0.074) | 10%              |                   0.229 |             1.57 |
-| random split      | LGO-CS                 |   0.1  |      76 | 0.046 (0.025–0.071) | 0.073 (0.039–0.110) | 21%              |                   0.233 |             2.75 |
-| random split      | LGO-CS                 |   0.2  |      76 | 0.098 (0.068–0.131) | 0.155 (0.110–0.207) | 38%              |                   0.31  |             5.71 |
-| random split      | LGO-CS                 |   0.3  |      76 | 0.180 (0.143–0.220) | 0.256 (0.194–0.322) | 57%              |                   0.345 |             9.75 |
-| random split      | RM-CS                  |   0.05 |      76 | 0.004 (0.001–0.007) | 0.025 (0.005–0.052) | 4%               |                   0.177 |             1    |
-| random split      | RM-CS                  |   0.1  |      76 | 0.029 (0.020–0.040) | 0.066 (0.037–0.105) | 14%              |                   0.377 |             2.59 |
-| random split      | RM-CS                  |   0.2  |      76 | 0.117 (0.093–0.141) | 0.165 (0.124–0.210) | 38%              |                   0.412 |             6.34 |
-| random split      | RM-CS                  |   0.3  |      76 | 0.216 (0.189–0.246) | 0.274 (0.220–0.332) | 55%              |                   0.451 |            11.27 |
-| random split      | Bayesian FDR           |   0.05 |      76 | 0.015 (0.008–0.024) | 0.045 (0.020–0.076) | 19%              |                   0.162 |             1.61 |
-| random split      | Bayesian FDR           |   0.1  |      76 | 0.037 (0.023–0.054) | 0.072 (0.041–0.112) | 27%              |                   0.132 |             2.57 |
-| random split      | Bayesian FDR           |   0.2  |      76 | 0.086 (0.062–0.111) | 0.135 (0.087–0.184) | 39%              |                   0.271 |             4.97 |
-| random split      | Bayesian FDR           |   0.3  |      76 | 0.173 (0.136–0.214) | 0.210 (0.150–0.273) | 52%              |                   0.363 |             8.36 |
-| random split      | Gaussian interval      |   0.05 |      76 | 0.012 (0.005–0.020) | 0.030 (0.014–0.051) | 19%              |                   0.15  |             1.03 |
-| random split      | Gaussian interval      |   0.1  |      76 | 0.029 (0.015–0.044) | 0.046 (0.025–0.072) | 27%              |                   0.117 |             1.55 |
-| random split      | Gaussian interval      |   0.2  |      76 | 0.057 (0.039–0.080) | 0.084 (0.055–0.116) | 39%              |                   0.217 |             2.74 |
-| random split      | Gaussian interval      |   0.3  |      76 | 0.114 (0.085–0.145) | 0.132 (0.095–0.174) | 52%              |                   0.292 |             4.29 |
+| Scenario          | Rule                   | α    |   Units | FDR (95% CI)        | Power (95% CI)      | Lists returned   |   FDR of returned lists |   Mean list size |
+|:------------------|:-----------------------|:-----|--------:|:--------------------|:--------------------|:-----------------|------------------------:|-----------------:|
+| new genetic group | Truncation, top 1%     | –    |     124 | 0.654 (0.631–0.679) | 0.173 (0.156–0.191) | 100%             |                   0.654 |             1.01 |
+| new genetic group | Truncation, top 2%     | –    |     124 | 0.655 (0.630–0.678) | 0.173 (0.156–0.191) | 100%             |                   0.655 |             1.04 |
+| new genetic group | Truncation, top 5%     | –    |     124 | 0.656 (0.633–0.679) | 0.181 (0.165–0.198) | 100%             |                   0.656 |             1.23 |
+| new genetic group | Truncation, top 10%    | –    |     124 | 0.663 (0.640–0.686) | 0.219 (0.203–0.237) | 100%             |                   0.663 |             1.89 |
+| new genetic group | Truncation, top 20%    | –    |     124 | 0.680 (0.660–0.700) | 0.326 (0.302–0.351) | 100%             |                   0.68  |             3.42 |
+| random split      | Truncation, top 1%     | –    |      77 | 0.294 (0.230–0.363) | 0.049 (0.043–0.054) | 100%             |                   0.294 |             1.3  |
+| random split      | Truncation, top 2%     | –    |      77 | 0.299 (0.237–0.368) | 0.064 (0.056–0.072) | 100%             |                   0.299 |             1.84 |
+| random split      | Truncation, top 5%     | –    |      77 | 0.363 (0.310–0.419) | 0.177 (0.161–0.193) | 100%             |                   0.363 |             5.44 |
+| random split      | Truncation, top 10%    | –    |      77 | 0.422 (0.370–0.472) | 0.300 (0.276–0.325) | 100%             |                   0.422 |            10.38 |
+| random split      | Truncation, top 20%    | –    |      77 | 0.510 (0.468–0.554) | 0.510 (0.477–0.543) | 100%             |                   0.51  |            21.08 |
+| new genetic group | CS, shared calibration | 0.05 |     124 | 0.019 (0.016–0.023) | 0.066 (0.052–0.080) | 6%               |                   0.391 |             0.53 |
+| new genetic group | CS, shared calibration | 0.1  |     124 | 0.048 (0.042–0.054) | 0.130 (0.110–0.151) | 13%              |                   0.444 |             1.12 |
+| new genetic group | CS, shared calibration | 0.2  |     124 | 0.125 (0.115–0.136) | 0.260 (0.233–0.287) | 25%              |                   0.516 |             2.45 |
+| new genetic group | CS, shared calibration | 0.3  |     124 | 0.205 (0.191–0.218) | 0.383 (0.351–0.414) | 37%              |                   0.569 |             3.99 |
+| new genetic group | LGO-CS                 | 0.05 |     124 | 0.020 (0.013–0.027) | 0.094 (0.072–0.116) | 10%              |                   0.208 |             0.57 |
+| new genetic group | LGO-CS                 | 0.1  |     124 | 0.047 (0.039–0.057) | 0.173 (0.144–0.203) | 17%              |                   0.293 |             1.21 |
+| new genetic group | LGO-CS                 | 0.2  |     124 | 0.120 (0.105–0.135) | 0.312 (0.272–0.352) | 29%              |                   0.439 |             2.34 |
+| new genetic group | LGO-CS                 | 0.3  |     124 | 0.207 (0.189–0.226) | 0.446 (0.405–0.487) | 41%              |                   0.529 |             3.82 |
+| new genetic group | RM-CS                  | 0.05 |     124 | 0.074 (0.066–0.083) | 0.151 (0.131–0.172) | 15%              |                   0.543 |             1.54 |
+| new genetic group | RM-CS                  | 0.1  |     124 | 0.132 (0.122–0.143) | 0.237 (0.213–0.263) | 25%              |                   0.551 |             2.26 |
+| new genetic group | RM-CS                  | 0.2  |     124 | 0.215 (0.202–0.227) | 0.352 (0.322–0.382) | 37%              |                   0.586 |             3.48 |
+| new genetic group | RM-CS                  | 0.3  |     124 | 0.285 (0.271–0.298) | 0.457 (0.425–0.489) | 47%              |                   0.615 |             4.8  |
+| new genetic group | Bayesian FDR           | 0.05 |     124 | 0.000 (0.000–0.001) | 0.007 (0.003–0.012) | 1%               |                   0.037 |             0.05 |
+| new genetic group | Bayesian FDR           | 0.1  |     124 | 0.002 (0.001–0.003) | 0.016 (0.009–0.023) | 2%               |                   0.137 |             0.1  |
+| new genetic group | Bayesian FDR           | 0.2  |     124 | 0.008 (0.005–0.010) | 0.036 (0.025–0.050) | 5%               |                   0.188 |             0.27 |
+| new genetic group | Bayesian FDR           | 0.3  |     124 | 0.024 (0.019–0.028) | 0.066 (0.049–0.085) | 9%               |                   0.326 |             0.55 |
+| new genetic group | Gaussian interval      | 0.05 |     124 | 0.000 (0.000–0.001) | 0.006 (0.003–0.009) | 1%               |                   0.026 |             0.03 |
+| new genetic group | Gaussian interval      | 0.1  |     124 | 0.002 (0.001–0.003) | 0.012 (0.007–0.018) | 2%               |                   0.144 |             0.07 |
+| new genetic group | Gaussian interval      | 0.2  |     124 | 0.006 (0.004–0.008) | 0.028 (0.018–0.039) | 5%               |                   0.167 |             0.17 |
+| new genetic group | Gaussian interval      | 0.3  |     124 | 0.018 (0.014–0.023) | 0.049 (0.036–0.065) | 9%               |                   0.271 |             0.33 |
+| random split      | LGO-CS                 | 0.05 |      77 | 0.012 (0.006–0.020) | 0.043 (0.016–0.076) | 11%              |                   0.221 |             1.69 |
+| random split      | LGO-CS                 | 0.1  |      77 | 0.047 (0.025–0.071) | 0.078 (0.044–0.121) | 22%              |                   0.23  |             2.93 |
+| random split      | LGO-CS                 | 0.2  |      77 | 0.099 (0.069–0.131) | 0.160 (0.112–0.213) | 39%              |                   0.308 |             5.94 |
+| random split      | LGO-CS                 | 0.3  |      77 | 0.180 (0.142–0.218) | 0.262 (0.202–0.328) | 58%              |                   0.343 |            10.01 |
+| random split      | RM-CS                  | 0.05 |      77 | 0.004 (0.001–0.007) | 0.025 (0.006–0.054) | 4%               |                   0.173 |             1.02 |
+| random split      | RM-CS                  | 0.1  |      77 | 0.030 (0.021–0.041) | 0.069 (0.040–0.105) | 15%              |                   0.372 |             2.71 |
+| random split      | RM-CS                  | 0.2  |      77 | 0.117 (0.095–0.142) | 0.171 (0.126–0.218) | 39%              |                   0.409 |             6.57 |
+| random split      | RM-CS                  | 0.3  |      77 | 0.217 (0.189–0.247) | 0.280 (0.226–0.337) | 56%              |                   0.449 |            11.57 |
+| random split      | Bayesian FDR           | 0.05 |      77 | 0.016 (0.008–0.025) | 0.047 (0.023–0.077) | 20%              |                   0.159 |             1.68 |
+| random split      | Bayesian FDR           | 0.1  |      77 | 0.038 (0.023–0.055) | 0.076 (0.042–0.114) | 28%              |                   0.131 |             2.75 |
+| random split      | Bayesian FDR           | 0.2  |      77 | 0.087 (0.063–0.113) | 0.142 (0.094–0.194) | 40%              |                   0.27  |             5.25 |
+| random split      | Bayesian FDR           | 0.3  |      77 | 0.175 (0.138–0.215) | 0.218 (0.160–0.283) | 53%              |                   0.362 |             8.72 |
+| random split      | Gaussian interval      | 0.05 |      77 | 0.012 (0.005–0.021) | 0.031 (0.016–0.052) | 20%              |                   0.146 |             1.07 |
+| random split      | Gaussian interval      | 0.1  |      77 | 0.029 (0.015–0.045) | 0.049 (0.027–0.075) | 28%              |                   0.116 |             1.65 |
+| random split      | Gaussian interval      | 0.2  |      77 | 0.058 (0.038–0.080) | 0.088 (0.058–0.123) | 40%              |                   0.215 |             2.92 |
+| random split      | Gaussian interval      | 0.3  |      77 | 0.115 (0.086–0.146) | 0.137 (0.097–0.179) | 53%              |                   0.289 |             4.49 |
 
 (b)
 
 | Scenario          | Rule                   |   α |   Units with a list |   FDR of returned lists: rule |   FDR of returned lists: size-matched truncation | Difference (dataset-level CI)   | Power difference (dataset-level CI)   |
 |:------------------|:-----------------------|----:|--------------------:|------------------------------:|-------------------------------------------------:|:--------------------------------|:--------------------------------------|
-| new genetic group | LGO-CS                 | 0.1 |                  94 |                         0.296 |                                            0.345 | -0.049 (-0.075–-0.019)          | 0.010 (0.001–0.018)                   |
-| new genetic group | LGO-CS                 | 0.2 |                 109 |                         0.443 |                                            0.471 | -0.028 (-0.057–-0.009)          | 0.010 (0.001–0.019)                   |
-| random split      | LGO-CS                 | 0.1 |                  35 |                         0.233 |                                            0.257 | -0.023 (-0.068–0.003)           | 0.000 (-0.001–0.002)                  |
-| random split      | LGO-CS                 | 0.2 |                  51 |                         0.31  |                                            0.326 | -0.015 (-0.043–0.021)           | 0.003 (0.001–0.007)                   |
-| new genetic group | RM-CS                  | 0.1 |                 122 |                         0.555 |                                            0.555 | 0.000 (0.000–0.000)             | 0.000 (0.000–0.000)                   |
-| new genetic group | RM-CS                  | 0.2 |                 122 |                         0.588 |                                            0.588 | 0.000 (0.000–0.000)             | 0.000 (0.000–0.000)                   |
-| random split      | RM-CS                  | 0.1 |                  55 |                         0.377 |                                            0.377 | 0.000 (0.000–0.000)             | 0.000 (0.000–0.000)                   |
-| random split      | RM-CS                  | 0.2 |                  73 |                         0.412 |                                            0.412 | 0.000 (0.000–0.000)             | 0.000 (0.000–0.000)                   |
-| new genetic group | CS, shared calibration | 0.1 |                 118 |                         0.448 |                                            0.448 | 0.000 (0.000–0.000)             | 0.000 (0.000–0.000)                   |
-| new genetic group | CS, shared calibration | 0.2 |                 122 |                         0.52  |                                            0.52  | 0.000 (0.000–0.000)             | 0.000 (0.000–0.000)                   |
-| new genetic group | Bayesian FDR           | 0.1 |                  41 |                         0.141 |                                            0.146 | -0.005 (-0.070–0.041)           | 0.000 (-0.000–0.000)                  |
-| new genetic group | Bayesian FDR           | 0.2 |                  58 |                         0.19  |                                            0.191 | -0.001 (-0.003–0.000)           | 0.000 (-0.000–0.000)                  |
-| random split      | Bayesian FDR           | 0.1 |                  43 |                         0.132 |                                            0.132 | -0.000 (-0.006–0.009)           | 0.000 (-0.000–0.001)                  |
-| random split      | Bayesian FDR           | 0.2 |                  57 |                         0.271 |                                            0.272 | -0.001 (-0.004–0.002)           | 0.000 (-0.000–0.001)                  |
-| new genetic group | Gaussian interval      | 0.1 |                  41 |                         0.146 |                                            0.146 | 0.000 (0.000–0.001)             | -0.000 (-0.000–0.000)                 |
-| new genetic group | Gaussian interval      | 0.2 |                  58 |                         0.169 |                                            0.171 | -0.002 (-0.006–0.000)           | 0.000 (-0.000–0.000)                  |
-| random split      | Gaussian interval      | 0.1 |                  43 |                         0.117 |                                            0.116 | 0.001 (-0.003–0.006)            | 0.000 (-0.000–0.000)                  |
-| random split      | Gaussian interval      | 0.2 |                  57 |                         0.217 |                                            0.219 | -0.002 (-0.004–0.001)           | 0.000 (-0.000–0.001)                  |
+| new genetic group | LGO-CS                 | 0.1 |                  96 |                         0.293 |                                            0.343 | -0.049 (-0.073–-0.020)          | 0.010 (0.001–0.018)                   |
+| new genetic group | LGO-CS                 | 0.2 |                 111 |                         0.439 |                                            0.469 | -0.030 (-0.061–-0.010)          | 0.010 (0.001–0.019)                   |
+| random split      | LGO-CS                 | 0.1 |                  36 |                         0.23  |                                            0.253 | -0.023 (-0.062–0.003)           | 0.001 (-0.001–0.002)                  |
+| random split      | LGO-CS                 | 0.2 |                  52 |                         0.308 |                                            0.323 | -0.015 (-0.041–0.023)           | 0.003 (0.001–0.006)                   |
+| new genetic group | RM-CS                  | 0.1 |                 124 |                         0.551 |                                            0.551 | 0.000 (0.000–0.000)             | 0.000 (0.000–0.000)                   |
+| new genetic group | RM-CS                  | 0.2 |                 124 |                         0.586 |                                            0.586 | 0.000 (0.000–0.000)             | 0.000 (0.000–0.000)                   |
+| random split      | RM-CS                  | 0.1 |                  56 |                         0.372 |                                            0.372 | 0.000 (0.000–0.000)             | 0.000 (0.000–0.000)                   |
+| random split      | RM-CS                  | 0.2 |                  74 |                         0.409 |                                            0.409 | 0.000 (0.000–0.000)             | 0.000 (0.000–0.000)                   |
+| new genetic group | CS, shared calibration | 0.1 |                 120 |                         0.444 |                                            0.444 | 0.000 (0.000–0.000)             | 0.000 (0.000–0.000)                   |
+| new genetic group | CS, shared calibration | 0.2 |                 124 |                         0.516 |                                            0.516 | 0.000 (0.000–0.000)             | 0.000 (0.000–0.000)                   |
+| new genetic group | Bayesian FDR           | 0.1 |                  43 |                         0.137 |                                            0.142 | -0.005 (-0.071–0.042)           | 0.000 (-0.000–0.000)                  |
+| new genetic group | Bayesian FDR           | 0.2 |                  60 |                         0.188 |                                            0.189 | -0.001 (-0.003–0.000)           | 0.000 (-0.000–0.000)                  |
+| random split      | Bayesian FDR           | 0.1 |                  44 |                         0.131 |                                            0.132 | -0.000 (-0.006–0.009)           | 0.000 (-0.000–0.001)                  |
+| random split      | Bayesian FDR           | 0.2 |                  58 |                         0.27  |                                            0.271 | -0.001 (-0.004–0.002)           | 0.000 (-0.000–0.001)                  |
+| new genetic group | Gaussian interval      | 0.1 |                  43 |                         0.144 |                                            0.144 | 0.000 (0.000–0.001)             | -0.000 (-0.000–0.000)                 |
+| new genetic group | Gaussian interval      | 0.2 |                  60 |                         0.167 |                                            0.169 | -0.002 (-0.006–0.000)           | 0.000 (-0.000–0.000)                  |
+| random split      | Gaussian interval      | 0.1 |                  44 |                         0.116 |                                            0.114 | 0.001 (-0.003–0.006)            | 0.000 (-0.000–0.000)                  |
+| random split      | Gaussian interval      | 0.2 |                  58 |                         0.215 |                                            0.217 | -0.002 (-0.004–0.001)           | 0.000 (-0.000–0.000)                  |
 
 (c)
 
 | Scenario          | Rule                                   |   α |   Units | FDR (95% CI)        |   Power |   Units with CI > α | Criterion met   |
 |:------------------|:---------------------------------------|----:|--------:|:--------------------|--------:|--------------------:|:----------------|
-| new genetic group | LGO-CS, c from training lines          | 0.1 |     122 | 0.048 (0.039–0.057) |   0.171 |               0.033 | yes             |
-| new genetic group | LGO-CS, c from training lines          | 0.2 |     122 | 0.120 (0.105–0.135) |   0.311 |               0.057 | no              |
-| new genetic group | LGO-CS, c from all non-candidate lines | 0.1 |     122 | 0.047 (0.038–0.057) |   0.171 |               0.041 | yes             |
-| new genetic group | LGO-CS, c from all non-candidate lines | 0.2 |     122 | 0.116 (0.100–0.132) |   0.316 |               0.057 | no              |
-| new genetic group | RM-CS, c from training lines           | 0.1 |     122 | 0.133 (0.123–0.144) |   0.235 |               0.23  | no              |
-| new genetic group | RM-CS, c from training lines           | 0.2 |     122 | 0.215 (0.203–0.228) |   0.351 |               0.164 | no              |
-| new genetic group | RM-CS, c from all non-candidate lines  | 0.1 |     122 | 0.126 (0.117–0.136) |   0.231 |               0.197 | no              |
-| new genetic group | RM-CS, c from all non-candidate lines  | 0.2 |     122 | 0.206 (0.194–0.217) |   0.342 |               0.123 | no              |
-| random split      | LGO-CS, c from training lines          | 0.1 |      76 | 0.046 (0.024–0.072) |   0.073 |               0.118 | no              |
-| random split      | LGO-CS, c from training lines          | 0.2 |      76 | 0.098 (0.067–0.133) |   0.155 |               0.145 | no              |
-| random split      | LGO-CS, c from all non-candidate lines | 0.1 |      76 | 0.047 (0.024–0.076) |   0.072 |               0.118 | no              |
-| random split      | LGO-CS, c from all non-candidate lines | 0.2 |      76 | 0.099 (0.069–0.135) |   0.153 |               0.158 | no              |
-| random split      | RM-CS, c from training lines           | 0.1 |      76 | 0.029 (0.020–0.041) |   0.066 |               0.079 | no              |
-| random split      | RM-CS, c from training lines           | 0.2 |      76 | 0.117 (0.093–0.141) |   0.165 |               0.118 | no              |
-| random split      | RM-CS, c from all non-candidate lines  | 0.1 |      76 | 0.028 (0.019–0.039) |   0.064 |               0.066 | no              |
-| random split      | RM-CS, c from all non-candidate lines  | 0.2 |      76 | 0.117 (0.094–0.143) |   0.16  |               0.132 | no              |
+| new genetic group | LGO-CS, c from training lines          | 0.1 |     124 | 0.047 (0.039–0.057) |   0.173 |               0.032 | yes             |
+| new genetic group | LGO-CS, c from training lines          | 0.2 |     124 | 0.120 (0.105–0.135) |   0.312 |               0.056 | no              |
+| new genetic group | LGO-CS, c from all non-candidate lines | 0.1 |     124 | 0.047 (0.037–0.057) |   0.173 |               0.048 | yes             |
+| new genetic group | LGO-CS, c from all non-candidate lines | 0.2 |     124 | 0.115 (0.101–0.131) |   0.317 |               0.056 | no              |
+| new genetic group | RM-CS, c from training lines           | 0.1 |     124 | 0.132 (0.122–0.143) |   0.237 |               0.218 | no              |
+| new genetic group | RM-CS, c from training lines           | 0.2 |     124 | 0.215 (0.203–0.226) |   0.352 |               0.169 | no              |
+| new genetic group | RM-CS, c from all non-candidate lines  | 0.1 |     124 | 0.126 (0.117–0.135) |   0.233 |               0.202 | no              |
+| new genetic group | RM-CS, c from all non-candidate lines  | 0.2 |     124 | 0.206 (0.194–0.218) |   0.343 |               0.137 | no              |
+| random split      | LGO-CS, c from training lines          | 0.1 |      77 | 0.047 (0.025–0.071) |   0.078 |               0.13  | no              |
+| random split      | LGO-CS, c from training lines          | 0.2 |      77 | 0.099 (0.068–0.132) |   0.16  |               0.143 | no              |
+| random split      | LGO-CS, c from all non-candidate lines | 0.1 |      77 | 0.048 (0.026–0.074) |   0.077 |               0.13  | no              |
+| random split      | LGO-CS, c from all non-candidate lines | 0.2 |      77 | 0.100 (0.070–0.135) |   0.158 |               0.156 | no              |
+| random split      | RM-CS, c from training lines           | 0.1 |      77 | 0.030 (0.021–0.041) |   0.069 |               0.065 | no              |
+| random split      | RM-CS, c from training lines           | 0.2 |      77 | 0.117 (0.096–0.142) |   0.171 |               0.117 | no              |
+| random split      | RM-CS, c from all non-candidate lines  | 0.1 |      77 | 0.029 (0.019–0.039) |   0.067 |               0.065 | no              |
+| random split      | RM-CS, c from all non-candidate lines  | 0.2 |      77 | 0.117 (0.094–0.143) |   0.166 |               0.13  | no              |
 
 ## Supplementary Table S9. All nine datasets pooled (pig and oyster included), locked data, q = 0.2
 

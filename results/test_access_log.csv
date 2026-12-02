@@ -83,3 +83,6 @@ timestamp_utc,commit,method_version,dataset,what,reason,note
 2026-12-02T01:08:06Z,31d4cd9,gscs 0.1.0 @ 31d4cd9,lentil,full,"Amendment 3 (post hoc, review R00): E7 intensity frontier / matched list size / threshold sensitivity; E8 E5+LGO-CS; commit 977ad83"
 2026-12-02T01:09:50Z,31d4cd9,gscs 0.1.0 @ 31d4cd9,soybean,full,"Amendment 3 (post hoc, review R00): E7 intensity frontier / matched list size / threshold sensitivity; E8 E5+LGO-CS; commit 977ad83"
 2026-12-02T01:10:33Z,31d4cd9,gscs 0.1.0 @ 31d4cd9,pig,full,"Amendment 3 (post hoc, review R00): E7 intensity frontier / matched list size / threshold sensitivity; E8 E5+LGO-CS; commit 977ad83"
+2026-12-02T03:51:18Z,386f799,gscs 0.1.0 @ 386f799,pine,full,"Amendment 3 (post hoc, review R00): E7 intensity frontier / matched list size / threshold sensitivity; E8 E5+LGO-CS; resumed after worker restart, commit 386f799"
+2026-12-02T03:51:18Z,386f799,gscs 0.1.0 @ 386f799,oyster,full,"Amendment 3 (post hoc, review R00): E7 intensity frontier / matched list size / threshold sensitivity; E8 E5+LGO-CS; resumed after worker restart, commit 386f799"
+2026-12-02T03:51:18Z,386f799,gscs 0.1.0 @ 386f799,pig,full,"Amendment 3 (post hoc, review R00): E7 intensity frontier / matched list size / threshold sensitivity; E8 E5+LGO-CS; resumed after worker restart, commit 386f799"

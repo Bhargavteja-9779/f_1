@@ -1,0 +1,27 @@
+# Cover letter
+
+[Date]
+
+To the Editors, Frontiers in Plant Science, section Plant Breeding
+
+Dear Editors,
+
+We submit the Original Research article "Controlling the average false discovery rate does not make genomic selection lists reliable: a pre-registered evaluation under genetic shift" for consideration in the Plant Breeding section.
+
+Genomic selection is used to decide which untested lines to advance, but how many advanced lines are truly superior is rarely measured, and the error statements on offer assume that candidates resemble the training population. On seven public plant datasets, with two animal datasets as external checks, we evaluated truncation selection, plug-in thresholds, Gaussian intervals, a Bayesian false discovery rate rule and conformal selection under three calibration designs, both for random candidates and for candidates from a new genetic group. All choices were fixed on development data and pre-registered, the locked lines and datasets were evaluated in a logged confirmatory run, and later analyses are labelled post hoc. Truncation of the top fifth advanced lists of which 0.510 (random candidates) and 0.680 (new group) were not truly superior. The pre-registered conformal rule failed under genetic shift; a cross-conformal rule added by amendment kept the average false discovery rate at 0.120 for a target of 0.2, but it did so mainly by returning no list in most cycles, and the lists it returned had an error of 0.439, close to that of truncation of the same number of lines. We think breeders and developers of decision tools need to know that a nominal false discovery rate describes a long-run selection policy rather than the error of the list in hand, and that under genetic shift the ranking accuracy of the model is the limiting factor. The study reports two failed pre-registered hypotheses alongside the positive results.
+
+The work fits the Plant Breeding section because it addresses the selection decision in genomic selection programmes with public crop and tree data, and it complements the prediction-accuracy studies that the journal publishes regularly.
+
+Originality and related work. This manuscript is original, has not been published, and is not under consideration elsewhere. A related project by the same authors applies conformal methods to Genomes-to-Fields maize data [title, status and target journal to be completed by the authors]; to avoid any overlap, the maize set of the data collection used here was excluded before analysis. The two manuscripts address different questions, use disjoint data and share no text, figures or analyses [to be confirmed by the authors].
+
+Data and code. All data are public (EasyGeSe, Zenodo record 15348871, CC-BY-4.0). Code, the pre-registered study plan with its dated deviation log, split identifiers, the access log of the locked data and all result files are available at [repository URL and archived DOI to be completed by the authors].
+
+Use of generative AI. A generative AI tool was used for literature screening, analysis code, figures and drafting, as described in the Generative AI statement and in Materials and Methods. The authors verified all content and take full responsibility for it.
+
+Suggested reviewers. [To be completed by the authors: three to five experts in genomic selection methodology and in conformal or selective inference, without conflicts of interest.]
+
+Corresponding author: [name, affiliation, e-mail — to be completed by the authors]
+
+Sincerely,
+
+[Authors]

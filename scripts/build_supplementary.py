@@ -210,7 +210,7 @@ def main():
         fr = pd.read_csv(rel / "e7_frontier.csv")
         fr = pd.DataFrame({"Scenario": fr.design.map({"random": "random split", "newgroup": "new genetic group"}),
                            "Rule": fr.rule,
-                           "α": fr.alpha, "Units": fr.units, "FDR (95% CI)": [ci(*x) for x in zip(fr.fdr, fr.fdr_lo, fr.fdr_hi)],
+                           "α": fr.alpha.map(lambda a: "–" if pd.isna(a) else a), "Units": fr.units, "FDR (95% CI)": [ci(*x) for x in zip(fr.fdr, fr.fdr_lo, fr.fdr_hi)],
                            "Power (95% CI)": [ci(*x) for x in zip(fr.power, fr.power_lo, fr.power_hi)], "Lists returned": fr.p_nonempty.map(lambda x: f"{100 * x:.0f}%"),
                            "FDR of returned lists": fr.cfdr.map(lambda x: "–" if pd.isna(x) else f"{x:.3f}"), "Mean list size": fr.mean_nsel.round(2)})
         fr["Rule"] = fr.Rule.map(lambda r: f"Truncation, top {100 * float(r[5:]):g}%" if r.startswith("trunc") else RULE.get(r, r))
