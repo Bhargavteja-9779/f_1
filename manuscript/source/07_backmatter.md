@@ -24,7 +24,7 @@ The authors declare that the research was conducted in the absence of any commer
 
 # Generative AI statement
 
-The author(s) declare that generative AI was used in the creation of this manuscript. Claude Code (Anthropic; model and version: [to be completed by the authors]) was used to search and screen the literature, write and run the analysis code, generate the tables and figures from the result files, and draft and revise the text. Every number in the article is read by a script from machine-generated result files, and every reference was checked against Crossref or arXiv metadata. The authors reviewed and edited all content, verified the analyses, citations and conclusions, and take full responsibility for the article.
+The author(s) declare that generative AI was used in the creation of this manuscript. Claude Code (Anthropic; model and version: [to be completed by the authors]) was used to search and screen the literature, write and run the analysis code, generate the tables and figures from the result files, draft and revise the text, and carry out internal pre-submission assessments and simulated peer reviews of the draft; several post hoc analyses and two corrections to the analysis code listed in the deviation log (Supplementary Methods S2) were prompted by these assessments. Every number in the article is read by a script from machine-generated result files, and every reference was checked against Crossref or arXiv metadata. The authors reviewed and edited all content, verified the analyses, citations and conclusions, and take full responsibility for the article.
 
 # Acknowledgements
 
