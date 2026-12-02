@@ -292,12 +292,24 @@ def e7e8():
             N[f"e8.{des}.{truth}.{rule}.fdrhi_max"] = f3(g.fdr_hi.max())
 
 
+def list_sizes():
+    """R00-01: spread of returned-list sizes (release; scripts/list_sizes.py)."""
+    f = R / "release" / "list_sizes.csv"
+    if f.exists():
+        for _, r in pd.read_csv(f).iterrows():
+            b = f"ls.{r.exp}.{r.rule}.{ak(r.alpha)}"
+            for k in ("q25", "median", "q75", "q90"):
+                N[f"{b}.{k}"] = f"{r[k]:.0f}"
+            N[f"{b}.size1"] = f"{100 * r.share_size1:.0f}%"; N[f"{b}.le3"] = f"{100 * r.share_le3:.0f}%"
+            N[f"{b}.lists"] = str(int(r.lists))
+
+
 def main():
     for sc in ("dev", "release"):
         pooled(sc); s = paired(sc); e5(sc)
         if sc == "release":
             e3(s)
-    dev_only(); e1_strat(); meta(); runtime(); sens_mech(); design_counts(); revision(); e7e8()
+    dev_only(); e1_strat(); meta(); runtime(); sens_mech(); design_counts(); revision(); e7e8(); list_sizes()
     OUT.write_text(json.dumps(dict(sorted(N.items())), indent=0, ensure_ascii=False))
     print(f"{len(N)} numbers -> {OUT.relative_to(ROOT)}")
 
