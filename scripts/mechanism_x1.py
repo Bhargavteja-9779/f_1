@@ -41,14 +41,17 @@ def main():
     us = us.assign(target=us.target.astype(str))
     D = us.merge(F, on=["dataset", "trait", "grouping", "target"])
     D.to_csv(ROOT / "results" / "dev" / "mechanism_X1.csv", index=False)
-    rng = np.random.default_rng(20261201); out = {"n_groups": int(D[D.rule == "RM-CS"].shape[0]), "rules": {}}
+    rng = np.random.default_rng(20261201); out = {"n_groups": int(D[D.rule == "RM-CS"].shape[0]), "n_distinct_groups": int(D[D.rule == "RM-CS"][["dataset", "grouping", "target"]].drop_duplicates().shape[0]), "ci_method": "cluster bootstrap over distinct groups", "rules": {}}
     for r in RULES:
         d = D[D.rule == r].reset_index(drop=True)
         X = np.c_[np.ones(len(d)), (d.rel - d.rel.mean()) / d.rel.std(), (d["shift"] - d["shift"].mean()) / d["shift"].std()]
         beta = np.linalg.lstsq(X, d.fdr.values, rcond=None)[0]
+        # Cluster bootstrap over distinct groups (a group enters once per trait; R00-26)
+        gid = pd.factorize(d.dataset + "/" + d.grouping + "/" + d.target)[0]; members = [np.nonzero(gid == k)[0] for k in range(gid.max() + 1)]
         bs = []
         for _ in range(2000):
-            i = rng.integers(0, len(d), len(d)); bs.append(np.linalg.lstsq(X[i], d.fdr.values[i], rcond=None)[0])
+            i = np.concatenate([members[k] for k in rng.integers(0, len(members), len(members))])
+            bs.append(np.linalg.lstsq(X[i], d.fdr.values[i], rcond=None)[0])
         bs = np.array(bs); pred = X @ beta
         r2 = 1 - ((d.fdr - pred) ** 2).sum() / ((d.fdr - d.fdr.mean()) ** 2).sum()
         rho_rel = spearmanr(d.fdr, d.rel); rho_sh = spearmanr(d.fdr, d["shift"])

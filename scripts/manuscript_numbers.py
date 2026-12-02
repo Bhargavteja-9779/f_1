@@ -176,7 +176,7 @@ def sens_mech():
             N[f"{b}.{k.replace('_s1', '')}"] = f3(r[k])
         N[f"{b}.valid"] = "yes" if bool(r.valid_s1) else "no"; N[f"{b}.datasets"] = str(int(r.datasets))
     x = json.loads((R / "dev" / "mechanism_X1.json").read_text())
-    N["x1.n_groups"] = str(x["n_groups"])
+    N["x1.n_groups"] = str(x["n_groups"]); N["x1.n_distinct_groups"] = str(x.get("n_distinct_groups", ""))
     lo, t1, t2, hi = x["shift_tercile_bounds"]; N["x1.t1"] = f"{t1:.2f}"; N["x1.t2"] = f"{t2:.2f}"
     for rule, v in x["rules"].items():
         b = f"x1.{rule}"

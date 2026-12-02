@@ -134,8 +134,15 @@ def fig4_groups(res, out):
     for r in ["LGO-CS", "RM-CS", "CS-shared"]:
         g = x1[x1.rule == r]; b = np.clip(np.searchsorted(edges, g["shift"], side="right") - 1, 0, 2)
         m = [g.fdr[b == i].mean() for i in range(3)]; c = [g["shift"][b == i].median() for i in range(3)]
-        se = [g.fdr[b == i].std() / np.sqrt((b == i).sum()) for i in range(3)]
-        ax.errorbar(c, m, yerr=1.96 * np.array(se), color=COL[r], marker=MRK[r], ms=5, lw=2, capsize=2, markeredgecolor="white", markeredgewidth=0.8)
+        # 95% cluster-bootstrap intervals over distinct groups (each group enters once per trait; R00-26)
+        rs = np.random.default_rng(20261202); lo, hi = [], []
+        for i in range(3):
+            gi = g[b == i]; keys = (gi.dataset + "/" + gi.grouping + "/" + gi.target).values; u = np.unique(keys)
+            sums = pd.Series(gi.fdr.values).groupby(keys).sum(); cnt = pd.Series(1, index=range(len(gi))).groupby(keys).sum()
+            S_, C_ = sums.loc[u].values, cnt.loc[u].values
+            bm = [S_[j].sum() / C_[j].sum() for j in (rs.integers(0, len(u), len(u)) for _ in range(2000))]
+            lo.append(np.quantile(bm, .025)); hi.append(np.quantile(bm, .975))
+        ax.errorbar(c, m, yerr=[np.array(m) - lo, np.array(hi) - np.array(m)], color=COL[r], marker=MRK[r], ms=5, lw=2, capsize=2, markeredgecolor="white", markeredgewidth=0.8)
     ax.axhline(0.2, color=INK, lw=1, ls="--")
     ax.set_xlabel("Phenotypic mean of new group − rest (SD units)"); ax.set_ylabel("Group-level FDR (tercile mean)")
     ax.set_title("(B) FDR within a group vs its mean shift, α = 0.2", loc="left", fontsize=8)
