@@ -36,6 +36,23 @@ CLEAN = [
 ]
 
 
+# Readable labels for the exploratory runs (R00-10): internal column and rule codes -> names used in the paper.
+EXPL_COLS = {"scen": "Scenario", "grouping": "Grouping", "mloc": "Local calibration lines (m)", "rule": "Rule",
+             "replicates": "Replicates", "mean_FDP": "Mean FDP", "mean_power": "Mean power"}
+EXPL_VALS = {"random": "random split", "lco": "leave-cluster-out", "family": "pine families", "km10": "genetic clusters (k = 10)",
+             "subpop": "rice subpopulations", "CS": "CS (split, shared calibration)", "trunc": "Truncation", "plugin": "Plug-in",
+             "interval": "Gaussian interval", "bayesFDR": "Bayesian FDR", "WBH": "Weighted BH (density-ratio weights)",
+             "WCS": "Weighted CS (density-ratio weights)", "CS_hist": "CS, historical calibration",
+             "CS_hist+local": "CS, historical + local calibration", "CS_local": "CS, local calibration only",
+             "ACS": "Anchored CS", "RT": "GBLUP retrained with anchors", "CS_gd": "CS, group-disjoint calibration (RM-CS)",
+             "CS_shared": "CS, shared calibration", "WBH_r": "Weighted BH (relatedness weights)", "WCS_r": "Weighted CS (relatedness weights)"}
+EXPL_TEXT = [("CS_hist+local", "historical + local calibration"), ("CS_hist", "historical calibration"), ("CS_local", "local calibration only"),
+             ("RT (retrain GBLUP with target anchors)", "retraining GBLUP with the anchors"), ("EXPLORATORY", "Exploratory"),
+             ("wheatG", "wheat"), ("Rules: CS_shared (calibration shares groups with training), CS_gd (group-disjoint calibration), WBH_r / WCS_r (1-D relatedness weights, on group-disjoint calibration), plugin, truncation, bayesFDR.",
+              "Rules: CS with shared calibration (calibration shares groups with training), CS with group-disjoint calibration (later RM-CS), weighted BH and weighted CS with one-dimensional relatedness weights on group-disjoint calibration, plug-in, truncation and Bayesian FDR."),
+             ("k=10", "k = 10")]
+
+
 def clean(t):
     for a, b in CLEAN:
         t = t.replace(a, b)
@@ -117,16 +134,22 @@ def main():
     # Results S1: exploratory development runs (before the pre-registration)
     import ast
     S += ["## Supplementary Results S1. Exploratory runs on the development pool before pre-registration", "",
-          "These runs used only the development pool (80% of the lines of wheat, rice and pine) and were done before the pre-registration was committed; they informed the designs compared in the main study (pre-registration §0). Each table gives the mean false discovery proportion and mean power over all replicates, traits and datasets of a run at α = 0.2, without intervals; they are descriptive. Raw files: results/exploratory/; code: scripts/dev_explore*.py.", ""]
+          "These runs used only the development pool (80% of the lines of wheat, rice and pine) and were done before the pre-registration was committed; they informed the designs compared in the main study (pre-registration §0). Each table gives the mean false discovery proportion and mean power over all replicates, traits and datasets of a run at α = 0.2, without intervals; they are descriptive. Raw outputs and code are in the code repository.", ""]
     for i, suf in enumerate(["", "2", "3", "4", "5"], 1):
         f = R / "exploratory" / f"dev_explore_v{i}.csv"
         if not f.exists():
             continue
         doc = ast.get_docstring(ast.parse((ROOT / "scripts" / f"dev_explore{suf}.py").read_text())) or ""
         doc = " ".join(doc.split())
+        for a, b in EXPL_TEXT:
+            doc = doc.replace(a, b)
         e = pd.read_csv(f); e = e[e.alpha == 0.2]
         keys = [k for k in ("scen", "grouping", "mloc", "rule") if k in e]
         t = e.groupby(keys).agg(replicates=("fdp", "size"), mean_FDP=("fdp", "mean"), mean_power=("power", "mean")).reset_index().round(3)
+        for k in ("scen", "grouping", "rule"):
+            if k in t:
+                t[k] = t[k].map(lambda v: EXPL_VALS.get(v, v))
+        t = t.rename(columns=EXPL_COLS)
         S += [f"### Run v{i}", "", doc, "", md(t), ""]
 
     # Table S1: E4 score models (development)

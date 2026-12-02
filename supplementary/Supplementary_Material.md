@@ -164,112 +164,112 @@ All items below are post hoc and are reported as such. None changes a pre-regist
 
 ## Supplementary Results S1. Exploratory runs on the development pool before pre-registration
 
-These runs used only the development pool (80% of the lines of wheat, rice and pine) and were done before the pre-registration was committed; they informed the designs compared in the main study (pre-registration §0). Each table gives the mean false discovery proportion and mean power over all replicates, traits and datasets of a run at α = 0.2, without intervals; they are descriptive. Raw files: results/exploratory/; code: scripts/dev_explore*.py.
+These runs used only the development pool (80% of the lines of wheat, rice and pine) and were done before the pre-registration was committed; they informed the designs compared in the main study (pre-registration §0). Each table gives the mean false discovery proportion and mean power over all replicates, traits and datasets of a run at α = 0.2, without intervals; they are descriptive. Raw outputs and code are in the code repository.
 
 ### Run v1
 
-EXPLORATORY (pre-registration design check) — development pool only, never locked lines/datasets. Estimates FDR/power of selection rules under random and leave-cluster-out scenarios with GBLUP scores.
+Exploratory (pre-registration design check) — development pool only, never locked lines/datasets. Estimates FDR/power of selection rules under random and leave-cluster-out scenarios with GBLUP scores.
 
-| scen   | rule     |   replicates |   mean_FDP |   mean_power |
-|:-------|:---------|-------------:|-----------:|-------------:|
-| lco    | CS       |          720 |      0.101 |        0.148 |
-| lco    | WBH      |          720 |      0     |        0     |
-| lco    | WCS      |          720 |      0     |        0     |
-| lco    | bayesFDR |          720 |      0.025 |        0.035 |
-| lco    | interval |          720 |      0.021 |        0.02  |
-| lco    | plugin   |          720 |      0.203 |        0.133 |
-| lco    | trunc    |          720 |      0.605 |        0.398 |
-| random | CS       |          720 |      0.12  |        0.152 |
-| random | WBH      |          720 |      0.067 |        0.112 |
-| random | WCS      |          720 |      0.034 |        0.057 |
-| random | bayesFDR |          720 |      0.088 |        0.128 |
-| random | interval |          720 |      0.061 |        0.075 |
-| random | plugin   |          720 |      0.277 |        0.24  |
-| random | trunc    |          720 |      0.53  |        0.47  |
+| Scenario          | Rule                                |   Replicates |   Mean FDP |   Mean power |
+|:------------------|:------------------------------------|-------------:|-----------:|-------------:|
+| leave-cluster-out | CS (split, shared calibration)      |          720 |      0.101 |        0.148 |
+| leave-cluster-out | Weighted BH (density-ratio weights) |          720 |      0     |        0     |
+| leave-cluster-out | Weighted CS (density-ratio weights) |          720 |      0     |        0     |
+| leave-cluster-out | Bayesian FDR                        |          720 |      0.025 |        0.035 |
+| leave-cluster-out | Gaussian interval                   |          720 |      0.021 |        0.02  |
+| leave-cluster-out | Plug-in                             |          720 |      0.203 |        0.133 |
+| leave-cluster-out | Truncation                          |          720 |      0.605 |        0.398 |
+| random split      | CS (split, shared calibration)      |          720 |      0.12  |        0.152 |
+| random split      | Weighted BH (density-ratio weights) |          720 |      0.067 |        0.112 |
+| random split      | Weighted CS (density-ratio weights) |          720 |      0.034 |        0.057 |
+| random split      | Bayesian FDR                        |          720 |      0.088 |        0.128 |
+| random split      | Gaussian interval                   |          720 |      0.061 |        0.075 |
+| random split      | Plug-in                             |          720 |      0.277 |        0.24  |
+| random split      | Truncation                          |          720 |      0.53  |        0.47  |
 
 ### Run v2
 
-EXPLORATORY v2 — development pool only. Cluster-conditional FDR of conformal selection under leave-cluster-out, and local-calibration variants (m phenotyped lines of the target cluster).
+Exploratory v2 — development pool only. Cluster-conditional FDR of conformal selection under leave-cluster-out, and local-calibration variants (m phenotyped lines of the target cluster).
 
-|   mloc | rule          |   replicates |   mean_FDP |   mean_power |
-|-------:|:--------------|-------------:|-----------:|-------------:|
-|      0 | CS_hist       |         2100 |      0.109 |        0.148 |
-|     10 | CS_hist+local |         2100 |      0.097 |        0.133 |
-|     10 | CS_local      |         2100 |      0.029 |        0.052 |
-|     20 | CS_hist+local |         2100 |      0.081 |        0.115 |
-|     20 | CS_local      |         2100 |      0.041 |        0.065 |
+|   Local calibration lines (m) | Rule                               |   Replicates |   Mean FDP |   Mean power |
+|------------------------------:|:-----------------------------------|-------------:|-----------:|-------------:|
+|                             0 | CS, historical calibration         |         2100 |      0.109 |        0.148 |
+|                            10 | CS, historical + local calibration |         2100 |      0.097 |        0.133 |
+|                            10 | CS, local calibration only         |         2100 |      0.029 |        0.052 |
+|                            20 | CS, historical + local calibration |         2100 |      0.081 |        0.115 |
+|                            20 | CS, local calibration only         |         2100 |      0.041 |        0.065 |
 
 ### Run v3
 
-EXPLORATORY v3 — development pool only. Score choice for conformal selection: raw GBLUP mean (CS) vs relatedness-aware standardized margin (CS-z), random and leave-cluster-out, cluster-conditional summaries.
+Exploratory v3 — development pool only. Score choice for conformal selection: raw GBLUP mean (CS) vs relatedness-aware standardized margin (CS-z), random and leave-cluster-out, cluster-conditional summaries.
 
-| scen   | rule     |   replicates |   mean_FDP |   mean_power |
-|:-------|:---------|-------------:|-----------:|-------------:|
-| lco0   | CS       |          540 |      0.093 |        0.121 |
-| lco0   | CS-z     |          540 |      0.096 |        0.121 |
-| lco0   | bayesFDR |          540 |      0.051 |        0.013 |
-| lco1   | CS       |          540 |      0.117 |        0.181 |
-| lco1   | CS-z     |          540 |      0.144 |        0.212 |
-| lco1   | bayesFDR |          540 |      0.017 |        0.027 |
-| lco2   | CS       |          540 |      0.095 |        0.088 |
-| lco2   | CS-z     |          540 |      0.11  |        0.12  |
-| lco2   | bayesFDR |          540 |      0.026 |        0.031 |
-| lco3   | CS       |          540 |      0.114 |        0.146 |
-| lco3   | CS-z     |          540 |      0.115 |        0.146 |
-| lco3   | bayesFDR |          540 |      0.005 |        0.004 |
-| lco4   | CS       |          540 |      0.065 |        0.181 |
-| lco4   | CS-z     |          540 |      0.075 |        0.196 |
-| lco4   | bayesFDR |          540 |      0.017 |        0.07  |
-| random | CS       |          540 |      0.119 |        0.143 |
-| random | CS-z     |          540 |      0.121 |        0.145 |
-| random | bayesFDR |          540 |      0.084 |        0.118 |
+| Scenario     | Rule                           |   Replicates |   Mean FDP |   Mean power |
+|:-------------|:-------------------------------|-------------:|-----------:|-------------:|
+| lco0         | CS (split, shared calibration) |          540 |      0.093 |        0.121 |
+| lco0         | CS-z                           |          540 |      0.096 |        0.121 |
+| lco0         | Bayesian FDR                   |          540 |      0.051 |        0.013 |
+| lco1         | CS (split, shared calibration) |          540 |      0.117 |        0.181 |
+| lco1         | CS-z                           |          540 |      0.144 |        0.212 |
+| lco1         | Bayesian FDR                   |          540 |      0.017 |        0.027 |
+| lco2         | CS (split, shared calibration) |          540 |      0.095 |        0.088 |
+| lco2         | CS-z                           |          540 |      0.11  |        0.12  |
+| lco2         | Bayesian FDR                   |          540 |      0.026 |        0.031 |
+| lco3         | CS (split, shared calibration) |          540 |      0.114 |        0.146 |
+| lco3         | CS-z                           |          540 |      0.115 |        0.146 |
+| lco3         | Bayesian FDR                   |          540 |      0.005 |        0.004 |
+| lco4         | CS (split, shared calibration) |          540 |      0.065 |        0.181 |
+| lco4         | CS-z                           |          540 |      0.075 |        0.196 |
+| lco4         | Bayesian FDR                   |          540 |      0.017 |        0.07  |
+| random split | CS (split, shared calibration) |          540 |      0.119 |        0.143 |
+| random split | CS-z                           |          540 |      0.121 |        0.145 |
+| random split | Bayesian FDR                   |          540 |      0.084 |        0.118 |
 
 ### Run v4
 
-EXPLORATORY v4 — development pool only. Anchored conformal selection (ACS) under leave-cluster-out. ACS: in every group (each calibration cluster and the target cluster) m anchor lines are phenotyped and used only to estimate the group's prediction offset b_g = mean(y - mu) over anchors; calibration scores and candidate scores use mu + b_g. Compared with CS_hist, CS_local, and RT (retrain GBLUP with target anchors).
+Exploratory v4 — development pool only. Anchored conformal selection (ACS) under leave-cluster-out. ACS: in every group (each calibration cluster and the target cluster) m anchor lines are phenotyped and used only to estimate the group's prediction offset b_g = mean(y - mu) over anchors; calibration scores and candidate scores use mu + b_g. Compared with historical calibration, local calibration only, and retraining GBLUP with the anchors.
 
-|   mloc | rule     |   replicates |   mean_FDP |   mean_power |
-|-------:|:---------|-------------:|-----------:|-------------:|
-|      5 | ACS      |         2100 |      0.15  |        0.22  |
-|      5 | CS_hist  |         2100 |      0.106 |        0.144 |
-|      5 | CS_local |         2100 |      0.011 |        0.021 |
-|      5 | RT       |         2100 |      0.119 |        0.168 |
-|     10 | ACS      |         2100 |      0.149 |        0.22  |
-|     10 | CS_hist  |         2100 |      0.105 |        0.145 |
-|     10 | CS_local |         2100 |      0.023 |        0.045 |
-|     10 | RT       |         2100 |      0.129 |        0.181 |
-|     20 | ACS      |         2100 |      0.151 |        0.216 |
-|     20 | CS_hist  |         2100 |      0.11  |        0.147 |
-|     20 | CS_local |         2100 |      0.043 |        0.067 |
-|     20 | RT       |         2100 |      0.138 |        0.192 |
+|   Local calibration lines (m) | Rule                         |   Replicates |   Mean FDP |   Mean power |
+|------------------------------:|:-----------------------------|-------------:|-----------:|-------------:|
+|                             5 | Anchored CS                  |         2100 |      0.15  |        0.22  |
+|                             5 | CS, historical calibration   |         2100 |      0.106 |        0.144 |
+|                             5 | CS, local calibration only   |         2100 |      0.011 |        0.021 |
+|                             5 | GBLUP retrained with anchors |         2100 |      0.119 |        0.168 |
+|                            10 | Anchored CS                  |         2100 |      0.149 |        0.22  |
+|                            10 | CS, historical calibration   |         2100 |      0.105 |        0.145 |
+|                            10 | CS, local calibration only   |         2100 |      0.023 |        0.045 |
+|                            10 | GBLUP retrained with anchors |         2100 |      0.129 |        0.181 |
+|                            20 | Anchored CS                  |         2100 |      0.151 |        0.216 |
+|                            20 | CS, historical calibration   |         2100 |      0.11  |        0.147 |
+|                            20 | CS, local calibration only   |         2100 |      0.043 |        0.067 |
+|                            20 | GBLUP retrained with anchors |         2100 |      0.138 |        0.192 |
 
 ### Run v5
 
-EXPLORATORY v5 — development pool only. Relationship-matched calibration under group shift. Groups: k-means genetic clusters with k=10 (all dev datasets) + real groups (pine full-sib families, rice subpopulations). Per replicate: one target group = candidates. Remaining groups randomly split into training groups and calibration groups (group-disjoint), plus a 'shared' calibration drawn from training groups' lines (as in v2-v4). Rules: CS_shared (calibration shares groups with training), CS_gd (group-disjoint calibration), WBH_r / WCS_r (1-D relatedness weights, on group-disjoint calibration), plugin, truncation, bayesFDR.
+Exploratory v5 — development pool only. Relationship-matched calibration under group shift. Groups: k-means genetic clusters with k = 10 (all dev datasets) + real groups (pine full-sib families, rice subpopulations). Per replicate: one target group = candidates. Remaining groups randomly split into training groups and calibration groups (group-disjoint), plus a 'shared' calibration drawn from training groups' lines (as in v2-v4). Rules: CS with shared calibration (calibration shares groups with training), CS with group-disjoint calibration (later RM-CS), weighted BH and weighted CS with one-dimensional relatedness weights on group-disjoint calibration, plug-in, truncation and Bayesian FDR.
 
-| grouping   | rule      |   replicates |   mean_FDP |   mean_power |
-|:-----------|:----------|-------------:|-----------:|-------------:|
-| family     | CS_gd     |          120 |      0.163 |        0.327 |
-| family     | CS_shared |          120 |      0.083 |        0.241 |
-| family     | WBH_r     |          120 |      0.165 |        0.334 |
-| family     | WCS_r     |          120 |      0.165 |        0.334 |
-| family     | bayesFDR  |          120 |      0.008 |        0.045 |
-| family     | plugin    |          120 |      0.149 |        0.224 |
-| family     | trunc     |          120 |      0.537 |        0.394 |
-| km10       | CS_gd     |          180 |      0.222 |        0.247 |
-| km10       | CS_shared |          180 |      0.096 |        0.142 |
-| km10       | WBH_r     |          180 |      0.173 |        0.194 |
-| km10       | WCS_r     |          180 |      0.133 |        0.154 |
-| km10       | bayesFDR  |          180 |      0.01  |        0.029 |
-| km10       | plugin    |          180 |      0.113 |        0.086 |
-| km10       | trunc     |          180 |      0.672 |        0.312 |
-| subpop     | CS_gd     |           67 |      0.193 |        0.125 |
-| subpop     | CS_shared |           67 |      0.089 |        0.048 |
-| subpop     | WBH_r     |           67 |      0.185 |        0.123 |
-| subpop     | WCS_r     |           67 |      0.16  |        0.114 |
-| subpop     | bayesFDR  |           67 |      0.007 |        0.001 |
-| subpop     | plugin    |           67 |      0.124 |        0.015 |
-| subpop     | trunc     |           67 |      0.773 |        0.187 |
+| Grouping                  | Rule                                   |   Replicates |   Mean FDP |   Mean power |
+|:--------------------------|:---------------------------------------|-------------:|-----------:|-------------:|
+| pine families             | CS, group-disjoint calibration (RM-CS) |          120 |      0.163 |        0.327 |
+| pine families             | CS, shared calibration                 |          120 |      0.083 |        0.241 |
+| pine families             | Weighted BH (relatedness weights)      |          120 |      0.165 |        0.334 |
+| pine families             | Weighted CS (relatedness weights)      |          120 |      0.165 |        0.334 |
+| pine families             | Bayesian FDR                           |          120 |      0.008 |        0.045 |
+| pine families             | Plug-in                                |          120 |      0.149 |        0.224 |
+| pine families             | Truncation                             |          120 |      0.537 |        0.394 |
+| genetic clusters (k = 10) | CS, group-disjoint calibration (RM-CS) |          180 |      0.222 |        0.247 |
+| genetic clusters (k = 10) | CS, shared calibration                 |          180 |      0.096 |        0.142 |
+| genetic clusters (k = 10) | Weighted BH (relatedness weights)      |          180 |      0.173 |        0.194 |
+| genetic clusters (k = 10) | Weighted CS (relatedness weights)      |          180 |      0.133 |        0.154 |
+| genetic clusters (k = 10) | Bayesian FDR                           |          180 |      0.01  |        0.029 |
+| genetic clusters (k = 10) | Plug-in                                |          180 |      0.113 |        0.086 |
+| genetic clusters (k = 10) | Truncation                             |          180 |      0.672 |        0.312 |
+| rice subpopulations       | CS, group-disjoint calibration (RM-CS) |           67 |      0.193 |        0.125 |
+| rice subpopulations       | CS, shared calibration                 |           67 |      0.089 |        0.048 |
+| rice subpopulations       | Weighted BH (relatedness weights)      |           67 |      0.185 |        0.123 |
+| rice subpopulations       | Weighted CS (relatedness weights)      |           67 |      0.16  |        0.114 |
+| rice subpopulations       | Bayesian FDR                           |           67 |      0.007 |        0.001 |
+| rice subpopulations       | Plug-in                                |           67 |      0.124 |        0.015 |
+| rice subpopulations       | Truncation                             |           67 |      0.773 |        0.187 |
 
 ## Supplementary Table S1. Score-model comparison (E4), development data, α = 0.2, q = 0.2
 
