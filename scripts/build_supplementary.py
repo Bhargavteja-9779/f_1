@@ -238,7 +238,7 @@ def main():
                           "FDR of returned lists (dataset-level CI)": [ci(*x) for x in zip(st.cfdr, st.cfdr_lo2, st.cfdr_hi2)],
                           "Power (dataset-level CI)": [ci(*x) for x in zip(st.power, st.power_lo2, st.power_hi2)]})
         S += ["## Supplementary Table S7. Primary endpoints by data stratum, locked data, q = 0.2 (post hoc, Amendment 3)", "",
-              "Unit CI: bootstrap over units; dataset-level CI: two-stage bootstrap over datasets and then units (2,000 resamples). Only the candidates are new for the locked lines of the development datasets; the four independent datasets were never used for any decision.", "",
+              "Unit CI: bootstrap over units; dataset-level CI: two-stage bootstrap over datasets and then units (2,000 resamples). Only the candidates are new for the locked lines of the development datasets; the four independent datasets were never used for any decision. Rules without α (truncation, plug-in) are bootstrapped separately within each α block, so their intervals can differ from Table 2 and between blocks in the third decimal; the point estimates are identical.", "",
               md(t), ""]
     if (rel / "e7_frontier.csv").exists():
         fr = pd.read_csv(rel / "e7_frontier.csv")
@@ -267,7 +267,7 @@ def main():
         d = pd.read_csv(fx); d = d[(d.q == 0.2) & d.alpha.isin([0.1, 0.2])].sort_values(["exp", "alpha", "rule"])
         d["Scenario"] = d.exp.map({"E1": "random split", "E2": "new genetic group"})
         S += ["## Supplementary Table S9. All nine datasets pooled (pig and oyster included), locked data, q = 0.2", "",
-              "As originally analysed before Deviation 8; shown for comparison. " + RULE_NOTE, "", pooled_table(d, ["Scenario"]), ""]
+              "As originally analysed before Deviation 8; shown for comparison. " + RULE_NOTE + " Rules without α (truncation, plug-in) are bootstrapped separately within each α block, so their intervals can differ from Table 2 and between blocks in the third decimal; the point estimates are identical.", "", pooled_table(d, ["Scenario"]), ""]
     (out / "Supplementary_Material.md").write_text("\n".join(S) + "\n")
     print("wrote supplementary/Supplementary_Material.md")
 

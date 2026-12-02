@@ -604,7 +604,7 @@ As Supplementary Table S2.
 
 ## Supplementary Table S7. Primary endpoints by data stratum, locked data, q = 0.2 (post hoc, Amendment 3)
 
-Unit CI: bootstrap over units; dataset-level CI: two-stage bootstrap over datasets and then units (2,000 resamples). Only the candidates are new for the locked lines of the development datasets; the four independent datasets were never used for any decision.
+Unit CI: bootstrap over units; dataset-level CI: two-stage bootstrap over datasets and then units (2,000 resamples). Only the candidates are new for the locked lines of the development datasets; the four independent datasets were never used for any decision. Rules without α (truncation, plug-in) are bootstrapped separately within each α block, so their intervals can differ from Table 2 and between blocks in the third decimal; the point estimates are identical.
 
 | Scenario          | Data                              | Rule                   |   α |   Units |   Datasets | FDR (unit CI)       | FDR (dataset-level CI)   | Lists returned   | FDR of returned lists (dataset-level CI)   | Power (dataset-level CI)   |
 |:------------------|:----------------------------------|:-----------------------|----:|--------:|-----------:|:--------------------|:-------------------------|:-----------------|:-------------------------------------------|:---------------------------|
@@ -782,7 +782,7 @@ Unit CI: bootstrap over units; dataset-level CI: two-stage bootstrap over datase
 
 ## Supplementary Table S9. All nine datasets pooled (pig and oyster included), locked data, q = 0.2
 
-As originally analysed before Deviation 8; shown for comparison. CS-z is conformal selection with the score (c − μ̂)/√PEV, i.e. the GBLUP margin divided by its predictive standard deviation; it was carried along from the exploratory development runs (Supplementary Results S1), is not part of any pre-registered hypothesis and is reported for completeness. Weighted rules use the one-dimensional relatedness weights described in Methods.
+As originally analysed before Deviation 8; shown for comparison. CS-z is conformal selection with the score (c − μ̂)/√PEV, i.e. the GBLUP margin divided by its predictive standard deviation; it was carried along from the exploratory development runs (Supplementary Results S1), is not part of any pre-registered hypothesis and is reported for completeness. Weighted rules use the one-dimensional relatedness weights described in Methods. Rules without α (truncation, plug-in) are bootstrapped separately within each α block, so their intervals can differ from Table 2 and between blocks in the third decimal; the point estimates are identical.
 
 | Scenario          | Rule                              |   α |   Units | FDR (95% CI)        | Lists returned   |   FDR of returned lists | Power (95% CI)      |   Units with CI > α | Criterion met   |
 |:------------------|:----------------------------------|----:|--------:|:--------------------|:-----------------|------------------------:|:--------------------|--------------------:|:----------------|
