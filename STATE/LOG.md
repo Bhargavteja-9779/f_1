@@ -29,6 +29,12 @@
 - 2026-12-01T22:28:11Z [G.4] dev re-analysis (2000 resamples) done; LGO-CS primary unit-level criterion narrowly fails (5.6% vs 5%); text, S1 updated; render 0 unknowns
 - 2026-12-01T23:12:36Z [J.R0] R0 desk check: reject (2 FATAL). Amendments 2-3; E4 re-run + release E7/E8 launched; conditional FDR re-analysis confirms R00-01
 - 2026-12-02T03:58:59Z [stop] user stop (usage limit): processes ended; E7 plant complete, E8 complete, E4 0/18 (restart needed); manuscript rewritten; see HANDOFF STOP POINT session 3
+- 2026-12-02T04:59:48Z [resume] session 4 on claude/peaceful-tesla-s0dyt1; ff-merged practical-keller-7zjib4; env 'f_1' recreated (zenodo allowed); data re-downloaded; verify_state OK; 19 tests pass
+- 2026-12-02T05:00:14Z [G.exp] E4 (Amendment 2) relaunched, 18 jobs, 4 workers (results/full_dev_run_E4_amend2_s4.log), est. 6-9 h
+- 2026-12-02T05:01:42Z [J.R0] R00-25: Supplementary Table S10 (access log mapped to jobs, git-diff code check); R00-18: removed duplicate TableS_summary files; assemble lists S1-S9
+- 2026-12-02T05:02:46Z [J.R0] REVIEW/response_R00.md drafted (E4 items pending)
+- 2026-12-02T05:07:00Z [G.4] release re-analysis reproduced committed outputs exactly (raw files regenerated); render: only e4 placeholders remain; make_tables: dev captions relabelled, no release duplicates
+- 2026-12-02T05:12:11Z [stop] user stop (account switch): E4 killed (0/18), verifier stopped before output; handoff updated
 - 2026-12-02T07:53:53Z [resume] session 4 on claude/quirky-darwin-5wygza; ff-merged practical-keller-7zjib4; recreated personal env 'f_1' (zenodo allowed); data re-downloaded (checksums ok); verify_state OK; 19 tests pass
 - 2026-12-02T07:54:07Z [G.exp] E4 (Amendment 2) restarted: run_all.py --mode full --exp E4 --split-traits --workers 4 (results/full_dev_run_E4_s4.log), est. 8-10 h
 - 2026-12-02T08:09:11Z [J.R0] fixes from response draft: Table 2 LGO-CS E2 a0.2 flag 'no (borderline)' (Dev. 8), E1 strata plant-only (14 units), abstract H2b rejection + post hoc wording, RM-CS a0.05 above alpha, Bates initials, S1-S9 in assembly, duplicate TableS_summary_E3/E5 removed, runtime numbers cached in results/release/runtime.json (copied from machine-generated manuscript_numbers.json of commit 6089b4f); Manuscript.md re-assembled
@@ -39,3 +45,4 @@
 - 2026-12-02T08:13:50Z [J.R0] R00-06/26: X1 regression CIs and Fig 4B intervals now cluster bootstrap over 194 distinct groups (were unit-level); LGO-CS relatedness coefficient CI now includes 0 -> text revised; Fig 5 caption
 - 2026-12-02T08:14:55Z [J.R0] R00-15: scripts/table3_twostage.py -> results/release/paired_twostage_all.csv; Table 3 gains dataset-level CI column for all 26 comparisons (post hoc); text uses same intervals
 - 2026-12-02T08:15:33Z [stop] user stop (usage limit, moving to new account): E4 killed at 0/18 units (~25 min in); list_sizes.py added (R00-01, not yet in text); all work committed
+- 2026-12-02T08:24:50Z [resume] session 5 on claude/optimistic-faraday-koc24m; ff-merged quirky-darwin-5wygza; merged peaceful-tesla-s0dyt1 (quirky versions on conflicts)
