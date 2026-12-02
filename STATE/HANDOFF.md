@@ -4,7 +4,10 @@
 - Fast-forwarded to optimistic-faraday-koc24m (session 5). The Default environment of this account allows zenodo.org; data re-downloaded, checksums OK, verify_state OK, 19 tests pass.
 - Why E4 never finished before: each unit (trait x 20 reps x 3 models) takes 1.5-2 h without checkpoints, and every session ended first. Deviation 9: run_all.py now writes per-replicate checkpoints `results/runs/E4/<hash>/dev/<ds>/<trait>__none.reps/rep_<r>.pkl.gz` (identical rows verified).
 - E4 restarted (results/full_dev_run_E4_s6.log); scripts/commit_loop.sh commits+pushes checkpoints every 10 min. If killed: `python run_all.py --mode full --exp E4 --split-traits --workers 4 > results/full_dev_run_E4_s7.log 2>&1 &` then `bash scripts/commit_loop.sh $! results/full_dev_run_E4_s7.log &`. Finished replicates are skipped.
-- Next while E4 runs: independent verifier on R00 issues (REVIEW/issues.csv, all except R00-02).
+- Independent verifier on R00 (REVIEW/verification_R00.md): 18 closed, 8 partial, R00-02 open. Then fixed the partial items that are author-fixable: R00-01 (Supp. Table S10 list sizes; S8(a) cited as alpha sweep), R00-03 (Conclusion wording), R00-10 (supplement residue), R00-12 (scripts/e3_returned_lists.py: local-calibration returned lists ~0.39 at alpha 0.2), R00-23 (abstract CIs; Methods interval statement), CS-z label unified. Response addendum at the end of REVIEW/response_R00.md. These still need a verifier pass (statuses remain 'partial').
+- Similarity check: scripts/similarity_check.py -> REVIEW/similarity_report.md (0 flagged; abstracts only).
+- Human-only items: R00-08 (prereg deposit/DOI), R00-09 (related-manuscript details), R00-27 (placeholders).
+- E4 speed: ~4-7 min per replicate per worker; 360 replicates on 4 workers ≈ 9 h (from 10:57Z).
 
 ## Session 5 (branch claude/optimistic-faraday-koc24m) — read first
 - Merged quirky-darwin-5wygza (ff) and peaceful-tesla-s0dyt1 (parallel session-4 branch; quirky versions kept on conflicts; its response draft saved as REVIEW/response_R00_alt_draft_peaceful.md).
