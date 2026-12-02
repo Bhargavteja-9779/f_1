@@ -227,6 +227,11 @@ def revision():
             b = f"p2.{ak(r.alpha)}.{r.comparison.replace(' - ', '_vs_')}"
             for k in ("hl", "hl_lo", "hl_hi", "mean", "mean_lo", "mean_hi", "mean_lo2", "mean_hi2"):
                 N[f"{b}.{k}"] = f3(r[k])
+    if (rel / "paired_twostage_all.csv").exists():   # one dataset-level interval per estimate: the Table 3 column wins (R00-23)
+        for _, r in pd.read_csv(rel / "paired_twostage_all.csv").iterrows():
+            if r.exp == "E2":
+                b = f"p2.{ak(r.alpha)}.{r.comparison.replace(' vs ', '_vs_')}"
+                N[f"{b}.mean_lo2"] = f3(r.mean_lo2); N[f"{b}.mean_hi2"] = f3(r.mean_hi2)
     if (rel / "e3_groups.csv").exists():
         for _, r in pd.read_csv(rel / "e3_groups.csv").iterrows():
             b = f"e3g.{r.design}.{r.rule.replace(' ', '_')}.{ak(r.alpha)}"

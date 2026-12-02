@@ -86,6 +86,8 @@ def t2(res, out):
 def t3(res, out):
     s = json.loads((res / "statistics.json").read_text())
     rows = []
+    f2 = res / "paired_twostage_all.csv"
+    tw = pd.read_csv(f2).set_index("key") if f2.exists() else None
     for k, v in s.get("paired_power_comparisons", {}).items():
         if not v or "hl" not in v:
             continue
@@ -94,11 +96,14 @@ def t3(res, out):
                      "Comparison (power)": comp.replace("bayesFDR", "Bayesian FDR").replace("CS-shared", "CS, shared calibration"),
                      "Units": v.get("n_units"), "Hodges–Lehmann estimate [95% CI]": ci(v["hl"], v["hl_lo"], v["hl_hi"]),
                      "Mean difference": f"{v['mean_diff']:.3f}",
+                     "Mean difference, dataset-level 95% CI": (f"[{tw.loc[k, 'mean_lo2']:.3f}, {tw.loc[k, 'mean_hi2']:.3f}]" if tw is not None and k in tw.index else "–"),
                      "Wilcoxon p": f"{v['p']:.2g}", "Holm-adjusted p": f"{v.get('p_holm', np.nan):.2g}"})
     write(pd.DataFrame(rows), out, "Table3_paired",
           "Paired comparisons of power on identical partitions, locked data of the seven plant datasets, q = 0.2. For each dataset × trait × grouping unit the paired difference in power is averaged over partitions; "
           "the Hodges–Lehmann estimate (median of pairwise means of the unit differences) is the location estimate that corresponds to the Wilcoxon signed-rank test, with a 95% bootstrap interval over units. "
-          "Holm correction over the pre-registered family of comparisons. Units are treated as independent; intervals with resampling of datasets are given in the text for the comparisons involving LGO-CS.")
+          "Holm correction over the pre-registered family of comparisons. The Wilcoxon test and the Hodges–Lehmann interval treat units as independent, although traits of one dataset share lines; "
+          "the last column (added after the release) gives a 95% interval for the mean difference from a two-stage bootstrap that resamples the seven datasets and then units within them. "
+          "The pre-registered tests are kept as the primary analysis; where the dataset-level interval includes zero, the difference should not be regarded as established.")
 
 
 def t4(res, out):
