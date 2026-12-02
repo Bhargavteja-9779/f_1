@@ -1,5 +1,11 @@
 # HANDOFF (updated 2026-12-02, session 4 — resumed on claude/quirky-darwin-5wygza; see STOP POINT session 3 for open work)
 
+## Session 4 (branch claude/quirky-darwin-5wygza) — read first
+- Environment: personal cloud env "f_1" recreated (zenodo etc. allowed) with a setup script that runs scripts/setup_env.sh.
+- E4 (Amendment 2) running, started ~07:53 UTC, 18 jobs/4 workers; a background loop commits finished E4 units every 10 min.
+- REVIEW/response_R00.md drafted (subagent): 6 addressed, 20 partial, R00-02 pending E4. Since then fixed: Table 2 borderline flag (LGO-CS E2 a0.2), E1 strata plant-only (14 units), abstract (H2b rejected; post hoc wording), Bates initials, S1–S9, duplicate TableS files removed, runtime cache, R00-01/08/09/12/21/24/27 text/checklist. response_R00.md NOT yet updated for these.
+- Remaining partial: R00-05 (label dataset-level intervals), R00-06/26 (group-clustered intervals, Fig 5 caption), R00-10 (raw labels/paths in supplement), R00-15 (dataset-level resampling of the Holm family), R00-23 (one CI per estimate), R00-25 (access log by job), R00-01 (list-size spread).
+
 ## STOP POINT session 3 — read this first
 - Branch: claude/practical-keller-7zjib4 (all work pushed). Environment: use the personal cloud environment "f_1" (allows zenodo.org etc.); the Default environment blocks zenodo, so data download fails there.
 - R0 desk check (REVIEW/review_R00.md, REVIEW/issues.csv): reject, 2 FATAL / 7 MAJOR / 8 MODERATE / 10 MINOR. All issues still status=open (no verifier yet); REVIEW/response_R00.md NOT yet written.
