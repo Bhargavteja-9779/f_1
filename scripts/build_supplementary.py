@@ -45,12 +45,12 @@ EXPL_VALS = {"random": "random split", "lco": "leave-cluster-out", "family": "pi
              "WCS": "Weighted CS (density-ratio weights)", "CS_hist": "CS, historical calibration",
              "CS_hist+local": "CS, historical + local calibration", "CS_local": "CS, local calibration only",
              "ACS": "Anchored CS", "RT": "GBLUP retrained with anchors", "CS_gd": "CS, group-disjoint calibration (RM-CS)",
-             "CS_shared": "CS, shared calibration", "WBH_r": "Weighted BH (relatedness weights)", "WCS_r": "Weighted CS (relatedness weights)"}
+             "CS_shared": "CS, shared calibration", "WBH_r": "Weighted BH (relatedness weights)", "WCS_r": "Weighted CS (relatedness weights)", **{f"lco{i}": f"leave-cluster-out, held-out cluster {i + 1}" for i in range(5)}}
 EXPL_TEXT = [("CS_hist+local", "historical + local calibration"), ("CS_hist", "historical calibration"), ("CS_local", "local calibration only"),
              ("RT (retrain GBLUP with target anchors)", "retraining GBLUP with the anchors"), ("EXPLORATORY", "Exploratory"),
              ("wheatG", "wheat"), ("Rules: CS_shared (calibration shares groups with training), CS_gd (group-disjoint calibration), WBH_r / WCS_r (1-D relatedness weights, on group-disjoint calibration), plugin, truncation, bayesFDR.",
               "Rules: CS with shared calibration (calibration shares groups with training), CS with group-disjoint calibration (later RM-CS), weighted BH and weighted CS with one-dimensional relatedness weights on group-disjoint calibration, plug-in, truncation and Bayesian FDR."),
-             ("k=10", "k = 10")]
+             ("k=10", "k = 10"), ("b_g = mean(y - mu) over anchors; calibration scores and candidate scores use mu + b_g", "(the mean difference between observed phenotype and GBLUP prediction over the anchors); calibration and candidate scores use the GBLUP prediction plus this offset")]
 
 
 def clean(t):
@@ -128,7 +128,7 @@ def main():
         br.append({"Job": name, "Entries": len(g), "Entries by dataset": ", ".join(f"{k.replace('wheatG', 'wheat')} {n}" for k, n in g.dataset.value_counts().sort_index().items())})
     S += ["Entries of the confirmatory release v1 by job. Barley appears twice under cache construction because the first cache-build attempt left no output and was repeated.", "", md(pd.DataFrame(br)), ""]
 
-    # Methods S2: study plan and deviation log (internal project references reworded; verbatim file in the repository)
+    # Methods S2: study plan and deviation log (light rewording; file names kept; verbatim file in the repository)
     pr = (ROOT / "experiments" / "PREREGISTRATION.md").read_text()
     for a, b in CLEAN:
         pr = pr.replace(a, b)
@@ -138,8 +138,8 @@ def main():
     S += ["## Supplementary Methods S2. Study plan, deviations and amendments", "",
           f"The study plan was committed to the project repository at {v1[1]} (commit {v1[0]}), before any experiment of the main study was run and before any locked phenotype was opened. "
           "Each later deviation or amendment was committed at the time stated in its heading; the Git history holds every version. "
-          "The plan and the log are reproduced below; references to internal project files and workflow steps have been reworded for readability, "
-          "and the verbatim file is experiments/PREREGISTRATION.md in the repository.", "",
+          "The plan and the log are reproduced below with minor wording changes for readability; "
+          "file names, scripts and commands are kept as in the repository so that each step can be traced, and the verbatim file is experiments/PREREGISTRATION.md in the repository.", "",
           "### Study plan (as committed)", "", shift_headings(plan, 2), "", "### Deviations and amendments", "", shift_headings(dev, 1), ""]
 
     # Results S1: exploratory development runs (before the pre-registration)

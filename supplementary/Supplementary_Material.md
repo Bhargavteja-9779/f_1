@@ -52,7 +52,7 @@ Entries of the confirmatory release v1 by job. Barley appears twice under cache 
 
 ## Supplementary Methods S2. Study plan, deviations and amendments
 
-The study plan was committed to the project repository at 2026-11-30T02:43:09+00:00 (commit f6a78d3), before any experiment of the main study was run and before any locked phenotype was opened. Each later deviation or amendment was committed at the time stated in its heading; the Git history holds every version. The plan and the log are reproduced below; references to internal project files and workflow steps have been reworded for readability, and the verbatim file is experiments/PREREGISTRATION.md in the repository.
+The study plan was committed to the project repository at 2026-11-30T02:43:09+00:00 (commit f6a78d3), before any experiment of the main study was run and before any locked phenotype was opened. Each later deviation or amendment was committed at the time stated in its heading; the Git history holds every version. The plan and the log are reproduced below with minor wording changes for readability; file names, scripts and commands are kept as in the repository so that each step can be traced, and the verbatim file is experiments/PREREGISTRATION.md in the repository.
 
 ### Study plan (as committed)
 
@@ -211,30 +211,30 @@ Exploratory v2 — development pool only. Cluster-conditional FDR of conformal s
 
 Exploratory v3 — development pool only. Score choice for conformal selection: raw GBLUP mean (CS) vs relatedness-aware standardized margin (CS-z), random and leave-cluster-out, cluster-conditional summaries.
 
-| Scenario     | Rule                           |   Replicates |   Mean FDP |   Mean power |
-|:-------------|:-------------------------------|-------------:|-----------:|-------------:|
-| lco0         | CS (split, shared calibration) |          540 |      0.093 |        0.121 |
-| lco0         | CS-z                           |          540 |      0.096 |        0.121 |
-| lco0         | Bayesian FDR                   |          540 |      0.051 |        0.013 |
-| lco1         | CS (split, shared calibration) |          540 |      0.117 |        0.181 |
-| lco1         | CS-z                           |          540 |      0.144 |        0.212 |
-| lco1         | Bayesian FDR                   |          540 |      0.017 |        0.027 |
-| lco2         | CS (split, shared calibration) |          540 |      0.095 |        0.088 |
-| lco2         | CS-z                           |          540 |      0.11  |        0.12  |
-| lco2         | Bayesian FDR                   |          540 |      0.026 |        0.031 |
-| lco3         | CS (split, shared calibration) |          540 |      0.114 |        0.146 |
-| lco3         | CS-z                           |          540 |      0.115 |        0.146 |
-| lco3         | Bayesian FDR                   |          540 |      0.005 |        0.004 |
-| lco4         | CS (split, shared calibration) |          540 |      0.065 |        0.181 |
-| lco4         | CS-z                           |          540 |      0.075 |        0.196 |
-| lco4         | Bayesian FDR                   |          540 |      0.017 |        0.07  |
-| random split | CS (split, shared calibration) |          540 |      0.119 |        0.143 |
-| random split | CS-z                           |          540 |      0.121 |        0.145 |
-| random split | Bayesian FDR                   |          540 |      0.084 |        0.118 |
+| Scenario                              | Rule                           |   Replicates |   Mean FDP |   Mean power |
+|:--------------------------------------|:-------------------------------|-------------:|-----------:|-------------:|
+| leave-cluster-out, held-out cluster 1 | CS (split, shared calibration) |          540 |      0.093 |        0.121 |
+| leave-cluster-out, held-out cluster 1 | CS-z                           |          540 |      0.096 |        0.121 |
+| leave-cluster-out, held-out cluster 1 | Bayesian FDR                   |          540 |      0.051 |        0.013 |
+| leave-cluster-out, held-out cluster 2 | CS (split, shared calibration) |          540 |      0.117 |        0.181 |
+| leave-cluster-out, held-out cluster 2 | CS-z                           |          540 |      0.144 |        0.212 |
+| leave-cluster-out, held-out cluster 2 | Bayesian FDR                   |          540 |      0.017 |        0.027 |
+| leave-cluster-out, held-out cluster 3 | CS (split, shared calibration) |          540 |      0.095 |        0.088 |
+| leave-cluster-out, held-out cluster 3 | CS-z                           |          540 |      0.11  |        0.12  |
+| leave-cluster-out, held-out cluster 3 | Bayesian FDR                   |          540 |      0.026 |        0.031 |
+| leave-cluster-out, held-out cluster 4 | CS (split, shared calibration) |          540 |      0.114 |        0.146 |
+| leave-cluster-out, held-out cluster 4 | CS-z                           |          540 |      0.115 |        0.146 |
+| leave-cluster-out, held-out cluster 4 | Bayesian FDR                   |          540 |      0.005 |        0.004 |
+| leave-cluster-out, held-out cluster 5 | CS (split, shared calibration) |          540 |      0.065 |        0.181 |
+| leave-cluster-out, held-out cluster 5 | CS-z                           |          540 |      0.075 |        0.196 |
+| leave-cluster-out, held-out cluster 5 | Bayesian FDR                   |          540 |      0.017 |        0.07  |
+| random split                          | CS (split, shared calibration) |          540 |      0.119 |        0.143 |
+| random split                          | CS-z                           |          540 |      0.121 |        0.145 |
+| random split                          | Bayesian FDR                   |          540 |      0.084 |        0.118 |
 
 ### Run v4
 
-Exploratory v4 — development pool only. Anchored conformal selection (ACS) under leave-cluster-out. ACS: in every group (each calibration cluster and the target cluster) m anchor lines are phenotyped and used only to estimate the group's prediction offset b_g = mean(y - mu) over anchors; calibration scores and candidate scores use mu + b_g. Compared with historical calibration, local calibration only, and retraining GBLUP with the anchors.
+Exploratory v4 — development pool only. Anchored conformal selection (ACS) under leave-cluster-out. ACS: in every group (each calibration cluster and the target cluster) m anchor lines are phenotyped and used only to estimate the group's prediction offset (the mean difference between observed phenotype and GBLUP prediction over the anchors); calibration and candidate scores use the GBLUP prediction plus this offset. Compared with historical calibration, local calibration only, and retraining GBLUP with the anchors.
 
 |   Local calibration lines (m) | Rule                         |   Replicates |   Mean FDP |   Mean power |
 |------------------------------:|:-----------------------------|-------------:|-----------:|-------------:|
