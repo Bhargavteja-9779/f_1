@@ -1,4 +1,11 @@
-# HANDOFF (updated 2026-12-02, session 4 — user stop, usage limit)
+# HANDOFF (updated 2026-12-02, session 5)
+
+## Session 5 (branch claude/optimistic-faraday-koc24m) — read first
+- Merged quirky-darwin-5wygza (ff) and peaceful-tesla-s0dyt1 (parallel session-4 branch; quirky versions kept on conflicts; its response draft saved as REVIEW/response_R00_alt_draft_peaceful.md).
+- New account: personal env 'f_1' created (zenodo.org, api.crossref.org, eutils.ncbi.nlm.nih.gov, export.arxiv.org, www.ebi.ac.uk, www.frontiersin.org) with setup script running scripts/setup_env.sh. Data re-downloaded, verify_state OK, 19 tests pass.
+- E4 (Amendment 2) restarted 2026-12-02T08:56Z: results/full_dev_run_E4_s5.log; a background loop commits results/runs/E4 every 10 min. If killed: `python run_all.py --mode full --exp E4 --split-traits --workers 4` (DONE markers skip finished units).
+- R00-01 list-size sentence DONE (ls.* keys in manuscript_numbers.py). response_R00.md being updated by a subagent for session-4 fixes.
+- After E4: analyze.py --scope dev; fill {{e4.text}} / {{e4.cs_shared_sentence}}; numbers, render (0 unknowns), tables/figures, build_supplementary, assemble_manuscript, style_lint; R00-02 in response; independent verifier; R1.
 
 ## STOP POINT session 4 — read this first (user stop, usage limit; continuing from a new account)
 - Branch: claude/quirky-darwin-5wygza (all work pushed). It contains everything from practical-keller-7zjib4 plus session 4.
