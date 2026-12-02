@@ -227,3 +227,98 @@ Add the intervals, all available in the results files above, or state once that 
 - AI model and version (line 27);
 - author names, affiliations and corresponding author (Manuscript.md lines 5–9);
 - cover-letter placeholders.
+
+---
+
+## Verification pass 2 (session 7)
+
+**Date:** 2026-12-02. **Tree checked:** HEAD b2f7d27 (rendered manuscript/build/Manuscript.md, which contains every paragraph of 00–05 and 07 verbatim; checked by script). **Scope:** R00-01, R00-03, R00-10, R00-12 and R00-23 only, after the authors' addendum in REVIEW/response_R00.md. The placeholders `{{e4.text}}` and `{{e4.cs_shared_sentence}}` belong to R00-02 and were ignored. STATE/ and DECISIONS.md were not read.
+**Inputs:** review_R00.md, response_R00.md (with addendum), pass 1 above, Manuscript.md, Supplementary_Material.md, tables/release/Table2_main.md and Table4_by_dataset.md, figures/release/Fig3, Fig4 and Fig7 (PNG), results/release/pooled_E1E2_allgroupings.csv, list_sizes.csv, e3_groups.csv, e3_returned_lists.csv, e7_threshold.csv and unit_count_stability.csv.
+
+Verdicts: R00-01 closed; R00-03 partial; R00-10 partial; R00-12 partial; R00-23 partial.
+
+### R00-01 (FATAL): closed
+Both items left open by pass 1 are now fixed, and every quoted number matches the result files.
+- **List-size distribution for every rule.** Supplementary Table S10 covers every rule, both scenarios, at α = 0.1 and 0.2. Its new-group, α 0.2 rows read: LGO-CS "2986 | 5 [2–8] | 17 | 17% | 38%"; RM-CS "3717 | 5 [3–9] | 19 | 10% | 30%". These match list_sizes.csv (E2,LGO-CS,0.2: lists 2986, q25 2, median 5, q75 8, q90 17, share_size1 0.169, share_le3 0.376; E2,RM-CS,0.2: 3717, 3/5/9, 19, 0.104, 0.299).
+- **Conditional FDP against α.** Results cites Supplementary Table S8(a) as the α = 0.05–0.3 display. The claim that "for every conformal calibration design the FDR of returned lists exceeded α at every level" holds in S8(a) and in pooled_E1E2_allgroupings.csv (cfdr):
+  - E1 LGO-CS: 0.221, 0.230, 0.308, 0.343 at α 0.05, 0.1, 0.2, 0.3.
+  - E1 RM-CS: 0.173, 0.372, 0.409, 0.449.
+  - E2 CS-shared: 0.391, 0.444, 0.516, 0.569.
+  - E2 LGO-CS: 0.208, 0.293, 0.439, 0.529.
+  - E2 RM-CS: 0.543, 0.551, 0.586, 0.615.
+- **Table 2** gives "Lists returned" and "FDR of returned lists [95% CI]" for every rule. LGO-CS, new group, α 0.2: "0.120 [0.104, 0.135] | 29% | 0.439 [0.397, 0.479]". The file gives fdr 0.1196 [0.1044, 0.1347], prop_empty 0.709 and cfdr 0.4387 [0.3969, 0.4794].
+  - Text values match: CS-shared 25% and 0.516 (file 0.253 and 0.5163); RM-CS 37% and 0.586 (0.374 and 0.5859); Bayesian 5% and 0.188 [0.130, 0.257] (0.051 and 0.1879 [0.1304, 0.2571]); random-split LGO-CS 0.308 [0.246, 0.377].
+- **Table 4 and S4.** Table 4 carries the same two columns by dataset. S4 has "Evaluations never selecting" (LGO-CS, α 0.2: 58%; e3_groups.csv 0.581) and "Median power" 0.
+- **Text.** The abstract states the conditional error next to the marginal one. Practical use has been removed. The Conclusion reads: "kept the false discovery rate averaged over breeding cycles at or near the nominal level … the lists it does return … carry error rates well above the nominal level". The pFDR discussion (Storey 2002, 2003) is present, the Bayesian rule is described as a statement about "the list in hand", and E7 provides the fixed-k / size-matched comparison.
+- **Small residual, not blocking.** The S10 caption says S8(a) gives the returned-list FDR "for every rule", but S8(a) omits CS-z, the two weighted rules and plug-in. Those rules have values at α 0.1 and 0.2 only, in Table 2. Change the caption to "for the main rules".
+
+### R00-03 (MAJOR): partial
+**Fixed since pass 1:** The Conclusion (Manuscript.md line 181) no longer says the rule "controls" the FDR. It now reads: "kept the false discovery rate averaged over breeding cycles at or near the nominal level, although under shift the cross-conformal rule did not robustly meet the unit-level part of our validity criterion".
+
+**Still in place from pass 1:**
+- Declarative title.
+- The abstract says the amendment hypothesis was rejected and the pre-registered split "did not control the FDR (0.215; 0.203–0.227)".
+- Table 2 marks LGO-CS α 0.2 "no (borderline)".
+- Results: "rejected in both parts at α = 0.2".
+- The RM-CS excess at α 0.05, "0.074 (0.066–0.083)", matches pooled_E1E2_allgroupings.csv (0.0742 [0.0662, 0.0828]).
+
+**Still missing.** The review asked that pooled FDR ≤ α be described "throughout" as one of three parts, not as control. Two places still equate the pooled part with control:
+1. Figure 2 caption (Manuscript.md line 333 / 05_figure_captions.md): "a rule controls the FDR where its points lie on or below the line". This contradicts the Methods definition of control (line 101: three parts). It would let a reader conclude that LGO-CS "controls" the FDR at α = 0.2 in Figure 2B. Reword, for example: "points on or below the line have a pooled FDR ≤ α, one of the three parts of the validity criterion".
+2. Introduction, last paragraph (line 37): "a rule added by a pre-release amendment controlled the average error but not robustly the error of individual dataset and trait combinations". Reword to "kept the pooled FDR below α but did not robustly meet the unit-level part of the criterion".
+
+These are wording-only fixes; no new analysis is needed.
+
+### R00-10 (MODERATE): partial
+**Fixed since pass 1:**
+- Deviation 5 now reads "because the run was interrupted".
+- The access-log run label now reads "E5 re-run after h2-tag bug fix (Deviation 3, Supplementary Methods S2)".
+- The leakage-audit table uses "wheat". "wheatG" survives only where the code is defined (line 8, inside the verbatim lock).
+- The "Exploratory vN —" labels are gone from runs v2–v4.
+- Deviation 9 is written without workflow language.
+
+**Still missing:**
+1. Supplementary Results S1, run v5 (line 259): "k = 10 (all dev datasets)" and "(as in v2-v4)" are still there. Pass 1 listed both.
+2. Run v1 (line 182): "Exploratory (pre-registration design check) — development pool only, never locked lines/datasets." This is the same raw run-label form that the addendum says was removed.
+3. Supplementary Methods S1, "Other leakage channels" (lines 30 and 32): "tests/ check no overlap" and "(src/gscs/bundle.py)". This audit text is not the verbatim lock: the S1 header says only the lock is reproduced verbatim. Pass 1 asked that these be rephrased or identified as repository paths. Neither was done. For example: "unit tests in the code repository check …", "(module src/gscs/bundle.py of the code repository)".
+
+All three are text edits in scripts/build_supplementary.py.
+
+### R00-12 (MODERATE): partial
+**Fixed since pass 1:**
+- **Conditional FDP for the local designs**, with intervals: Results line 135 and the new S4 column. The values match e3_returned_lists.csv:
+  - m = 10, α 0.2: 0.387 (0.329–0.475); file cfdr 0.3872 [0.3294, 0.4754].
+  - m = 20: 0.388 (0.327–0.502); file 0.3879 [0.3272, 0.5021].
+- **Candidate-line mismatch.** Results and the S4 caption now state it, and Results gives the reason a line-matched comparison would need a re-run: "per-line predictions were not stored". I accept this as the alternative offered in pass 1.
+- **Already present:** the granularity bound 1/(m + 1); P(R > 0) of 9% (e3_groups.csv p_nonempty 0.0942); LGO-CS power on the matched evaluations, 0.228 (0.2279).
+
+**Still missing.** Both items are pure re-analyses of existing E3 outputs; no new run is needed.
+1. **The new returned-list comparison is not matched, even on evaluations.** The local designs cover 204 (m = 10) and 122 (m = 20) group × trait evaluations. Their returned-list FDR is compared with "0.346 (0.306–0.396) for LGO-CS on all new-group evaluations", which are the 346 evaluations in e3_returned_lists.csv (newgroup,LGO-CS,0.2). e3_groups.csv already holds "LGO-CS on local10 evaluations" and "LGO-CS on local20 evaluations" subsets for power. The pooled returned-list FDR, and P(R > 0), of LGO-CS on those same subsets should be computed with the existing script (scripts/e3_returned_lists.py) and used as the comparator. This is the "unmatched comparison" the issue names, and the matched evaluation sets already exist.
+2. **One power comparator serves two different evaluation sets.** Results line 135 gives "mean powers of 0.084 and 0.109, against 0.228 for LGO-CS on the same group × trait evaluations". 0.228 is the m = 10 subset. On the m = 20 subset LGO-CS power is 0.202 (e3_groups.csv, "LGO-CS on local20 evaluations", 0.2022). Report both. Also report LGO-CS P(R > 0) on the same subsets (0.323 and 0.314) next to the local 9% and 15%.
+
+### R00-23 (MINOR): partial
+**Fixed since pass 1:**
+- The abstract now gives an interval for every rate: 0.510 (0.470–0.553), 0.680 (0.661–0.701), 0.215 (0.203–0.227), 0.120 (0.104–0.135), 0.439 (0.397–0.479), 0.308 (0.246–0.377), 0.188 (0.130–0.257). All match pooled_E1E2_allgroupings.csv.
+- Methods (line 101) adds: "where the text quotes an estimate without one … the interval is given in the table or figure cited in the same paragraph".
+- Already fixed: Table 4 "[n/a]" for datasets with fewer than 3 units, and no Figure 3 error bars for barley or soybean (checked on the PNG).
+
+**Still missing.** The blanket statement in Methods is not true as written:
+1. **No interval exists anywhere for the E3 powers** quoted in Results line 135 ("0.084 and 0.109, against 0.228"). S4 and e3_groups.csv carry no power CI. Methods says "Every pooled estimate has a 95% interval". Add cluster-bootstrap CIs, as already done for the S4 returned-list FDR, or exempt E3 group-level summaries explicitly.
+2. **Cited-table rule not followed in two paragraphs:**
+   - Results line 119 quotes the per-grouping RM-CS FDRs "0.249 … 0.207 … 0.188". Their intervals are in Supplementary Table S3, but the paragraph cites Table 2, Figure 2B, Figure 4A and S6, not S3.
+   - Results line 127 quotes "on the independent locked datasets 0.409 under shift". The interval (0.278–0.609) is in S7, which that paragraph does not cite.
+3. **"Bootstrap α-independent rules once" is still not done in Supplementary Tables S2 and S3.** Those two tables also lack the note that S7–S9 carry. For example, S2 truncation, random split: "0.622 (0.576–0.666)" in the α 0.1 block against "0.622 (0.575–0.669)" in the α 0.2 block.
+4. **New error introduced by printing α-free rules once in Table 2.** The new-group plug-in row is shown with α "–" and "Meets validity criterion: yes". In pooled_E1E2_allgroupings.csv, plug-in E2 is valid only at α ≥ 0.2:
+   - α 0.05: valid False, share of units above α 0.387, pooled FDR 0.094 > α.
+   - α 0.1: valid False, share 0.161.
+   - α 0.2: valid True, share 0.024.
+
+   The FDR is α-free, but the validity verdict is not. Print the verdict per α, for example "yes at α = 0.2; no at α = 0.1".
+
+### Other problems found in this pass (outside the five issues' fix lists)
+- **One quantity, two values.** For the unit-level share of LGO-CS (new group, α 0.2, c from training lines):
+  - Results line 121 says "With the pre-registered bootstrap, 4.8% of units" (pooled_E1E2_allgroupings.csv 0.0484 = 6/124).
+  - Supplementary Table S8(c), row "LGO-CS, c from training lines | 0.2", prints 0.056, from e7_threshold.csv (0.0565 = 7/124).
+
+  These are the same estimate from different bootstrap streams. Similarly, RM-CS α 0.2 is 0.161 in the pooled file and 0.169 in S8(c). Add a note to S8(c), or use the primary-seed values.
+- **Mislabelled rule.** S4, and the Figure 5 caption, label the local-calibration rule "RM-CS" ("calibrate RM-CS on m randomly chosen phenotyped lines"). Local calibration is split conformal selection with calibration lines from the target group, not a relationship-matched split. A single rule label would avoid confusion.
+- **Double negative.** Results line 129: "lower than that of size-matched truncation by -0.030". Write "by 0.030".
