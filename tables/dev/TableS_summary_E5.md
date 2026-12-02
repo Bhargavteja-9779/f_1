@@ -1,4 +1,4 @@
-**TableS_summary_E5.** Semi-synthetic FDR on phenotype vs genetic value (E5)
+**Supplementary table: summary_E5.** Semi-synthetic FDR on phenotype vs genetic value (E5) Development (exploratory) results, not part of the confirmatory analysis.
 
 | design   |   h2 | arch   | truth     | rule       |   alpha |    fdr |   power |   fdr_lo |   fdr_hi |   power_lo |   power_hi |   datasets |
 |:---------|-----:|:-------|:----------|:-----------|--------:|-------:|--------:|---------:|---------:|-----------:|-----------:|-----------:|

@@ -1,0 +1,2096 @@
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+/home/user/f_1/scripts/analyze.py:45: RuntimeWarning: Mean of empty slice
+  power=float(np.nanmean(g.power)), nsel=float(g.nsel.mean()), seldiff=float(g.seldiff.mean()),
+{
+ "CS-shared": {
+  "fdr": 0.12498336474225104,
+  "fdr_lo": 0.11415513673392076,
+  "fdr_hi": 0.13583690240935953,
+  "power": 0.2596301003569087,
+  "power_lo": 0.2328365208562617,
+  "power_hi": 0.2893038174533345,
+  "valid": true,
+  "units": 124
+ },
+ "CS-z": {
+  "fdr": 0.21342255687974476,
+  "fdr_lo": 0.20121761467164007,
+  "fdr_hi": 0.2253000292902695,
+  "power": 0.34842178614268343,
+  "power_lo": 0.31897998679937806,
+  "power_hi": 0.3792109278289361,
+  "valid": false,
+  "units": 124
+ },
+ "LGO-CS": {
+  "fdr": 0.11957188678378239,
+  "fdr_lo": 0.10442314930945806,
+  "fdr_hi": 0.13469836190297055,
+  "power": 0.31232769329251286,
+  "power_lo": 0.2735529827964631,
+  "power_hi": 0.3533160269706191,
+  "valid": true,
+  "units": 124
+ },
+ "RM-CS": {
+  "fdr": 0.21463157809421496,
+  "fdr_lo": 0.20266265550961182,
+  "fdr_hi": 0.22724982035686378,
+  "power": 0.35216251949393707,
+  "power_lo": 0.32205463019705005,
+  "power_hi": 0.3834219600067905,
+  "valid": false,
+  "units": 124
+ },
+ "WBH-r": {
+  "fdr": 0.20633644321539615,
+  "fdr_lo": 0.19330808347835077,
+  "fdr_hi": 0.21923177900230037,
+  "power": 0.33915511522676356,
+  "power_lo": 0.30933697654117953,
+  "power_hi": 0.3697794330983874,
+  "valid": false,
+  "units": 124
+ },
+ "WCS-r": {
+  "fdr": 0.18536572088896905,
+  "fdr_lo": 0.17311608850243607,
+  "fdr_hi": 0.19801058304471572,
+  "power": 0.31725021978608353,
+  "power_lo": 0.28947156815362524,
+  "power_hi": 0.34659695102171495,
+  "valid": false,
+  "units": 124
+ },
+ "bayesFDR": {
+  "fdr": 0.007745648670653266,
+  "fdr_lo": 0.005517761669555829,
+  "fdr_hi": 0.010315900683719242,
+  "power": 0.036457437284248835,
+  "power_lo": 0.02460581074232978,
+  "power_hi": 0.049887264336561876,
+  "valid": true,
+  "units": 124
+ },
+ "interval": {
+  "fdr": 0.005973569371438208,
+  "fdr_lo": 0.004008249469351248,
+  "fdr_hi": 0.007972898282800841,
+  "power": 0.028093910595859556,
+  "power_lo": 0.018789282996467604,
+  "power_hi": 0.03877307113880525,
+  "valid": true,
+  "units": 124
+ },
+ "plugin": {
+  "fdr": 0.09425813970299815,
+  "fdr_lo": 0.0808752952377728,
+  "fdr_hi": 0.10868031654131546,
+  "power": 0.1333987862916477,
+  "power_lo": 0.11061168522945233,
+  "power_hi": 0.15882274135828797,
+  "valid": true,
+  "units": 124
+ },
+ "truncation": {
+  "fdr": 0.6798776806932748,
+  "fdr_lo": 0.6606098167716024,
+  "fdr_hi": 0.7008013390298528,
+  "power": 0.3257365247144608,
+  "power_lo": 0.30295934134485536,
+  "power_hi": 0.34787074606867313,
+  "valid": false,
+  "units": 124
+ }
+}

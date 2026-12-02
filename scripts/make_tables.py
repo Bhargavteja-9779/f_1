@@ -23,6 +23,9 @@ def ci(v, lo, hi, d=3):
 
 
 def write(df, out, name, caption):
+    if out.name == "dev":   # captions are written for the release scope; relabel the data source for development tables
+        caption = (caption.replace("locked data of the seven plant datasets", "development data (wheat, rice, pine)")
+                   .replace("locked data", "development data") + " Development (exploratory) results, not part of the confirmatory analysis.")
     out.mkdir(parents=True, exist_ok=True)
     df.to_csv(out / f"{name}.csv", index=False)
     m = re.match(r"Table(\d+)_", name)
@@ -109,6 +112,10 @@ def t4(res, out):
 
 
 def supp(res, out):
+    """Raw supplementary dumps for development scope only; release supplementary tables (S1-S10) are built by
+    scripts/build_supplementary.py, so release duplicates are not written (review R00-18)."""
+    if out.name == "release":
+        return
     for name, cap in (("summary_E3.csv", "Group-conditional FDR (E3)"), ("summary_E5.csv", "Semi-synthetic FDR on phenotype vs genetic value (E5)"),
                       ("pooled_E4.csv", "Score-model comparison (E4)"), ("pooled_E6.csv", "Sensitivity: number of clusters and calibration fraction (E6)")):
         f = res / name

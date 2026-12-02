@@ -1,4 +1,4 @@
-**TableS_summary_E3.** Group-conditional FDR (E3)
+**Supplementary table: summary_E3.** Group-conditional FDR (E3) Development (exploratory) results, not part of the confirmatory analysis.
 
 | design   | rule       |   alpha |   q |   groups |   mean_fdr |   p90_fdr |   share_groups_ci_above_alpha |   share_groups_fdr_above_alpha |   power |
 |:---------|:-----------|--------:|----:|---------:|-----------:|----------:|------------------------------:|-------------------------------:|--------:|

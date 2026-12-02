@@ -1,4 +1,4 @@
-**TableS_pooled_E4.** Score-model comparison (E4)
+**Supplementary table: pooled_E4.** Score-model comparison (E4) Development (exploratory) results, not part of the confirmatory analysis.
 
 | design   | grouping   | model    | rule       |   alpha |   q |   units |    fdr |   fdr_lo |   fdr_hi |   power |   power_lo |   power_hi |   share_units_ci_above_alpha | valid   |   seldiff |   prop_empty |
 |:---------|:-----------|:---------|:-----------|--------:|----:|--------:|-------:|---------:|---------:|--------:|-----------:|-----------:|-----------------------------:|:--------|----------:|-------------:|

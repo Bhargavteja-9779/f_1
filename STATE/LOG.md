@@ -33,3 +33,4 @@
 - 2026-12-02T05:00:14Z [G.exp] E4 (Amendment 2) relaunched, 18 jobs, 4 workers (results/full_dev_run_E4_amend2_s4.log), est. 6-9 h
 - 2026-12-02T05:01:42Z [J.R0] R00-25: Supplementary Table S10 (access log mapped to jobs, git-diff code check); R00-18: removed duplicate TableS_summary files; assemble lists S1-S9
 - 2026-12-02T05:02:46Z [J.R0] REVIEW/response_R00.md drafted (E4 items pending)
+- 2026-12-02T05:07:00Z [G.4] release re-analysis reproduced committed outputs exactly (raw files regenerated); render: only e4 placeholders remain; make_tables: dev captions relabelled, no release duplicates
