@@ -116,6 +116,17 @@ def main():
                      "Entries": len(g), "Datasets": g.dataset.nunique(), "Commits recorded": len(commits),
                      "Analysis-code changes during the run": ch})
     S += [md(pd.DataFrame(rows)), ""]
+    # R00-25: entries of the confirmatory release v1, assigned to jobs by time window (windows read from the run logs:
+    # attempt 1 aborted after six units; cache builds release_cache_build2/3; release_run2 with 36 jobs = 4 experiments x 9 datasets).
+    v1 = acc[acc.reason.str.startswith("confirmatory release v1")].sort_values("timestamp_utc").reset_index(drop=True)
+    win = [("aborted attempt 1 (outputs discarded unread)", "", "2026-11-30T04:42"),
+           ("locked-data cache construction (genotype caches; no model fitted)", "2026-11-30T04:42", "2026-11-30T09:23:40"),
+           ("release run (E1, E2, E3, E5; one entry per experiment and dataset)", "2026-11-30T09:23:40", "2026-11-30T23")]
+    br = []
+    for name, lo, hi in win:
+        g = v1[(v1.timestamp_utc >= lo) & (v1.timestamp_utc < hi)]
+        br.append({"Job": name, "Entries": len(g), "Entries by dataset": ", ".join(f"{k.replace('wheatG', 'wheat')} {n}" for k, n in g.dataset.value_counts().sort_index().items())})
+    S += ["Entries of the confirmatory release v1 by job. Barley appears twice under cache construction because the first cache-build attempt left no output and was repeated.", "", md(pd.DataFrame(br)), ""]
 
     # Methods S2: study plan and deviation log (internal project references reworded; verbatim file in the repository)
     pr = (ROOT / "experiments" / "PREREGISTRATION.md").read_text()

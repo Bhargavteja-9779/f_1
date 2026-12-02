@@ -42,6 +42,14 @@ The locked-data access log (results/test_access_log.csv) has 87 entries. Each en
 | E5 re-run after h2-tag bug fix (PREREGISTRATION Deviation 3) | 2026-12-01T21:32:53Z | 2026-12-01T21:33:55Z |         9 |          9 |                  1 | none                                                                                                                                                                            |
 | Amendment 3 (post hoc, internal review)                      | 2026-12-01T22:45:59Z | 2026-12-02T03:51:18Z |        29 |          9 |                  6 | none                                                                                                                                                                            |
 
+Entries of the confirmatory release v1 by job. Barley appears twice under cache construction because the first cache-build attempt left no output and was repeated.
+
+| Job                                                                |   Entries | Entries by dataset                                                              |
+|:-------------------------------------------------------------------|----------:|:--------------------------------------------------------------------------------|
+| aborted attempt 1 (outputs discarded unread)                       |         6 | barley 1, pine 1, rice 2, wheat 2                                               |
+| locked-data cache construction (genotype caches; no model fitted)  |         7 | barley 2, bean 1, lentil 1, oyster 1, pig 1, soybean 1                          |
+| release run (E1, E2, E3, E5; one entry per experiment and dataset) |        36 | barley 4, bean 4, lentil 4, oyster 4, pig 4, pine 4, rice 4, soybean 4, wheat 4 |
+
 ## Supplementary Methods S2. Study plan, deviations and amendments
 
 The study plan was committed to the project repository at 2026-11-30T02:43:09+00:00 (commit f6a78d3), before any experiment of the main study was run and before any locked phenotype was opened. Each later deviation or amendment was committed at the time stated in its heading; the Git history holds every version. The plan and the log are reproduced below; references to internal project files and workflow steps have been reworded for readability, and the verbatim file is experiments/PREREGISTRATION.md in the repository.

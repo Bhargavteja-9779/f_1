@@ -34,3 +34,4 @@
 - 2026-12-02T08:09:11Z [J.R0] fixes from response draft: Table 2 LGO-CS E2 a0.2 flag 'no (borderline)' (Dev. 8), E1 strata plant-only (14 units), abstract H2b rejection + post hoc wording, RM-CS a0.05 above alpha, Bates initials, S1-S9 in assembly, duplicate TableS_summary_E3/E5 removed, runtime numbers cached in results/release/runtime.json (copied from machine-generated manuscript_numbers.json of commit 6089b4f); Manuscript.md re-assembled
 - 2026-12-02T08:09:52Z [J.R0] R00-01 (Bayesian conditional sentence), R00-08 (prereg wording + deposit in checklist), R00-09/27 checklist items, R00-12 (unmatched candidates stated), R00-21 (E3 eligibility in Methods), R00-24 (Fig 4 labels)
 - 2026-12-02T08:10:45Z [J.R0] R00-10: readable labels for exploratory runs in Supplementary Results S1; no repo paths there
+- 2026-12-02T08:11:55Z [J.R0] R00-25: release-v1 access-log entries assigned to jobs (6 attempt-1, 7 cache build, 36 = 4 exps x 9 datasets) in Supp. Methods S1
