@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 R = ROOT / "results"
 RULE = {"truncation": "Truncation (top q)", "plugin": "Plug-in", "interval": "Gaussian interval", "bayesFDR": "Bayesian FDR",
         "CS-shared": "CS, shared calibration", "RM-CS": "RM-CS", "LGO-CS": "LGO-CS", "wCS": "Weighted CS", "wBH": "Weighted BH",
-        "CS-z": "CS, studentized score (CS-z)", "CS-hist": "CS, historical", "WCS-r": "Weighted CS (relatedness weights)",
+        "CS-z": "CS, standardised-margin score (CS-z)", "CS-hist": "CS, historical", "WCS-r": "Weighted CS (relatedness weights)",
         "WBH-r": "Weighted BH (relatedness weights)"}
 RULE_NOTE = ("CS-z is conformal selection with the score (c − μ̂)/√PEV, i.e. the GBLUP margin divided by its predictive standard deviation; "
              "it was carried along from the exploratory development runs (Supplementary Results S1), is not part of any pre-registered "
@@ -31,6 +31,8 @@ CLEAN = [
     ("found by the independent benchmark scorer", "found during an internal pre-submission assessment by an AI agent"),
     ("response to editorial review R00", "response to an internal pre-submission review by an AI agent"),
     ("(post hoc, review R00)", "(post hoc, internal review)"),
+    ("because the earlier session ended during the run", "because the run was interrupted"),
+    ("(PREREGISTRATION Deviation 3)", "(Deviation 3, Supplementary Methods S2)"),
     ("requested by editorial review R00", "requested by an internal pre-submission review"),
     ("(post hoc, review R00)", "(post hoc, internal review)"),
 ]
@@ -80,10 +82,10 @@ def pooled_table(d, extra_keys):
     d["Power (95% CI)"] = [ci(*x) for x in zip(d.power, d.power_lo, d.power_hi)]
     d["Lists returned"] = (1 - d.prop_empty).map(lambda x: f"{100 * x:.0f}%")
     d["FDR of returned lists"] = d["cfdr"].map(lambda x: "–" if pd.isna(x) else f"{x:.3f}") if "cfdr" in d else "–"
-    d["Units with CI > α"] = d.share_units_ci_above_alpha.map(lambda x: f"{x:.3f}")
+    d["Share of units with CI > α"] = d.share_units_ci_above_alpha.map(lambda x: f"{x:.3f}")
     d["Criterion met"] = d.valid.map({True: "yes", False: "no"})
     d["Empty selections"] = d.prop_empty.map(lambda x: f"{x:.2f}")
-    cols = extra_keys + ["Rule", "α", "Units", "FDR (95% CI)", "Lists returned", "FDR of returned lists", "Power (95% CI)", "Units with CI > α", "Criterion met"]
+    cols = extra_keys + ["Rule", "α", "Units", "FDR (95% CI)", "Lists returned", "FDR of returned lists", "Power (95% CI)", "Share of units with CI > α", "Criterion met"]
     d = d.rename(columns={"alpha": "α", "units": "Units"})
     return md(d[cols])
 
@@ -152,6 +154,7 @@ def main():
             continue
         doc = ast.get_docstring(ast.parse((ROOT / "scripts" / f"dev_explore{suf}.py").read_text())) or ""
         doc = " ".join(doc.split())
+        doc = re.sub(r"^EXPLORATORY v\d+\s*[\u2014-]+\s*development pool only\.\s*", "", doc)   # R00-10: drop internal run labels
         for a, b in EXPL_TEXT:
             doc = doc.replace(a, b)
         e = pd.read_csv(f); e = e[e.alpha == 0.2]
@@ -199,9 +202,16 @@ def main():
                       "Of evaluations selecting: FDR > α": g3.share_ever_selecting_fdr_above_alpha.map(pct),
                       "Of evaluations selecting: FDR of returned lists > α": g3.share_ever_selecting_cfdp_above_alpha.map(pct),
                       "Mean power": g3.mean_power.round(3), "Median power": g3.median_power.round(3)})
+    rl = R / "release" / "e3_returned_lists.csv"   # R00-12: pooled FDR of returned lists (cluster bootstrap over groups)
+    if rl.exists():
+        r3 = pd.read_csv(rl).set_index(["design", "rule", "alpha"])
+        t["Pooled FDR of returned lists (95% CI)"] = [
+            (f"{r3.loc[k].cfdr:.3f} [{r3.loc[k].cfdr_lo:.3f}, {r3.loc[k].cfdr_hi:.3f}]" if k in r3.index else "–")
+            for k in zip(g3.design, g3.rule, g3.alpha)]
     S += ["## Supplementary Table S4. FDR within individual new groups (E3), locked data of the seven plant datasets, q = 0.2", "",
           "A group-level value is the mean over 50 partitions of the remaining groups for one target group and trait; groups are summarised by averaging over their traits. A partition without a selected line counts as FDP = 0. "
-          "Local calibration was possible only in groups large enough to spare m lines, so it covers fewer evaluations; Results compare it with LGO-CS on the same evaluations.", "",
+          "Local calibration was possible only in groups large enough to spare m lines, so it covers fewer evaluations; Results compare it with LGO-CS on the same group × trait evaluations; that comparison is not matched on candidate lines, because local calibration removes m lines from the candidates. "
+          "The pooled FDR of returned lists (post hoc) weights each evaluation by its number of non-empty partitions, with 95% intervals from a cluster bootstrap over distinct groups (2,000 resamples).", "",
           md(t.sort_values(["Design", "α", "Rule"])), ""]
 
     # Table S5: E5
@@ -258,7 +268,7 @@ def main():
         th = pd.DataFrame({"Scenario": th.design.map({"random": "random split", "newgroup": "new genetic group"}),
                            "Rule": th.rule.map(lambda r: RULE.get(r.replace("_cN", ""), r) + (", c from all non-candidate lines" if r.endswith("_cN") else ", c from training lines")),
                            "α": th.alpha, "Units": th.units, "FDR (95% CI)": [ci(*x) for x in zip(th.fdr, th.fdr_lo, th.fdr_hi)], "Power": th.power.round(3),
-                           "Units with CI > α": th.share_units_ci_above_alpha.round(3), "Criterion met": th.valid.map({True: "yes", False: "no"})})
+                           "Share of units with CI > α": th.share_units_ci_above_alpha.round(3), "Criterion met": th.valid.map({True: "yes", False: "no"})})
         S += ["## Supplementary Table S8. Post hoc analyses E7 on the locked data (Amendment 3), seven plant datasets, q = 0.2", "",
               "(a) Truncation of fixed fractions of the candidates and the α-controlled rules (FDR–power frontier). (b) Each rule against truncation of exactly as many lines in the same partition; with the GBLUP score, the split conformal rules select the top-ranked candidates, so their lists are identical to size-matched truncation. (c) Threshold c computed from all non-candidate lines instead of the training lines. Intervals: bootstrap over units unless stated; the top-20% truncation row repeats the estimate of Table 2, but its interval comes from a separate bootstrap draw and can differ from Table 2 in the third decimal.", "",
               "(a)", "", md(fr), "", "(b)", "", md(mt), "", "(c)", "", md(th), ""]
@@ -268,7 +278,24 @@ def main():
         d["Scenario"] = d.exp.map({"E1": "random split", "E2": "new genetic group"})
         S += ["## Supplementary Table S9. All nine datasets pooled (pig and oyster included), locked data, q = 0.2", "",
               "As originally analysed before Deviation 8; shown for comparison. " + RULE_NOTE + " Rules without α (truncation, plug-in) are bootstrapped separately within each α block, so their intervals can differ from Table 2 and between blocks in the third decimal; the point estimates are identical.", "", pooled_table(d, ["Scenario"]), ""]
-    (out / "Supplementary_Material.md").write_text("\n".join(S) + "\n")
+    ls = R / "release" / "list_sizes.csv"   # R00-01: size distribution of returned lists for every rule
+    if ls.exists():
+        L = pd.read_csv(ls); L = L[L.alpha.isin([0.1, 0.2])].copy()
+        L["Scenario"] = L.exp.map({"E1": "random split", "E2": "new genetic group"}); L["Rule"] = L.rule.map(RULE).fillna(L.rule)
+        L["order"] = L.rule.map({r: i for i, r in enumerate(["LGO-CS", "RM-CS", "CS-shared", "CS-z", "WCS-r", "WBH-r", "bayesFDR", "interval", "plugin", "truncation"])})
+        L = L.sort_values(["exp", "alpha", "order"])
+        t = pd.DataFrame({"Scenario": L.Scenario, "α": L.alpha, "Rule": L.Rule, "Returned lists": L.lists,
+                          "Median size [IQR]": [f"{m:.0f} [{a:.0f}–{b:.0f}]" for m, a, b in zip(L["median"], L.q25, L.q75)],
+                          "90th percentile": L.q90.map(lambda v: f"{v:.0f}"),
+                          "Lists of one line": L.share_size1.map(lambda v: f"{100 * v:.0f}%"),
+                          "Lists of ≤ 3 lines": L.share_le3.map(lambda v: f"{100 * v:.0f}%")})
+        S += ["## Supplementary Table S10. Size of returned lists, locked data of the seven plant datasets, q = 0.2 (post hoc, Amendment 3)", "",
+              "Distribution of the number of selected lines over all non-empty selections (replicate × trait × grouping), pooled over datasets. "
+              "Empty selections are excluded; how often a list was returned is given in Table 2. Truncation and plug-in do not depend on α. "
+              "The FDR of returned lists at α = 0.05–0.3 for every rule is in Supplementary Table S8(a).", "", md(t.drop(columns=[])), ""]
+    txt = "\n".join(S) + "\n"
+    txt = txt.replace("wheat** (wheatG)", "wheat** (WHEATG_DEF)").replace("wheatG", "wheat").replace("WHEATG_DEF", "wheatG")   # R00-10
+    (out / "Supplementary_Material.md").write_text(txt)
     print("wrote supplementary/Supplementary_Material.md")
 
 

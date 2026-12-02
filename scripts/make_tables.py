@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RULE_ORDER = ["LGO-CS", "RM-CS", "CS-shared", "WBH-r", "WCS-r", "CS-z", "bayesFDR", "interval", "plugin", "truncation"]
 RULE_NAME = {"LGO-CS": "LGO-CS (cross-conformal, leave-group-out)", "RM-CS": "RM-CS (relationship-matched split)",
              "CS-shared": "CS, shared calibration", "WBH-r": "Relatedness-weighted BH", "WCS-r": "Relatedness-weighted CS (pruned)",
-             "CS-z": "CS, standardised-margin score", "bayesFDR": "Bayesian FDR (GBLUP)", "interval": "One-sided interval (GBLUP)",
+             "CS-z": "CS, standardised-margin score (CS-z)", "bayesFDR": "Bayesian FDR (GBLUP)", "interval": "One-sided interval (GBLUP)",
              "plugin": "Plug-in (ŷ > c)", "truncation": "Truncation (top 20%)"}
 
 
@@ -93,7 +93,7 @@ def t3(res, out):
             continue
         exp, a, comp = k.split("|")
         rows.append({"Scenario": {"E1": "Random split", "E2": "New genetic group"}[exp], "α": a.split("=")[1],
-                     "Comparison (power)": comp.replace("bayesFDR", "Bayesian FDR").replace("CS-shared", "CS, shared calibration").replace("WCS-r", "relatedness-weighted CS").replace("WBH-r", "relatedness-weighted BH").replace("CS-z", "CS, standardised-margin score"),
+                     "Comparison (power)": comp.replace("bayesFDR", "Bayesian FDR").replace("CS-shared", "CS, shared calibration").replace("WCS-r", "relatedness-weighted CS").replace("WBH-r", "relatedness-weighted BH").replace("CS-z", "CS, standardised-margin score (CS-z)"),
                      "Units": v.get("n_units"), "Hodges–Lehmann estimate [95% CI]": ci(v["hl"], v["hl_lo"], v["hl_hi"]),
                      "Mean difference": f"{v['mean_diff']:.3f}",
                      "Mean difference, dataset-level 95% CI": (f"[{tw.loc[k, 'mean_lo2']:.3f}, {tw.loc[k, 'mean_hi2']:.3f}]" if tw is not None and k in tw.index else "–"),
