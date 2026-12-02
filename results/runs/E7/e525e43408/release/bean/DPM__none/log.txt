@@ -1,0 +1,2 @@
+unit E7/bean/DPM/none: 13500 rows
+wall_seconds: 17.6

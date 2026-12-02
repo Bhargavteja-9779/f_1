@@ -1,0 +1,2 @@
+unit E7/lentil/VEG/none: 13500 rows
+wall_seconds: 10.7

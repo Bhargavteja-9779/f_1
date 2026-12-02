@@ -1,0 +1,10 @@
+exp: "E7"
+ds: "rice"
+release: true
+mode: "full"
+settings: {"R": 100, "fracs": [0.01, 0.02, 0.05, 0.1, 0.2]}
+alphas: [0.05, 0.1, 0.2, 0.3]
+qs: [0.1, 0.2, 0.3]
+prereg: "v1+amendment3"
+trait: "Amylose_content"
+grouping: "km10"

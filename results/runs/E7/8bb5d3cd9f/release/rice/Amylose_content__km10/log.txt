@@ -1,0 +1,2 @@
+unit E7/rice/Amylose_content/km10: 13992 rows
+wall_seconds: 9.5

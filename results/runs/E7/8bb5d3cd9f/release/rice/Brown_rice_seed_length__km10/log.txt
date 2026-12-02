@@ -1,0 +1,2 @@
+unit E7/rice/Brown_rice_seed_length/km10: 13992 rows
+wall_seconds: 8.4

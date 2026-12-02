@@ -1,0 +1,2 @@
+unit E7/pine/CWAL/family: 15900 rows
+wall_seconds: 81.7

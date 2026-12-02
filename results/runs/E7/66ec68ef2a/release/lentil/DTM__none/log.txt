@@ -1,0 +1,2 @@
+unit E7/lentil/DTM/none: 13500 rows
+wall_seconds: 9.2

@@ -1,0 +1,2 @@
+unit E7/rice/Seed_volume/km10: 13833 rows
+wall_seconds: 8.0

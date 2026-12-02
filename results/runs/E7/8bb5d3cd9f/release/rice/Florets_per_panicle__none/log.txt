@@ -1,0 +1,2 @@
+unit E7/rice/Florets_per_panicle/none: 13500 rows
+wall_seconds: 13.7

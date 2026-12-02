@@ -1,0 +1,2 @@
+unit E7/rice/Panicle_length/km10: 13515 rows
+wall_seconds: 7.5

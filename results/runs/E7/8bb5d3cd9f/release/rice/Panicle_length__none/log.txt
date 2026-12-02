@@ -1,0 +1,2 @@
+unit E7/rice/Panicle_length/none: 13500 rows
+wall_seconds: 13.6
