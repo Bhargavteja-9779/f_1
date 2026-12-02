@@ -60,3 +60,4 @@
 - 2026-12-02T22:38:13Z [resume] session 8 on claude/pensive-faraday-mkp7ty; ff-merged practical-keller-7zjib4; env f_1; data checksums ok; verify_state OK; 19 tests pass
 - 2026-12-02T22:38:22Z [G.exp] E4 restarted from 140 checkpoints (results/full_dev_run_E4_s8.log)
 - 2026-12-02T22:43:26Z [J.R0] verifier pass 3: R00-03, R00-10 closed; R00-12/23 text fixes applied (response Addendum 3), await verifier pass 4; render: only e4 placeholders remain
+- 2026-12-02T23:53:10Z [G.exp] container restart killed E4 (158 checkpoints, 6/18 DONE); restarted (results/full_dev_run_E4_s8b.log)
