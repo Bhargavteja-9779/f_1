@@ -52,6 +52,12 @@ def t1(scope, out):
 
 def t2(res, out):
     pl = pd.read_csv(res / "pooled_E1E2_allgroupings.csv"); pl = pl[pl.q == 0.2]
+    # Deviation 8: a verdict that flips across bootstrap seeds (E2, alpha 0.2, plant pool) is reported as not met.
+    unstable = set()
+    fs = res / "unit_count_stability.csv"
+    if fs.exists():
+        st = pd.read_csv(fs); st = st[st.pool == "plant"]
+        unstable = {r for r, g in st.groupby("rule") if (g.units_ci_above_alpha > g.allowed).any() and (g.units_ci_above_alpha <= g.allowed).any()}
     rows = []
     for exp, des in (("E1", "Random split"), ("E2", "New genetic group")):
         for a in (0.1, 0.2):
@@ -65,13 +71,14 @@ def t2(res, out):
                              "Lists returned": f"{100 * (1 - s.prop_empty):.0f}%",
                              "FDR of returned lists [95% CI]": ci(s.cfdr, s.cfdr_lo, s.cfdr_hi) if pd.notna(s.get("cfdr")) else "–",
                              "Power [95% CI]": ci(s.power, s.power_lo, s.power_hi),
-                             "Meets validity criterion": "yes" if s.valid else "no"})
+                             "Meets validity criterion": ("no (borderline)" if (exp == "E2" and a == 0.2 and r in unstable) else ("yes" if s.valid else "no"))})
     df = pd.DataFrame(rows).drop_duplicates(subset=["Scenario", "α", "Rule"])
     units = {e: int(pl[pl.exp == e].units.max()) for e in ("E1", "E2")}
     write(df, out, "Table2_main",
           f"False discovery rate (FDR), share of partitions in which a list was returned, FDR of the returned lists (mean false discovery proportion over partitions with at least one selected line) and power of the selection rules, locked data of the seven plant datasets, top-20% target (q = 0.2), GBLUP scores. "
           f"Means over dataset × trait × grouping units ({units['E1']} units with random splits, {units['E2']} with a new genetic group); 95% confidence intervals by bootstrap over units (2,000 resamples). "
           "Validity criterion (pre-registered): pooled FDR ≤ α, upper confidence limit ≤ α + 0.02, and at most 5% of units whose own interval lies entirely above α. "
+          "'No (borderline)': the number of units above α equals the allowance with the primary bootstrap seed but exceeds it with other seeds (Deviation 8); reported as not met. "
           "Truncation selection (top 20% of candidates) and the plug-in rule do not depend on α and are shown once. The FDR of returned lists was added after the release (Amendment 3).")
 
 
@@ -109,8 +116,8 @@ def t4(res, out):
 
 
 def supp(res, out):
-    for name, cap in (("summary_E3.csv", "Group-conditional FDR (E3)"), ("summary_E5.csv", "Semi-synthetic FDR on phenotype vs genetic value (E5)"),
-                      ("pooled_E4.csv", "Score-model comparison (E4)"), ("pooled_E6.csv", "Sensitivity: number of clusters and calibration fraction (E6)")):
+    # E3 and E5 are reported as Supplementary Tables S4-S5 (build_supplementary.py); no raw duplicates here (R00-18).
+    for name, cap in (("pooled_E4.csv", "Score-model comparison (E4)"), ("pooled_E6.csv", "Sensitivity: number of clusters and calibration fraction (E6)")):
         f = res / name
         if f.exists():
             d = pd.read_csv(f, low_memory=False)

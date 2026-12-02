@@ -12,7 +12,7 @@ Bai, T., Tang, P., Xu, Y., Svetnik, V., Yang, B., Khalili, A., Yu, X., Yang, A. 
 
 Barber, R. F., Candès, E. J., Ramdas, A., Tibshirani, R. J. (2021). Predictive inference with the jackknife+. *The Annals of Statistics* 49, 486-507. doi: 10.1214/20-AOS1965
 
-Bates, S., Candès, E., Lei, L., Romano, Y., Sesia, M. (2023). Testing for outliers with conformal p-values. *The Annals of Statistics* 51, 149-178. doi: 10.1214/22-AOS2244
+Bates, S., Candès, E. J., Lei, L., Romano, Y., Sesia, M. (2023). Testing for outliers with conformal p-values. *The Annals of Statistics* 51, 149-178. doi: 10.1214/22-AOS2244
 
 Benjamini, Y., Hochberg, Y. (1995). Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing. *Journal of the Royal Statistical Society Series B: Statistical Methodology* 57, 289-300. doi: 10.1111/j.2517-6161.1995.tb02031.x
 

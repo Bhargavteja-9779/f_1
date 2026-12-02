@@ -114,7 +114,7 @@ def e1_strat():
     of a development dataset (wheatG, rice, pine) versus locked datasets where candidates are re-drawn each replicate."""
     import sys; sys.path.insert(0, str(ROOT / "src"))
     from gscs import data
-    u = pd.read_csv(R / "release" / "unit_summary_E1E2.csv"); u = u[(u.exp == "E1") & (u.q == 0.2)]
+    u = pd.read_csv(R / "release" / "unit_summary_E1E2.csv"); u = u[(u.exp == "E1") & (u.q == 0.2) & ~u.dataset.isin(data.EXTERNAL)]  # plant-only pool (Deviation 8)
     u["kind"] = np.where(u.dataset.isin(data.DEV), "fixed", "redrawn")
     for (kind, rule, a), g in u.groupby(["kind", "rule", "alpha"]):
         b = f"e1s.{kind}.{rule}.{ak(a)}"
@@ -157,13 +157,15 @@ def meta():
 
 
 def runtime():
-    fn = R / "release" / "raw_results_E1E2.csv.gz"
-    if not fn.exists():
-        return
-    d = pd.read_csv(fn, usecols=["rule", "alpha", "q", "sec", "exp", "dataset", "rep", "model", "trait", "grouping"])
-    d = d[(d.rule == "RM-CS") & (d.alpha == 0.2) & (d.q == 0.2)]
-    N["runtime.median_sec_per_replicate"] = f"{d.sec.median():.2f}"
-    N["runtime.max_sec_per_replicate"] = f"{d.sec.max():.1f}"
+    """Runtime per replicate; cached in results/release/runtime.json because the raw file is not in Git."""
+    fn, cache = R / "release" / "raw_results_E1E2.csv.gz", R / "release" / "runtime.json"
+    if fn.exists():
+        d = pd.read_csv(fn, usecols=["rule", "alpha", "q", "sec"])
+        d = d[(d.rule == "RM-CS") & (d.alpha == 0.2) & (d.q == 0.2)]
+        cache.write_text(json.dumps({"runtime.median_sec_per_replicate": f"{d.sec.median():.2f}",
+                                     "runtime.max_sec_per_replicate": f"{d.sec.max():.1f}"}, indent=1))
+    if cache.exists():
+        N.update(json.loads(cache.read_text()))
 
 
 def sens_mech():

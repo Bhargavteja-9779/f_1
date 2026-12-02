@@ -44,7 +44,12 @@ def norm(x):
     return re.sub(r"[^a-z]", "", x.lower())
 
 
+# Initials missing from the Crossref record, checked against the publisher page.
+INITIALS_FIX = {"Candès E": "Candès EJ"}
+
+
 def fmt_author(a):
+    a = INITIALS_FIX.get(a.strip(), a.strip())
     sn, ini = split_name(a)
     return f"{sn}, {'. '.join(ini)}." if ini else sn
 
