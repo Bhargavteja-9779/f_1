@@ -1,0 +1,7 @@
+18 jobs; workers=4
+OK E4 wheatG trait_idx=1 0s
+OK E4 wheatG trait_idx=3 0s
+OK E4 wheatG trait_idx=2 1s
+OK E4 wheatG trait_idx=0 1s
+OK E4 wheatG trait_idx=4 0s
+OK E4 wheatG trait_idx=5 0s
