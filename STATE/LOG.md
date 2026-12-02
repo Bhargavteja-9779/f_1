@@ -38,3 +38,4 @@
 - 2026-12-02T08:12:14Z [J.R0] R00-05: dataset-level interval labelled; Limitations justifies no post hoc datasets
 - 2026-12-02T08:13:50Z [J.R0] R00-06/26: X1 regression CIs and Fig 4B intervals now cluster bootstrap over 194 distinct groups (were unit-level); LGO-CS relatedness coefficient CI now includes 0 -> text revised; Fig 5 caption
 - 2026-12-02T08:14:55Z [J.R0] R00-15: scripts/table3_twostage.py -> results/release/paired_twostage_all.csv; Table 3 gains dataset-level CI column for all 26 comparisons (post hoc); text uses same intervals
+- 2026-12-02T08:15:33Z [stop] user stop (usage limit, moving to new account): E4 killed at 0/18 units (~25 min in); list_sizes.py added (R00-01, not yet in text); all work committed
