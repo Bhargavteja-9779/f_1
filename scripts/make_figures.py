@@ -98,16 +98,17 @@ def fig3_power(res, out):
             s = d[d.rule == r].set_index("dataset").reindex(ds)
             x = np.arange(len(ds)) + (i - len(R3) / 2 + 0.5) * w
             ax.bar(x, s[metric], width=w * 0.92, color=COL[r], label=LABEL[r], edgecolor="white", linewidth=0.5)
-            ax.errorbar(x, s[metric], yerr=[s[metric] - s[f"{metric}_lo"], s[f"{metric}_hi"] - s[metric]], fmt="none", ecolor=INK2, lw=0.7, capsize=1)
+            ok = (s.units >= 3).to_numpy()  # same rule as Table 4: no interval for datasets with fewer than 3 units
+            ax.errorbar(x[ok], s[metric][ok], yerr=[(s[metric] - s[f"{metric}_lo"])[ok], (s[f"{metric}_hi"] - s[metric])[ok]], fmt="none", ecolor=INK2, lw=0.7, capsize=1)
         names = {"wheatG": "Wheat", "rice": "Rice", "pine": "Loblolly pine", "barley": "Barley", "bean": "Common bean", "lentil": "Lentil",
                  "soybean": "Soybean", "pig": "Pig*", "oyster": "Oyster*"}
-        ax.set_xticks(np.arange(len(ds))); ax.set_xticklabels([names[x] for x in ds], rotation=30, ha="right"); ax.set_ylabel(lab)
+        ax.set_xticks(np.arange(len(ds))); ax.set_xticklabels([names[x] for x in ds], rotation=45, ha="right", rotation_mode="anchor", fontsize=6.5); ax.set_ylabel(lab)
         if metric == "fdr":
             ax.axhline(0.2, color=INK, lw=1, ls="--"); ax.text(1.005, 0.2, "α", fontsize=7, color=INK, va="center", transform=ax.get_yaxis_transform())
     fig.subplots_adjust(wspace=0.32)
     axes[0].set_title("(A) FDR, new-group scenario, α = 0.2", loc="left", fontsize=8)
     axes[1].set_title("(B) Power", loc="left", fontsize=8)
-    h, l = axes[0].get_legend_handles_labels(); fig.legend(h, l, loc="upper center", ncol=3, bbox_to_anchor=(0.5, -0.02), fontsize=7)
+    h, l = axes[0].get_legend_handles_labels(); fig.legend(h, l, loc="upper center", ncol=3, bbox_to_anchor=(0.5, -0.12), fontsize=7)
     save(fig, out, "Fig3_by_dataset")
 
 
