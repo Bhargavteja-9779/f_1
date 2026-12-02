@@ -9,7 +9,7 @@ Each unit (experiment x dataset x grouping x trait) writes results/runs/<exp>/<c
 config.yaml, metrics.csv.gz (one row per replicate x rule x alpha x q), log.txt, env.json and a DONE marker.
 Units with DONE are skipped (resume is the default)."""
 from __future__ import annotations
-import argparse, gzip, hashlib, json, os, platform, subprocess, sys, time, traceback
+import argparse, gzip, hashlib, json, os, pickle, platform, subprocess, sys, time, traceback
 os.environ.setdefault("OMP_NUM_THREADS", "1"); os.environ.setdefault("OPENBLAS_NUM_THREADS", "1"); os.environ.setdefault("MKL_NUM_THREADS", "1")
 from multiprocessing import Pool
 from pathlib import Path
@@ -124,7 +124,7 @@ def run_unit(u):
                 elif exp == "E3":
                     rows = _run_e3(ds, ti, y, ok, b, grp, gname, S, locked_mask)
                 elif exp == "E4":
-                    rows = _run_e4(ds, ti, y, ok, b, X, S)
+                    rows = _run_e4(ds, ti, y, ok, b, X, S, ckpt=unitdir.with_name(unitdir.name + ".reps"))
                 elif exp == "E5":
                     rows = _run_e5(ds, ti, y, ok, b, X, S, locked_mask)
                 elif exp == "E7":
@@ -205,24 +205,41 @@ def _run_e3(ds, ti, y, ok, b, grp, gname, S, locked_mask):
     return rows
 
 
-def _run_e4(ds, ti, y, ok, b, X, S):
+def _run_e4(ds, ti, y, ok, b, X, S, ckpt=None):
     """E4 score models. Amendment 2 adds LGO-CS for every model (separate RNG stream, so the pre-existing rules
-    reproduce exactly with the same seeds)."""
+    reproduce exactly with the same seeds). Replicates are seeded independently, so each one is checkpointed
+    (<unit>.reps/rep_<r>.pkl.gz, committed to Git) and a killed unit resumes at the first missing replicate (MASTER_PROMPT C.4)."""
     rows = []
     for r in range(S["R"]):
-        rng = np.random.default_rng(E.seed_for(4, ds, ti, r))
-        tr, ca, te = E.e1_split(b, ok, rng)
+        f = ckpt / f"rep_{r:03d}.pkl.gz" if ckpt is not None else None
+        if f is not None and f.exists():
+            with gzip.open(f, "rb") as fh:
+                rows += pickle.load(fh)
+            continue
+        n0 = len(rows)
+        _e4_rep(ds, ti, y, ok, b, X, S, r, rows)
+        if f is not None:
+            ckpt.mkdir(parents=True, exist_ok=True); tmp = f.with_suffix(".tmp")
+            with gzip.open(tmp, "wb") as fh:
+                pickle.dump(rows[n0:], fh)
+            tmp.rename(f)
+    return rows
+
+
+def _e4_rep(ds, ti, y, ok, b, X, S, r, rows):
+    rng = np.random.default_rng(E.seed_for(4, ds, ti, r))
+    tr, ca, te = E.e1_split(b, ok, rng)
+    for mdl in S["models"]:
+        rows += E.run_replicate(b, y, tr, ca, te, model=mdl, X=X, weights=False, tag=dict(rep=r, design="random"))
+        rows += _lgo(b, y, np.r_[tr, ca], te, None, 4, ds, ti, r, tr, dict(rep=r, design="random"), model=mdl, X=X)
+    grp = b["clusters"]["km10"]
+    sp = E.e2_split(grp, ok, rng, "group")
+    if sp is not None:
+        tr, ca, sh, te, tg = sp
         for mdl in S["models"]:
-            rows += E.run_replicate(b, y, tr, ca, te, model=mdl, X=X, weights=False, tag=dict(rep=r, design="random"))
-            rows += _lgo(b, y, np.r_[tr, ca], te, None, 4, ds, ti, r, tr, dict(rep=r, design="random"), model=mdl, X=X)
-        grp = b["clusters"]["km10"]
-        sp = E.e2_split(grp, ok, rng, "group")
-        if sp is not None:
-            tr, ca, sh, te, tg = sp
-            for mdl in S["models"]:
-                rows += E.run_replicate(b, y, tr, ca, te, model=mdl, X=X, shared_ca=sh, weights=False,
-                                        tag=dict(rep=r, design="newgroup", target=tg))
-                rows += _lgo(b, y, np.r_[tr, ca, sh], te, grp, 4, ds, ti, r, tr, dict(rep=r, design="newgroup", target=tg), model=mdl, X=X)
+            rows += E.run_replicate(b, y, tr, ca, te, model=mdl, X=X, shared_ca=sh, weights=False,
+                                    tag=dict(rep=r, design="newgroup", target=tg))
+            rows += _lgo(b, y, np.r_[tr, ca, sh], te, grp, 4, ds, ti, r, tr, dict(rep=r, design="newgroup", target=tg), model=mdl, X=X)
     return rows
 
 
