@@ -197,3 +197,74 @@ All match. The explanation is removed from the Abstract, and the Results label t
 - **MINOR**, Manuscript.md line 193: "within-group predictive ability … can be estimated from a few phenotyped lines" has no supporting analysis.
 - **MINOR**: Supplementary Table S12 (the GBLUP row reproduces the planned analysis) reports LGO-CS with 0.056 of units above α, criterion "no". The Results report "4.8% with the pre-registered bootstrap" (range 6–7 across seeds). The two are consistent with the reported seed variability, but the table should say which bootstrap seed it uses.
 - No new FATAL or MAJOR problem was found.
+
+## Pass 2 (session 18)
+
+Independent verifier, HEAD 3e21a87 (fixes in 3cbfc85), 2026-12-03. Scope: the eight issues left partial by pass 1 (R01-01, -02, -06, -07, -08, -11, -12, -15). Checked against manuscript/build/Manuscript.md (line numbers below), supplementary/Supplementary_Material.md, data/trait_direction.csv and results/release/{r01_sizes, r01_strata, e10_shift_dependence, pooled_E10, r01_h2_by_trait, e10_predictive_ability}.csv. Rule applied: an issue that needs new data or an author action is closed only if it is stated as a limitation and the claims are scoped; where the reviewer asked for an analysis that the existing data allow, rewording does not close it.
+
+New numbers spot-checked, all match:
+- "25 of 77 traits" (Abstract, l.19): trait_direction.csv has 79 rows, of which 77 are plant traits (pig and oyster have 1 each, both 0), and 25 are ±1.
+- Set sizes (Methods, l.83): r01_sizes.csv rows `random,all` (n_tr 198, n_cal 99, m 74) and `newgroup,all` (n_tr 116, p10–p90 59–279; n_cal 95, 57–223; m 11, 6–34; n_sup median 2).
+- LGO-CS shift association 0.38 / 0.40 (l.159): e10_shift_dependence.csv, LGO-CS spearman_fdp_shift_all 0.380 (GBLUP) and 0.397 (GBLUP-PC). RM-CS 0.261 / 0.256.
+- Bayesian returned lists with GBLUP-PC 0.457 (0.406–0.513): pooled_E10.csv `newgroup,GBLUP-PC,bayesFDR,0.2,0.2`, cfdr 0.4567 (0.4057–0.5126).
+
+| Issue | Pass 1 | Pass 2 |
+|---|---|---|
+| R01-01 | partial | partial |
+| R01-02 | partial | partial |
+| R01-06 | partial | closed |
+| R01-07 | partial | closed |
+| R01-08 | partial | partial |
+| R01-11 | partial | partial |
+| R01-12 | partial | partial |
+| R01-15 | partial | partial |
+
+### R01-01: partial
+- Done: the Abstract (l.19) now scopes the claim to "25 of 77 traits with a documented direction". This is correct.
+- Still open: E3 and E7 were not repeated in the desirable direction (response addendum), but Results l.135 still ends "The direction in which 'superior' is defined therefore does not change any conclusion of this paper". The size-matched claim (E7) and the group-level results (E3) were tested only on the upper tail. The barley BaMMV/BaYMV and bean PHI directions are still 0, "not documented in EasyGeSe" (trait_direction.csv rows 65, 66, 71); the original publications were not consulted.
+- **To close:** (a) run E7 (matched list size) on the E9 partitions, or rewrite l.135 to "does not change the conclusions of E1 and E2; E3 and the size-matched comparison (E7) were evaluated in the upper tail only"; and (b) take the barley virus-score and bean PHI directions from the source publications, or state in the Methods that they were not determinable and why.
+
+### R01-02: partial
+- Done: the Methods (l.83) now report n_train, n_cal and m with 10th–90th percentiles, and the median number of superior candidates. All values match r01_sizes.csv.
+- Still open: no realistic-size scenario was added. This could be built from existing data (barley new-group m has a median of 160), but it was declined. The Limitations (l.201) say nothing about candidate-set size, contrary to what the response states. Results l.129, "results did not depend on candidate-set size", is general, but it holds only for LGO-CS: in r01_strata.csv the plug-in FDR rises from 0.067 (m ≤ 10) to 0.256 (m > 50). The > 50 stratum is 14 units and 453 partitions from three datasets, so it is confounded with dataset.
+- **To close:** add to the Limitations that new-group candidate sets were small (median 11, 6–34) compared with breeding cohorts of hundreds, and that the only larger-m evidence is the > 50 stratum (453 partitions, 14 units, three datasets). Change l.129 to "LGO-CS return rate and FDR did not depend on candidate-set size within the range studied". (Non-blocking: l.117 still cites "Figures 7A and 7B" for truncation fractions that are tabulated in Table S8(a).)
+
+### R01-06: closed
+The fix needs new data: a dataset with cycle or year structure. The gap is stated honestly:
+- Limitations (l.201): the populations are panels, not breeding programmes; the new groups are k-means clusters, rice subpopulations and pine family sets; the pine families share parents with training families; forward-in-time validation "was not possible with these data and is the main shift breeders face"; and "our conclusions are limited to the panels studied".
+- Methods (l.45): the pine half-sib structure is stated.
+- Claims are scoped: the title says "public plant panels", and the Discussion and Conclusion say "In these panels" and "In public plant panels". No claim about breeding cycles remains.
+
+### R01-07: closed
+- Done: "pre-registered" is gone from the title (l.1). The Abstract labels the returned-list, direction and structure analyses post hoc (l.17, l.19). The Limitations (l.201) state that the plan was committed to the project's own repository about 2 h before the release run, "not lodged with an independent registry", and that the confirmatory results are negative.
+- The independent registry deposit is an author action (AUTHOR_VERIFICATION_CHECKLIST.md); filing one now would not make the study pre-registered in any case. Fixes 1 and 2 of the review are met.
+- Non-blocking: the Conclusion (l.205) restates the returned-list result (0.439) without "(post hoc)"; adding it would align it with the Abstract.
+
+### R01-08: partial
+- Done: the unsupported claim "can be estimated from a few phenotyped lines" was removed. The text (l.193) now says within-group predictive ability "can be estimated from historical data by validating the model across groups (leave-group-out cross-validation)".
+- This replacement is also unsupported here. The response says that E10 reports it, but E10 reports the realised predictive ability among the new-group candidates (e10_predictive_ability.csv), not a leave-group-out CV estimate from the training groups, and no analysis shows that such an estimate predicts the realised r or the truncation FDR of the new group.
+- No constructive tool (list-level error estimate, validated go/no-go rule, capacity-aware rule) was added, and the article was not reframed or shortened: the word count is 10,575 (l.11).
+- **To close:** either (a) add an analysis showing that the leave-group-out CV predictive ability on the training groups, or the implied bivariate-normal truncation FDR, tracks the realised new-group r or FDR per unit (this is a list-level error estimate the reviewer would accept); or (b) cite literature for the l.193 claim and leave the novelty and article-type question to the editor, stating this explicitly in the response.
+
+### R01-11: partial
+- Done: the Abstract (l.19) now says "main results" were unchanged and names shared calibration and the Bayesian returned lists as exceptions. The breeder section (l.193) qualifies the Bayesian guide. LGO-CS shift dependence is reported (0.38 vs 0.40, l.159). Scoping E10 to E1/E2 is stated in Amendment A5.2 (Supplement l.192).
+- Still open: three secondary results changed, not two. The plug-in rule under shift was valid with GBLUP (FDR 0.094, 3.2% of units, criterion yes) but not with GBLUP-PC (0.184, 0.168–0.202; 15.3% of units; criterion no). See pooled_E10.csv rows `newgroup,GBLUP,plugin,0.2,0.2` and `newgroup,GBLUP-PC,plugin,0.2,0.2`, and Table S12. Results l.159 says "altered two secondary ones" and the Abstract names two. Results l.115 attributes the low plug-in FDR under shift to GBLUP shrinkage, and E10 directly confirms this, but the manuscript never says so.
+- **To close:** in l.159 change "two" to "three" and add the plug-in result (0.094 → 0.184, 15.3% of units, criterion no). In the Abstract, name the plug-in rule as well; alternatively, if "these covariates changed the validity of the shrinkage-dependent rules (shared calibration, plug-in)" is used, keep it within the word limit. (Non-blocking: Table S12's header has two "α" columns, and the second should be "q".)
+
+### R01-12: partial
+- Unchanged since pass 1; the addendum lists it as not addressed.
+- r01_h2_by_trait.csv (154 rows) exists, and per-unit predictive ability is stored in the E10 outputs, but neither is tabulated. The number of environments and the phenotype type per dataset need source metadata.
+- The pine phenotype is still described as "suggest[ing] family- or clone-level values" (l.201), without a check against Resende et al. (2012).
+- The Limitations do state phenotype-type uncertainty and that genotype × environment interaction was not modelled.
+- **To close:** (a) add a supplementary table of per-trait GBLUP h² (from r01_h2_by_trait.csv) and per-trait predictive ability (E10, GBLUP, by design), with n. This needs no new data. (b) State the pine phenotype definition from Resende et al. (2012), or state explicitly that the source does not specify it. (c) Report the number of environments where the source gives it, otherwise "not reported in source".
+
+### R01-15: partial
+- Done: q = 0.3 is in Table S2. The Methods (l.53) and Limitations (l.201) explain why c is set on the training phenotypes and that checks are not identified in these data; the check-based threshold therefore cannot be done and is honestly stated. The Discussion (l.189) has one breeding-terms remark on the empty-list case ("attractive when advancing an inferior line is costly and advancing nothing is acceptable"; a fixed-capacity breeder gains nothing over truncation).
+- Still open: there is no within-cohort threshold sensitivity, even as an evaluation-only definition, and no statement that the FDR magnitudes are conditional on this choice of c. The operating α (0.1–0.2) is still not discussed in terms of what error a breeder can accept, given the power of 0.08–0.17.
+- **To close:** (a) either run an evaluation-only sensitivity with "superior" defined as the top q of the candidate cohort (truncation and LGO-CS at least), or add to the Limitations that all FDR magnitudes are conditional on a training-population threshold and that a cohort-relative or check-based definition was not evaluated. (b) Add one or two sentences in "What a breeder can take from this" on choosing α, relating the tolerated share of inferior advanced lines to the power cost (Table 2) and the empty-list action (advance nothing, or fall back to truncation, or to the max ŷ > c triage).
+
+### Summary of pass 2
+- Closed: R01-06 and R01-07.
+- Partial, each with a text-level or re-analysis-level fix that needs no new data: R01-01, R01-02, R01-08, R01-11, R01-12, R01-15.
+- No new FATAL or MAJOR problem was found.
+- New MINOR problems: the response addendum wrongly states that E10 reports leave-group-out CV predictive ability (R01-08), and Table S12 has a duplicated "α" column header.

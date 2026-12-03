@@ -95,3 +95,4 @@
 - 2026-12-03T14:36:53Z [resume] session 17 on claude/practical-keller-7zjib4: ff to nifty-ritchie-k98icy (session 16); E10 release resumed (3 workers)
 - 2026-12-03T15:04:00Z [J.R1] E10 complete+analysed; R01 verifier 9 closed/8 partial; fixes for R01-01/02/08/11
 - 2026-12-03T18:53:39Z [resume] session 18 on claude/pensive-faraday-mkp7ty; ff to practical-keller-7zjib4 (session 17); verify_state OK; verifier pass 2 on R01 non-minor partials launched
+- 2026-12-03T18:57:48Z [J.R1] verifier pass 2: R01-06/07 closed; fixes for R01-01/02/08/11/12/15 applied (S16 table, limitations, breeder guidance); render 0 unknowns

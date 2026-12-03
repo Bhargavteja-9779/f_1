@@ -176,3 +176,11 @@ They are cited in the Introduction and Discussion.
 - **R01-02.** Methods now report training, calibration and candidate set sizes and the number of truly superior candidates per partition on the locked data (median 2 under new-group shift), from results/release/r01_sizes.csv. No realistic-size scenario was added; remains partial.
 - **R01-08.** The unsupported claim that within-group predictive ability "can be estimated from a few phenotyped lines" was replaced by estimation through leave-group-out cross-validation on historical data, which E10 reports.
 - Not addressed (need new data, analyses or author decisions): R01-06 (no cycle-structured dataset), R01-07 (independent registry deposit — authors), R01-12 (per-trait h²/environments; pine phenotype check), R01-15 (within-cohort threshold sensitivity; acceptable α).
+
+## Addendum (session 18, after verifier pass 2)
+- R01-01: Results sentence on direction limited to E1/E2 (E3, E5, E7 upper tail only); Methods states why barley BaMMV/BaYMV and bean PHI have no direction (undocumented scoring/code; not inferred).
+- R01-02: Limitations "Fifth" now states the small candidate sets (median, 10th–90th percentile) and that evidence for >50 candidates comes from one stratum of the independent datasets; Results narrowed to LGO-CS and reports that the plug-in FDR rises with set size (0.067 to 0.256).
+- R01-08: the leave-group-out cross-validation recommendation now cites literature and states that we did not test how well it tracks realised ability in a new group. Novelty and article type are left to the editor.
+- R01-11: Results "three secondary" conclusions, adding plug-in (valid with GBLUP, FDR 0.094; fails with GBLUP-PC, 0.184, 15.3% of units); Abstract names it.
+- R01-12: new Supplementary Table S16 (per-trait h² and predictive ability with partitions); Limitations state that EasyGeSe reports neither environments nor the pine phenotype unit.
+- R01-15: Limitations state that all FDRs are relative to the training-population threshold; breeder section adds how to choose α against its power cost and what to do when no list is returned.

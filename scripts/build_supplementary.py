@@ -191,6 +191,29 @@ def r01_tables():
               "(a)", "", md(d[["Stratum", "Level", "Rule", "partitions", "FDR", "Lists returned", "FDR of returned lists", "Power"]].rename(columns={"partitions": "Partitions"})), "",
               "(b)", "", md(cg[["Dataset", "Grouping", "n_groups", "n_cal_groups", "units", "RM-CS FDR (95% CI)"]].rename(columns={"n_groups": "Groups", "n_cal_groups": "Calibration groups", "units": "Units"})), "",
               "(c)", "", md(dw[["Scenario", "Rule", "FDR, unit-weighted", "FDR, dataset-weighted (95% CI)", "Units with CI above α, by dataset"]]), ""]
+    # Table S16 (post hoc, review R01-12): heritability and predictive ability by trait
+    hf = R / "release" / "r01_h2_by_trait.csv"
+    if hf.exists():
+        import glob as _g
+        h = pd.read_csv(hf); h = h[h.design == "random"].drop(columns="design")
+        fs = _g.glob(str(R / "runs" / "E10" / "*" / "release" / "*" / "*" / "metrics.csv.gz"))
+        if fs:
+            e = pd.concat([pd.read_csv(f, usecols=lambda c: c in ("design", "model", "rep", "dataset", "trait", "pa", "rule", "alpha", "q")) for f in fs])
+            e = e[(e.model == "GBLUP") & (e.rule == "truncation") & (e.alpha == 0.2) & (e.q == 0.2)]
+            pa = e.groupby(["dataset", "trait", "design"]).agg(pa=("pa", "mean"), n=("pa", "count")).reset_index()
+            pa = pa.pivot_table(index=["dataset", "trait"], columns="design", values=["pa", "n"]).reset_index()
+            pa.columns = ["dataset", "trait"] + [f"{a}_{b}" for a, b in pa.columns[2:]]
+            h = h.merge(pa, on=["dataset", "trait"], how="left")
+        h["Dataset"] = h.dataset.map(lambda x: DSN.get(x, x)); h["Trait"] = h.trait; h["h² (GBLUP, REML)"] = h.h2.map(lambda x: f"{x:.2f}")
+        cols = ["Dataset", "Trait", "h² (GBLUP, REML)"]
+        for de, lab in (("random", "random split"), ("newgroup", "new group")):
+            if f"pa_{de}" in h:
+                h[f"Predictive ability, {lab}"] = h[f"pa_{de}"].map(lambda x: "–" if pd.isna(x) else f"{x:.2f}")
+                h[f"Partitions, {lab}"] = h[f"n_{de}"].map(lambda x: "–" if pd.isna(x) else f"{int(x)}")
+                cols += [f"Predictive ability, {lab}", f"Partitions, {lab}"]
+        S += ["## Supplementary Table S16. Heritability and predictive ability by trait, locked data (post hoc)", "",
+              "h²: mean GBLUP REML estimate over random-split partitions (training lines). Predictive ability: mean Pearson correlation between GBLUP predictions and phenotypes of the candidates (E10, GBLUP rows), with the number of partitions. New-group values are pooled over groupings. EasyGeSe does not report the number of environments or, for pine, whether phenotypes are individual-tree, family or clonal values.", "",
+              md(h[cols]), ""]
     return S
 
 

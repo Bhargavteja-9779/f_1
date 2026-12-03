@@ -1132,3 +1132,87 @@ Sensitivity: share of partitions containing the target in which the rule returne
 | random split      | Plug-in                |                0.295 | 0.365 (0.294–0.446)              | Barley 2/2; Common bean 5/5; Lentil 5/5; Loblolly pine 12/17; Rice 7/30; Soybean 2/2; Wheat 14/16  |
 | random split      | Truncation (top q)     |                0.51  | 0.512 (0.435–0.580)              | Barley 2/2; Common bean 5/5; Lentil 5/5; Loblolly pine 15/17; Rice 30/30; Soybean 2/2; Wheat 16/16 |
 
+## Supplementary Table S16. Heritability and predictive ability by trait, locked data (post hoc)
+
+h²: mean GBLUP REML estimate over random-split partitions (training lines). Predictive ability: mean Pearson correlation between GBLUP predictions and phenotypes of the candidates (E10, GBLUP rows), with the number of partitions. New-group values are pooled over groupings. EasyGeSe does not report the number of environments or, for pine, whether phenotypes are individual-tree, family or clonal values.
+
+| Dataset       | Trait                            |   h² (GBLUP, REML) |   Predictive ability, random split |   Partitions, random split |   Predictive ability, new group |   Partitions, new group |
+|:--------------|:---------------------------------|-------------------:|-----------------------------------:|---------------------------:|--------------------------------:|------------------------:|
+| Barley        | BaMMV                            |               0.7  |                               0.64 |                        100 |                            0.2  |                     100 |
+| Barley        | BaYMV                            |               0.41 |                               0.5  |                        100 |                            0.16 |                     100 |
+| Common bean   | DF                               |               0.63 |                               0.74 |                        100 |                            0.62 |                     100 |
+| Common bean   | DPM                              |               0.57 |                               0.64 |                        100 |                            0.54 |                     100 |
+| Common bean   | PHI                              |               0.27 |                               0.37 |                        100 |                            0.29 |                      99 |
+| Common bean   | X100SdW                          |               0.54 |                               0.64 |                        100 |                            0.45 |                      99 |
+| Common bean   | Yd                               |               0.24 |                               0.39 |                        100 |                            0.27 |                     100 |
+| Lentil        | DTF                              |               0.8  |                               0.76 |                        100 |                            0.15 |                      89 |
+| Lentil        | DTM                              |               0.63 |                               0.82 |                        100 |                            0.33 |                      93 |
+| Lentil        | DTS                              |               0.72 |                               0.83 |                        100 |                            0.28 |                      82 |
+| Lentil        | REP                              |               0.65 |                               0.65 |                        100 |                            0.16 |                      94 |
+| Lentil        | VEG                              |               0.77 |                               0.78 |                        100 |                            0.23 |                      90 |
+| Loblolly pine | BA                               |               0.82 |                               0.74 |                        100 |                            0.52 |                     196 |
+| Loblolly pine | BD                               |               0.85 |                               0.77 |                        100 |                            0.46 |                     194 |
+| Loblolly pine | BLC                              |               0.79 |                               0.82 |                        100 |                            0.45 |                     193 |
+| Loblolly pine | CWAC                             |               0.78 |                               0.66 |                        100 |                            0.47 |                     192 |
+| Loblolly pine | CWAL                             |               0.82 |                               0.72 |                        100 |                            0.5  |                     200 |
+| Loblolly pine | DBH                              |               0.81 |                               0.64 |                        100 |                            0.41 |                     196 |
+| Loblolly pine | HT                               |               0.71 |                               0.6  |                        100 |                            0.39 |                     193 |
+| Loblolly pine | HTLC                             |               0.75 |                               0.8  |                        100 |                            0.47 |                     197 |
+| Loblolly pine | c5c6                             |               0.92 |                               0.89 |                        100 |                            0.57 |                     195 |
+| Loblolly pine | density                          |               0.95 |                               0.95 |                        100 |                            0.74 |                     196 |
+| Loblolly pine | gall                             |               0.94 |                               0.84 |                        100 |                            0.53 |                     193 |
+| Loblolly pine | lateWood.4                       |               0.86 |                               0.91 |                        100 |                            0.66 |                     197 |
+| Loblolly pine | lignin                           |               0.88 |                               0.9  |                        100 |                            0.61 |                     195 |
+| Loblolly pine | rootnum                          |               0.89 |                               0.87 |                        100 |                            0.6  |                     194 |
+| Loblolly pine | rootnumbin                       |               0.87 |                               0.83 |                        100 |                            0.56 |                     193 |
+| Loblolly pine | rustbin                          |               0.9  |                               0.82 |                        100 |                            0.45 |                     193 |
+| Loblolly pine | stiffnessTree                    |               0.9  |                               0.84 |                        100 |                            0.58 |                     194 |
+| Rice          | Alkali_spreading_value           |               0.23 |                               0.32 |                        100 |                            0.17 |                     132 |
+| Rice          | Amylose_content                  |               0.5  |                               0.72 |                        100 |                            0.28 |                     147 |
+| Rice          | Blast_resistance                 |               0.35 |                               0.58 |                        100 |                            0.28 |                     134 |
+| Rice          | Brown_rice_length_width_ratio    |               0.67 |                               0.7  |                        100 |                            0.45 |                     139 |
+| Rice          | Brown_rice_seed_length           |               0.55 |                               0.66 |                        100 |                            0.39 |                     134 |
+| Rice          | Brown_rice_seed_width            |               0.61 |                               0.71 |                        100 |                            0.4  |                     130 |
+| Rice          | Brown_rice_surface_area          |               0.36 |                               0.54 |                        100 |                            0.21 |                     131 |
+| Rice          | Brown_rice_volume                |               0.49 |                               0.64 |                        100 |                            0.27 |                     135 |
+| Rice          | Culm_habit                       |               0.45 |                               0.62 |                        100 |                            0.14 |                     134 |
+| Rice          | FT_ratio_of_Arkansas_Aberdeen    |               0.39 |                               0.21 |                        100 |                            0.03 |                     127 |
+| Rice          | Flag_leaf_length                 |               0.22 |                               0.41 |                        100 |                            0.2  |                     141 |
+| Rice          | Flag_leaf_width                  |               0.57 |                               0.69 |                        100 |                            0.36 |                     138 |
+| Rice          | Florets_per_panicle              |               0.35 |                               0.41 |                        100 |                            0.23 |                     126 |
+| Rice          | Flowering_time_at_Aberdeen       |               0.32 |                              -0    |                        100 |                           -0.09 |                     127 |
+| Rice          | Flowering_time_at_Arkansas       |               0.42 |                               0.34 |                        100 |                            0.1  |                     135 |
+| Rice          | Panicle_fertility                |               0.29 |                               0.25 |                        100 |                            0.21 |                     140 |
+| Rice          | Panicle_length                   |               0.44 |                               0.63 |                        100 |                            0.25 |                     131 |
+| Rice          | Panicle_number_per_plant         |               0.54 |                               0.82 |                        100 |                            0.39 |                     132 |
+| Rice          | Plant_height                     |               0.65 |                               0.63 |                        100 |                            0.21 |                     128 |
+| Rice          | Primary_panicle_branch_number    |               0.3  |                               0.53 |                        100 |                            0.33 |                     143 |
+| Rice          | Protein_content                  |               0.23 |                               0.28 |                        100 |                            0.12 |                     138 |
+| Rice          | Seed_length                      |               0.52 |                               0.57 |                        100 |                            0.33 |                     147 |
+| Rice          | Seed_length_width_ratio          |               0.66 |                               0.67 |                        100 |                            0.41 |                     136 |
+| Rice          | Seed_number_per_panicle          |               0.22 |                               0.25 |                        100 |                            0.12 |                     141 |
+| Rice          | Seed_surface_area                |               0.41 |                               0.48 |                        100 |                            0.2  |                     127 |
+| Rice          | Seed_volume                      |               0.53 |                               0.59 |                        100 |                            0.33 |                     126 |
+| Rice          | Seed_width                       |               0.63 |                               0.68 |                        100 |                            0.39 |                     142 |
+| Rice          | Straighthead_suseptability       |               0.53 |                               0.57 |                        100 |                            0.18 |                     130 |
+| Rice          | Year06Flowering_time_at_Arkansas |               0.49 |                               0.31 |                        100 |                            0.11 |                     149 |
+| Rice          | Year07Flowering_time_at_Arkansas |               0.32 |                               0.38 |                        100 |                            0.15 |                     130 |
+| Soybean       | C13                              |               0.34 |                               0.37 |                        100 |                            0.2  |                      65 |
+| Soybean       | Wilt                             |               0.76 |                               0.39 |                        100 |                            0.09 |                      90 |
+| Wheat         | DTR                              |               0.31 |                               0.45 |                        100 |                            0.21 |                      76 |
+| Wheat         | EW                               |               0.12 |                               0.55 |                        100 |                            0.17 |                      81 |
+| Wheat         | FHB                              |               0.69 |                               0.69 |                        100 |                            0.22 |                      81 |
+| Wheat         | GH                               |               0.57 |                               0.57 |                        100 |                            0.29 |                      80 |
+| Wheat         | GPE                              |               0.24 |                               0.32 |                        100 |                            0.1  |                      72 |
+| Wheat         | GY                               |               0.65 |                               0.53 |                        100 |                            0.05 |                      78 |
+| Wheat         | HAG                              |               0.39 |                               0.52 |                        100 |                            0.34 |                      80 |
+| Wheat         | HD                               |               0.76 |                               0.66 |                        100 |                            0.39 |                      80 |
+| Wheat         | PC                               |               0.82 |                               0.62 |                        100 |                            0.17 |                      80 |
+| Wheat         | PH                               |               0.87 |                               0.78 |                        100 |                            0.22 |                      82 |
+| Wheat         | SDS                              |               0.74 |                               0.78 |                        100 |                            0.54 |                      76 |
+| Wheat         | SEP                              |               0.6  |                               0.47 |                        100 |                            0.2  |                      69 |
+| Wheat         | STC                              |               0.84 |                               0.51 |                        100 |                            0.28 |                      82 |
+| Wheat         | SW                               |               0.63 |                               0.76 |                        100 |                            0.31 |                      72 |
+| Wheat         | TKW                              |               0.41 |                               0.54 |                        100 |                            0.27 |                      83 |
+| Wheat         | ZEL                              |               0.83 |                               0.77 |                        100 |                            0.52 |                      75 |
+
