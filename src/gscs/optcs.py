@@ -66,6 +66,8 @@ def encode(y, c, encoding="binary"):
 
 
 def _reml_delta(K, yT):
+    if np.ptp(yT) == 0:          # constant encoded labels: predictions are constant for any delta
+        return 1.0
     return GBLUPK().fit(K, yT).delta
 
 
@@ -90,6 +92,8 @@ def gblup_fit_predict(K, delta=None):
     def fit_predict(train_idx, pred_idx, y_train):
         train_idx = np.asarray(train_idx); pred_idx = np.asarray(pred_idx)
         Ktr = K[np.ix_(train_idx, train_idx)]
+        if delta is None and np.ptp(y_train) == 0:
+            return np.full(len(pred_idx), float(np.asarray(y_train)[0]))
         if delta is None:
             m = GBLUPK().fit(Ktr, y_train)
             return m.predict(K[np.ix_(pred_idx, train_idx)])

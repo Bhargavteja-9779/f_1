@@ -1,0 +1,2 @@
+unit E13/rice/FT_ratio_of_Arkansas_Aberdeen/km10: 1020 rows
+wall_seconds: 0.5

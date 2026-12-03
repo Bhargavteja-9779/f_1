@@ -1,0 +1,2 @@
+unit E13/wheatG/PH/km10: 1080 rows
+wall_seconds: 0.6
