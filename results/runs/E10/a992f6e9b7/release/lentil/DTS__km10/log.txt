@@ -1,0 +1,2 @@
+unit E10/lentil/DTS/km10: 17712 rows
+wall_seconds: 11.0
