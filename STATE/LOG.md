@@ -75,3 +75,4 @@
 - 2026-12-03T10:05:37Z [resume] session 13 on claude/pensive-faraday-mkp7ty; ff to practical-keller-7zjib4 (session 12, E4 18/18 DONE); verify_state OK; running dev analysis
 - 2026-12-03T10:14:01Z [J.R0] R00-02: E4 complete; e4 text in Results + Discussion; S1 rebuilt (18 units, LGO-CS); render 0 unknown placeholders; style_lint 0; response Addendum 5
 - 2026-12-03T10:18:12Z [J.R0] R00-02 verifier: numbers 0 mismatches; fixes (a)-(d) applied (S1 caption, skipped partitions 323/360, RM-CS per-model verdict, hyperparameter sharing); R00-02 closed. Open: human-only R00-08/09/27
+- 2026-12-03T10:18:43Z [J.R0] R0 revision complete (all author-fixable R00 issues closed); milestone review-R0. [J.R1] R1 domain-expert review launched
