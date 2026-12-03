@@ -99,3 +99,4 @@
 - 2026-12-03T19:00:26Z [J.R1] verifier pass 3: R01-01/02/08/11/15 closed; R01-12 pine phenotype definition from Resende 2012 (checked in full text) -> closed. All non-minor R1 issues closed
 - 2026-12-03T19:09:13Z [J.R2] R2 references verified (Crossref/arXiv); novelty concern accepted -> E.6.5 iteration 3 plan in DECISIONS.md (E12: Lee & Ren hierarchical e-values + post hoc FDP bounds)
 - 2026-12-03T19:18:49Z [stop] user stop (new account): hierarchical.py + tests committed; E12 not yet wired; see HANDOFF STOP POINT session 18
+- 2026-12-03T19:27:56Z [resume] session 19 on claude/sharp-knuth-vtz61f: merged pensive-faraday-mkp7ty (session 18, most advanced); data checksums OK; verify_state OK; 31 tests; Amendment 7 logged; E12 wired; quick OK; dev E12 started
