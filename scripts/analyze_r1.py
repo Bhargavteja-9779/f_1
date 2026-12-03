@@ -86,5 +86,20 @@ def e10():
     print(pd.read_csv(OUT / "e10_shift_dependence.csv").round(3).to_string())
 
 
+def e11():
+    """Amendment 6 (dev only): fixed 20% candidate cohort vs a cohort re-drawn in every partition."""
+    if scope != "dev":
+        return
+    d = load("E11")
+    if d.empty:
+        return
+    rng = np.random.default_rng(20261207)
+    us = unit_summary(d, ["design", "dataset", "trait", "grouping", "rule", "alpha", "q"], rng)
+    us.to_csv(OUT / "unit_summary_E11.csv", index=False)
+    p = pooled(us, ["design", "rule", "alpha", "q"], rng); p.to_csv(OUT / "pooled_E11.csv", index=False)
+    print("E11", scope, "units", us[["design", "dataset", "trait"]].drop_duplicates().groupby("design").size().to_dict())
+    print(p[(p.alpha == 0.2) & (p.q == 0.2)][["design", "rule", "units", "fdr", "fdr_hi", "share_units_ci_above_alpha", "valid", "cfdr"]].round(3).to_string())
+
+
 if __name__ == "__main__":
-    e9(); e10()
+    e9(); e10(); e11()
