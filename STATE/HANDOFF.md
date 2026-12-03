@@ -166,3 +166,9 @@
 - E4 run KILLED (pine 6/6, wheatG 4/6, rice 1/6 units DONE) → rerun `python run_all.py --mode full --exp E4 --workers 2` (~7 h).
 - Uncommitted-then: scripts/make_figures.py (Fig4B terciles) and manuscript_numbers.py (design_counts keys) — committed in this stop commit; regenerate figures/numbers.
 - Then: render_manuscript.py must report 0 unknown placeholders; then Part J (R0 desk check, J.2b patterns already in REVIEW/real_reviewer_patterns.md).
+
+## Session 14 end (user hit usage limit)
+- response_R01.md drafted (all 22 points); R01-11 and R01-13 have "[Numbers pending]" markers to replace.
+- dev E10 complete (173 units, 0 FAIL), reproduction exact. Release E10 was started and stopped part-way; dev E11 stopped part-way (pine remaining). Both resume via DONE markers; see state.json next_action.
+- analyze_r1.py now has e11() (dev only) writing results/dev/pooled_E11.csv used by manuscript_numbers e11.* keys.
+- Runs need the f_1 environment (zenodo access) for data download.
