@@ -50,3 +50,8 @@
 ## 2026-12-01T23:16:59Z — Deviation 8: plant-only primary pool (restoring LOCK.md roles)
 - R00-08/R00-17: pig and oyster were "external, supplementary" in the lock but pooled in primary estimates. Restore the lock. Alternatives: keep all-dataset pool and record a deviation (rejected: the lock is the pre-registered document); report both as co-primary (rejected: no pre-registered basis).
 - Integrity safeguard: the change makes the LGO-CS unit-level verdict at alpha 0.2 pass with the primary seed (6/124) although seed stability gives 6-7 (median 7); we report the verdict as borderline / not met regardless. Both pools reported.
+
+## 2026-12-03T10:28:43Z — Amendment 4: trait direction (review R01-01, FATAL)
+- Finding verified: code uses the upper phenotypic tail for every trait (as pre-registered); disease scores (FHB, SEP, DTR, gall, rust, wilt, straighthead) therefore count susceptible lines as "superior".
+- Options: (a) relabel only ("upper tail") — rejected alone: the reviewer asked for evidence that conclusions hold in the agronomically relevant direction; (b) replace the primary analysis by direction-corrected one — rejected: changes a pre-registered endpoint after seeing results; (c) keep pre-registered analysis as primary, relabel it, and add a post hoc desirable-direction rerun (E9) on traits with a documented direction, with the direction table committed before running — CHOSEN.
+- Direction table: conservative; undocumented codes and traits with intermediate or environment-dependent optima get 0. Consequence: only 3 directed traits in the independent locked datasets (bean Yd, X100SdW; soybean Wilt); stated as a limitation.
