@@ -64,3 +64,4 @@
 - 2026-12-03T04:08:18Z [G.exp] E4 died again (container restart; 265 checkpoints, 11/18 DONE); restarted (results/full_dev_run_E4_s8c.log)
 - 2026-12-03T04:26:49Z [stop] user stop (new account): E4 stopped at 12/18 DONE, 278 checkpoints; see HANDOFF STOP POINT session 8
 - 2026-12-03T05:34:23Z session 9: ff-merged pensive-faraday-mkp7ty into claude/sharp-knuth-vtz61f; switched to env f_1; data OK; verify_state OK; 19 tests pass
+- 2026-12-03T06:15:25Z session 9 stop (user): E4 13/18 DONE, 305 checkpoints; verifier pass 4 R00-12 closed, R00-23 fixes applied

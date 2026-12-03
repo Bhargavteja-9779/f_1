@@ -1,5 +1,12 @@
 # HANDOFF (updated 2026-12-02, session 7)
 
+## STOP POINT session 9 (user stop; continuing in a new account) — read first
+- Branch: claude/sharp-knuth-vtz61f, all work pushed (contains everything from pensive-faraday-mkp7ty + session 9).
+- E4 stopped by the user at 13/18 units DONE, 305 replicate checkpoints committed; restart resumes from them (command in state.json next_action; ~1.5 h left on 4 CPUs).
+- Environment: Default env blocks zenodo.org; switch to personal env 'f_1' (or create one allowing zenodo.org, api.crossref.org, eutils.ncbi.nlm.nih.gov, export.arxiv.org, www.ebi.ac.uk, www.frontiersin.org) and run scripts/setup_env.sh.
+- Verifier pass 4: R00-12 closed; R00-23 still partial -> three text fixes applied (response_R00.md Addendum 4), need verifier pass 5. Manuscript build not yet re-rendered after these source edits (render after E4).
+- Remaining open: R00-02 (E4), R00-23 (verify), human-only R00-08/09/27.
+
 ## STOP POINT session 8 (user stop; continuing in a new account) — read first
 - Branch: claude/pensive-faraday-mkp7ty, all work pushed. E4 stopped by the user at 12/18 units DONE, 278 replicate checkpoints committed; restart resumes from them (command in state.json next_action; ~2-3 h left on 4 CPUs).
 - Environment: needs a cloud env allowing zenodo.org (personal env 'f_1' exists in the old account; a new account must create one: zenodo.org, api.crossref.org, eutils.ncbi.nlm.nih.gov, export.arxiv.org, www.ebi.ac.uk, www.frontiersin.org) and run scripts/setup_env.sh. Container restarts killed E4 twice this session; always restart from checkpoints.
