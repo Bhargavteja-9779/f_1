@@ -107,7 +107,7 @@ We thank the reviewer for a detailed and constructive report. We made the change
 - **E11 (Amendment 6, development data only, no locked data)** compares a fixed 20% candidate cohort with a cohort re-drawn in every partition, using identical training and calibration draws.
 - The Results ("Average FDR control under random splits") report the unit-level counts for both designs and conclude that the release E1 FDR on the development datasets is conditional on one cohort. The planned verdict is kept.
 - The explanation is no longer in the Abstract.
-- *[Numbers pending: dev E11 running at the time of writing.]*
+- Result (results/dev/pooled_E11.csv, α = 0.2, q = 0.2, 63 units per design): units with an FDR interval entirely above α were 11 (RM-CS) and 17 (LGO-CS) of 63 with a fixed cohort, against 0 and 0 with a re-drawn cohort; the pooled FDR was similar (LGO-CS 0.117 [0.083, 0.156] vs 0.094 [0.080, 0.107]; RM-CS 0.125 vs 0.113). The pre-stated hypothesis of Amendment 6 is supported. The Bayesian FDR rule also failed the unit criterion with a fixed cohort (15.9% of units) and narrowly with a re-drawn one (6.3%).
 
 ## R01-14 (MODERATE): local calibration arithmetically crippled
 
