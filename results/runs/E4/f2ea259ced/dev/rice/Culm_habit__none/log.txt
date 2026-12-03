@@ -1,0 +1,2 @@
+unit E4/rice/Culm_habit/none: 7704 rows
+wall_seconds: 13987.6
