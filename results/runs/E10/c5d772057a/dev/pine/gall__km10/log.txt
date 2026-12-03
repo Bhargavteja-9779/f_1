@@ -1,0 +1,2 @@
+unit E10/pine/gall/km10: 20736 rows
+wall_seconds: 52.9
