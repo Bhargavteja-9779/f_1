@@ -1,6 +1,6 @@
 {
   "phase": "P6_review_R1_revision",
-  "step": "J.R2_next",
+  "step": "E.6.5_novelty_iter3",
   "status": "in_progress",
   "completed_steps": [
     "C.1",
@@ -22,7 +22,7 @@
     "J.R0",
     "J.R1"
   ],
-  "next_action": "R1 done (all FATAL/MAJOR/MODERATE closed; minor R01-18..22 open). Next: review R2 (novelty and prior art, fresh subagent, per MASTER_PROMPT J.4) -> REVIEW/review_R02.md + issues.csv; then author mode, verifier.",
+  "next_action": "Novelty iteration 3 (DECISIONS.md, R2): (1) implement Lee & Ren 2025 hierarchical conformal e-value selection (arXiv 2501.02514) and post hoc FDP bounds (arXiv 2605.20726 / 2310.18108) in src/gscs with tests; (2) Amendment 7 (E12) committed before running; dev then release run with same E2 partitions/seeds; (3) correct novelty claims and cite R2 references (R02-01..12); (4) response_R02, verifier, benchmark gate re-run (E.6), then R3.",
   "target_journal": "Frontiers in Plant Science (section TBD with topic)",
   "topic": "Error-controlled (FDR) selection of breeding candidates from genomic predictions via conformal selection, robust to relatedness/population shift between training and candidate sets",
   "method": "Conformal selection (Jin & Candes 2023) with relationship-matched (group-disjoint) calibration; GBLUP/RKHS/LightGBM scores; baselines truncation, plug-in, interval, Bayesian FDR, shared-calibration CS, relatedness-weighted CS",
@@ -31,7 +31,7 @@
   "open_fatal": 0,
   "open_major": 7,
   "open_moderate": 8,
-  "novelty_iteration": 2,
+  "novelty_iteration": 3,
   "benchmark_score": 39,
   "benchmark_gate_passed": true,
   "consecutive_minor_only_rounds": 0,
@@ -39,5 +39,5 @@
   "session_seq": 18,
   "working_branch": "claude/pensive-faraday-mkp7ty",
   "last_commit": null,
-  "updated_utc": "2026-12-03T19:00:26Z"
+  "updated_utc": "2026-12-03T19:09:13Z"
 }
