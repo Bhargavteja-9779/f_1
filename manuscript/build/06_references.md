@@ -22,6 +22,8 @@ Blondel, M., Onogi, A., Iwata, H., Ueda, N. (2015). A Ranking Approach to Genomi
 
 Boger, R. S., Chithrananda, S., Angelopoulos, A. N., Yoon, P. H., Jordan, M. I., Doudna, J. A. (2025). Functional protein mining with conformal guarantees. *Nature Communications* 16, 85. doi: 10.1038/s41467-024-55676-y
 
+Choi, S. (2026). Conformal Selection under Prevalence Shift: FDR Bounds and Finite Calibration. *arXiv*. arXiv:2606.22336 [Preprint]
+
 Clark, S. A., Hickey, J. M., Daetwyler, H. D., van der Werf, J. H. (2012). The importance of information on relatives for the prediction of genomic breeding values and the implications for the makeup of reference data sets in livestock breeding schemes. *Genetics Selection Evolution* 44, 4. doi: 10.1186/1297-9686-44-4
 
 Crossa, J., Pérez-Rodríguez, P., Cuevas, J., Montesinos-López, O., Jarquín, D., de los Campos, G., Burgueño, J., González-Camacho, J. M., Pérez-Elizalde, S., Beyene, Y., et al. (2017). Genomic Selection in Plant Breeding: Methods, Models, and Perspectives. *Trends in Plant Science* 22, 961-975. doi: 10.1016/j.tplants.2017.08.011
@@ -29,6 +31,8 @@ Crossa, J., Pérez-Rodríguez, P., Cuevas, J., Montesinos-López, O., Jarquín, 
 Diaz, S., Ariza-Suarez, D., Izquierdo, P., Lobaton, J. D., de la Hoz, J. F., Acevedo, F., Duitama, J., Guerrero, A. F., Cajiao, C., Mayor, V., et al. (2020). Genetic mapping for agronomic traits in a MAGIC population of common bean (Phaseolus vulgaris L.) under drought conditions. *BMC Genomics* 21, 799. doi: 10.1186/s12864-020-07213-6
 
 Dunn, R., Wasserman, L., Ramdas, A. (2023). Distribution-Free Prediction Sets for Two-Layer Hierarchical Models. *Journal of the American Statistical Association* 118, 2491-2502. doi: 10.1080/01621459.2022.2060112
+
+Gazin, U., Blanchard, G., Roquain, E. (2024). Transductive conformal inference with adaptive scores. *arXiv*. arXiv:2310.18108 [Preprint]
 
 Gazin, U., Heller, R., Marandon, A., Roquain, E. (2025). Selecting informative conformal prediction sets with false coverage rate control. *Journal of the Royal Statistical Society Series B: Statistical Methodology* 87, 909-929. doi: 10.1093/jrsssb/qkae120
 
@@ -60,11 +64,15 @@ Kaler, A. S., Ray, J. D., Schapaugh, W. T., King, C. A., Purcell, L. C. (2017). 
 
 Kang, H. M., Zaitlen, N. A., Wade, C. M., Kirby, A., Heckerman, D., Daly, M. J., Eskin, E. (2008). Efficient Control of Population Structure in Model Organism Association Mapping. *Genetics* 178, 1709-1723. doi: 10.1534/genetics.107.080101
 
+Kumar, P., Bharteey, P. K., Swami, P. (2026). Calibrated genomic selection: split-conformal prediction intervals for deep and linear genomic prediction in simulated sesame (Sesamum indicum L.) panels. *Frontiers in Plant Science* 17, 2021142. doi: 10.3389/fpls.2026.2021142
+
 Lee, Y., Ren, Z. (2025). Selection from Hierarchical Data with Conformal e-values. *arXiv*. arXiv:2501.02514 [Preprint]
 
 Lehermeier, C., Krämer, N., Bauer, E., Bauland, C., Camisan, C., Campo, L., Flament, P., Melchinger, A. E., Menz, M., Meyer, N., et al. (2014). Usefulness of Multiparental Populations of Maize (Zea mays L.) for Genome-Based Prediction. *Genetics* 198, 3-16. doi: 10.1534/genetics.114.161943
 
 Lehermeier, C., Teyssèdre, S., Schön, C. C. (2017). Genetic Gain Increases by Applying the Usefulness Criterion with Improved Variance Prediction in Selection of Crosses. *Genetics* 207, 1651-1661. doi: 10.1534/genetics.117.300403
+
+Malekpouri, M., Lotfi, S. (2026). What Conformal Selection Can Certify in CRISPR Off-Target Design:Benchmark Leakage, Free Baselines, and a Finite-Sample Cohort Requirement. *arXiv*. arXiv:2611.15555 [Preprint]
 
 McCarty, A. J., Allen, S. K., Plough, L. V. (2022). Genome-wide analysis of acute low salinity tolerance in the eastern oyster Crassostrea virginica and potential of genomic selection for trait improvement. *G3: Genes, Genomes, Genetics* 12, jkab368. doi: 10.1093/g3journal/jkab368
 
@@ -100,6 +108,10 @@ Rincent, R., Laloë, D., Nicolas, S., Altmann, T., Brunel, D., Revilla, P., Rodr
 
 Rio, S., Akdemir, D., Carvalho, T., Sánchez, J. I. Y. (2022). Assessment of genomic prediction reliability and optimization of experimental designs in multi-environment trials. *Theoretical and Applied Genetics* 135, 405-419. doi: 10.1007/s00122-021-03972-2
 
+Song, Z., Jin, Y., Candès, E. J. (2026). Everywhere Valid Bounds on False Discovery Proportions in Conformal Inference. *arXiv*. arXiv:2605.20726 [Preprint]
+
+Srivastava, A., Kassetty, K. (2026). Abstention Spends Its Budget on Local Label Variance More Than on Novelty: Auditing Conformal Calibration and Selective Prediction under Molecular Scaffold Shift. *arXiv*. arXiv:2611.01512 [Preprint]
+
 Storey, J. D. (2002). A Direct Approach to False Discovery Rates. *Journal of the Royal Statistical Society Series B: Statistical Methodology* 64, 479-498. doi: 10.1111/1467-9868.00346
 
 Storey, J. D. (2003). The positive false discovery rate: a Bayesian interpretation and the q-value. *The Annals of Statistics* 31, 2013-2035. doi: 10.1214/aos/1074290335
@@ -127,3 +139,5 @@ Xie, L., Qin, J., Rao, L., Tang, X., Cui, D., Chen, L., Xu, W., Xiao, S., Zhang,
 Xu, C., Ganesh, S. K., Zhou, X. (2025). Statistical construction of calibrated prediction intervals for polygenic score-based phenotype prediction. *Nature Genetics* 57, 2891-2900. doi: 10.1038/s41588-025-02360-6
 
 Zhao, K., Tung, C. W., Eizenga, G. C., Wright, M. H., Ali, M. L., Price, A. H., Norton, G. J., Islam, M. R., Reynolds, A., Mezey, J., et al. (2011). Genome-wide association mapping reveals a rich genetic architecture of complex traits in Oryza sativa. *Nature Communications* 2, 467. doi: 10.1038/ncomms1467
+
+Zhu, M., Simeone, O. (2026). Beyond Fixed False Discovery Rates: Post-Hoc Conformal Selection With E-Variables. *IEEE Transactions on Pattern Analysis and Machine Intelligence* 48, 17017-17028. doi: 10.1109/TPAMI.2026.3728067
