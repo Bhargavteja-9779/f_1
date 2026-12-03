@@ -32,6 +32,7 @@ sys.path.insert(0, str(ROOT / "src")); sys.path.insert(0, str(ROOT))
 from gscs import bundle, data                       # noqa: E402
 from gscs.models import GBLUPK, GBLUPKF             # noqa: E402
 from gscs.conformal import cross_conformal_selection, conformal_selection   # noqa: E402
+from gscs.selection import bayes_fdr   # noqa: E402
 
 Q = 0.2; ALPHAS = (0.1, 0.2)
 
@@ -49,6 +50,70 @@ def fit_pred(K, y, tr, te_list, F=None, Fte_list=None):
         return [m.predict(K[np.ix_(te, tr)]) for te in te_list]
     m = GBLUPKF().fit(K[np.ix_(tr, tr)], y[tr], F)
     return [m.predict(K[np.ix_(te, tr)], Fte) for te, Fte in zip(te_list, Fte_list)]
+
+
+from scipy.stats import norm as _norm, multivariate_normal as _mvn
+SGRID = np.r_[0.0, np.linspace(0.01, 1.0, 100)]
+LAMS = np.r_[np.geomspace(0.02, 50, 80), np.inf]
+
+
+def _curves(rho, pi):
+    rho = float(np.clip(rho, -0.95, 0.95)); pi = float(np.clip(pi, 1e-4, 1 - 1e-4)); a = _norm.ppf(1 - pi)
+    s = SGRID[1:]; t = _norm.ppf(1 - s)
+    tp = _mvn(mean=[0, 0], cov=[[1, rho], [rho, 1]]).cdf(np.column_stack([np.full(len(t), -a), -t]))
+    tp = np.clip(tp, 0, np.minimum(s, pi))
+    return np.r_[0.0, 1 - tp / s], np.r_[0.0, tp / pi]
+
+
+def _beta_prior(pis):
+    pis = np.asarray(pis, float); mu = float(np.clip(pis.mean(), 0.02, 0.98)); v = float(pis.var())
+    k = mu * (1 - mu) / v - 1 if v > 0 else 50.0; k = float(np.clip(k, 1.0, 200.0))
+    return mu * k, (1 - mu) * k
+
+
+def ppa_select(y, grp, N, gN, mu_own, mu_c, PT, C, c, m, rng, n_pilot_draws=5):
+    """Pilot-prevalence adaptive selection. List fraction s maximises power - lambda * FDR under a bivariate-normal
+    working model with within-group predictive ability rho_hat (historical groups, leave-group-out predictions) and
+    the group's prevalence estimated from its m-line pilot with a Beta prior (historical groups). lambda is the
+    most liberal value whose mean FDP over historical pseudo-targets (each with its own pilot and leave-group-out
+    predictions, prior refitted without it) is <= alpha."""
+    groups = [g for g in np.unique(gN) if (gN == g).sum() >= m + 5]
+    out = {a: np.zeros(len(C), bool) for a in ALPHAS}
+    if len(groups) < 3:
+        return out
+    pis = {g: float((y[N][gN == g] > c).mean()) for g in groups}
+    rhos, wts = [], []
+    for g in groups:
+        mk = gN == g
+        if np.std(mu_own[mk]) > 0 and np.std(y[N][mk]) > 0:
+            rhos.append(np.corrcoef(mu_own[mk], y[N][mk])[0, 1]); wts.append(mk.sum())
+    rho = float(np.clip(np.average(rhos, weights=wts), 0.0, 0.95)) if rhos else 0.0
+    cache = {}
+    def lists(pi_hat, n):
+        key = round(pi_hat, 4)
+        if key not in cache:
+            cache[key] = _curves(rho, pi_hat)
+        F, P = cache[key]
+        j = np.argmax(P[None, :] - np.where(np.isinf(LAMS), 1e12, LAMS)[:, None] * F[None, :], 1)
+        return np.round(SGRID[j] * n).astype(int)          # list size per lambda
+    fdp = np.zeros(len(LAMS)); cnt = 0
+    for g in groups:
+        A, B = _beta_prior([pis[h] for h in groups if h != g])
+        idx = np.nonzero(gN == g)[0]
+        for _ in range(n_pilot_draws):
+            pil = rng.choice(idx, m, replace=False); cand = np.setdiff1d(idx, pil)
+            k = int((y[N][pil] > c).sum()); n_sel = lists((k + A) / (m + A + B), len(cand))
+            order = cand[np.argsort(-mu_own[cand])]; ysup = y[N][order] > c
+            cum_f = np.r_[0, np.cumsum(~ysup)]
+            fdp += np.where(n_sel > 0, cum_f[n_sel] / np.maximum(n_sel, 1), 0.0); cnt += 1
+    fdp /= cnt
+    A, B = _beta_prior(list(pis.values())); k = int((y[PT] > c).sum())
+    n_sel = lists((k + A) / (m + A + B), len(C)); order = np.argsort(-mu_c)
+    for a in ALPHAS:
+        ok = np.nonzero(fdp <= a)[0]
+        li = ok.min() if ok.size else len(LAMS) - 1                # smallest lambda = most liberal
+        n = int(n_sel[li]); sel = np.zeros(len(C), bool); sel[order[:n]] = True; out[a] = sel
+    return out
 
 
 def choose_pilot(K, idx, m, rng, design):
@@ -99,6 +164,27 @@ def one_partition(K, y, grp, T, N, m, rng, kfold=10, design="random"):
     for a in ALPHAS:
         sel, _ = cross_conformal_selection(y[N], mu_own, mu_te, foldN, c, a)
         add("LGO-CS", sel, mu_te.mean(0)); rows[-1]["alpha"] = a
+
+    # Empirical-Bayes group-offset model from leave-group-out residuals of the historical groups:
+    # residual of line i in group g = d_g + e_i, d_g ~ N(0, tau2), e_i ~ N(0, s2w).
+    res = y[N] - mu_own
+    gm = pd.Series(res).groupby(gN).agg(["mean", "var", "count"])
+    gm = gm[gm["count"] >= 3]
+    s2w = float(np.average(gm["var"], weights=gm["count"] - 1))
+    tau2 = max(float(gm["mean"].var() - np.mean(s2w / gm["count"])), 1e-6)
+    mu0 = muN[0]
+    for a in ALPHAS:
+        # EB-FDR: no pilot; group offset unknown (prior N(0, tau2))
+        add("EB-FDR", bayes_fdr(mu0, np.full(len(C), s2w + tau2), c, a), mu0); rows[-1]["alpha"] = a
+    # PPA: pilot-prevalence adaptive selection, calibrated across historical groups (pseudo-targets)
+    for a, sel in ppa_select(y, grp, N, gN, mu_own, mu0, PT, C, c, m, rng).items():
+        add("PPA", sel, mu0); rows[-1]["alpha"] = a
+    # PB-FDR: pilot residuals (model on N, pilot not in training) update the offset; pilot variance shrunk to s2w
+    rP = y[PT] - muN[1]
+    prec = 1 / tau2 + m / s2w; vd = 1 / prec; d_hat = vd * (rP.sum() / s2w)
+    nu0 = 10.0; s2T = (nu0 * s2w + (m - 1) * float(np.var(rP, ddof=1))) / (nu0 + m - 1)
+    for a in ALPHAS:
+        add("PB-FDR", bayes_fdr(mu0 + d_hat, np.full(len(C), s2T + vd), c, a), mu0); rows[-1]["alpha"] = a
 
     # pilot-matched designs: eligible calibration groups have >= m + 5 lines
     size = {g: int((gN == g).sum()) for g in ug}
