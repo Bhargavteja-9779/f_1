@@ -98,3 +98,4 @@
 - 2026-12-03T18:57:48Z [J.R1] verifier pass 2: R01-06/07 closed; fixes for R01-01/02/08/11/12/15 applied (S16 table, limitations, breeder guidance); render 0 unknowns
 - 2026-12-03T19:00:26Z [J.R1] verifier pass 3: R01-01/02/08/11/15 closed; R01-12 pine phenotype definition from Resende 2012 (checked in full text) -> closed. All non-minor R1 issues closed
 - 2026-12-03T19:09:13Z [J.R2] R2 references verified (Crossref/arXiv); novelty concern accepted -> E.6.5 iteration 3 plan in DECISIONS.md (E12: Lee & Ren hierarchical e-values + post hoc FDP bounds)
+- 2026-12-03T19:18:49Z [stop] user stop (new account): hierarchical.py + tests committed; E12 not yet wired; see HANDOFF STOP POINT session 18

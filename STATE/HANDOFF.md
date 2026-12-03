@@ -1,4 +1,10 @@
 ## Session 17 (branch claude/practical-keller-7zjib4) — read first
+
+## STOP POINT session 18 (user stop; continuing in a new account) — read first
+- Branch: claude/pensive-faraday-mkp7ty, all work pushed. R1 COMPLETE (all FATAL/MAJOR/MODERATE closed; R01-12 closed by author after applying the verifier's single remaining fix — a later verifier should confirm). Minor R01-18..22 open.
+- R2 novelty review (REVIEW/review_R02.md): reject; 5 MAJOR, 2 MODERATE, 5 MINOR. All cited references verified real (Crossref/arXiv). Decision (DECISIONS.md): novelty iteration 3 = correct claims + E12 with Lee & Ren 2025 hierarchical conformal e-values and simultaneous FDP bounds.
+- Done: src/gscs/hierarchical.py (hce_select = Lee & Ren Algorithm 2, alpha_tilde 0.9 alpha, optional U-eBH boost; fdp_upper_bound = Gazin et al. DKW envelope, own transfer to conformal selection) + tests/test_hierarchical.py, tests/test_fdp_bound.py (31 tests pass). Findings: with ONE new group (E2 km10/subpop) hCe selects all-or-none (valid group-level go/no-go); FDP bound valid but loose (~0.93 vs true 0.21 at n=1000, m=200).
+- NOT done: E12 wiring in run_all.py (an attempted edit failed and was not applied), Amendment 7 text, runs, manuscript changes. See state.json next_action.
 - ff to nifty-ritchie-k98icy (session 16). Release E10 completed (205/205 units = E1 79 + E2 126; the '360 jobs' are trait slots, most empty); exact reproduction of GBLUP rows; analyze_r1 release done.
 - E10 corrected a Results claim: with GBLUP-PC the main conclusions hold but shared calibration loses validity and Bayesian returned lists become unreliable (0.457 vs 0.188); abstract and breeder section qualified; R01-11 filled.
 - Verifier R01: 9 closed, 8 partial (REVIEW/verification_R01.md). Session-17 fixes for R01-01/02/08/11 (response_R01.md addendum) await re-verification. Render 0 unknowns, style_lint clean.
