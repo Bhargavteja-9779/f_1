@@ -357,3 +357,5 @@ OK E10 oyster trait_idx=36 0s
 OK E10 oyster trait_idx=37 0s
 OK E10 oyster trait_idx=38 0s
 OK E10 oyster trait_idx=39 0s
+OK E10 barley trait_idx=1 1090s
+OK E10 barley trait_idx=0 1099s
