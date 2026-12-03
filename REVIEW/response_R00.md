@@ -369,3 +369,7 @@ Changes made in response to the verifier's remaining items (statuses are for the
 - R00-12: Results now give the share of partitions returning a list for both local designs (9% with m = 10, 15% with m = 20) next to LGO-CS on the same evaluations (32%, 31%), from results/release/e3_groups.csv.
 - R00-23: the Methods sentence on intervals now limits the claim to estimates quoted in the Results, says the Discussion repeats them without intervals, and marks the interval-free table columns (FDR of returned lists, power by dataset in Table 4 and Supplementary Tables S2–S4, S8, S9) as descriptive.
 - Also: the relatedness-weighted rules are now described as reducing the FDR "without meeting the criterion" (WCS-r pooled FDR 0.185 is below α; its unit-level part fails).
+
+## Addendum 4 (session 9, after verifier pass 4)
+- R00-12: closed by verifier pass 4.
+- R00-23: (a) Methods now states that shares of units, groups, evaluations or partitions (including the share of partitions returning a list) are reported without intervals; (b) Results now print the interval for the Bayesian FDR rule's power under shift; (c) the size-matched truncation comparison now also cites Supplementary Table S8(b), which holds its interval.

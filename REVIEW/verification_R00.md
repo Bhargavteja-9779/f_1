@@ -431,3 +431,50 @@ All three items left open in pass 2 are fixed in supplementary/Supplementary_Mat
 - results/release/e3_groups.csv and e3_returned_lists.csv still label local calibration as rule "RM-CS" and "local10 RM-CS"/"local20 RM-CS". If these files are released as data, relabel the rule, for example "local split CS".
 - Results line 119: "relatedness weights reduced it without removing it (0.185 and 0.206)". The weighted CS pooled FDR (0.185) is below α = 0.2; only its unit-level part fails (share 0.089). Suggested wording: "reduced it (0.185 and 0.206) without meeting the criterion".
 - Figure 5 boxes for LGO-CS, RM-CS, shared calibration and Bayesian use all 346 evaluations, while the local designs use 204/122. The caption does not claim a matched comparison, and Results supplies the matched values, so no change is required. Optionally say in the caption that the local boxes cover fewer evaluations.
+
+## Pass 4 (session 9)
+
+**Date:** 2026-12-03. **Tree checked:** working tree at HEAD 742fec2 (the only uncommitted change is an E4 log). **Scope:** R00-12 and R00-23 only, after Addendum 3 in REVIEW/response_R00.md. R00-02 (E4 pending) was not assessed. STATE/ and DECISIONS.md were not read.
+**Method:**
+- scripts/manuscript_numbers.py was re-run into a scratch directory, and manuscript/source/*.md was rendered from it. Every rendered file is identical to manuscript/build/ (00–09). The regenerated numbers differ from results/manuscript_numbers.json only in the `cand.*` and `units.E2.*` keys, which need the raw data and are not used in the passages checked here.
+- The values quoted below were compared with results/release/e3_groups.csv, e3_returned_lists.csv and pooled_E1E2_allgroupings.csv, with tables/release/Table2_main.md, Table3_paired.md and Table4_by_dataset.md, and with Supplementary Tables S4, S5 and S8.
+
+Verdicts: R00-12 closed; R00-23 partial.
+
+### R00-12 (MODERATE): closed (fix commit a447c24)
+The one item left open in pass 3 (P(R > 0) for local m = 20 and for LGO-CS on the matched evaluations) is fixed, with the wording pass 3 prescribed.
+- **03_results.md line 33** (Manuscript.md line 135) now reads: "at α = 0.2 lists were returned in 9% of partitions with m = 10 and 15% with m = 20, against 32% and 31% for LGO-CS on the same evaluations".
+  - Placeholders: `e3g.local10.local10_RM-CS.a0.2.p_nonempty`, `e3g.local20.local20_RM-CS.a0.2.p_nonempty`, `e3g.local10.LGO-CS_on_local10_evaluations.a0.2.p_nonempty`, `e3g.local20.LGO-CS_on_local20_evaluations.a0.2.p_nonempty`.
+  - e3_groups.csv, scope "matched evaluations", α 0.2, p_nonempty: local10 RM-CS 0.0942, local20 RM-CS 0.1451, LGO-CS on local10 evaluations 0.3232, LGO-CS on local20 evaluations 0.3140. All four match.
+- **Still correct from earlier passes** (re-checked in the rendered text):
+  - Granularity bound 1/(m + 1).
+  - Matched evaluations: 204 in 36 groups and 122 in 31 groups.
+  - Power at α 0.2: 0.084 (0.056–0.112) against 0.228 (0.172–0.280) for m = 10, and 0.109 (0.056–0.164) against 0.202 (0.121–0.288) for m = 20. e3_returned_lists.csv: 0.0836 [0.0563, 0.1120], 0.2279 [0.1716, 0.2797], 0.1089 [0.0556, 0.1635] and 0.2022 [0.1206, 0.2880].
+  - Returned-list FDR: 0.387 (0.329–0.475) against 0.357 (0.302–0.430), and 0.388 (0.327–0.502) against 0.372 (0.292–0.475). File: 0.3872 [0.3294, 0.4754], 0.3572 [0.3015, 0.4301], 0.3879 [0.3272, 0.5021] and 0.3723 [0.2921, 0.4752].
+  - The candidate-line mismatch is stated, with the reason that a line-matched comparison needs a re-run.
+  - Hybrid designs are left as an open problem (04_discussion.md line 17).
+  - The abstract no longer makes a local-calibration claim.
+- **Note, not blocking.** p_nonempty is the mean over evaluations of the share of non-empty partitions. The ratio of pooled replicates (e3_returned_lists.csv nonempty_replicates / replicates) gives slightly different values: 901/9378 = 9.6%, 861/5870 = 14.7%, 3130/9378 = 33.4% and 1885/5870 = 32.1%. The text uses the evaluation-averaged definition, consistently with the mean power in the same paragraph. No change is required.
+
+### R00-23 (MINOR): partial
+**Fixed:** The Methods sentence is now the wording prescribed in pass 3, verbatim. It appears at 02_methods.md line 63 (Manuscript.md line 101): "Every estimate quoted in the Results has a 95% interval, given in the text or in the table or figure cited in the same paragraph (Tables 2–4, Supplementary Tables S2–S10); the Discussion repeats estimates from the Results without intervals. Columns without intervals in the tables (the FDR of returned lists and power by dataset in Table 4 and in Supplementary Tables S2–S4, S8 and S9) are descriptive."
+- The Discussion numbers were checked against the Results: 0.510, 0.680, 0.308, 0.439, 0.120/29%, 0.188/5%, 0.253/0.152, 20%, 0.199–0.228 and 0.439 all appear in the Results. The single exception is "0.167" (04_discussion.md line 21; one-sided interval, returned lists). It is in Table 2 (cfdr 0.1672 [0.1082, 0.2396]), which that sentence cites, so it is acceptable.
+- Everything already fixed in passes 2 and 3 is unchanged:
+  - Table 2 prints α-free rules with one interval, and its verdicts are given per α.
+  - Table 4 prints "[n/a]" for datasets with fewer than 3 units.
+  - The S2 and S3 captions are in place.
+  - The E3 powers have intervals.
+
+**Still missing.** The Methods sentence is still not true as written for the following Results estimates. Pass 3's list of interval-free columns overlooked them, and some were added by the R00-12 fix.
+1. **Share of partitions in which a list was returned** (an estimate of P(R > 0)), with no interval:
+   - Results line 25 (Manuscript.md line 127) gives "29% of partitions", "25%", "37%" and "5%". They are cited to Table 2, whose "Lists returned" column has no interval. pooled_E1E2_allgroupings.csv has prop_empty but no CI for it. The Methods list of descriptive columns does not include "Lists returned".
+   - Results line 33 (Manuscript.md line 135) gives "9% … 15% … 32% and 31%". These appear in no table: S4 has no P(R > 0) column and no matched LGO-CS rows. The paragraph cites no table. e3_groups.csv has no CI for p_nonempty.
+2. **Interval exists, but not in the table or figure cited in the paragraph:**
+   - Results line 21 (Manuscript.md line 123): Bayesian FDR power "0.036". The paragraph cites Table 3, which gives only paired differences. The interval 0.036 (0.025–0.050) is in Table 2 and S8(a); pooled file 0.0364 [0.0246, 0.0498].
+   - Results line 27 (Manuscript.md line 129): "0.188 against 0.189 for returned lists". The paragraph cites only Figures 7A/7B, which have no error bars. The interval of the difference, -0.001 (-0.003–0.000), is in Supplementary Table S8(b), row "new genetic group | Bayesian FDR | 0.2".
+
+**Exact remaining fix (text only; no new analysis):**
+- (a) **02_methods.md line 63.** After "… are descriptive." add: "Shares of units, groups, evaluations or partitions, including the share of partitions in which a list was returned (Table 2, Supplementary Tables S4 and S8, and the E3 comparison in the Results), are reported without intervals." This also covers the unit, group and evaluation shares in Results lines 13, 19, 31 and 33.
+  - Alternative: compute intervals for prop_empty and p_nonempty. The cluster-bootstrap code for e3_returned_lists.csv and the unit bootstrap for pooled_E1E2_allgroupings.csv can produce them.
+- (b) **03_results.md line 21.** Change "(0.036; Hodges–Lehmann …; Table 3)" so that the paragraph also cites Table 2, for example "(0.036, 0.025–0.050; …)" or "…; Tables 2 and 3)".
+- (c) **03_results.md line 27.** Add "Supplementary Table S8(b)" to the citation "(Figures 7A and 7B)".
