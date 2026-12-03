@@ -1,0 +1,2 @@
+unit E10/rice/Straighthead_suseptability/km10: 17064 rows
+wall_seconds: 6.4
