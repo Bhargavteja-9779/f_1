@@ -470,6 +470,21 @@ def r1():
             N[f"{b}.cov"] = f"{100 * r.coverage:.0f}%"; N[f"{b}.cov_lo"] = f"{100 * r.coverage_lo:.0f}%"
             N[f"{b}.cov_hi"] = f"{100 * r.coverage_hi:.0f}%"; N[f"{b}.medb"] = f"{r.median_bound:.2f}"; N[f"{b}.lists"] = f"{int(r.lists):,}"
 
+    # Amendments 8-9 (E13, E14): e13.<design>.<rule>.*, e14.<design>.<rule>.*
+    for ex in ("E13", "E14"):
+        f = R / "release" / f"pooled_{ex}.csv"
+        if not f.exists():
+            continue
+        d = pd.read_csv(f); d = d[(d.alpha == 0.2) & (d.q == 0.2)]
+        for _, r in d.iterrows():
+            b = f"{ex.lower()}.{r.design}.{r.rule}"
+            N[f"{b}.fdr"] = f3(r.fdr); N[f"{b}.fdr_lo"] = f3(r.fdr_lo); N[f"{b}.fdr_hi"] = f3(r.fdr_hi)
+            N[f"{b}.units"] = str(int(r.units)); N[f"{b}.nviol"] = str(int(round(r.share_units_ci_above_alpha * r.units)))
+            N[f"{b}.valid"] = "yes" if r.valid else "no"; N[f"{b}.power"] = f3(r.power)
+            if pd.notna(r.get("cfdr")):
+                N[f"{b}.cfdr"] = f3(r.cfdr)
+            N[f"{b}.ne"] = f"{100 * (1 - r.prop_empty):.1f}%"
+
 
 def main():
     for sc in ("dev", "release"):

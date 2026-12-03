@@ -1,0 +1,4 @@
+360 jobs; workers=3
+OK E14 wheatG trait_idx=1 12s
+OK E14 wheatG trait_idx=0 13s
+OK E14 wheatG trait_idx=2 13s
