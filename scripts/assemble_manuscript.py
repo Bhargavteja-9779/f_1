@@ -40,9 +40,9 @@ def main():
     tables = [(ROOT / "tables" / "release" / f"{t}.md").read_text().strip() for t in TABLES if (ROOT / "tables" / "release" / f"{t}.md").exists()]
     refs = (B / "06_references.md").read_text().split("\n", 1)[1].strip()
     out = [f"# {title}", "", f"Running title: {running}", "",
-           "[Author names — to be completed by the authors]¹*", "",
-           "¹ [Affiliation — to be completed by the authors]", "",
-           "\\* Correspondence: [Corresponding author name and e-mail — to be completed by the authors]", "",
+           "P N Bhargav Teja¹, [Second author name]¹*", "",
+           "¹ Vellore Institute of Technology (VIT), Vellore, Tamil Nadu, India", "",
+           "\\* Correspondence: [Second author name], [e-mail]", "",
            f"Word count (Introduction to Discussion): {words}. Figures: {figs_n}. Tables: {len(tables)}.", "",
            "## Abstract", "", abstract, "", "## Keywords", "", keywords, ""]
     for x in body:

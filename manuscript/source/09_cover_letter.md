@@ -14,14 +14,15 @@ The work fits the Plant Breeding section because it addresses the selection deci
 
 Originality and related work. This manuscript is original, has not been published, and is not under consideration elsewhere. A related project by the same authors applies conformal methods to Genomes-to-Fields maize data [title, status and target journal to be completed by the authors]; to avoid any overlap, the maize set of the data collection used here was excluded before analysis. The two manuscripts address different questions, use disjoint data and share no text, figures or analyses [to be confirmed by the authors].
 
-Data and code. All data are public (EasyGeSe, Zenodo record 15348871, CC-BY-4.0). Code, the pre-registered study plan with its dated deviation log, split identifiers, the access log of the locked data and all result files are available at [repository URL and archived DOI to be completed by the authors].
+Data and code. All data are public (EasyGeSe, Zenodo record 15348871, CC-BY-4.0). Code, the pre-registered study plan with its dated deviation log, split identifiers, the access log of the locked data and all result files will be made available by the corresponding author on request.
 
 Use of generative AI. A generative AI tool was used for literature screening, analysis code, figures and drafting, as described in the Generative AI statement and in Materials and Methods. The authors verified all content and take full responsibility for it.
 
 Suggested reviewers. [To be completed by the authors: three to five experts in genomic selection methodology and in conformal or selective inference, without conflicts of interest.]
 
-Corresponding author: [name, affiliation, e-mail — to be completed by the authors]
+Corresponding author: [Second author name], Vellore Institute of Technology (VIT), Vellore, Tamil Nadu, India; [e-mail]
 
 Sincerely,
 
-[Authors]
+P N Bhargav Teja and [Second author name]
+Vellore Institute of Technology (VIT), Vellore, India

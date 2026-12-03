@@ -4,7 +4,7 @@ genomic selection, false discovery rate, conformal selection, population structu
 
 # Data availability statement
 
-All genotype and phenotype data analysed in this study are publicly available from the EasyGeSe collection (Quesada-Traver et al., 2025), Zenodo record 15348871 (https://zenodo.org/records/15348871), under a CC-BY-4.0 licence; the original data sources are cited in Materials and Methods. Rice subpopulation labels were taken from Zhao et al. (2011) and pine family labels from the pedigree of Resende et al. (2012). The code, the pre-registered study plan with its dated deviation log, the split identifiers, the locked-data access log and all result files from which the numbers, tables and figures of this article were generated are available at [REPOSITORY URL AND ARCHIVED DOI — to be completed by the authors before submission].
+All genotype and phenotype data analysed in this study are publicly available from the EasyGeSe collection (Quesada-Traver et al., 2025), Zenodo record 15348871 (https://zenodo.org/records/15348871), under a CC-BY-4.0 licence; the original data sources are cited in Materials and Methods. Rice subpopulation labels were taken from Zhao et al. (2011) and pine family labels from the pedigree of Resende et al. (2012). The code, the pre-registered study plan with its dated deviation log, the split identifiers, the locked-data access log and the result files from which the numbers, tables and figures of this article were generated will be made available by the corresponding author on request.
 
 # Ethics statement
 
@@ -16,11 +16,11 @@ This study used only previously published, publicly available genotype and pheno
 
 # Funding
 
-[To be completed by the authors. If none: "The author(s) declare that no financial support was received for the research and/or publication of this article."]
+The author(s) declare that no financial support was received for the research and/or publication of this article.
 
 # Conflict of interest
 
-The authors declare that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest.
+The authors declare that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest. The authors declare no competing interests.
 
 # Generative AI statement
 
