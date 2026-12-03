@@ -1,3 +1,8 @@
+## Session 11 (branch claude/nifty-ritchie-k98icy) — read first
+- Merged optimistic-cori-fzwkbg (session 10, 15/18 E4 units DONE, 331 checkpoints). Environment allows zenodo; data checksums OK; verify_state OK; 19 tests pass.
+- E4 restarted from checkpoints: results/full_dev_run_E4_s11.log, commit_loop pushes every 10 min. Remaining at restart: pine CWAC (8 reps), pine CWAL (16 reps), rice Flag_leaf_width (5 reps); ~1.5 h. If killed: python run_all.py --mode full --exp E4 --split-traits --workers 4 > results/full_dev_run_E4_s12.log 2>&1 & then bash scripts/commit_loop.sh $! results/full_dev_run_E4_s12.log &
+- manuscript_numbers.py dev_only(): new E4/E6 keys fdr_lo/hi, power_lo/hi, nviol, ne, cfdr(_lo/_hi) for the E4 paragraph.
+
 ## Session 10 (branch claude/optimistic-cori-fzwkbg) — read first
 - Fast-forwarded to sharp-knuth-vtz61f (session 9). Switched to env f_1; data checksums OK; verify_state OK; 19 tests pass.
 - R00-23 closed (verifier pass 7; supplement one interval per estimate). E4 restarted from 305 checkpoints (13/18 DONE; first attempt hit a cache race, fixed by atomic cache write): results/full_dev_run_E4_s10c.log; commit_loop pushes every 10 min. If killed: python run_all.py --mode full --exp E4 --split-traits --workers 4 > results/full_dev_run_E4_s11.log 2>&1 & then bash scripts/commit_loop.sh $! results/full_dev_run_E4_s11.log &

@@ -107,6 +107,12 @@ def dev_only():
             N[f"{b}.fdr"] = f3(r.fdr); N[f"{b}.power"] = f3(r.power); N[f"{b}.units"] = str(int(r.units))
             N[f"{b}.valid"] = "yes" if bool(r.valid) else "no"
             N[f"{b}.share"] = f"{100 * r.share_units_ci_above_alpha:.1f}%"
+            N[f"{b}.fdr_lo"] = f3(r.fdr_lo); N[f"{b}.fdr_hi"] = f3(r.fdr_hi)
+            N[f"{b}.power_lo"] = f3(r.power_lo); N[f"{b}.power_hi"] = f3(r.power_hi)
+            N[f"{b}.nviol"] = str(int(round(r.share_units_ci_above_alpha * r.units)))
+            N[f"{b}.ne"] = f"{100 * (1 - r.prop_empty):.0f}%"   # share of partitions with a non-empty list
+            if "cfdr" in r and pd.notna(r.cfdr):   # Amendment 3: error of returned lists
+                N[f"{b}.cfdr"] = f3(r.cfdr); N[f"{b}.cfdr_lo"] = f3(r.cfdr_lo); N[f"{b}.cfdr_hi"] = f3(r.cfdr_hi)
 
 
 def e1_strat():
