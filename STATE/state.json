@@ -1,6 +1,6 @@
 {
   "phase": "P6_review_R1_revision",
-  "step": "E.6.5_novelty_iter4_pilot",
+  "step": "E15_release_run",
   "status": "in_progress",
   "completed_steps": [
     "C.1",
@@ -22,7 +22,7 @@
     "J.R0",
     "J.R1"
   ],
-  "next_action": "USER INSTRUCTION (session 20): stop review cycles; improve novelty; run experiments on full CPU until remarkable results; then write the paper. Novelty iteration 4: pilot-matched leave-group-out cross-conformal selection (scripts/explore_pilot.py, dev pool only). Summarise with scripts/summarize_pilot.py; iterate on dev; then pre-register (Amendment 8) BEFORE any locked-data run.",
+  "next_action": "USER INSTRUCTION (session 20): stop review cycles; improve novelty; run experiments on full CPU until remarkable results; then write the paper. E15 (Amendment 10) locked-data run: scripts/run_e15.py --workers 4 (checkpoints results/release/e15/*.csv.gz; restart skips finished jobs; log results/release/e15_run.log). After E15: analyse (H10: PPA-PM vs LGO-CS power, alpha 0.2, m 10, dataset cluster bootstrap; pooled FDR CI), oracle ceiling on E15 partitions; then rewrite the paper around pilot-adaptive selection.",
   "target_journal": "Frontiers in Plant Science (section TBD with topic)",
   "topic": "Error-controlled (FDR) selection of breeding candidates from genomic predictions via conformal selection, robust to relatedness/population shift between training and candidate sets",
   "method": "Conformal selection (Jin & Candes 2023) with relationship-matched (group-disjoint) calibration; GBLUP/RKHS/LightGBM scores; baselines truncation, plug-in, interval, Bayesian FDR, shared-calibration CS, relatedness-weighted CS",
@@ -39,5 +39,5 @@
   "session_seq": 20,
   "working_branch": "claude/optimistic-cori-fzwkbg",
   "last_commit": null,
-  "updated_utc": "2026-12-03T21:51:22Z"
+  "updated_utc": "2026-12-03T23:50:33Z"
 }

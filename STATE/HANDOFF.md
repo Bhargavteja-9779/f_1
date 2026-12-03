@@ -1,3 +1,11 @@
+## Session 20 (branch claude/optimistic-cori-fzwkbg) — read first
+- USER INSTRUCTION: stop review cycles; improve novelty; run experiments (full CPU) until remarkable results; then write the paper.
+- ff to sharp-knuth-vtz61f (session 19, R2 majors closed, final build). Novelty iteration 4 on DEV pool (results/exploratory/pilot_v1..v4.csv.gz; scripts/explore_pilot.py, summarize_pilot.py, oracle_frontier.py, explore_secondary.py):
+  - Oracle ceiling: marginal oracle power 0.374 at FDR 0.199 vs truncation 0.393 at 0.606; knowing group prevalence alone 0.343.
+  - PPA-PM (pilot-prevalence adaptive sizing + pilot-matched LGO scores): alpha 0.2, m 10: power 0.290 vs LGO-CS 0.200 (+45%), FDR 0.147; m 20: 0.306 vs 0.184. Returned-list error ~0.55 (caveat). Covering pilot design and early secondary traits: small/no gain.
+- Amendment 10 (E15) committed before any locked run. E15 running: scripts/run_e15.py (restart same command; finished jobs skipped).
+- Use OMP_NUM_THREADS=1 with 4 workers (BLAS oversubscription made runs 5x slower). User's Mac folder (~/Desktop/f_1) is listed but not offered to cloud sessions (app update needed?).
+
 ## Session 17 (branch claude/practical-keller-7zjib4) — read first
 
 ## STOP POINT session 18 (user stop; continuing in a new account) — read first
