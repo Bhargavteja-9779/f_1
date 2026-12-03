@@ -91,3 +91,4 @@
 - 2026-12-03T13:38:36Z [stop] session 15 stop (user, usage limit): release E10 201 units DONE, dev E11 63 units DONE; runs killed; all committed
 - 2026-12-03T13:46:35Z [resume] session 16 on claude/nifty-ritchie-k98icy: merged optimistic-cori-fzwkbg (session 15, most advanced; contains all other branches); data checksums ok; verify_state OK; 21 tests pass; restarting release E10 and dev E11
 - 2026-12-03T13:49:22Z [J.R1] dev E11 complete (63 units/design); analyze_r1.py dev; R01-13: fixed cohort RM-CS 11/63, LGO-CS 17/63 unit violations vs 0/0 re-drawn, pooled FDR similar (hypothesis of Amendment 6 supported); response_R01 updated
+- 2026-12-03T14:00:00Z [stop] session 16 stop (user): release E10 201/360 DONE; E11 done; focus on major issues per user

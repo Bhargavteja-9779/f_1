@@ -1,3 +1,9 @@
+## STOP POINT session 16 (user stop; continuing in a new account) — read first
+- Branch: claude/nifty-ritchie-k98icy, all work pushed (contains optimistic-cori-fzwkbg session 15 + session 16).
+- USER INSTRUCTION: focus mainly on major issues (FATAL/MAJOR/MODERATE), not minor ones.
+- Release E10 stopped at 201/360 units DONE (0 replicate checkpoints). Restart with --workers 3 (4 workers caused OOM kills; a killed Pool worker makes the run hang). Command in state.json next_action.
+- Dev E11 complete; R01-13 numbers in response_R01.md. Remaining R1 work: E10 -> R01-11, verify the pre-written E10 sentence in Results, rebuild, verifier, then R2.
+
 ## Session 16 (branch claude/nifty-ritchie-k98icy) — read first
 - Merged optimistic-cori-fzwkbg (session 15). Data checksums OK; verify_state OK; 21 tests pass.
 - Dev E11 was already complete (63 units); analyze_r1.py dev run; R01-13 numbers in response_R01.md (fixed cohort 11/63 RM-CS, 17/63 LGO-CS unit violations vs 0/0 re-drawn).
