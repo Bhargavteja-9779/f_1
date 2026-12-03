@@ -18,7 +18,7 @@ We thank the reviewer. The review identified prior and concurrent work that we h
 ## R02-03 (MODERATE): LGO-CS has no guarantee; OptCS-Full and ACS offer valid data reuse
 **Response.**
 - **Text.** The Discussion now states that LGO-CS has no finite-sample guarantee, and that optimized conformal selection with full-sample training (Bai and Jin, 2026) reuses all labelled data with one.
-- **E14 (Amendment 9).** OptCS-Full (Algorithm 2; src/gscs/optcs.py, with unit tests that include an exact leave-one-out identity against refits) was run on the same lines and partitions as LGO-CS. Results: see the E14 addendum below.
+- **E14 (Amendment 9).** OptCS-Full (Algorithm 2; src/gscs/optcs.py, with unit tests that include an exact leave-one-out identity against refits) was run on the same lines and partitions as LGO-CS. Under shift it was valid (FDR 0.062, 0 of 124 units above α), returned a list in 17.1% of partitions, and its returned lists had an error of 0.368 against 0.439 for LGO-CS: the best returned lists among valid rules, but still rare. Under random splits on the fixed locked cohort it failed the unit criterion (20 of 77 units), like the other conformal rules there. Where: Methods E14, Results, Discussion, Abstract.
 
 ## R02-04 (MAJOR): FDP bounds for the list in hand ignored
 **Response.** We cite Gazin et al. (2024), Song et al. (2026) and Zhu & Simeone (2026), and we removed the claim that these methods keep only a marginal guarantee.
