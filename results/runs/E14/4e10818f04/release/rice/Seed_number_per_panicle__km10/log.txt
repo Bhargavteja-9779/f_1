@@ -1,0 +1,2 @@
+unit E14/rice/Seed_number_per_panicle/km10: 1080 rows
+wall_seconds: 3.1

@@ -1,0 +1,2 @@
+unit E14/rice/Protein_content/subpop: 552 rows
+wall_seconds: 1.4

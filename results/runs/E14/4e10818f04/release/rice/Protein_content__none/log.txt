@@ -1,0 +1,2 @@
+unit E14/rice/Protein_content/none: 1200 rows
+wall_seconds: 6.7

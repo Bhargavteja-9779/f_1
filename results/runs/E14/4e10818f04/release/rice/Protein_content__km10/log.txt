@@ -1,0 +1,2 @@
+unit E14/rice/Protein_content/km10: 1104 rows
+wall_seconds: 3.5

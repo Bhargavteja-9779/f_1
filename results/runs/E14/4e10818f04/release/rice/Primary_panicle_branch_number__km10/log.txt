@@ -1,0 +1,2 @@
+unit E14/rice/Primary_panicle_branch_number/km10: 1092 rows
+wall_seconds: 2.8
