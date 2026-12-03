@@ -83,3 +83,4 @@
 - 2026-12-03T10:49:44Z dev E9 complete 57/57; +1 rows reproduce E1/E2 dev exactly; Amendment 4 erratum (25 directed traits, not 26); starting release E9
 - 2026-12-03T10:51:59Z R01-04: scripts/r01_abstention.py -> r01_abstention.csv: LGO-CS go/no-go Youden 0.31 (k=1), plug-in baseline (max yhat>c) 0.28/0.32; abstention informative but not better than baseline
 - 2026-12-03T10:53:47Z Amendment 5 implemented: GBLUPKF (GBLUP-PC), E10 runner (GBLUP + GBLUP-PC, pa/pa_s/shift columns), tests/test_gblup_pc.py; quick E10 OK; 21 tests pass
+- 2026-12-03T10:54:18Z R01-16: scripts/r01_relatedness.py -> results/dev/r01_relatedness.csv (RM-CS/LGO-CS calibration matched, SMD ~0 except wheat 0.41/0.23; shared calibration SMD 1.3-3.8)
