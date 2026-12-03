@@ -93,3 +93,4 @@
 - 2026-12-03T13:49:22Z [J.R1] dev E11 complete (63 units/design); analyze_r1.py dev; R01-13: fixed cohort RM-CS 11/63, LGO-CS 17/63 unit violations vs 0/0 re-drawn, pooled FDR similar (hypothesis of Amendment 6 supported); response_R01 updated
 - 2026-12-03T14:00:00Z [stop] session 16 stop (user): release E10 201/360 DONE; E11 done; focus on major issues per user
 - 2026-12-03T14:36:53Z [resume] session 17 on claude/practical-keller-7zjib4: ff to nifty-ritchie-k98icy (session 16); E10 release resumed (3 workers)
+- 2026-12-03T15:04:00Z [J.R1] E10 complete+analysed; R01 verifier 9 closed/8 partial; fixes for R01-01/02/08/11

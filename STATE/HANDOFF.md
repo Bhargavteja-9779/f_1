@@ -1,3 +1,8 @@
+## Session 17 (branch claude/practical-keller-7zjib4) — read first
+- ff to nifty-ritchie-k98icy (session 16). Release E10 completed (205/205 units = E1 79 + E2 126; the '360 jobs' are trait slots, most empty); exact reproduction of GBLUP rows; analyze_r1 release done.
+- E10 corrected a Results claim: with GBLUP-PC the main conclusions hold but shared calibration loses validity and Bayesian returned lists become unreliable (0.457 vs 0.188); abstract and breeder section qualified; R01-11 filled.
+- Verifier R01: 9 closed, 8 partial (REVIEW/verification_R01.md). Session-17 fixes for R01-01/02/08/11 (response_R01.md addendum) await re-verification. Render 0 unknowns, style_lint clean.
+
 ## STOP POINT session 16 (user stop; continuing in a new account) — read first
 - Branch: claude/nifty-ritchie-k98icy, all work pushed (contains optimistic-cori-fzwkbg session 15 + session 16).
 - USER INSTRUCTION: focus mainly on major issues (FATAL/MAJOR/MODERATE), not minor ones.

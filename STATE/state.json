@@ -21,7 +21,7 @@
     "G.exp",
     "J.R0"
   ],
-  "next_action": "Read STATE/HANDOFF.md 'STOP POINT session 16'. PRIORITY (user instruction): focus on FATAL/MAJOR/MODERATE issues; MINOR only if trivial. Env with zenodo + scripts/setup_env.sh. (1) Resume release E10 (201/360 units DONE) with 3 workers (4 workers OOM): python run_all.py --mode full --exp E10 --release --reason \"Amendment 5 (post hoc, review R01): GBLUP-PC and predictive ability\" --workers 3 --split-traits > results/full_release_run_E10_s17.log 2>&1 & then bash scripts/commit_loop.sh $! results/full_release_run_E10_s17.log E10 &; then python scripts/check_reproduces.py release E10; python scripts/analyze_r1.py release (do not run alongside E10: OOM). (2) Dev E11 COMPLETE and analysed; R01-13 filled. (3) Fill R01-11 in REVIEW/response_R01.md; CHECK the pre-written claim in 03_results.md 'Adjusting GBLUP for population structure did not change these conclusions' against E10 numbers; re-render manuscript (0 unknowns), make_tables/make_figures --scope release, build_supplementary (S12), assemble. (4) Independent verifier closes R01 (major/moderate first); then R2.",
+  "next_action": "Read STATE/HANDOFF.md 'Session 17'. R1: 9 closed, 8 partial (REVIEW/verification_R01.md, response_R01.md addendum). Next: independent verifier re-check of R01-01/02/08/11 after session-17 fixes; optional analyses for remaining partials (R01-12 per-trait h2 table from existing results; R01-15 within-cohort threshold sensitivity; R01-01 E7/E3 in desirable direction); R01-06/07 need data/authors -> limitation. Then review cycle R2.",
   "target_journal": "Frontiers in Plant Science (section TBD with topic)",
   "topic": "Error-controlled (FDR) selection of breeding candidates from genomic predictions via conformal selection, robust to relatedness/population shift between training and candidate sets",
   "method": "Conformal selection (Jin & Candes 2023) with relationship-matched (group-disjoint) calibration; GBLUP/RKHS/LightGBM scores; baselines truncation, plug-in, interval, Bayesian FDR, shared-calibration CS, relatedness-weighted CS",
@@ -38,5 +38,5 @@
   "session_seq": 17,
   "working_branch": "claude/practical-keller-7zjib4",
   "last_commit": null,
-  "updated_utc": "2026-12-03T14:36:53Z"
+  "updated_utc": "2026-12-03T15:04:00Z"
 }
