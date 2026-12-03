@@ -116,6 +116,31 @@ def ppa_select(y, grp, N, gN, mu_own, mu_c, PT, C, c, m, rng, n_pilot_draws=5):
     return out
 
 
+def ppa_core(pseudo, target, prior_pis, rho, alphas=ALPHAS):
+    """pseudo: list of (k_pilot, m, prior_pis_without_group, cand_scores, cand_y_superior_bool);
+    target: (k_pilot, m, cand_scores). Returns {alpha: selected mask over target candidates}."""
+    cache = {}
+    def sizes(pi_hat, n):
+        key = round(pi_hat, 4)
+        if key not in cache:
+            cache[key] = _curves(rho, pi_hat)
+        F, P = cache[key]
+        j = np.argmax(P[None, :] - np.where(np.isinf(LAMS), 1e12, LAMS)[:, None] * F[None, :], 1)
+        return np.round(SGRID[j] * n).astype(int)
+    fdp = np.zeros(len(LAMS))
+    for k, m, pis, sc, sup in pseudo:
+        A, B = _beta_prior(pis); n_sel = sizes((k + A) / (m + A + B), len(sc))
+        cum = np.r_[0, np.cumsum(~sup[np.argsort(-sc)])]
+        fdp += np.where(n_sel > 0, cum[n_sel] / np.maximum(n_sel, 1), 0.0)
+    fdp /= max(len(pseudo), 1)
+    k, m, sc = target; A, B = _beta_prior(prior_pis); n_sel = sizes((k + A) / (m + A + B), len(sc)); order = np.argsort(-sc)
+    out = {}
+    for a in alphas:
+        ok = np.nonzero(fdp <= a)[0]; li = ok.min() if ok.size else len(LAMS) - 1
+        sel = np.zeros(len(sc), bool); sel[order[: int(n_sel[li])]] = True; out[a] = sel
+    return out
+
+
 def choose_pilot(K, idx, m, rng, design):
     """Pilot of m lines of one group. 'random', or 'cover': greedy facility location on the genomic relationship
     matrix (maximise the sum over the group's lines of their highest relationship to a pilot line). 'cover' uses
@@ -225,6 +250,19 @@ def one_partition(K, y, grp, T, N, m, rng, kfold=10, design="random"):
         own["OFF-LGO"].append(mus[0] + np.array([off[g] for g in calg])); te["OFF-LGO"][f] = mus[1] + oT
         cal_y.append(y[cal]); cal_fold.append(np.full(len(cal), f))
     cy = np.concatenate(cal_y); cf = np.concatenate(cal_fold)
+    # PPA-PM: PPA list sizing with the pilot-matched (pilot in training) scores
+    mo = np.concatenate(own["PM-LGO"]); calg_all = np.concatenate([grp[np.concatenate([np.setdiff1d(N[gN == g], pilot[g]) for g in elig if fog2[g] == f])] for f in range(kf2)])
+    pis_e = {g: float((y[N][gN == g] > c).mean()) for g in elig}
+    rr, ww = [], []
+    for g in elig:
+        mk = calg_all == g
+        if mk.sum() > 3 and np.std(mo[mk]) > 0:
+            rr.append(np.corrcoef(mo[mk], cy[mk])[0, 1]); ww.append(mk.sum())
+    rho_pm = float(np.clip(np.average(rr, weights=ww), 0, 0.95)) if rr else 0.0
+    pseudo = [(int((y[pilot[g]] > c).sum()), m, [pis_e[h] for h in elig if h != g], mo[calg_all == g], cy[calg_all == g] > c) for g in elig]
+    if len(elig) >= 3:
+        for a, sel in ppa_core(pseudo, (int((y[PT] > c).sum()), m, te["PM-LGO"].mean(0)), list(pis_e.values()), rho_pm).items():
+            add("PPA-PM", sel, te["PM-LGO"].mean(0)); rows[-1]["alpha"] = a
     for v in variants:
         mo = np.concatenate(own[v])
         for a in ALPHAS:
