@@ -478,3 +478,58 @@ The one item left open in pass 3 (P(R > 0) for local m = 20 and for LGO-CS on th
   - Alternative: compute intervals for prop_empty and p_nonempty. The cluster-bootstrap code for e3_returned_lists.csv and the unit bootstrap for pooled_E1E2_allgroupings.csv can produce them.
 - (b) **03_results.md line 21.** Change "(0.036; Hodges–Lehmann …; Table 3)" so that the paragraph also cites Table 2, for example "(0.036, 0.025–0.050; …)" or "…; Tables 2 and 3)".
 - (c) **03_results.md line 27.** Add "Supplementary Table S8(b)" to the citation "(Figures 7A and 7B)".
+
+## Verifier pass 5 (R00-23)
+
+**Date:** 2026-12-03. **Tree checked:** working tree at HEAD c4b8e54 (uncommitted: two E4 logs only). The authors' pass-4 fixes are in commit a80dc28. **Scope:** R00-23 only, after Addendum 4 in REVIEW/response_R00.md. `{{e4.*}}` placeholders (R00-02) ignored. STATE/ and DECISIONS.md not read.
+**Method:**
+- manuscript/source/*.md was rendered into a scratch directory from results/manuscript_numbers.json, using the same substitution as scripts/render_manuscript.py.
+  - manuscript/build/02_methods.md and 03_results.md are **stale**: they predate a80dc28 and lack the pass-4 edits. All other build files are identical to the fresh render. Re-run `python scripts/render_manuscript.py` before the next build. This is not an R00-23 defect.
+- Rendered values were compared with tables/release/Table2_main.md and Table4_by_dataset.md, and with supplementary/Supplementary_Material.md (S3, S7, S8(a–c), S9). That file was rebuilt at the same time as manuscript_numbers.json.
+
+**Verdict: partial.** The main text is clean, and all three pass-4 items are fixed. Several supplementary tables still give different unit-bootstrap intervals for the same estimate, and only some of these differences are disclosed. This is the same pattern as the first evidence bullet of R00-23.
+
+### Confirmed fixed
+1. **Pass-4 item (a), shares without intervals.** manuscript/source/02_methods.md line 63, last sentence: "Shares of units, groups, evaluations or partitions, including the share of partitions in which a list was returned (Table 2, Supplementary Tables S4 and S8, and the E3 comparison in the Results), are reported without intervals." This is the wording pass 4 prescribed, verbatim.
+2. **Pass-4 item (b), Bayesian FDR power under shift.** 03_results.md line 21 renders "(0.036, 0.025–0.050; Hodges–Lehmann … Table 3)".
+   - This matches Table 2 line 39 (0.036 [0.025, 0.050]) and S8(a) line 719 (0.036 (0.025–0.050)).
+3. **Pass-4 item (c), size-matched truncation comparison.**
+   - 03_results.md line 27 now ends "(Figures 7A and 7B; Supplementary Table S8(b))".
+   - S8(b) contains every interval for that paragraph. Line 757 has "new genetic group | Bayesian FDR | 0.2 | 60 | 0.188 | 0.189 | -0.001 (-0.003–0.000)". Line 747 has LGO-CS under shift at -0.030 (-0.061–-0.010) and line 749 has LGO-CS under random splits at -0.015 (-0.041–0.023). These agree with the rendered text ("-0.030 … -0.061 to -0.010", "-0.015 … -0.041 to 0.023").
+4. **Degenerate single-unit intervals.**
+   - tables/release/Table4_by_dataset.md prints "[n/a]" for every dataset with fewer than 3 units (barley, soybean, pig, oyster), and its caption states the rule.
+   - The Figure 3 caption (05_figure_captions.md line 7) and scripts/make_figures.py line 101 apply the same rule to the error bars.
+5. **Plug-in FDR under new-group shift.** 03_results.md line 7 renders "0.094 (0.081–0.109) in E2", which matches Table 2 lines 31 and 41.
+   - The plug-in power "0.133" in the same paragraph has its interval in Table 2 (cited), as the Methods rule allows.
+6. **Main-text consistency.** Table 2 prints each α-free rule with one interval in both α blocks (caption says "one bootstrap").
+   - The abstract intervals (0.680 (0.661–0.701), 0.120 (0.104–0.135), 0.439 (0.397–0.479), 0.308 (0.246–0.377), 0.188 (0.130–0.257)) and every interval in 03_results.md that I checked match Table 2 or the table cited in the same paragraph.
+   - The Discussion repeats estimates without intervals, as the Methods state.
+
+### Still open: one estimate, several unit-level intervals in the Supplement
+The main text and Table 2 agree. The Supplement, however, re-bootstraps the same unit-level estimates for **α-controlled rules too**, and its captions disclose only the α-free rules (S7, S9) or only the top-20% truncation row (S8(a)). Examples (unit bootstrap, same units, same estimate):
+
+| Estimate | Table 2 | S7 (seven plant, unit CI) | S8(a) | S8(c) training-c row |
+|---|---|---|---|---|
+| LGO-CS, new group, α 0.2, FDR 0.120 | [0.104, 0.135] (line 33) | 0.105–0.134 (line 659) | 0.105–0.135 (line 711) | 0.105–0.135 (disclosed) |
+| LGO-CS, new group, α 0.2, power 0.312 | [0.274, 0.353] | n/a (dataset-level only) | 0.272–0.352 (line 711) | – |
+| Bayesian FDR, random, α 0.2, FDR 0.087 | [0.063, 0.114] (line 19) | 0.063–0.115 | 0.063–0.113 (line 735) | – |
+| Bayesian FDR, random, α 0.2, power 0.142 | [0.094, 0.196] | – | 0.094–0.194 (line 735) | – |
+| LGO-CS, random, α 0.1, FDR 0.047 | [0.026, 0.071] | 0.027–0.072 | 0.025–0.071 | 0.025–0.071 (disclosed) |
+
+- **Nine-dataset estimates.** The same happens between S7 "all nine datasets" and S9. For example, LGO-CS under random splits at α 0.1 is 0.045 (0.025–0.070) at S7 line 614 and 0.045 (0.024–0.069) at S9 line 793.
+- **What the captions say:**
+  - S7 caption (line 610) and S9 caption (line 788) disclose re-bootstrapping only for "Rules without α (truncation, plug-in)".
+  - The S8(a) caption (line 689) says that only "the top-20% truncation row repeats the estimate of Table 2". That is wrong: the α = 0.1 and 0.2 rows for LGO-CS, RM-CS, shared calibration, Bayesian FDR and the Gaussian interval also repeat Table 2 estimates, with different intervals.
+  - The S8(c) training-c rows are disclosed correctly.
+- **Size of the problem.** Every difference is in the third decimal and no verdict depends on it. Still, requirement (1) ("the same estimate carries the same CI everywhere") is not met, and two captions misdescribe what was re-drawn.
+
+### Smallest concrete fix (either option closes R00-23)
+- **Preferred (data reuse; no new analysis).** In scripts/build_supplementary.py, rows that repeat an estimate should print the stored interval of that estimate, not a fresh draw:
+  - S7 "seven plant datasets" unit CIs (built from strata_E1E2.csv, line 251): join fdr_lo/fdr_hi from results/release/pooled_E1E2_allgroupings.csv, the source of Table 2.
+  - S8(a) rows at α ∈ {0.1, 0.2} and the top-20% truncation row (e7_frontier.csv, line 264): fdr_lo/hi and power_lo/hi from the same file.
+  - S7 "all nine datasets" rows: take the S9 source (pooled_E1E2_allgroupings_with_external.csv), so that S7 and S9 agree.
+  - Then drop the "can differ in the third decimal" notes in S3, S7, S8(a) and S9 where they no longer apply. S3 (by grouping) and S2 (q = 0.1) have no Table 2 counterpart; their own note on α-free rules may stay.
+- **Minimal (caption only).** Make the three captions true. Two caveats: this keeps several intervals per estimate, which matches the letter of the reviewer's complaint only through disclosure; and pass 2 and pass 3 accepted this kind of disclosure for α-free rules.
+  - S7 (line 261 of build_supplementary.py) and S9 (line 290): replace "Rules without α (truncation, plug-in) are bootstrapped separately within each α block, so their intervals can differ from Table 2 and between blocks in the third decimal" with: "Unit intervals in this table come from a separate bootstrap draw for every rule (and, for rules without α, for each α block), so they can differ from Table 2 [S9: and from Supplementary Table S7] in the third decimal; the point estimates are identical."
+  - S8(a) (line 283): replace "the top-20% truncation row repeats the estimate of Table 2, but its interval comes from a separate bootstrap draw" with "rows that repeat an estimate of Table 2 (the top-20% truncation row and every rule at α = 0.1 and 0.2) have intervals from a separate bootstrap draw".
+- **After either fix:** rebuild the Supplement, and re-render manuscript/build (stale for 02 and 03).

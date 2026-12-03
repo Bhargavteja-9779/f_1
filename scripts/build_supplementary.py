@@ -61,8 +61,33 @@ EXPL_TEXT = [("CS_hist+local", "historical + local calibration"), ("CS_hist", "h
              ("k=10", "k = 10"), ("b_g = mean(y - mu) over anchors; calibration scores and candidate scores use mu + b_g", "(the mean difference between observed phenotype and GBLUP prediction over the anchors); calibration and candidate scores use the GBLUP prediction plus this offset")]
 
 
-TRUNC_NOTE = ("Truncation and plug-in do not depend on α; their rows at different α are the same estimate, bootstrapped separately for each α, "
-              "so their intervals may differ slightly between rows (Table 2 reports one interval).")
+TRUNC_NOTE = ("Truncation and plug-in do not depend on α; their rows at different α are the same estimate and carry the same interval "
+              "(the bootstrap of the α = 0.2 block, as in Table 2); only the validity verdict changes with α.")
+CI_COLS = ["fdr_lo", "fdr_hi", "power_lo", "power_hi", "cfdr_lo", "cfdr_hi"]
+
+
+def unify_alpha_free(p):
+    """R00-23: one interval per estimate. Alpha-free rules are bootstrapped in every alpha block; use the alpha = 0.2 draw everywhere."""
+    p = p.copy(); keys = [k for k in ("exp", "design", "grouping", "q") if k in p]
+    ref = p[p.rule.isin(["truncation", "plugin"]) & (p.alpha == 0.2)].set_index(keys + ["rule"])
+    cols = [c for c in CI_COLS if c in p]
+    for i in p.index[p.rule.isin(["truncation", "plugin"])]:
+        k = tuple(p.loc[i, keys]) + (p.loc[i, "rule"],)
+        if k in ref.index:
+            p.loc[i, cols] = ref.loc[k, cols].values
+    return p
+
+
+def canonical_ci(src, exp, rule, alpha, est, q=0.2):
+    """Interval stored for the same estimate in the source of Table 2 (or of S9); checks the point estimate agrees."""
+    a = 0.2 if rule in ("truncation", "plugin") else alpha
+    r = src[(src.exp == exp) & (src.rule == rule) & (src.q == q) & ((src.alpha - a).abs() < 1e-9)]
+    if r.empty:
+        return None
+    r = r.iloc[0]
+    for m in est:
+        assert abs(r[m] - est[m]) < 1e-9, (exp, rule, alpha, m, r[m], est[m])
+    return r
 
 
 def clean(t):
@@ -186,7 +211,7 @@ def main():
               pooled_table(d, ["Design", "Score model"]), ""]
 
     # Table S2: q = 0.1, release
-    p = pd.read_csv(R / "release" / "pooled_E1E2_allgroupings.csv")
+    p = unify_alpha_free(pd.read_csv(R / "release" / "pooled_E1E2_allgroupings.csv"))
     d = p[(p.q == 0.1) & p.alpha.isin([0.1, 0.2])].sort_values(["exp", "alpha", "rule"])
     d["Scenario"] = d.exp.map({"E1": "random split", "E2": "new genetic group"})
     S += ["## Supplementary Table S2. Stricter definition of superiority (top 10%, q = 0.1), locked data", "",
@@ -194,7 +219,7 @@ def main():
           pooled_table(d, ["Scenario"]), ""]
 
     # Table S3: by grouping, q = 0.2, release
-    p2 = pd.read_csv(R / "release" / "pooled_E1E2.csv")
+    p2 = unify_alpha_free(pd.read_csv(R / "release" / "pooled_E1E2.csv"))
     d = p2[(p2.exp == "E2") & (p2.q == 0.2) & p2.alpha.isin([0.1, 0.2])].sort_values(["grouping", "alpha", "rule"])
     d["Grouping"] = d.grouping.map(GROUPING).fillna(d.grouping)
     S += ["## Supplementary Table S3. New-genetic-group scenario by grouping, locked data, q = 0.2", "", "As Supplementary Table S2. " + TRUNC_NOTE + " " + RULE_NOTE, "",
@@ -241,14 +266,21 @@ def main():
     # Table S6: E6 (development)
     f6 = R / "dev" / "pooled_E6.csv"
     if f6.exists():
-        d = pd.read_csv(f6); d = d[(d.q == 0.2) & (d.alpha == 0.2)].sort_values(["grouping", "rule"])
+        d = unify_alpha_free(pd.read_csv(f6)); d = d[(d.q == 0.2) & (d.alpha == 0.2)].sort_values(["grouping", "rule"])
         d["Grouping"] = d.grouping.map(GROUPING).fillna(d.grouping)
         S += ["## Supplementary Table S6. Sensitivity to the number of genetic clusters (E6), development data, α = 0.2, q = 0.2", "", "As Supplementary Table S2.", "",
               pooled_table(d, ["Grouping"]), ""]
 
     rel = R / "release"
     if (rel / "strata_E1E2.csv").exists():
-        st = pd.read_csv(rel / "strata_E1E2.csv"); st = st[st.rule.isin(["LGO-CS", "RM-CS", "CS-shared", "bayesFDR", "truncation"])]
+        st = pd.read_csv(rel / "strata_E1E2.csv"); st = st[st.rule.isin(["LGO-CS", "RM-CS", "CS-shared", "bayesFDR", "truncation"])].copy()
+        # R00-23: unit intervals of the seven-plant and all-nine strata are those of Table 2 and Supplementary Table S9
+        srcs = {"plant": p, "all": unify_alpha_free(pd.read_csv(rel / "pooled_E1E2_allgroupings_with_external.csv"))}
+        for i, r in st.iterrows():
+            if r.stratum in srcs:
+                c = canonical_ci(srcs[r.stratum], r.exp, r.rule, r.alpha, {"fdr": r.fdr})
+                if c is not None:
+                    st.loc[i, ["fdr_lo", "fdr_hi"]] = [c.fdr_lo, c.fdr_hi]
         lab = {"all": "all nine datasets", "plant": "seven plant datasets", "devlines": "locked lines of wheat, rice, pine", "independent": "barley, bean, lentil, soybean"}
         t = pd.DataFrame({"Scenario": st.exp.map({"E1": "random split", "E2": "new genetic group"}), "Data": st.stratum.map(lab),
                           "Rule": st.rule.map(RULE).fillna(st.rule), "α": st.alpha, "Units": st.units, "Datasets": st.datasets,
@@ -258,10 +290,18 @@ def main():
                           "FDR of returned lists (dataset-level CI)": [ci(*x) for x in zip(st.cfdr, st.cfdr_lo2, st.cfdr_hi2)],
                           "Power (dataset-level CI)": [ci(*x) for x in zip(st.power, st.power_lo2, st.power_hi2)]})
         S += ["## Supplementary Table S7. Primary endpoints by data stratum, locked data, q = 0.2 (post hoc, Amendment 3)", "",
-              "Unit CI: bootstrap over units; dataset-level CI: two-stage bootstrap over datasets and then units (2,000 resamples). Only the candidates are new for the locked lines of the development datasets; the four independent datasets were never used for any decision. Rules without α (truncation, plug-in) are bootstrapped separately within each α block, so their intervals can differ from Table 2 and between blocks in the third decimal; the point estimates are identical.", "",
+              "Unit CI: bootstrap over units; dataset-level CI: two-stage bootstrap over datasets and then units (2,000 resamples). Only the candidates are new for the locked lines of the development datasets; the four independent datasets were never used for any decision. The unit intervals of the seven-plant rows are those of Table 2 and those of the all-nine-dataset rows those of Supplementary Table S9; rules without α (truncation, plug-in) carry one interval for all α.", "",
               md(t), ""]
     if (rel / "e7_frontier.csv").exists():
         fr = pd.read_csv(rel / "e7_frontier.csv")
+        # R00-23: rows that repeat a Table 2 estimate print the Table 2 interval
+        for i, r in fr.iterrows():
+            rule = "truncation" if r.rule == "trunc0.2" else r.rule
+            if str(r.rule).startswith("trunc") and r.rule != "trunc0.2":
+                continue
+            c = canonical_ci(p, {"random": "E1", "newgroup": "E2"}[r.design], rule, r.alpha, {"fdr": r.fdr, "power": r.power})
+            if c is not None:
+                fr.loc[i, ["fdr_lo", "fdr_hi", "power_lo", "power_hi"]] = [c.fdr_lo, c.fdr_hi, c.power_lo, c.power_hi]
         fr = pd.DataFrame({"Scenario": fr.design.map({"random": "random split", "newgroup": "new genetic group"}),
                            "Rule": fr.rule,
                            "α": fr.alpha.map(lambda a: "–" if pd.isna(a) else a), "Units": fr.units, "FDR (95% CI)": [ci(*x) for x in zip(fr.fdr, fr.fdr_lo, fr.fdr_hi)],
@@ -280,14 +320,14 @@ def main():
                            "α": th.alpha, "Units": th.units, "FDR (95% CI)": [ci(*x) for x in zip(th.fdr, th.fdr_lo, th.fdr_hi)], "Power": th.power.round(3),
                            "Share of units with CI > α": th.share_units_ci_above_alpha.round(3), "Criterion met": th.valid.map({True: "yes", False: "no"})})
         S += ["## Supplementary Table S8. Post hoc analyses E7 on the locked data (Amendment 3), seven plant datasets, q = 0.2", "",
-              "(a) Truncation of fixed fractions of the candidates and the α-controlled rules (FDR–power frontier). (b) Each rule against truncation of exactly as many lines in the same partition; with the GBLUP score, the split conformal rules select the top-ranked candidates, so their lists are identical to size-matched truncation. (c) Threshold c computed from all non-candidate lines instead of the training lines; the rows with c from the training lines repeat the main analysis with an independent bootstrap of the unit intervals, so their share of units above α can differ by one unit from Table 2 (for LGO-CS at α = 0.2, 7 instead of 6 of 124 units; see the seed-stability analysis in Results). Intervals: bootstrap over units unless stated; the top-20% truncation row repeats the estimate of Table 2, but its interval comes from a separate bootstrap draw and can differ from Table 2 in the third decimal.", "",
+              "(a) Truncation of fixed fractions of the candidates and the α-controlled rules (FDR–power frontier). (b) Each rule against truncation of exactly as many lines in the same partition; with the GBLUP score, the split conformal rules select the top-ranked candidates, so their lists are identical to size-matched truncation. (c) Threshold c computed from all non-candidate lines instead of the training lines; the rows with c from the training lines repeat the main analysis with an independent bootstrap of the unit intervals, so their share of units above α can differ by one unit from Table 2 (for LGO-CS at α = 0.2, 7 instead of 6 of 124 units; see the seed-stability analysis in Results). Intervals: bootstrap over units unless stated; in (a), the top-20% truncation row and the rows of the α-controlled rules repeat estimates of the main analysis and print the same intervals as Table 2 (and as the main analysis at α = 0.05 and 0.3).", "",
               "(a)", "", md(fr), "", "(b)", "", md(mt), "", "(c)", "", md(th), ""]
     fx = rel / "pooled_E1E2_allgroupings_with_external.csv"
     if fx.exists():
-        d = pd.read_csv(fx); d = d[(d.q == 0.2) & d.alpha.isin([0.1, 0.2])].sort_values(["exp", "alpha", "rule"])
+        d = unify_alpha_free(pd.read_csv(fx)); d = d[(d.q == 0.2) & d.alpha.isin([0.1, 0.2])].sort_values(["exp", "alpha", "rule"])
         d["Scenario"] = d.exp.map({"E1": "random split", "E2": "new genetic group"})
         S += ["## Supplementary Table S9. All nine datasets pooled (pig and oyster included), locked data, q = 0.2", "",
-              "As originally analysed before Deviation 8; shown for comparison. " + RULE_NOTE + " Rules without α (truncation, plug-in) are bootstrapped separately within each α block, so their intervals can differ from Table 2 and between blocks in the third decimal; the point estimates are identical.", "", pooled_table(d, ["Scenario"]), ""]
+              "As originally analysed before Deviation 8; shown for comparison. " + RULE_NOTE + " " + TRUNC_NOTE + " The all-nine-dataset rows of Supplementary Table S7 print the same intervals.", "", pooled_table(d, ["Scenario"]), ""]
     ls = R / "release" / "list_sizes.csv"   # R00-01: size distribution of returned lists for every rule
     if ls.exists():
         L = pd.read_csv(ls); L = L[L.alpha.isin([0.1, 0.2])].copy()
