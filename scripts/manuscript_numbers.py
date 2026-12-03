@@ -325,12 +325,134 @@ def list_sizes():
             N[f"{b}.lists"] = str(int(r.lists))
 
 
+def r1():
+    """Review R01 (post hoc; Amendments 4-6 and re-analyses of stored outputs). Key families:
+      e9.<random|newgroup>.<all|neg>.<rule>.<fdr|fdr_lo|fdr_hi|power|share|valid|cfdr|ne|units>   (release, alpha=q=0.2)
+      a4.<design>.<rule>.<seldiff|seldiff_ne|plist_sup|plist_nosup>[_lo|_hi], a4.<design>.random_fdr[_lo|_hi], a4.<design>.m_*/nsup_*
+      sz.<design>.<ds|all>.<m|n_cal|n_tr|n_sup>_<p10|median|p90>, sz.<design>.<ds|all>.no_sup
+      ab.<rule>.k<1|3>.<sensitivity|specificity|youden|ppv|base_rate|p_list>[_lo|_hi]
+      cg.<ds>.<grouping>.<n_cal_groups|fdr|lo|hi>; h2.<ds>.<median|min|max>; rel.<ds>.<grouping>.<set>.smd
+      e10.<design>.<model>.<rule>.<...>, pa.<design>.<model>.<pearson|spearman>[_lo|_hi], sh.<model>.<rule>.<rho_all|rho_ret>
+      e11.<fixed_cohort|redrawn_cohort>.<rule>.<fdr|share|nviol|units|cfdr|ne>"""
+    rel = R / "release"
+    f = rel / "pooled_E9.csv"
+    if f.exists():
+        d = pd.read_csv(f); d = d[(d.alpha == 0.2) & (d.q == 0.2)]
+        for _, r in d.iterrows():
+            b = f"e9.{r.design}.{'all' if r.traits == 'all directed' else 'neg'}.{r.rule}"
+            for k in ("fdr", "fdr_lo", "fdr_hi", "power", "power_lo", "power_hi", "cfdr", "cfdr_lo", "cfdr_hi"):
+                if k in r and pd.notna(r[k]):
+                    N[f"{b}.{k}"] = f3(r[k])
+            N[f"{b}.share"] = f"{100 * r.share_units_ci_above_alpha:.1f}%"; N[f"{b}.valid"] = "yes" if r.valid else "no"
+            N[f"{b}.ne"] = f"{100 * (1 - r.prop_empty):.0f}%"; N[f"{b}.units"] = str(int(r.units))
+            N[f"{b}.nviol"] = str(int(round(r.share_units_ci_above_alpha * r.units)))
+    f = rel / "amendment4_reanalysis.csv"
+    if f.exists():
+        lab = {"FDR of random selection": "random_fdr", "selection differential (non-empty lists, SD units)": "seldiff_ne",
+               "selection differential (empty lists = 0)": "seldiff", "P(list | some superior candidate)": "plist_sup",
+               "P(list | no superior candidate)": "plist_nosup"}
+        for _, r in pd.read_csv(f).iterrows():
+            b = f"a4.{r.design}.random_fdr" if r.rule == "random" else f"a4.{r.design}.{r.rule}.{lab[r.quantity]}"
+            pct = lab[r.quantity].startswith("plist")
+            fm = (lambda x: f"{100 * x:.0f}%") if pct else f3
+            N[b] = fm(r.est); N[b + "_lo"] = fm(r.lo); N[b + "_hi"] = fm(r.hi)
+    f = rel / "r01_sizes.csv"
+    if f.exists():
+        for _, r in pd.read_csv(f).iterrows():
+            b = f"sz.{r.design}.{r.dataset}"
+            for c in ("m", "n_cal", "n_tr", "n_sup"):
+                for q in ("p10", "median", "p90"):
+                    N[f"{b}.{c}_{q}"] = f"{r[f'{c}_{q}']:.0f}"
+            N[f"{b}.no_sup"] = f"{100 * r.share_no_superior:.0f}%"; N[f"{b}.partitions"] = f"{int(r.partitions):,}"
+    f = rel / "r01_strata.csv"
+    if f.exists():
+        for _, r in pd.read_csv(f).iterrows():
+            b = f"st1.{r.design}.{r.rule}.{r.stratum}.{str(r.level).replace('<=', 'le').replace('<', 'lt').replace('>', 'gt').replace(' ', '')}"
+            N[f"{b}.fdr"] = f3(r.fdr); N[f"{b}.p_list"] = f"{100 * r.p_list:.0f}%"; N[f"{b}.partitions"] = f"{int(r.partitions):,}"
+            if pd.notna(r.cfdr):
+                N[f"{b}.cfdr"] = f3(r.cfdr)
+    f = rel / "r01_dataset_weighted.csv"
+    if f.exists():
+        for _, r in pd.read_csv(f).iterrows():
+            b = f"dw.{r.design}.{r.rule}"
+            N[f"{b}.fdr"] = f3(r.fdr_dataset_weighted); N[f"{b}.fdr_lo"] = f3(r.fdr_dw_lo); N[f"{b}.fdr_hi"] = f3(r.fdr_dw_hi)
+            N[f"{b}.power"] = f3(r.power_dataset_weighted)
+            for c in r.index:
+                if c.startswith("above_"):
+                    N[f"{b}.{c}"] = str(r[c])
+    f = rel / "r01_abstention.csv"
+    if f.exists():
+        for _, r in pd.read_csv(f).iterrows():
+            b = f"ab.{r.rule}.k{int(r.k)}"
+            for k in ("sensitivity", "specificity", "ppv", "base_rate", "p_list"):
+                for suf in ("", "_lo", "_hi"):
+                    N[f"{b}.{k}{suf}"] = f"{100 * r[k + suf]:.0f}%"
+            for suf in ("", "_lo", "_hi"):
+                N[f"{b}.youden{suf}"] = f"{r['youden' + suf]:.2f}"
+    f = rel / "r01_calibration_groups.csv"
+    if f.exists():
+        for _, r in pd.read_csv(f).iterrows():
+            b = f"cg.{r.dataset}.{r.grouping}"
+            N[f"{b}.n_cal_groups"] = str(int(r.n_cal_groups)); N[f"{b}.fdr"] = f3(r.rmcs_fdr); N[f"{b}.lo"] = f3(r.lo); N[f"{b}.hi"] = f3(r.hi)
+    f = rel / "r01_h2_by_dataset.csv"
+    if f.exists():
+        for _, r in pd.read_csv(f).iterrows():
+            for k in ("median", "min", "max"):
+                N[f"h2.{r.dataset}.{k}"] = f"{r[k]:.2f}"
+    f = R / "dev" / "r01_relatedness.csv"
+    if f.exists():
+        for _, r in pd.read_csv(f).iterrows():
+            key = {"candidates": "cand", "RM-CS calibration": "rmcs", "shared calibration": "shared", "LGO-CS fold calibration": "lgo",
+                   "candidates vs LGO-CS fold training": "cand_lgo"}[r.set]
+            N[f"rel.{r.dataset}.{r.grouping}.{key}.median"] = f"{r['median']:.2f}"
+            if pd.notna(r.smd_vs_candidates):
+                N[f"rel.{r.dataset}.{r.grouping}.{key}.smd"] = f"{r.smd_vs_candidates:.2f}"
+    for sc in ("dev", "release"):
+        f = R / sc / "pooled_E10.csv"
+        if f.exists():
+            d = pd.read_csv(f); d = d[(d.alpha == 0.2) & (d.q == 0.2)]
+            for _, r in d.iterrows():
+                b = f"e10.{sc}.{r.design}.{r.model}.{r.rule}"
+                for k in ("fdr", "fdr_lo", "fdr_hi", "power", "power_lo", "power_hi", "cfdr", "cfdr_lo", "cfdr_hi"):
+                    if pd.notna(r.get(k)):
+                        N[f"{b}.{k}"] = f3(r[k])
+                N[f"{b}.share"] = f"{100 * r.share_units_ci_above_alpha:.1f}%"; N[f"{b}.valid"] = "yes" if r.valid else "no"
+                N[f"{b}.ne"] = f"{100 * (1 - r.prop_empty):.0f}%"; N[f"{b}.units"] = str(int(r.units))
+                N[f"{b}.nviol"] = str(int(round(r.share_units_ci_above_alpha * r.units)))
+        f = R / sc / "e10_predictive_ability.csv"
+        if f.exists():
+            for _, r in pd.read_csv(f).iterrows():
+                b = f"pa.{sc}.{r.design}.{r.model}.{r.measure.replace(' ', '_')}"
+                N[b] = f"{r['mean']:.2f}"
+                if pd.notna(r.lo):
+                    N[b + "_lo"] = f"{r.lo:.2f}"; N[b + "_hi"] = f"{r.hi:.2f}"
+        f = R / sc / "e10_shift_dependence.csv"
+        if f.exists():
+            for _, r in pd.read_csv(f).iterrows():
+                b = f"sh.{sc}.{r.model}.{r.rule}"
+                N[f"{b}.rho_all"] = f"{r.spearman_fdp_shift_all:.2f}"
+                if pd.notna(r.spearman_fdp_shift_returned):
+                    N[f"{b}.rho_ret"] = f"{r.spearman_fdp_shift_returned:.2f}"
+                N[f"{b}.fdr_upper"] = f3(r.fdr_upper_third_shift)
+    f = R / "dev" / "pooled_E11.csv"
+    if f.exists():
+        d = pd.read_csv(f); d = d[(d.alpha == 0.2) & (d.q == 0.2)]
+        for _, r in d.iterrows():
+            b = f"e11.{r.design}.{r.rule}"
+            N[f"{b}.fdr"] = f3(r.fdr); N[f"{b}.fdr_lo"] = f3(r.fdr_lo); N[f"{b}.fdr_hi"] = f3(r.fdr_hi)
+            N[f"{b}.share"] = f"{100 * r.share_units_ci_above_alpha:.1f}%"; N[f"{b}.units"] = str(int(r.units))
+            N[f"{b}.nviol"] = str(int(round(r.share_units_ci_above_alpha * r.units))); N[f"{b}.valid"] = "yes" if r.valid else "no"
+            if pd.notna(r.get("cfdr")):
+                N[f"{b}.cfdr"] = f3(r.cfdr)
+            N[f"{b}.ne"] = f"{100 * (1 - r.prop_empty):.0f}%"
+
+
 def main():
     for sc in ("dev", "release"):
         pooled(sc); s = paired(sc); e5(sc)
         if sc == "release":
             e3(s)
-    dev_only(); e1_strat(); meta(); runtime(); sens_mech(); design_counts(); revision(); e7e8(); list_sizes()
+    dev_only(); e1_strat(); meta(); runtime(); sens_mech(); design_counts(); revision(); e7e8(); list_sizes(); r1()
     OUT.write_text(json.dumps(dict(sorted(N.items())), indent=0, ensure_ascii=False))
     print(f"{len(N)} numbers -> {OUT.relative_to(ROOT)}")
 
