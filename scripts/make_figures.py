@@ -199,7 +199,7 @@ def fig6_h2(res, out):
 
 
 def fig7_lists(res, out):
-    """Post hoc (Amendment 3): (A, B) FDR-power frontier of truncation at fixed fractions with the alpha-controlled rules;
+    """Post hoc (Amendment 3; R01-18): (A, B) error of truncation lists and of returned lists of the alpha-controlled rules by list size;
     (C) average FDR against the FDR of returned lists, alpha = 0.2."""
     f = res / "e7_frontier.csv"
     if not f.exists():
@@ -208,19 +208,22 @@ def fig7_lists(res, out):
     pl = pd.read_csv(res / "pooled_E1E2_allgroupings.csv"); pl = pl[(pl.q == 0.2) & (pl.alpha == 0.2)]
     fig, axes = plt.subplots(1, 3, figsize=(180 * MM, 66 * MM), gridspec_kw=dict(width_ratios=[1, 1, 1.15]))
     rules = ["LGO-CS", "RM-CS", "CS-shared", "bayesFDR"]
+    bs = pd.read_csv(res / "e7_by_size.csv") if (res / "e7_by_size.csv").exists() else None
+    order = [str(k) for k in range(1, 10)] + ["10+"]
     for ax, (des, title) in zip(axes[:2], [("random", "(A) Random candidates"), ("newgroup", "(B) New genetic group")]):
-        t = fr[(fr.design == des) & (fr.kind == "truncation")].copy()
-        t["frac"] = t.rule.str.replace("trunc", "").astype(float); t = t.sort_values("frac")
-        ax.plot(t.power, t.fdr, color=COL["truncation"], lw=2, marker=MRK["truncation"], ms=5, label="Truncation, top 1–20%", zorder=2)
-        lab = t[t.frac.isin([0.01, 0.05, 0.2])] if des == "random" else t[t.frac.isin([0.01, 0.2])]
-        for _, r in lab.iterrows():
-            ax.annotate(f"top {100 * r.frac:g}%", (r.power, r.fdr), textcoords="offset points", xytext=(-6, 7), fontsize=6, color=INK2)
-        for r in rules:
-            x = fr[(fr.design == des) & (fr.kind == "rule") & (fr.rule == r) & fr.alpha.isin([0.1, 0.2])].sort_values("alpha")
-            if len(x):
-                ax.plot(x.power, x.fdr, color=COL[r], marker=MRK[r], ms=5, lw=1, ls=":", label=LABEL[r], markeredgecolor="white", zorder=3)
-        ax.set_xlabel("Power"); ax.set_title(title, loc="left", fontsize=8); ax.set_ylim(0, 0.75); ax.set_xlim(0, None)
-    axes[0].set_ylabel("FDR (average over partitions)")
+        # R01-18: plotted against the absolute list size (number of lines), because fixed fractions of small candidate sets collapse
+        t = bs[(bs.design == des) & (bs.kind == "truncation") & (bs.units >= 5)].copy()
+        t["x"] = t.k.map({k: i for i, k in enumerate(order)}); t = t.sort_values("x")
+        ax.fill_between(t.x, t.lo, t.hi, color=COL["truncation"], alpha=0.15, lw=0)
+        ax.plot(t.x, t.fdr, color=COL["truncation"], lw=2, marker=MRK["truncation"], ms=4, label="Truncation list of k lines", zorder=2)
+        for j, r in enumerate(rules):
+            x = bs[(bs.design == des) & (bs.kind == "rule") & (bs.rule == r) & (bs.units >= 5)].copy()
+            x["x"] = x.k.map({k: i for i, k in enumerate(order)}) + (j - 1.5) * 0.1
+            ax.plot(x.x, x.fdr, color=COL[r], marker=MRK[r], ms=4, lw=0, label=LABEL[r] + ", returned lists (α = 0.2)", markeredgecolor="white", zorder=3)
+        ax.axhline(0.2, color=INK, lw=0.8, ls="--")
+        ax.set_xticks(range(len(order))); ax.set_xticklabels(order, fontsize=6.5)
+        ax.set_xlabel("Lines in the list (k)"); ax.set_title(title, loc="left", fontsize=8); ax.set_ylim(0, 0.9)
+    axes[0].set_ylabel("Mean FDP of lists of size k")
     ax = axes[2]; w = 0.38; x = np.arange(len(rules))
     for k, (des, hatch) in enumerate((("E1", ""), ("E2", "///"))):
         d = pl[pl.exp == des].set_index("rule").reindex(rules)
