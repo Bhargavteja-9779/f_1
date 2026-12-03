@@ -8,6 +8,8 @@ Auinger, H. J., Schönleben, M., Lehermeier, C., Schmidt, M., Korzun, V., Geiger
 
 Azodi, C. B., Bolger, E., McCarren, A., Roantree, M., de los Campos, G., Shiu, S. H. (2019). Benchmarking Parametric and Machine Learning Models for Genomic Prediction of Complex Traits. *G3: Genes, Genomes, Genetics* 9, 3691-3702. doi: 10.1534/g3.119.400498
 
+Bai, T., Jin, Y. (2026). Optimized conformal selection: powerful selective inference after data-dependent score construction. *Journal of the Royal Statistical Society Series B: Statistical Methodology*, qkag139. doi: 10.1093/jrsssb/qkag139
+
 Bai, T., Tang, P., Xu, Y., Svetnik, V., Yang, B., Khalili, A., Yu, X., Yang, A. Y. (2025). Conformal Selection for Efficient and Accurate Compound Screening in Drug Discovery. *Journal of Chemical Information and Modeling* 65, 13070-13085. doi: 10.1021/acs.jcim.5c01633
 
 Barber, R. F., Candès, E. J., Ramdas, A., Tibshirani, R. J. (2021). Predictive inference with the jackknife+. *The Annals of Statistics* 49, 486-507. doi: 10.1214/20-AOS1965
@@ -28,9 +30,13 @@ Diaz, S., Ariza-Suarez, D., Izquierdo, P., Lobaton, J. D., de la Hoz, J. F., Ace
 
 Dunn, R., Wasserman, L., Ramdas, A. (2023). Distribution-Free Prediction Sets for Two-Layer Hierarchical Models. *Journal of the American Statistical Association* 118, 2491-2502. doi: 10.1080/01621459.2022.2060112
 
+Gazin, U., Heller, R., Marandon, A., Roquain, E. (2025). Selecting informative conformal prediction sets with false coverage rate control. *Journal of the Royal Statistical Society Series B: Statistical Methodology* 87, 909-929. doi: 10.1093/jrsssb/qkae120
+
 Gogna, A., Schulthess, A. W., Röder, M. S., Ganal, M. W., Reif, J. C. (2022). Gabi wheat a panel of European elite lines as central stock for wheat genetic research. *Scientific Data* 9, 538. doi: 10.1038/s41597-022-01651-5
 
 Gonzalez, M. Y., Zhao, Y., Jiang, Y., Stein, N., Habekuss, A., Reif, J. C., Schulthess, A. W. (2021). Genomic prediction models trained with historical records enable populating the German ex situ genebank bio-digital resource center of barley (Hordeum sp.) with information on resistances to soilborne barley mosaic viruses. *Theoretical and Applied Genetics* 134, 2181-2196. doi: 10.1007/s00122-021-03815-0
+
+Gui, Y., Jin, Y., Nair, Y., Ren, Z. (2026). ACS: An interactive framework for conformal selection. *Journal of the American Statistical Association*, 1-60. doi: 10.1080/01621459.2026.2757634
 
 Guo, Z., Tucker, D. M., Basten, C. J., Gandhi, H., Ersoz, E., Guo, B., Xu, Z., Wang, D., Gay, G. (2014). The impact of population structure on genomic prediction in stratified populations. *Theoretical and Applied Genetics* 127, 749-762. doi: 10.1007/s00122-013-2255-x
 
@@ -39,6 +45,8 @@ Habier, D., Fernando, R. L., Dekkers, J. C. M. (2007). The Impact of Genetic Rel
 Habier, D., Tetens, J., Seefried, F. R., Lichtner, P., Thaller, G. (2010). The impact of genetic relationship information on genomic breeding values in German Holstein cattle. *Genetics Selection Evolution* 42, 5. doi: 10.1186/1297-9686-42-5
 
 Haile, T. A., Heidecker, T., Wright, D., Neupane, S., Ramsay, L., Vandenberg, A., Bett, K. E. (2020). Genomic selection for lentil breeding: Empirical evidence. *The Plant Genome* 13, e20002. doi: 10.1002/tpg2.20002
+
+Hazel, L. N. (1943). THE GENETIC BASIS FOR CONSTRUCTING SELECTION INDEXES. *Genetics* 28, 476-490. doi: 10.1093/genetics/28.6.476
 
 Hou, K., Xu, Z., Ding, Y., Mandla, R., Shi, Z., Boulier, K., Harpak, A., Pasaniuc, B. (2024). Calibrated prediction intervals for polygenic scores across diverse contexts. *Nature Genetics* 56, 1386-1396. doi: 10.1038/s41588-024-01792-w
 
@@ -52,13 +60,17 @@ Kaler, A. S., Ray, J. D., Schapaugh, W. T., King, C. A., Purcell, L. C. (2017). 
 
 Kang, H. M., Zaitlen, N. A., Wade, C. M., Kirby, A., Heckerman, D., Daly, M. J., Eskin, E. (2008). Efficient Control of Population Structure in Model Organism Association Mapping. *Genetics* 178, 1709-1723. doi: 10.1534/genetics.107.080101
 
-Lee, Y., Ren, Z. (2025). Selection from Hierarchical Data with Conformal e-values. *arXiv preprint (stat.ME)*. arXiv:2501.02514 [Preprint]
+Lee, Y., Ren, Z. (2025). Selection from Hierarchical Data with Conformal e-values. *arXiv*. arXiv:2501.02514 [Preprint]
 
 Lehermeier, C., Krämer, N., Bauer, E., Bauland, C., Camisan, C., Campo, L., Flament, P., Melchinger, A. E., Menz, M., Meyer, N., et al. (2014). Usefulness of Multiparental Populations of Maize (Zea mays L.) for Genome-Based Prediction. *Genetics* 198, 3-16. doi: 10.1534/genetics.114.161943
+
+Lehermeier, C., Teyssèdre, S., Schön, C. C. (2017). Genetic Gain Increases by Applying the Usefulness Criterion with Improved Variance Prediction in Selection of Crosses. *Genetics* 207, 1651-1661. doi: 10.1534/genetics.117.300403
 
 McCarty, A. J., Allen, S. K., Plough, L. V. (2022). Genome-wide analysis of acute low salinity tolerance in the eastern oyster Crassostrea virginica and potential of genomic selection for trait improvement. *G3: Genes, Genomes, Genetics* 12, jkab368. doi: 10.1093/g3journal/jkab368
 
 Meuwissen, T. H. E., Hayes, B. J., Goddard, M. E. (2001). Prediction of Total Genetic Value Using Genome-Wide Dense Marker Maps. *Genetics* 157, 1819-1829. doi: 10.1093/genetics/157.4.1819
+
+Meuwissen, T. H. (1997). Maximizing the response of selection with a predefined rate of inbreeding. *Journal of Animal Science* 75, 934. doi: 10.2527/1997.754934x
 
 Michel, S., Ametz, C., Gungor, H., Epure, D., Grausgruber, H., Löschenberger, F., Buerstmayr, H. (2016). Genomic selection across multiple breeding cycles in applied bread wheat breeding. *Theoretical and Applied Genetics* 129, 1179-1189. doi: 10.1007/s00122-016-2694-2
 
@@ -75,6 +87,8 @@ Müller, P., Parmigiani, G., Robert, C., Rousseau, J. (2004). Optimal Sample Siz
 Pérez, P., de los Campos, G. (2014). Genome-Wide Regression and Prediction with the BGLR Statistical Package. *Genetics* 198, 483-495. doi: 10.1534/genetics.114.164442
 
 Pszczola, M., Strabel, T., Mulder, H. A., Calus, M. P. L. (2012). Reliability of direct genomic values for animals with different relationships within and to the reference population. *Journal of Dairy Science* 95, 389-400. doi: 10.3168/jds.2011-4338
+
+Qin, J., Liu, Y., Li, M., Huang, C. (2025). Revamping Conformal Selection With Optimal Power: A Neyman--Pearson Perspective. *arXiv*. arXiv:2502.16513 [Preprint]
 
 Quesada-Traver, C., Ariza-Suarez, D., Studer, B., Yates, S. (2025). EasyGeSe – a resource for benchmarking genomic prediction methods. *BMC Genomics* 26, 953. doi: 10.1186/s12864-025-12129-0
 
@@ -105,6 +119,8 @@ Vovk, V., Gammerman, A., Shafer, G. (2005). Algorithmic Learning in a Random Wor
 Wang, X., Yan, J. (2026). Selection-aware metrics provide complementary decision-level information in plant genomic prediction. *Frontiers in Plant Science* 17, 1951182. doi: 10.3389/fpls.2026.1951182
 
 Werner, C. R., Gaynor, R. C., Gorjanc, G., Hickey, J. M., Kox, T., Abbadi, A., Leckband, G., Snowdon, R. J., Stahl, A. (2020). How Population Structure Impacts Genomic Selection Accuracy in Cross-Validation: Implications for Practical Breeding. *Frontiers in Plant Science* 11, 592977. doi: 10.3389/fpls.2020.592977
+
+Woolliams, J. A., Berg, P., Dagnachew, B. S., Meuwissen, T. H. E. (2015). Genetic contributions and their optimization. *Journal of Animal Breeding and Genetics* 132, 89-99. doi: 10.1111/jbg.12148
 
 Xie, L., Qin, J., Rao, L., Tang, X., Cui, D., Chen, L., Xu, W., Xiao, S., Zhang, Z., Huang, L. (2021). Accurate prediction and genome‐wide association analysis of digital intramuscular fat content in longissimus muscle of pigs. *Animal Genetics* 52, 633-644. doi: 10.1111/age.13121
 

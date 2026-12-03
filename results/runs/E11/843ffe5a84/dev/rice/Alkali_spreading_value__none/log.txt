@@ -1,0 +1,2 @@
+unit E11/rice/Alkali_spreading_value/none: 21600 rows
+wall_seconds: 11.4

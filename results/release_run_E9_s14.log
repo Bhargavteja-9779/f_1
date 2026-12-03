@@ -1,0 +1,10 @@
+9 jobs; workers=4
+OK E9 rice trait_idx=None 125s
+OK E9 barley trait_idx=None 141s
+OK E9 lentil trait_idx=None 2s
+OK E9 wheatG trait_idx=None 147s
+OK E9 soybean trait_idx=None 16s
+OK E9 oyster trait_idx=None 2s
+OK E9 bean trait_idx=None 47s
+OK E9 pig trait_idx=None 33s
+OK E9 pine trait_idx=None 720s

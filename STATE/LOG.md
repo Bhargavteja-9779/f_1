@@ -69,4 +69,22 @@
 - 2026-12-03T06:37:33Z [J.R0] verifier pass 5: R00-23 partial (supplement re-drew intervals for repeated estimates); fixed in build_supplementary.py (one interval per estimate, checked point estimates); supplement and manuscript build re-rendered
 - 2026-12-03T06:40:46Z [J.R0] verifier pass 6: R00-23 partial (S7 truncation rows per-alpha CIs); fixed (unify_alpha_free over strata incl. dataset-level CIs); S8(c) caption clause
 - 2026-12-03T06:41:48Z [J.R0] verifier pass 7: R00-23 closed; remaining open: R00-02 (E4), human-only R00-08/09/27
-- 2026-12-03T11:42:51Z [G.exp] E4 (Amendment 2) COMPLETE: 18/18 units, 360 replicates (R00-02)
+- 2026-12-03T07:34:06Z [resume] session 11 on claude/nifty-ritchie-k98icy; merged optimistic-cori-fzwkbg (session 10, most advanced; all others merged); env has zenodo; data checksums ok; verify_state OK; 19 tests pass; restarting E4 from 331 checkpoints (15/18 DONE)
+- 2026-12-03T08:25:37Z [stop] session 11 stop (user): E4 16/18 DONE, 354 checkpoints; see HANDOFF STOP POINT session 11
+- 2026-12-03T08:33:04Z [resume] ff to claude/nifty-ritchie-k98icy (session 11) on claude/practical-keller-7zjib4; E4 restarted for last 2 units
+- 2026-12-03T10:05:37Z [resume] session 13 on claude/pensive-faraday-mkp7ty; ff to practical-keller-7zjib4 (session 12, E4 18/18 DONE); verify_state OK; running dev analysis
+- 2026-12-03T10:14:01Z [J.R0] R00-02: E4 complete; e4 text in Results + Discussion; S1 rebuilt (18 units, LGO-CS); render 0 unknown placeholders; style_lint 0; response Addendum 5
+- 2026-12-03T10:18:12Z [J.R0] R00-02 verifier: numbers 0 mismatches; fixes (a)-(d) applied (S1 caption, skipped partitions 323/360, RM-CS per-model verdict, hyperparameter sharing); R00-02 closed. Open: human-only R00-08/09/27
+- 2026-12-03T10:18:43Z [J.R0] R0 revision complete (all author-fixable R00 issues closed); milestone review-R0. [J.R1] R1 domain-expert review launched
+- 2026-12-03T10:28:43Z [J.R1] R01-01 verified (no per-trait direction in code). Amendment 4 + data/trait_direction.csv committed before any run (26 directed traits)
+- 2026-12-03T10:40:16Z [stop] user stop (new account): R1 author mode in progress; Amendment 4 + E9 runner committed; dev E9 stopped at 54 units DONE; see HANDOFF STOP POINT session 13
+- 2026-12-03T10:46:59Z session 14: ff to pensive-faraday-mkp7ty (session 13); env f_1; data checksums OK; verify_state OK; 19 tests; restarting dev E9 (54 units DONE)
+- 2026-12-03T10:49:00Z R1: scripts/r01_reanalysis.py -> results/release/r01_{sizes,strata,dataset_weighted,calibration_groups,h2_by_trait,h2_by_dataset}.csv (R01-02/09/10/12; post hoc, stored outputs only)
+- 2026-12-03T10:49:44Z dev E9 complete 57/57; +1 rows reproduce E1/E2 dev exactly; Amendment 4 erratum (25 directed traits, not 26); starting release E9
+- 2026-12-03T10:51:59Z R01-04: scripts/r01_abstention.py -> r01_abstention.csv: LGO-CS go/no-go Youden 0.31 (k=1), plug-in baseline (max yhat>c) 0.28/0.32; abstention informative but not better than baseline
+- 2026-12-03T10:53:47Z Amendment 5 implemented: GBLUPKF (GBLUP-PC), E10 runner (GBLUP + GBLUP-PC, pa/pa_s/shift columns), tests/test_gblup_pc.py; quick E10 OK; 21 tests pass
+- 2026-12-03T10:54:18Z R01-16: scripts/r01_relatedness.py -> results/dev/r01_relatedness.csv (RM-CS/LGO-CS calibration matched, SMD ~0 except wheat 0.41/0.23; shared calibration SMD 1.3-3.8)
+- 2026-12-03T11:02:20Z release E9 complete (63 units); +1 rows reproduce E1/E2 release exactly (466,800 rows); pooled_E9: shift LGO-CS FDR 0.113 (unit share 5.3%, not valid), RM-CS 0.217, truncation 0.724; random RM-CS valid 0.106
+- 2026-12-03T11:05:03Z Amendment 6 logged (E11 fixed vs re-drawn candidate cohort, dev only, R01-13) and implemented; quick OK
+2026-12-03T11:30:33Z session 14 end: runs stopped, state saved for resume
+- 2026-12-03T11:44:34Z [resume] session 15 on claude/optimistic-cori-fzwkbg: merged sharp-knuth-vtz61f (session 14, most advanced; contains all other branches); E4 unit conflicts from parallel duplicate runs resolved by keeping session-14 copies (identical metrics apart from timings)

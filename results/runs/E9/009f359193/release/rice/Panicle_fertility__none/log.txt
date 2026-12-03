@@ -1,0 +1,2 @@
+unit E9/rice/Panicle_fertility/none: 10800 rows
+wall_seconds: 10.6

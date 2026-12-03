@@ -47,7 +47,26 @@ def t1(scope, out):
     if len(rows) < len(list(data.DEV) + (list(data.LOCKED) + list(data.EXTERNAL) if scope == "release" else [])):
         print(f"Table 1 ({scope}): data caches missing; keeping the committed table (building caches opens locked data)")
         return
-    write(pd.DataFrame(rows), out, "Table1_datasets", "Datasets analysed (counts computed from the analysed lines; locked lines included only in the release scope).")
+    df = pd.DataFrame(rows)
+    # Review R01-02/R01-12 (post hoc descriptives from stored outputs; release scope, plant datasets only)
+    res = ROOT / "results" / scope
+    if (res / "r01_sizes.csv").exists() and (res / "r01_h2_by_dataset.csv").exists():
+        inv = {v.replace(" (external)", ""): k for k, v in DS_NAME.items()}
+        sz = pd.read_csv(res / "r01_sizes.csv").set_index(["design", "dataset"]); h2 = pd.read_csv(res / "r01_h2_by_dataset.csv").set_index("dataset")
+        dirs = pd.read_csv(ROOT / "data" / "trait_direction.csv")
+        def cell(ds, f):
+            try:
+                return f(ds)
+            except KeyError:
+                return "–"
+        df["Directed traits (+1/−1)"] = [cell(inv[d], lambda k: f"{(dirs[(dirs.dataset == k)].direction == 1).sum()}/{(dirs[(dirs.dataset == k)].direction == -1).sum()}") for d in df.Dataset]
+        df["GBLUP h², median (range)"] = [cell(inv[d], lambda k: f"{h2.loc[k, 'median']:.2f} ({h2.loc[k, 'min']:.2f}–{h2.loc[k, 'max']:.2f})") for d in df.Dataset]
+        df["Candidates per partition, random / new group"] = [cell(inv[d], lambda k: f"{sz.loc[('random', k), 'm_median']:.0f} / {sz.loc[('newgroup', k), 'm_median']:.0f}") for d in df.Dataset]
+        df["Lines above c among new-group candidates, median (share of partitions with none)"] = [cell(inv[d], lambda k: f"{sz.loc[('newgroup', k), 'n_sup_median']:.0f} ({100 * sz.loc[('newgroup', k), 'share_no_superior']:.0f}%)") for d in df.Dataset]
+    write(df, out, "Table1_datasets", "Datasets analysed (counts computed from the analysed lines; locked lines included only in the release scope). "
+          "Directed traits: traits with a desirable direction (+1 higher is better, −1 lower is better; data/trait_direction.csv, Amendment 4); the remaining traits have no single breeding direction or an undocumented scoring direction. "
+          "GBLUP h²: REML estimate in the training lines, median over random-split partitions per trait, then median and range over traits. "
+          "Candidates per partition and lines above the threshold c: medians over partitions of the release analysis at q = 0.2 (pig and oyster are external checks and not summarised).")
 
 
 def t2(res, out):

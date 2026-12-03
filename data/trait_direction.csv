@@ -1,0 +1,80 @@
+dataset,trait,direction,rationale
+wheatG,GY,1,grain yield
+wheatG,TKW,1,thousand-kernel weight
+wheatG,PC,1,grain protein content (quality)
+wheatG,SDS,1,SDS sedimentation (gluten strength)
+wheatG,ZEL,1,Zeleny sedimentation (gluten strength)
+wheatG,HAG,1,Hagberg falling number (sprouting resistance)
+wheatG,DTR,-1,tan spot disease score
+wheatG,FHB,-1,Fusarium head blight disease score
+wheatG,SEP,-1,Septoria disease score
+wheatG,EW,0,code not documented in EasyGeSe
+wheatG,GH,0,grain hardness: class trait; desirable value depends on market class
+wheatG,GPE,0,code not documented in EasyGeSe
+wheatG,HD,0,heading date: optimum depends on environment
+wheatG,PH,0,plant height: intermediate optimum
+wheatG,STC,0,code not documented in EasyGeSe
+wheatG,SW,0,code not documented in EasyGeSe
+rice,Panicle_number_per_plant,1,yield component
+rice,Seed_number_per_panicle,1,yield component
+rice,Florets_per_panicle,1,yield component
+rice,Primary_panicle_branch_number,1,yield component
+rice,Panicle_fertility,1,yield component (fertility)
+rice,Protein_content,1,grain protein content (quality)
+rice,Straighthead_suseptability,-1,susceptibility score to straighthead disorder
+rice,Blast_resistance,0,scoring direction not documented in EasyGeSe
+rice,Flowering_time_at_Arkansas,0,phenology: optimum depends on environment
+rice,Flowering_time_at_Aberdeen,0,phenology: optimum depends on environment
+rice,Year07Flowering_time_at_Arkansas,0,phenology: optimum depends on environment
+rice,Year06Flowering_time_at_Arkansas,0,phenology: optimum depends on environment
+rice,FT_ratio_of_Arkansas_Aberdeen,0,photoperiod ratio: no breeding direction
+rice,Culm_habit,0,morphology: no breeding direction
+rice,Flag_leaf_length,0,morphology: no breeding direction
+rice,Flag_leaf_width,0,morphology: no breeding direction
+rice,Plant_height,0,intermediate optimum
+rice,Panicle_length,0,morphology: no clear breeding direction
+rice,Seed_length,0,grain shape: market-dependent
+rice,Seed_width,0,grain shape: market-dependent
+rice,Seed_volume,0,grain shape: market-dependent
+rice,Seed_surface_area,0,grain shape: market-dependent
+rice,Brown_rice_seed_length,0,grain shape: market-dependent
+rice,Brown_rice_seed_width,0,grain shape: market-dependent
+rice,Brown_rice_surface_area,0,grain shape: market-dependent
+rice,Brown_rice_volume,0,grain shape: market-dependent
+rice,Seed_length_width_ratio,0,grain shape: market-dependent
+rice,Brown_rice_length_width_ratio,0,grain shape: market-dependent
+rice,Amylose_content,0,cooking quality: market-dependent
+rice,Alkali_spreading_value,0,cooking quality: market-dependent
+pine,HT,1,tree height (growth)
+pine,DBH,1,stem diameter (growth)
+pine,density,1,wood density
+pine,stiffnessTree,1,wood stiffness
+pine,gall,-1,fusiform rust gall presence/score
+pine,rustbin,-1,fusiform rust (binary score)
+pine,HTLC,0,height to live crown: code meaning not documented
+pine,BA,0,code not documented (branch angle or basal area)
+pine,BD,0,code not documented (branch diameter?)
+pine,BLC,0,code not documented
+pine,CWAC,0,crown width (across): no clear direction
+pine,CWAL,0,crown width (along): no clear direction
+pine,rootnum,0,rooting ability: direction not documented
+pine,rootnumbin,0,rooting ability: direction not documented
+pine,c5c6,0,lignin monomer ratio: no clear direction
+pine,lateWood.4,0,latewood proportion: no clear direction
+pine,lignin,0,lignin content: direction depends on end use
+barley,BaMMV,0,virus resistance score: scoring direction not documented in EasyGeSe
+barley,BaYMV,0,virus resistance score: scoring direction not documented in EasyGeSe
+bean,Yd,1,seed yield
+bean,X100SdW,1,100-seed weight
+bean,DF,0,days to flowering: optimum depends on environment
+bean,DPM,0,days to physiological maturity: optimum depends on environment
+bean,PHI,0,code not documented in EasyGeSe
+lentil,DTF,0,days to flowering: optimum depends on environment
+lentil,VEG,0,vegetative period: optimum depends on environment
+lentil,DTM,0,days to maturity: optimum depends on environment
+lentil,DTS,0,days to swollen pods: optimum depends on environment
+lentil,REP,0,reproductive period: optimum depends on environment
+soybean,Wilt,-1,wilting score (drought susceptibility)
+soybean,C13,0,carbon isotope ratio: direction depends on drought strategy
+pig,PFAI,0,not a plant trait; external check only
+oyster,mm,0,not a plant trait; external check only

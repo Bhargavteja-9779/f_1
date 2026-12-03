@@ -1,0 +1,2 @@
+unit E11/rice/Year07Flowering_time_at_Arkansas/none: 21600 rows
+wall_seconds: 10.9

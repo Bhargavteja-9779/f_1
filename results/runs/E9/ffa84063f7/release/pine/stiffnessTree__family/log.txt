@@ -1,0 +1,2 @@
+unit E9/pine/stiffnessTree/family: 11280 rows
+wall_seconds: 41.2

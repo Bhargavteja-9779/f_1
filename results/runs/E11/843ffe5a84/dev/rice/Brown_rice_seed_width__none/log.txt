@@ -1,0 +1,2 @@
+unit E11/rice/Brown_rice_seed_width/none: 21600 rows
+wall_seconds: 12.6

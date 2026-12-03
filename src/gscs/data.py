@@ -92,3 +92,12 @@ def load(dataset: str, part: str = "dev", release: bool = False, reason: str = "
     p = X.values.mean(0) / 2.0
     keep = (np.minimum(p, 1 - p) >= maf)
     return ids, X.values[:, keep], Y
+
+
+def trait_directions(ds):
+    """Amendment 4: desirable direction per trait (+1 higher better, -1 lower better, 0 none/undocumented)."""
+    import pandas as _pd
+    from pathlib import Path as _P
+    d = _pd.read_csv(_P(__file__).resolve().parents[2] / "data" / "trait_direction.csv")
+    d = d[d.dataset == ds]
+    return dict(zip(d.trait, d.direction.astype(int)))

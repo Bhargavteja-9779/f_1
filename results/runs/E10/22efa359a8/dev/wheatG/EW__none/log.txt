@@ -1,0 +1,2 @@
+unit E10/wheatG/EW/none: 19200 rows
+wall_seconds: 12.0

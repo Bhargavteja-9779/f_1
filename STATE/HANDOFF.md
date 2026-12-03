@@ -1,3 +1,37 @@
+## STOP POINT session 11 (user stop; continuing in a new account) — read first
+
+## Session 14 (branch claude/sharp-knuth-vtz61f) — read first
+- ff to pensive-faraday-mkp7ty (session 13). Env f_1 (zenodo OK); data checksums OK; verify_state OK; 21 tests pass.
+- Dev E9 complete (57 units); direction +1 rows reproduce E1/E2 dev exactly (results/dev/e9_reproduction_check.json). Amendment 4 erratum: table has 25 directed traits (18 +1, 7 -1), not 26.
+- Release E9 started (results/release_run_E9_s14.log); commit_loop pushes every 10 min.
+- Amendment 5 logged then implemented (GBLUP-PC = GBLUP + 5 PCs fixed; E10 = E1/E2 partitions with GBLUP and GBLUP-PC; rows add pa, pa_s, shift). Dev E10 running (results/full_dev_run_E10_s14.log).
+- Re-analyses done (post hoc, stored outputs): results/release/amendment4_reanalysis.* (random baseline FDR 0.79-0.81; seldiff; P(list|superior)); r01_sizes/strata/dataset_weighted/calibration_groups/h2_* (scripts/r01_reanalysis.py); r01_abstention.csv (LGO-CS go/no-go Youden 0.31 vs max-prediction baseline 0.28-0.32); results/dev/r01_relatedness.csv (RM-CS/LGO-CS calibration matched in relatedness, shared calibration far more related).
+- Release E9 DONE (63 units; +1 rows reproduce E1/E2 exactly; results/release/pooled_E9.csv): desirable direction, shift: LGO-CS FDR 0.113 (unit share 5.3% -> not valid), RM-CS 0.217, truncation 0.724, Bayes 0.006.
+- Table 1 now has directed traits, h2, candidate sizes, lines above c; Supp. Table S2 adds q = 0.3 (build_supplementary.py edited, not yet rebuilt).
+- Amendment 6 / E11 (fixed vs re-drawn cohort, dev only, R01-13) implemented; dev E11 running (results/full_dev_run_E11_s14.log).
+- Planned text-only responses: R01-14 drop phenotyping-cost conclusion, state 1/(m+1) arithmetic; R01-15 c must be known at selection time, no checks in EasyGeSe, q=0.3 reported; R01-17 delete early-generation recommendation, 'over random partitions of these panels'; R01-06 temporal data not available -> limitation, narrow title, pine = half-sib families; R01-07 retitle, exploratory labels; R01-21 human placeholders.
+- Key facts for text: E2 candidate sets median 11 (IQR 7-19), 26.5% partitions without a superior line; rice subpop RM-CS calibrates on ONE group (FDR 0.249), km10 on 3; pine h2 0.71-0.95.
+
+## STOP POINT session 13 (user stop; continuing in a new account) — read first
+- Branch: claude/pensive-faraday-mkp7ty, all work pushed. R0 revision COMPLETE (R00-02 closed; only human-only R00-08/09/27 open). E4 complete.
+- Review R1 (domain expert, REVIEW/review_R01.md): Reject; 22 issues in issues.csv (1 FATAL, 7 MAJOR, 8 MODERATE, 6 MINOR). R01-01 FATAL verified: no per-trait selection direction (disease scores count susceptible lines as superior).
+- Response started: Amendment 4 in experiments/PREREGISTRATION.md + data/trait_direction.csv (26 directed traits) committed BEFORE any run; DECISIONS.md entry. E9 runner implemented (run_all.py, data.trait_directions, pa column in experiments.run_replicate); quick mode OK; dev E9 run stopped by user at 54 units DONE (resume with same command). scripts/amendment4_reanalysis.py written, not yet run.
+- Next steps: see state.json next_action.
+
+## Session 13 (branch claude/pensive-faraday-mkp7ty) — read first
+- ff to practical-keller-7zjib4 (session 12): E4 COMPLETE 18/18. Dev analysis re-run; manuscript_numbers, tables, figures, supplement (S1 now 18 units with LGO-CS), render (0 unknown placeholders), assemble (8,009 words), style_lint 0.
+- {{e4.text}} and {{e4.cs_shared_sentence}} written (Results 'Score model'; Discussion). response_R00.md Addendum 5 (R00-02). Next: verifier on R00-02, then review cycle R1.
+- Verifier on R00-02: 0 number mismatches; text fixes (a)-(d) applied; R00-02 CLOSED. All R00 issues closed except human-only R00-08/09/27. Next: review cycle R1.
+- Branch: claude/nifty-ritchie-k98icy, all work pushed (contains everything up to session 10 + session 11).
+- E4 stopped by the user at 16/18 units DONE, 354 replicate checkpoints committed. Remaining: pine CWAL 17/20 reps, rice Flag_leaf_width 17/20 reps (~20 min on 4 CPUs). Restart command in state.json next_action.
+- Environment: needs zenodo.org access (personal env 'f_1' or Default if it allows it); run scripts/setup_env.sh.
+- Remaining open: R00-02 (E4 text), human-only R00-08/09/27.
+
+## Session 11 (branch claude/nifty-ritchie-k98icy) — read first
+- Merged optimistic-cori-fzwkbg (session 10, 15/18 E4 units DONE, 331 checkpoints). Environment allows zenodo; data checksums OK; verify_state OK; 19 tests pass.
+- E4 restarted from checkpoints: results/full_dev_run_E4_s11.log, commit_loop pushes every 10 min. Remaining at restart: pine CWAC (8 reps), pine CWAL (16 reps), rice Flag_leaf_width (5 reps); ~1.5 h. If killed: python run_all.py --mode full --exp E4 --split-traits --workers 4 > results/full_dev_run_E4_s12.log 2>&1 & then bash scripts/commit_loop.sh $! results/full_dev_run_E4_s12.log &
+- manuscript_numbers.py dev_only(): new E4/E6 keys fdr_lo/hi, power_lo/hi, nviol, ne, cfdr(_lo/_hi) for the E4 paragraph.
+
 ## Session 10 (branch claude/optimistic-cori-fzwkbg) — read first
 - Fast-forwarded to sharp-knuth-vtz61f (session 9). Switched to env f_1; data checksums OK; verify_state OK; 19 tests pass.
 - R00-23 closed (verifier pass 7; supplement one interval per estimate). E4 restarted from 305 checkpoints (13/18 DONE; first attempt hit a cache race, fixed by atomic cache write): results/full_dev_run_E4_s10c.log; commit_loop pushes every 10 min. If killed: python run_all.py --mode full --exp E4 --split-traits --workers 4 > results/full_dev_run_E4_s11.log 2>&1 & then bash scripts/commit_loop.sh $! results/full_dev_run_E4_s11.log &
@@ -132,3 +166,9 @@
 - E4 run KILLED (pine 6/6, wheatG 4/6, rice 1/6 units DONE) → rerun `python run_all.py --mode full --exp E4 --workers 2` (~7 h).
 - Uncommitted-then: scripts/make_figures.py (Fig4B terciles) and manuscript_numbers.py (design_counts keys) — committed in this stop commit; regenerate figures/numbers.
 - Then: render_manuscript.py must report 0 unknown placeholders; then Part J (R0 desk check, J.2b patterns already in REVIEW/real_reviewer_patterns.md).
+
+## Session 14 end (user hit usage limit)
+- response_R01.md drafted (all 22 points); R01-11 and R01-13 have "[Numbers pending]" markers to replace.
+- dev E10 complete (173 units, 0 FAIL), reproduction exact. Release E10 was started and stopped part-way; dev E11 stopped part-way (pine remaining). Both resume via DONE markers; see state.json next_action.
+- analyze_r1.py now has e11() (dev only) writing results/dev/pooled_E11.csv used by manuscript_numbers e11.* keys.
+- Runs need the f_1 environment (zenodo access) for data download.

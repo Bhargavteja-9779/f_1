@@ -1,0 +1,47 @@
+design,quantity,rule,est,lo,hi
+newgroup,FDR of random selection,random,0.7897089579315665,0.7787816758282792,0.8008410549361628
+random,FDR of random selection,random,0.8068787690260588,0.795860472201502,0.8179222153909818
+newgroup,"selection differential (non-empty lists, SD units)",CS-shared,0.3839492849788952,0.3190095122401747,0.4444647212986866
+newgroup,selection differential (empty lists = 0),CS-shared,0.10440876567877501,0.08404164451107204,0.12601114686479753
+newgroup,P(list | some superior candidate),CS-shared,0.33264392658161834,0.3035514133244852,0.3640216912247245
+newgroup,P(list | no superior candidate),CS-shared,0.07053527654322753,0.0539605127700131,0.08852429633920092
+newgroup,"selection differential (non-empty lists, SD units)",LGO-CS,0.5320233501033803,0.4475371382392129,0.6262494776709403
+newgroup,selection differential (empty lists = 0),LGO-CS,0.17164626279804057,0.13933453017883954,0.20748751572416527
+newgroup,P(list | some superior candidate),LGO-CS,0.3921433632740263,0.35031169622436975,0.43636772980584665
+newgroup,P(list | no superior candidate),LGO-CS,0.06588940973537567,0.039026317187396485,0.09803343224285846
+newgroup,"selection differential (non-empty lists, SD units)",RM-CS,0.3709280549713186,0.31793154230367976,0.4256374758186678
+newgroup,selection differential (empty lists = 0),RM-CS,0.1472476544316321,0.12434633373075016,0.17238570400320297
+newgroup,P(list | some superior candidate),RM-CS,0.4631584187394612,0.43352171685655794,0.4918942300572693
+newgroup,P(list | no superior candidate),RM-CS,0.15480068465299437,0.1293611736050795,0.1823139065663357
+newgroup,"selection differential (non-empty lists, SD units)",bayesFDR,0.8476068973140051,0.7225474066381317,0.967250187461517
+newgroup,selection differential (empty lists = 0),bayesFDR,0.046643952548930355,0.03236091482537682,0.061747846207742735
+newgroup,P(list | some superior candidate),bayesFDR,0.07087553731617638,0.05081305618968684,0.09182143625078035
+newgroup,P(list | no superior candidate),bayesFDR,0.0020348524024994615,0.0002976190476190476,0.0043939210299504365
+newgroup,"selection differential (non-empty lists, SD units)",plugin,0.5264179804237678,0.42187104013507626,0.6245248588407142
+newgroup,selection differential (empty lists = 0),plugin,0.15951969835998475,0.12688405207257253,0.19613612292571583
+newgroup,P(list | some superior candidate),plugin,0.3029116410114239,0.2653172186941148,0.3429108963998702
+newgroup,P(list | no superior candidate),plugin,0.04178708475594801,0.03034898525329533,0.055346369346530366
+newgroup,"selection differential (non-empty lists, SD units)",truncation,0.41993408529551235,0.3684381526595361,0.47005604425652997
+newgroup,selection differential (empty lists = 0),truncation,0.41993408529551235,0.3698318585280458,0.4674427265654937
+newgroup,P(list | some superior candidate),truncation,1.0,1.0,1.0
+newgroup,P(list | no superior candidate),truncation,1.0,1.0,1.0
+random,"selection differential (non-empty lists, SD units)",LGO-CS,1.249595843102876,1.1341376863273864,1.3604100177997165
+random,selection differential (empty lists = 0),LGO-CS,0.5290281169133251,0.39486307085992106,0.6659068270856882
+random,P(list | some superior candidate),LGO-CS,0.39065483811962676,0.29272978781781595,0.4887165264313152
+random,P(list | no superior candidate),LGO-CS,0.0,0.0,0.0
+random,"selection differential (non-empty lists, SD units)",RM-CS,1.028994859297581,0.9467492595025259,1.112938702193951
+random,selection differential (empty lists = 0),RM-CS,0.4803730365006192,0.3791575492667551,0.6026783398735187
+random,P(list | some superior candidate),RM-CS,0.38549478690323763,0.30886916956283156,0.4635477409914029
+random,P(list | no superior candidate),RM-CS,0.13793103448275862,0.13793103448275862,0.13793103448275862
+random,"selection differential (non-empty lists, SD units)",bayesFDR,1.248695999213721,1.0924851050683133,1.389184789074055
+random,selection differential (empty lists = 0),bayesFDR,0.5604372877214012,0.4326083833448536,0.7020091331503333
+random,P(list | some superior candidate),bayesFDR,0.395974025974026,0.3003668831168832,0.49325324675324667
+random,P(list | no superior candidate),bayesFDR,0.0,0.0,0.0
+random,"selection differential (non-empty lists, SD units)",plugin,1.052584649422946,0.9659582560540365,1.1411763671115718
+random,selection differential (empty lists = 0),plugin,0.8855477621083387,0.7769573144395596,0.9922866592717929
+random,P(list | some superior candidate),plugin,0.8059740259740259,0.728827922077922,0.8731233766233767
+random,P(list | no superior candidate),plugin,0.0,0.0,0.0
+random,"selection differential (non-empty lists, SD units)",truncation,0.8487637291381346,0.7766914427867552,0.9189109056809266
+random,selection differential (empty lists = 0),truncation,0.8487637291381346,0.7824475036106922,0.9146173869926497
+random,P(list | some superior candidate),truncation,1.0,1.0,1.0
+random,P(list | no superior candidate),truncation,1.0,1.0,1.0

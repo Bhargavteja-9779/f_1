@@ -125,6 +125,75 @@ def pooled_table(d, extra_keys):
     return md(d[cols])
 
 
+DSN = {"wheatG": "Wheat", "rice": "Rice", "pine": "Loblolly pine", "barley": "Barley", "bean": "Common bean", "lentil": "Lentil", "soybean": "Soybean"}
+
+
+def r01_tables():
+    """Supplementary Tables S11-S15 (post hoc, review R01; Amendments 4-6 and re-analyses of stored outputs)."""
+    S = []; rel = R / "release"
+    NAME = {"candidates": "Candidates (target group)", "RM-CS calibration": "RM-CS calibration lines", "shared calibration": "Shared calibration lines",
+            "LGO-CS fold calibration": "LGO-CS calibration lines (relative to their fold's training lines)",
+            "candidates vs LGO-CS fold training": "Candidates (relative to the LGO-CS fold training lines)"}
+    f = R / "dev" / "r01_relatedness.csv"
+    if f.exists():
+        d = pd.read_csv(f); d["Set"] = d.set.map(NAME); d["Dataset"] = d.dataset.map(DSN).fillna(d.dataset); d["Grouping"] = d.grouping.map(GROUPING).fillna(d.grouping)
+        d["Relatedness, median (IQR)"] = [f"{a:.2f} ({b:.2f}–{c:.2f})" for a, b, c in zip(d["median"], d.q25, d.q75)]
+        d["SMD vs candidates"] = d.smd_vs_candidates.map(lambda x: "–" if pd.isna(x) else f"{x:.2f}")
+        S += ["## Supplementary Table S11. Relatedness to the training lines of candidates and calibration lines, new-group design, development genotypes (post hoc)", "",
+              "Relatedness of a line is the mean of its five largest genomic relationships with the training lines (as used by the weighted rules). Partitions drawn with the E2 split code on all genotyped development lines (no phenotypes used; up to 50 partitions per grouping). SMD: standardised mean difference to the candidates, averaged over partitions; for LGO-CS, calibration lines and candidates are both compared with the training lines of each fold. RM-CS and LGO-CS calibration lines were about as related to their training lines as the candidates were (except in wheat), whereas shared calibration lines were much more related.", "",
+              md(d[["Dataset", "Grouping", "Set", "n_partitions", "Relatedness, median (IQR)", "SMD vs candidates"]].rename(columns={"n_partitions": "Partitions"})), ""]
+    rows = []
+    for sc in ("release",):
+        f = R / sc / "pooled_E10.csv"
+        if f.exists():
+            d = pd.read_csv(f); d = d[(d.alpha == 0.2) & (d.q == 0.2) & d.rule.isin(["LGO-CS", "RM-CS", "CS-shared", "bayesFDR", "plugin", "truncation"])].copy()
+            d["Scenario"] = d.design.map({"random": "random split", "newgroup": "new genetic group"}); d["Score model"] = d.model; d["α"] = 0.2
+            pa = pd.read_csv(R / sc / "e10_predictive_ability.csv")
+            S += ["## Supplementary Table S12. Structure-adjusted GBLUP (GBLUP-PC) against GBLUP, locked data of the seven plant datasets, α = 0.2, q = 0.2 (post hoc, E10, Amendment 5)", "",
+                  "GBLUP-PC adds the first five genotype principal components as fixed covariates. GBLUP rows reproduce the planned analysis exactly. Predictive ability (Pearson correlation of predicted and observed values among the candidates, unit means, 95% bootstrap interval over units): " +
+                  "; ".join(f"{r.design} {r.model} {r['mean']:.2f} ({r.lo:.2f}–{r.hi:.2f})" for _, r in pa[pa.measure == "pearson"].iterrows()) + ". " + RULE_NOTE, "",
+                  pooled_table(d.rename(columns={}), ["Scenario", "Score model"]), ""]
+    f = rel / "pooled_E9.csv"
+    if f.exists():
+        d = pd.read_csv(f); d = d[(d.alpha == 0.2) & (d.q == 0.2) & d.rule.isin(["LGO-CS", "RM-CS", "CS-shared", "bayesFDR", "interval", "plugin", "truncation"])].copy()
+        d["Traits"] = d.traits.map({"all directed": "all directed traits", "direction -1": "lower-is-better traits"}); d["Scenario"] = d.design.map({"random": "random split", "newgroup": "new genetic group"})
+        S += ["## Supplementary Table S13. Desirable trait direction, locked data of the seven plant datasets, α = 0.2, q = 0.2 (post hoc, E9, Amendment 4)", "",
+              "E1 and E2 repeated on the traits with a documented desirable direction (data/trait_direction.csv), with the phenotype multiplied by −1 where lower values are desirable, so that the target is the desirable top 20%. Same partitions and seeds as the planned analysis; rows of higher-is-better traits reproduce it exactly. " + TRUNC_NOTE + " " + RULE_NOTE, "",
+              pooled_table(d.sort_values(["traits", "design", "alpha", "rule"]), ["Traits", "Scenario"]), ""]
+    f = rel / "r01_abstention.csv"
+    if f.exists():
+        d = pd.read_csv(f); d["Rule"] = d.rule.map(RULE).fillna(d.rule)
+        d["Target"] = d.k.map({1: "≥ 1 candidate above c", 3: "≥ 3 candidates above c"})
+        for c in ("sensitivity", "specificity", "ppv"):
+            d[c] = [f"{100 * a:.0f}% ({100 * b:.0f}–{100 * e:.0f})" for a, b, e in zip(d[c], d[c + "_lo"], d[c + "_hi"])]
+        d["youden"] = [f"{a:.2f} ({b:.2f}–{e:.2f})" for a, b, e in zip(d.youden, d.youden_lo, d.youden_hi)]
+        d["base_rate"] = d.base_rate.map(lambda x: f"{100 * x:.0f}%")
+        S += ["## Supplementary Table S14. Returning a list as a group-level go/no-go test, new-group design, locked data of the seven plant datasets, α = 0.2, q = 0.2 (post hoc)", "",
+              "Sensitivity: share of partitions containing the target in which the rule returned a list; specificity: share of partitions without it in which the rule abstained; PPV: share of returned lists from partitions containing the target; base rate: share of partitions containing the target. The plug-in rule returns a list exactly when the largest prediction exceeds c, so its row is the baseline 'best prediction above the threshold'. 95% bootstrap intervals over units (2,000 resamples).", "",
+              md(d[["Target", "Rule", "base_rate", "sensitivity", "specificity", "ppv", "youden"]].rename(columns={"base_rate": "Base rate", "sensitivity": "Sensitivity", "specificity": "Specificity", "ppv": "PPV", "youden": "Youden index"})), ""]
+    f = rel / "r01_strata.csv"
+    if f.exists():
+        d = pd.read_csv(f); d = d[(d.design == "newgroup") & d.rule.isin(["LGO-CS", "RM-CS", "CS-shared", "bayesFDR", "truncation"])].copy()
+        d["Rule"] = d.rule.map(RULE).fillna(d.rule); d["Stratum"] = d.stratum.map({"m_bin": "candidates per partition", "sup_bin": "candidates above c"})
+        d["Level"] = d.level.str.replace("<=", "≤").str.replace("m", "", regex=False)
+        d["FDR"] = d.fdr.map(lambda x: f"{x:.3f}"); d["Lists returned"] = d.p_list.map(lambda x: f"{100 * x:.0f}%")
+        d["FDR of returned lists"] = d.cfdr.map(lambda x: "–" if pd.isna(x) else f"{x:.3f}"); d["Power"] = d.power.map(lambda x: "–" if pd.isna(x) else f"{x:.3f}")
+        cg = pd.read_csv(rel / "r01_calibration_groups.csv"); cg["Dataset"] = cg.dataset.map(DSN).fillna(cg.dataset); cg["Grouping"] = cg.grouping.map(GROUPING).fillna(cg.grouping)
+        cg["RM-CS FDR (95% CI)"] = [f"{a:.3f} ({b:.3f}–{c:.3f})" for a, b, c in zip(cg.rmcs_fdr, cg.lo, cg.hi)]
+        dw = pd.read_csv(rel / "r01_dataset_weighted.csv"); dw = dw[dw.rule.isin(["LGO-CS", "RM-CS", "CS-shared", "bayesFDR", "plugin", "truncation"])].copy()
+        dw["Rule"] = dw.rule.map(RULE).fillna(dw.rule); dw["Scenario"] = dw.design.map({"random": "random split", "newgroup": "new genetic group"})
+        dw["FDR, unit-weighted"] = dw.fdr_unit_weighted.map(lambda x: f"{x:.3f}")
+        dw["FDR, dataset-weighted (95% CI)"] = [f"{a:.3f} ({b:.3f}–{c:.3f})" for a, b, c in zip(dw.fdr_dataset_weighted, dw.fdr_dw_lo, dw.fdr_dw_hi)]
+        ab = [c for c in dw.columns if c.startswith("above_")]
+        dw["Units with CI above α, by dataset"] = dw[ab].apply(lambda r: "; ".join(f"{DSN.get(c[6:], c[6:])} {v}" for c, v in r.items() if isinstance(v, str)), axis=1)
+        S += ["## Supplementary Table S15. Design diagnostics, locked data of the seven plant datasets, α = 0.2, q = 0.2 (post hoc)", "",
+              "(a) New-group design stratified by the number of candidates per partition and by the number of candidates above c (partition-level means; no intervals, descriptive). (b) Number of calibration groups used by RM-CS under the pre-registered 70:30 split of the non-target groups, and RM-CS FDR (95% bootstrap interval over units). (c) Pooled FDR with units weighted equally (planned analysis) and with the seven datasets weighted equally (units averaged within dataset; interval from resampling datasets), and the units whose FDR interval lies entirely above α, by dataset.", "",
+              "(a)", "", md(d[["Stratum", "Level", "Rule", "partitions", "FDR", "Lists returned", "FDR of returned lists", "Power"]].rename(columns={"partitions": "Partitions"})), "",
+              "(b)", "", md(cg[["Dataset", "Grouping", "n_groups", "n_cal_groups", "units", "RM-CS FDR (95% CI)"]].rename(columns={"n_groups": "Groups", "n_cal_groups": "Calibration groups", "units": "Units"})), "",
+              "(c)", "", md(dw[["Scenario", "Rule", "FDR, unit-weighted", "FDR, dataset-weighted (95% CI)", "Units with CI above α, by dataset"]]), ""]
+    return S
+
+
 def main():
     out = ROOT / "supplementary"; out.mkdir(exist_ok=True)
     S = ["# Supplementary Material", ""]
@@ -207,16 +276,19 @@ def main():
         d = pd.read_csv(f4); d = d[(d.q == 0.2) & (d.alpha == 0.2)].sort_values(["design", "model", "rule"])
         d["Design"] = d.design.map({"random": "random split", "newgroup": "new genetic group"}); d["Score model"] = d.model
         S += ["## Supplementary Table S1. Score-model comparison (E4), development data, α = 0.2, q = 0.2", "",
-              "Means over dataset × trait units with 95% bootstrap confidence intervals over units (2,000 resamples). New-group units use genetic clusters (k = 10).", "",
+              "Means over dataset × trait units with 95% bootstrap confidence intervals over units (2,000 resamples). New-group units use genetic clusters (k = 10). "
+              "Each unit used 20 partitions (pre-registered: 50; Supplementary Methods S2, Deviation 5); new-group partitions that left too few calibration, training or candidate lines were skipped as in E2. "
+              "LGO-CS rows are post hoc (Amendment 2); for RKHS and LightGBM their fold models share hyperparameters tuned once on all non-candidate lines.", "",
               pooled_table(d, ["Design", "Score model"]), ""]
 
     # Table S2: q = 0.1, release
     p = unify_alpha_free(pd.read_csv(R / "release" / "pooled_E1E2_allgroupings.csv"))
-    d = p[(p.q == 0.1) & p.alpha.isin([0.1, 0.2])].sort_values(["exp", "alpha", "rule"])
+    d = p[p.q.isin([0.1, 0.3]) & p.alpha.isin([0.1, 0.2])].sort_values(["q", "exp", "alpha", "rule"])
     d["Scenario"] = d.exp.map({"E1": "random split", "E2": "new genetic group"})
-    S += ["## Supplementary Table S2. Stricter definition of superiority (top 10%, q = 0.1), locked data", "",
+    d["Target"] = d.q.map({0.1: "top 10% (q = 0.1)", 0.3: "top 30% (q = 0.3)"})
+    S += ["## Supplementary Table S2. Other definitions of the upper tail (top 10%, q = 0.1; top 30%, q = 0.3; both pre-registered), locked data", "",
           "Means over dataset × trait × grouping units with 95% bootstrap confidence intervals over units (2,000 resamples). The validity criterion requires a pooled FDR ≤ α, an upper confidence limit ≤ α + 0.02 and at most 5% of units whose own interval lies entirely above α. " + TRUNC_NOTE + " " + RULE_NOTE, "",
-          pooled_table(d, ["Scenario"]), ""]
+          pooled_table(d, ["Target", "Scenario"]), ""]
 
     # Table S3: by grouping, q = 0.2, release
     p2 = unify_alpha_free(pd.read_csv(R / "release" / "pooled_E1E2.csv"))
@@ -343,6 +415,7 @@ def main():
               "Distribution of the number of selected lines over all non-empty selections (replicate × trait × grouping), pooled over datasets. "
               "Empty selections are excluded; how often a list was returned is given in Table 2. Truncation and plug-in do not depend on α. "
               "The FDR of returned lists at α = 0.05–0.3 for the conformal designs (LGO-CS, RM-CS, shared calibration), the Bayesian FDR rule and the one-sided interval is in Supplementary Table S8(a); for the remaining rules at α = 0.1 and 0.2 it is in Table 2 (pooled) and Supplementary Table S3 (by grouping).", "", md(t.drop(columns=[])), ""]
+    S += r01_tables()
     txt = "\n".join(S) + "\n"
     txt = txt.replace("wheat** (wheatG)", "wheat** (WHEATG_DEF)").replace("wheatG", "wheat").replace("WHEATG_DEF", "wheatG")   # R00-10
     (out / "Supplementary_Material.md").write_text(txt)
