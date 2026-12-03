@@ -25,9 +25,11 @@ RUNS = ROOT / "results" / "runs"
 FULL = dict(E1=dict(R=100), E2=dict(R=100), E3=dict(R=50, m_local=(10, 20)), E4=dict(R=20, ntraits=6, models=("GBLUP", "RKHS", "LightGBM")),
             E5=dict(R=50, h2=(0.2, 0.5, 0.8), arch=("qtl", "poly")), E6=dict(R=100),
             # Amendment 3 (post hoc, review R00): same partitions as E1/E2 (E7) and E5 (E8)
-            E7=dict(R=100, fracs=(0.01, 0.02, 0.05, 0.1, 0.2)), E8=dict(R=50, h2=(0.2, 0.5, 0.8), arch=("qtl", "poly")))
+            E7=dict(R=100, fracs=(0.01, 0.02, 0.05, 0.1, 0.2)), E8=dict(R=50, h2=(0.2, 0.5, 0.8), arch=("qtl", "poly")),
+            # Amendment 4 (post hoc, review R01): E1+E2 in the desirable trait direction, same partitions
+            E9=dict(R=100))
 QUICK = dict(E1=dict(R=2), E2=dict(R=2), E3=dict(R=2, m_local=(10,)), E4=dict(R=1, ntraits=1, models=("GBLUP", "RKHS", "LightGBM")),
-             E5=dict(R=1, h2=(0.5,), arch=("qtl",)), E6=dict(R=2), E7=dict(R=2, fracs=(0.05, 0.2)), E8=dict(R=1, h2=(0.5,), arch=("qtl",)))
+             E5=dict(R=1, h2=(0.5,), arch=("qtl",)), E6=dict(R=2), E7=dict(R=2, fracs=(0.05, 0.2)), E8=dict(R=1, h2=(0.5,), arch=("qtl",)), E9=dict(R=2))
 
 
 def commit():
@@ -87,7 +89,7 @@ def run_unit(u):
     exp, ds, release, S, mode = u["exp"], u["ds"], u["release"], u["cfg"], u["mode"]
     reason = u.get("reason", "")
     cfg = dict(exp=exp, ds=ds, release=release, mode=mode, settings=S, alphas=E.ALPHAS, qs=E.QS,
-               prereg={"E4": "v1+amendment1+amendment2", "E7": "v1+amendment3", "E8": "v1+amendment3"}.get(exp, "v1+amendment1"))
+               prereg={"E4": "v1+amendment1+amendment2", "E7": "v1+amendment3", "E8": "v1+amendment3", "E9": "v1+amendment4"}.get(exp, "v1+amendment1"))
     h = chash(cfg); root = RUNS if mode == "full" else ROOT / "results" / "quick"
     base = root / exp / h / ("release" if release else "dev") / ds
     part = "full" if release else "dev"
@@ -99,18 +101,22 @@ def run_unit(u):
         if release and ds in data.DEV:
             lock = data.locked_lines(ds, b["ids"]); locked_mask = np.array([i in lock for i in b["ids"]])
         traits = data.trait_list(b["Y"])
+        tidx = list(enumerate(traits))                       # original trait index (seeds) is kept
+        if exp == "E9":                                      # Amendment 4: directed traits only
+            dirs = data.trait_directions(ds)
+            tidx = [(i, t) for i, t in tidx if dirs.get(t, 0) != 0]
         if exp == "E4" or mode == "quick":
-            traits = traits[: S.get("ntraits", 2)]
+            tidx = tidx[: S.get("ntraits", 2)]
         X = None
         if exp in ("E4", "E5", "E8"):
             X = bundle.X_for(ds, b["ids"])
         if exp in ("E5", "E8"):
             traits = ["simulated"]
-        for ti, t in enumerate(traits):
+        for ti, t in tidx:
             if u.get("trait_idx") is not None and ti != u["trait_idx"]:
                 continue
-            gl = ([("none", None)] if exp in ("E1", "E4", "E5", "E8") else list(groupings(ds, b, exp).items()))
-            if exp == "E7":
+            gl = ([("none", None)] if exp in ("E1", "E4", "E5", "E8") else list(groupings(ds, b, "E2" if exp == "E9" else exp).items()))
+            if exp in ("E7", "E9"):
                 gl = [("none", None)] + gl
             for gname, grp in gl:
                 unitdir = base / f"{t}__{gname}"
@@ -118,8 +124,10 @@ def run_unit(u):
                     continue
                 t1 = time.time()
                 y = b["Y"][t].values.astype(float) if t in b["Y"] else np.zeros(len(b["ids"])); ok = ~np.isnan(y)
+                if exp == "E9":
+                    y = y * dirs[t]                          # desirable tail becomes the upper tail
                 rows = []
-                if exp in ("E1", "E2", "E6"):
+                if exp in ("E1", "E2", "E6", "E9"):
                     rows = _run_e12(exp, ds, ti, y, ok, b, grp, gname, S, locked_mask)
                 elif exp == "E3":
                     rows = _run_e3(ds, ti, y, ok, b, grp, gname, S, locked_mask)
@@ -141,7 +149,7 @@ def run_unit(u):
 
 def _run_e12(exp, ds, ti, y, ok, b, grp, gname, S, locked_mask):
     rows = []
-    e_idx = {"E1": 1, "E2": 2, "E6": 6}[exp]
+    e_idx = {"E1": 1, "E2": 2, "E6": 6, "E9": 1 if grp is None else 2}[exp]   # E9 reuses E1/E2 seeds
     for r in range(S["R"]):
         rng = np.random.default_rng(E.seed_for(e_idx, ds, ti, r))
         if exp == "E1" or grp is None:

@@ -82,6 +82,8 @@ def run_replicate(b, y, tr, ca, te, model="GBLUP", X=None, shared_ca=None, weigh
     P, info = score_models(model, K, X, tr, idx, y)
     rows = []
     ye = y if y_eval is None else y_eval
+    pte = np.asarray(P["te"][0] if isinstance(P["te"], tuple) else P["te"], dtype=float)
+    pa = float(np.corrcoef(pte, ye[te])[0, 1]) if len(te) > 2 and np.std(ye[te]) > 0 and np.std(pte) > 0 else np.nan
     cf = y[tr] if c_from is None else c_from          # values defining the evaluation threshold
     extra = {}
     if shared_ca is not None:
@@ -98,7 +100,7 @@ def run_replicate(b, y, tr, ca, te, model="GBLUP", X=None, shared_ca=None, weigh
             for rule, sel in R.items():
                 f, p, n, sdiff = metrics(sel, ye[te], ce, ye[te])
                 rows.append(dict(rule=rule, alpha=a, q=q, fdp=f, power=p, nsel=n, seldiff=sdiff,
-                                 n_sup=int((ye[te] > ce).sum()), m=len(te), n_cal=len(ca), n_tr=len(tr), model=model, **(tag or {})))
+                                 n_sup=int((ye[te] > ce).sum()), m=len(te), n_cal=len(ca), n_tr=len(tr), model=model, pa=pa, **(tag or {})))
     for r in rows:
         r["sec"] = time.time() - t0; r.update(info)
     return rows
