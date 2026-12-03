@@ -104,3 +104,4 @@
 - 2026-12-03T19:44:47Z [J.R2] release E13 done (126 units): pilot-CS (b=10) FDR 0.041 valid, list 10%; corrected pooling 0.004 valid, list 1.6%; uncorrected pooling 0.175, RM-CS 0.185 (not valid). OptCS-Full implemented (src/gscs/optcs.py, tests). Amendment 9 (E14) logged.
 - 2026-12-03T20:26:39Z [J.R2] release E14 done (205 units, 0 FAIL): OptCS-Full newgroup FDR 0.062 valid, list 17.1%, cFDR 0.368 (LGO-CS 0.439); random 20/77 units above alpha. Manuscript: E12-E14 in Methods/Results/Discussion/Abstract (341 words); main text 11,979 words; tables/figures/supplement rebuilt; lint 0; 42 tests.
 - 2026-12-03T20:35:02Z [J.R2] verifier fixes applied; R02-01..07 closed; final docx/pdf built
+- 2026-12-03T21:51:22Z [resume] session 20 on claude/optimistic-cori-fzwkbg: ff to sharp-knuth-vtz61f (session 19). USER: stop reviews, improve novelty, run experiments, then write. Started novelty iteration 4 (pilot-matched LGO-CS, dev only): scripts/explore_pilot.py
