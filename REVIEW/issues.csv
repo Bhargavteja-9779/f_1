@@ -21,7 +21,7 @@ R00-19,R00,MINOR,Superiority threshold is quantile of RM-CS training subset not 
 R00-20,R00,MINOR,Question-form title discouraged by guidelines,closed,165b1c2,REVIEW/verification_R00.md
 R00-21,R00,MINOR,Pine family count (71/63) vs original 61 unexplained,closed,df28ef1,REVIEW/verification_R00.md
 R00-22,R00,MINOR,Software versions missing; AI-written code not disclosed in Methods,closed,df28ef1,REVIEW/verification_R00.md
-R00-23,R00,MINOR,Inconsistent CIs for same truncation estimate; degenerate single-unit CIs in Table 4; plug-in E2 FDR without CI,partial,,REVIEW/verification_R00.md; tables/release/Table2_main.md; results/release/pooled_E1E2_allgroupings.csv; results/release/e3_groups.csv
+R00-23,R00,MINOR,Inconsistent CIs for same truncation estimate; degenerate single-unit CIs in Table 4; plug-in E2 FDR without CI,closed,,REVIEW/verification_R00.md; tables/release/Table2_main.md; results/release/pooled_E1E2_allgroupings.csv; results/release/e3_groups.csv
 R00-24,R00,MINOR,"Wording/labels: nonexistent section numbers, 'dataset-trait units', code names wheatG/bean, Fig 4 'exploratory' label",closed,04d7440,REVIEW/verification_R00.md
 R00-25,R00,MINOR,"Access-log description vs log (3 barley cache builds, 5 HEAD commits during release) needs mapping table",closed,181bf55,REVIEW/verification_R00.md
 R00-26,R00,MINOR,Figure 4B intervals treat group x trait as independent; relatedness coefficient sign not discussed,closed,8a5cc57,REVIEW/verification_R00.md

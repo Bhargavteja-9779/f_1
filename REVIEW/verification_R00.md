@@ -596,3 +596,31 @@ I accept this re-draw for three reasons:
 Optional, not required: add the reason to the caption, for example "…with an independent bootstrap, drawn jointly with the rows for c from all non-candidate lines so that the two definitions are compared on the same resamples…".
 
 **R00-23 stays "partial" in REVIEW/issues.csv.** Close it once the S7 fix above is applied and S7 shows identical truncation intervals at lines 640/644, 641/645, 680/684, 681/685 and in the dataset-level columns.
+
+## Verifier pass 7 (R00-23)
+
+**Date:** 2026-12-03. **Tree checked:** HEAD bb42648. Uncommitted: E4 run files only. **Scope:** R00-23 only. `{{e4.*}}` ignored. STATE/ and DECISIONS.md not read.
+
+**What changed since pass 6 (bfbeea3..bb42648):**
+- scripts/build_supplementary.py: the pass-6 fix, applied as prescribed.
+- supplementary/Supplementary_Material.md: rebuilt.
+- REVIEW/response_R00.md and STATE/LOG.md: notes only.
+- manuscript/source, manuscript/build, tables/release and results/release are unchanged. The pass-6 checks of the main text, Table 2 and Table 4 therefore still apply: the build is identical to a fresh render, and every interval quoted in the text matches its table.
+
+**Method:** I re-ran the pass-6 duplicate-interval scan over tables/release/Table2–4 and the whole Supplement. It read 1,187 estimate–interval records, keyed by scenario, data stratum, rule, α (pooled for α-free rules), units, metric and interval type. It found 20 keys with more than one interval, down from 47 in pass 6. On inspection:
+- **13 are false positives** that the key cannot separate: different score models in S1 (lines 301/305) and different heritability or architecture settings in S5.
+- **7 are the "c from training lines" rows of S8(c)** (lines 769–782, e.g. line 770, LGO-CS, new group, α 0.2: 0.120 (0.105–0.135) against Table 2 [0.104, 0.135]).
+  - Pass 6 judged these acceptable. Their caption (line 689) now also states the reason: "both threshold definitions are resampled in the same draw, so each row compares like with like".
+- **No other duplicates remain.** In S7, the truncation rows of the α = 0.1 and α = 0.2 blocks are now identical in every stratum and every interval column:
+  - Unit CI, dataset-level FDR CI, dataset-level CI for the FDR of returned lists, and dataset-level power CI.
+  - Random split: lines 638–641 against 642–645, e.g. locked lines of wheat, rice and pine 0.516 (0.472–0.563) | (0.373–0.601).
+  - New group: lines 678–681 against 682–685, e.g. 0.689 (0.644–0.725) | (0.618–0.750).
+  - The S7 caption (line 610), "rules without α (truncation, plug-in) carry one interval for all α", is now true.
+
+**Verdict: closed.**
+1. **One interval per estimate.** Every estimate has one interval of each type, the same wherever it appears. The single exception is the disclosed, justified paired re-draw in S8(c).
+2. **Single-unit intervals.** Table 4 prints "[n/a]" for datasets with fewer than 3 units, and Figure 3 drops their bars.
+3. **Plug-in E2 FDR** has an interval: 0.094 (0.081–0.109).
+4. **Session-9 items:** all in place. Methods line 63 names the shares reported without intervals; Results line 21 gives the Bayesian FDR power interval; Results line 27 cites S8(b), which holds the intervals.
+
+R00-23 is set to "closed" in REVIEW/issues.csv.
