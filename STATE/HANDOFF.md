@@ -1,3 +1,9 @@
+## STOP POINT session 11 (user stop; continuing in a new account) — read first
+- Branch: claude/nifty-ritchie-k98icy, all work pushed (contains everything up to session 10 + session 11).
+- E4 stopped by the user at 16/18 units DONE, 354 replicate checkpoints committed. Remaining: pine CWAL 17/20 reps, rice Flag_leaf_width 17/20 reps (~20 min on 4 CPUs). Restart command in state.json next_action.
+- Environment: needs zenodo.org access (personal env 'f_1' or Default if it allows it); run scripts/setup_env.sh.
+- Remaining open: R00-02 (E4 text), human-only R00-08/09/27.
+
 ## Session 11 (branch claude/nifty-ritchie-k98icy) — read first
 - Merged optimistic-cori-fzwkbg (session 10, 15/18 E4 units DONE, 331 checkpoints). Environment allows zenodo; data checksums OK; verify_state OK; 19 tests pass.
 - E4 restarted from checkpoints: results/full_dev_run_E4_s11.log, commit_loop pushes every 10 min. Remaining at restart: pine CWAC (8 reps), pine CWAL (16 reps), rice Flag_leaf_width (5 reps); ~1.5 h. If killed: python run_all.py --mode full --exp E4 --split-traits --workers 4 > results/full_dev_run_E4_s12.log 2>&1 & then bash scripts/commit_loop.sh $! results/full_dev_run_E4_s12.log &
