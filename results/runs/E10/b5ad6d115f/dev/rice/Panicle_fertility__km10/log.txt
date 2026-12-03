@@ -1,0 +1,2 @@
+unit E10/rice/Panicle_fertility/km10: 19656 rows
+wall_seconds: 9.4
