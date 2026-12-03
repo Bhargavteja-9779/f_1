@@ -100,3 +100,4 @@
 - 2026-12-03T19:09:13Z [J.R2] R2 references verified (Crossref/arXiv); novelty concern accepted -> E.6.5 iteration 3 plan in DECISIONS.md (E12: Lee & Ren hierarchical e-values + post hoc FDP bounds)
 - 2026-12-03T19:18:49Z [stop] user stop (new account): hierarchical.py + tests committed; E12 not yet wired; see HANDOFF STOP POINT session 18
 - 2026-12-03T19:27:56Z [resume] session 19 on claude/sharp-knuth-vtz61f: merged pensive-faraday-mkp7ty (session 18, most advanced); data checksums OK; verify_state OK; 31 tests; Amendment 7 logged; E12 wired; quick OK; dev E12 started
+- 2026-12-03T19:32:34Z [J.R2] dev E12 done, reproduces exactly; release E12 started. Dev alpha=q=0.2: new group hCe FDR 0.000, list in 0.1% of partitions; hCe-U FDR 0.159, list 21%; RM-CS 0.193/36%. FDP bound (delta 0.1) covers 100% of lists under random splits but only 61% (RM-CS) / 73% (hCe-U) under shift (exchangeability assumption fails); median bound 0.63-0.92. Preliminary, dev only.
