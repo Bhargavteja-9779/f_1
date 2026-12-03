@@ -214,11 +214,12 @@ def main():
 
     # Table S2: q = 0.1, release
     p = unify_alpha_free(pd.read_csv(R / "release" / "pooled_E1E2_allgroupings.csv"))
-    d = p[(p.q == 0.1) & p.alpha.isin([0.1, 0.2])].sort_values(["exp", "alpha", "rule"])
+    d = p[p.q.isin([0.1, 0.3]) & p.alpha.isin([0.1, 0.2])].sort_values(["q", "exp", "alpha", "rule"])
     d["Scenario"] = d.exp.map({"E1": "random split", "E2": "new genetic group"})
-    S += ["## Supplementary Table S2. Stricter definition of superiority (top 10%, q = 0.1), locked data", "",
+    d["Target"] = d.q.map({0.1: "top 10% (q = 0.1)", 0.3: "top 30% (q = 0.3)"})
+    S += ["## Supplementary Table S2. Other definitions of the upper tail (top 10%, q = 0.1; top 30%, q = 0.3; both pre-registered), locked data", "",
           "Means over dataset × trait × grouping units with 95% bootstrap confidence intervals over units (2,000 resamples). The validity criterion requires a pooled FDR ≤ α, an upper confidence limit ≤ α + 0.02 and at most 5% of units whose own interval lies entirely above α. " + TRUNC_NOTE + " " + RULE_NOTE, "",
-          pooled_table(d, ["Scenario"]), ""]
+          pooled_table(d, ["Target", "Scenario"]), ""]
 
     # Table S3: by grouping, q = 0.2, release
     p2 = unify_alpha_free(pd.read_csv(R / "release" / "pooled_E1E2.csv"))
