@@ -1,0 +1,2 @@
+unit E12/pine/density/none: 4800 rows
+wall_seconds: 19.9
