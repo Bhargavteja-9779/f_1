@@ -69,3 +69,4 @@
 - 2026-12-03T06:37:33Z [J.R0] verifier pass 5: R00-23 partial (supplement re-drew intervals for repeated estimates); fixed in build_supplementary.py (one interval per estimate, checked point estimates); supplement and manuscript build re-rendered
 - 2026-12-03T06:40:46Z [J.R0] verifier pass 6: R00-23 partial (S7 truncation rows per-alpha CIs); fixed (unify_alpha_free over strata incl. dataset-level CIs); S8(c) caption clause
 - 2026-12-03T06:41:48Z [J.R0] verifier pass 7: R00-23 closed; remaining open: R00-02 (E4), human-only R00-08/09/27
+- 2026-12-03T07:34:06Z [resume] session 11 on claude/nifty-ritchie-k98icy; merged optimistic-cori-fzwkbg (session 10, most advanced; all others merged); env has zenodo; data checksums ok; verify_state OK; 19 tests pass; restarting E4 from 331 checkpoints (15/18 DONE)
