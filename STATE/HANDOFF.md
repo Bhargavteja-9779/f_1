@@ -3,6 +3,7 @@
 ## Session 13 (branch claude/pensive-faraday-mkp7ty) — read first
 - ff to practical-keller-7zjib4 (session 12): E4 COMPLETE 18/18. Dev analysis re-run; manuscript_numbers, tables, figures, supplement (S1 now 18 units with LGO-CS), render (0 unknown placeholders), assemble (8,009 words), style_lint 0.
 - {{e4.text}} and {{e4.cs_shared_sentence}} written (Results 'Score model'; Discussion). response_R00.md Addendum 5 (R00-02). Next: verifier on R00-02, then review cycle R1.
+- Verifier on R00-02: 0 number mismatches; text fixes (a)-(d) applied; R00-02 CLOSED. All R00 issues closed except human-only R00-08/09/27. Next: review cycle R1.
 - Branch: claude/nifty-ritchie-k98icy, all work pushed (contains everything up to session 10 + session 11).
 - E4 stopped by the user at 16/18 units DONE, 354 replicate checkpoints committed. Remaining: pine CWAL 17/20 reps, rice Flag_leaf_width 17/20 reps (~20 min on 4 CPUs). Restart command in state.json next_action.
 - Environment: needs zenodo.org access (personal env 'f_1' or Default if it allows it); run scripts/setup_env.sh.

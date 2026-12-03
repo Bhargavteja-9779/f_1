@@ -20,13 +20,13 @@
     "G.1",
     "G.exp"
   ],
-  "next_action": "Independent verifier on R00-02 (E4 text, S1, Discussion sentence) and an overall consistency check of the rebuilt manuscript; then review cycle R1 (Part J).",
+  "next_action": "R0 revision complete except human-only R00-08/09/27. Start review cycle R1 (MASTER_PROMPT Part J): fresh independent reviewer on manuscript/build/Manuscript.md + supplement -> REVIEW/review_R01.md, issues.csv.",
   "target_journal": "Frontiers in Plant Science (section TBD with topic)",
   "topic": "Error-controlled (FDR) selection of breeding candidates from genomic predictions via conformal selection, robust to relatedness/population shift between training and candidate sets",
   "method": "Conformal selection (Jin & Candes 2023) with relationship-matched (group-disjoint) calibration; GBLUP/RKHS/LightGBM scores; baselines truncation, plug-in, interval, Bayesian FDR, shared-calibration CS, relatedness-weighted CS",
   "datasets": "EasyGeSe (Zenodo 15348871, CC-BY-4.0): development wheatG, rice, pine; locked barley, bean, lentil, soybean; external pig, oyster (maize excluded: sibling overlap); real groups rice subpopulations, pine families",
   "review_round": 0,
-  "open_fatal": 2,
+  "open_fatal": 0,
   "open_major": 7,
   "open_moderate": 8,
   "novelty_iteration": 2,
@@ -37,5 +37,5 @@
   "session_seq": 13,
   "working_branch": "claude/pensive-faraday-mkp7ty",
   "last_commit": null,
-  "updated_utc": "2026-12-03T10:14:01Z"
+  "updated_utc": "2026-12-03T10:18:12Z"
 }

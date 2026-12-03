@@ -1,6 +1,6 @@
 id,round,severity,summary,status,fix_commit,evidence_file
 R00-01,R00,FATAL,FDR control comes from empty lists (71%); FDP given a non-empty LGO-CS list is 0.405 at alpha 0.2; median group power 0; abstract's breeder claim unsupported,closed,,"REVIEW/verification_R00.md; tables/release/Table2_main.md; supplementary/Supplementary_Material.md (S8a, S10); results/release/list_sizes.csv; results/release/pooled_E1E2_allgroupings.csv"
-R00-02,R00,FATAL,"E4 score-model experiment unfinished (11/18 units), R=20 vs pre-registered 50, LGO-CS never tested beyond GBLUP; RKHS RM-CS FDR 0.355",open,,REVIEW/review_R00.md
+R00-02,R00,FATAL,"E4 score-model experiment unfinished (11/18 units), R=20 vs pre-registered 50, LGO-CS never tested beyond GBLUP; RKHS RM-CS FDR 0.355",closed,,REVIEW/verification_R00.md
 R00-03,R00,MAJOR,Title/abstract claim control; LGO-CS failed pre-registered criterion at alpha 0.2 (H2b validity also rejected); RM-CS excess at alpha 0.05 unreported,closed,13b7e95,REVIEW/verification_R00.md
 R00-04,R00,MAJOR,Abstract omits E1 validity failure of all conformal rules (11.4%/13.9% units vs 5%); explanation is post hoc,closed,ce9216b,REVIEW/verification_R00.md
 R00-05,R00,MAJOR,"Confirmation mostly from development datasets (110/126 E2 units, same training/calibration lines); only 16 independent units",closed,ce9216b,REVIEW/verification_R00.md

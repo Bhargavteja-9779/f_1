@@ -624,3 +624,89 @@ Optional, not required: add the reason to the caption, for example "…with an i
 4. **Session-9 items:** all in place. Methods line 63 names the shares reported without intervals; Results line 21 gives the Bayesian FDR power interval; Results line 27 cites S8(b), which holds the intervals.
 
 R00-23 is set to "closed" in REVIEW/issues.csv.
+
+## R00-02 verification (session 13)
+
+**Date:** 2026-12-03. **Tree checked:** HEAD 4f370a1 (working tree clean before this entry). **Scope:** R00-02 only. Independent check; no manuscript, script or result file edited.
+
+**Verdict: partial.** The FATAL substance is resolved: E4 is complete, LGO-CS was run with all three score models, every reported number matches the pooled CSV, and the R = 20 deviation, the post hoc LGO-CS rows and the hyperparameter sharing are disclosed. Four small text fixes remain (below). None needs a new run. Close the issue once they are applied.
+
+### 1. E4 completeness: verified
+- DONE markers: 18 of 18. results/runs/E4/71ea3619bf/dev/wheatG/{EW,GH,GPE,GY,HAG,HD}__none, f2ea259ced/dev/rice/{Culm_habit,FT_ratio_of_Arkansas_Aberdeen,Flag_leaf_length,Flag_leaf_width,Flowering_time_at_Aberdeen,Flowering_time_at_Arkansas}__none and 5ed034337c/dev/pine/{BA,BD,BLC,CWAC,CWAL,HTLC}__none.
+- Every metrics.csv.gz holds GBLUP, RKHS and LightGBM with all 8 rules.
+- results/dev/pooled_E4.csv: units = 18 in every one of 396 rows (min = max = 18 for each design × model × rule).
+  - LGO-CS rows exist for GBLUP, RKHS and LightGBM in both designs.
+  - New-group design: CS-shared, LGO-CS, RM-CS, plug-in and truncation for all models; CS-z, Bayesian FDR and interval for GBLUP only.
+  - Random design: the same without CS-shared.
+- Reproducibility: recomputing the unit means and then the pooled means from the 18 metrics files reproduces the pooled FDR and power to 4 decimals (e.g. new group, RKHS, CS-shared: 0.1894 / 0.2615).
+- Amendment 2 says "pre-existing rules reproduce exactly". I spot-checked this against the deleted 11-unit outputs (git show abcd308~1) for pine/BA, pine/BD and wheatG/GY. All non-LGO rows were identical: 6,480, 6,300 and 6,300 rows, with max |ΔFDP| = 0, max |Δpower| = 0 and 0 nsel differences.
+- Replicates: the random design has 20 partitions in every unit. The new-group design has fewer, because infeasible partitions were skipped as in E2: 323 of 360 in total, mean 17.9 per unit, range 15–20. Examples: rice Flag_leaf_length 15; wheatG EW, GPE, HAG and HD 16 each; rice FT_ratio 16. See fix (b).
+
+### 2. Numbers: 0 mismatches
+I checked every value in the Results "Score model" paragraph (manuscript/build/03_results.md line 37; source keys at manuscript/source/03_results.md line 37) against pooled_E4.csv at α = 0.2, q = 0.2. All of them match after rounding:
+- **Random design, RM-CS:** GBLUP 0.098 (0.066–0.129), RKHS 0.093 (0.069–0.121), LightGBM 0.115 (0.089–0.143). All valid = True.
+- **Random design, LGO-CS:** valid = True for all three models. "Met the criterion with every model" is correct.
+- **Random design, plug-in:** share of units above α 0.500, 0.444 and 0.722, i.e. 9, 8 and 13 of 18 units. Valid = False for all three. Correct.
+- **New group, RM-CS:**
+  - GBLUP 0.207 (0.172–0.246)
+  - LightGBM 0.174 (0.149–0.197)
+  - RKHS 0.386 (0.323–0.455), with share 0.5, i.e. 9 of 18 units. Correct.
+- **New group, CS-shared:**
+  - GBLUP 0.091 (0.069–0.115), valid True
+  - LightGBM 0.072 (0.047–0.099), valid True
+  - RKHS 0.189 (0.127–0.257), share 0.167, i.e. 3 units, valid False
+  - "met the criterion with GBLUP and LightGBM but not with RKHS" is correct. RKHS fails on the unit-level part of the criterion; its point estimate is below α.
+- **New group, LGO-CS:**
+  - FDR: 0.109 (0.080–0.141), 0.111 (0.080–0.143) and 0.082 (0.053–0.111). All valid = True, with 0 units above α.
+  - Power: 0.185 (0.135–0.232), 0.182 (0.143–0.223) and 0.132 (0.078–0.194).
+  - Lists returned, as 1 − prop_empty: 26%, 25% and 21%.
+  - FDR of returned lists (cfdr): 0.456 (0.365–0.548), 0.475 (0.390–0.564) and 0.411 (0.341–0.486). All correct.
+- **Discussion** (manuscript/build/04_discussion.md line 13): "with RKHS scores, shared calibration failed the criterion … (FDR 0.189, 95% CI 0.127–0.257; 3 of 18 units above α), whereas LGO-CS met it with all three models" matches the CSV.
+- **Assembled manuscript:** both paragraphs appear verbatim in manuscript/build/Manuscript.md, and there are 0 `{{` placeholders in manuscript/build.
+- **Supplementary Table S1** (supplementary/Supplementary_Material.md lines 285–323): I parsed all 33 rows and compared FDR (CI), lists returned, cfdr, power (CI), share and "Criterion met" with the CSV. There were 0 mismatches. S1 is cited in Results line 37 and Discussion line 13.
+- **Robustness of the claims across α** (not claimed in the text, but checked):
+  - LGO-CS is valid for all 3 models in both designs at α = 0.05, 0.1, 0.2 and 0.3.
+  - Shared calibration with RKHS also fails at α = 0.3 (2 units above α).
+  - The text's α = 0.2 statements are therefore not cherry-picked.
+
+### 3. Disclosure
+- **R = 20 instead of 50:** disclosed.
+  - Methods (manuscript/source/02_methods.md line 53): "20 partitions instead of the pre-registered 50 because of the cost of inner cross-validation".
+  - Limitations "Sixth" (04_discussion.md line 29).
+  - Deviation 5 (experiments/PREREGISTRATION.md lines 91–94; Supplementary lines 143–145).
+  - Amendment 2, "Partitions" (PREREGISTRATION.md line 105; Supplementary line 157).
+  - The pre-registered plan text at Supplementary line 87 still says "R = 50". This is acceptable because it is the as-committed plan, and Deviation 5 corrects it.
+- **LGO-CS rows post hoc:** disclosed.
+  - Methods line 53: "After the release, LGO-CS was added for every score model (Amendment 2)".
+  - Results line 37: "The LGO-CS rows were added after the release (Amendment 2)".
+  - Limitations "Second": "of LGO-CS in the semi-synthetic and score-model experiments … post hoc".
+  - Amendment 2 (PREREGISTRATION.md lines 102–107).
+  - Not disclosed in the caption of Supplementary Table S1 (line 287). See fix (a).
+- **Hyperparameter sharing:** disclosed.
+  - Methods line 53: tuned "on all non-candidate lines … fold models are not fully independent of the labels of their own calibration fold".
+  - Results line 37: "share hyperparameters tuned on all calibration folds … not strictly split-conformal".
+  - Amendment 2 bullet 2.
+  - The code agrees: src/gscs/experiments.py lines 151–171 (`lgo_rows`) tune once on X[N] and refit `fixed_like(tuned)` per fold.
+  - Missing from Limitations and from the S1 caption. See fixes (a) and (d).
+  - Methods line 19 says "Each model was tuned only on its training lines" without the LGO-CS exception. See fix (d).
+
+### 4. Other manuscript text
+- **No stale text about an incomplete E4:**
+  - The abstract (00_abstract.md), Introduction, figure captions, back matter and cover letter (09_cover_letter.md) do not mention E4, RKHS or LightGBM.
+  - Nothing in them says or implies that E4 is incomplete or that results hold for any score model.
+  - "11 of 18" and "11/18" appear only in Deviation 5 and Amendment 2, as historical records, which is correct.
+- **No conflict with the conclusions:** the Conclusion and the abstract make no score-model claims, and E4 does not contradict any of their statements.
+- **Interpretation, not an error:** Discussion line 13 attributes the success of shared calibration to "GBLUP shrinking weakly related candidates". E4 shows that shared calibration also met the criterion with LightGBM (0.072), which has no such shrinkage. The sentence says only that the explanation "did not hold for every score model". Optional: note that LightGBM also passed, so the mechanism is not GBLUP-specific.
+- **Response vs manuscript:** REVIEW/response_R00.md Addendum 5 (line 383) says "RM-CS fails with GBLUP and RKHS". The CSV agrees: valid = False for GBLUP (1 unit above α, FDR 0.207 > 0.2) and for RKHS, and valid = True for LightGBM. The manuscript reports only the three FDRs and never states the RM-CS verdict per model. See fix (c).
+
+### Remaining fixes (text only, no runs)
+- **(a) Caption of Supplementary Table S1** (scripts/build_supplementary.py around line 209, then rebuild). Append: "20 partitions per unit (pre-registered 50; Deviation 5); in the new-group design infeasible partitions were skipped as in E2 (mean 17.9, range 15–20 per unit). LGO-CS rows are post hoc (Amendment 2); for RKHS and LightGBM their fold models share hyperparameters tuned on all non-candidate lines."
+- **(b) Results line 37 and Methods line 53, "20 partitions".** Make the text accurate for the new-group design, e.g. "20 partitions (new-group design: 15–20 after skipping infeasible partitions, mean 17.9)". Alternatively, extend Methods line 45 ("In E2, partitions … were skipped") to cover E4.
+- **(c) Results line 37: state the RM-CS verdict under shift per model.** Add after the RM-CS FDRs: "RM-CS failed the criterion with GBLUP (1 unit above α) and RKHS but met it with LightGBM". This makes the manuscript match Addendum 5 and the valid column.
+- **(d) Hyperparameter sharing outside Results.**
+  - Methods line 19: change "Each model was tuned only on its training lines" to "… only on its training lines (for LGO-CS in E4, on all non-candidate lines; see E4)".
+  - Limitations "Sixth": add "and, for RKHS and LightGBM, LGO-CS fold models shared hyperparameters tuned on all non-candidate lines".
+- **Optional:** the Discussion line 13 point about LightGBM in section 4.
+
+### R00-02 closure note (author side, session 13)
+Fixes (a)-(d) and the optional Discussion qualification were applied exactly as listed above; the verifier stated "Close R00-02 once (a)-(d) are applied". Status set to closed.

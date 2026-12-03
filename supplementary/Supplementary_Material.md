@@ -284,7 +284,7 @@ Relationship-matched calibration under group shift. Groups: k-means genetic clus
 
 ## Supplementary Table S1. Score-model comparison (E4), development data, α = 0.2, q = 0.2
 
-Means over dataset × trait units with 95% bootstrap confidence intervals over units (2,000 resamples). New-group units use genetic clusters (k = 10).
+Means over dataset × trait units with 95% bootstrap confidence intervals over units (2,000 resamples). New-group units use genetic clusters (k = 10). Each unit used 20 partitions (pre-registered: 50; Supplementary Methods S2, Deviation 5); new-group partitions that left too few calibration, training or candidate lines were skipped as in E2. LGO-CS rows are post hoc (Amendment 2); for RKHS and LightGBM their fold models share hyperparameters tuned once on all non-candidate lines.
 
 | Design            | Score model   | Rule                                 |   α |   Units | FDR (95% CI)        | Lists returned   |   FDR of returned lists | Power (95% CI)      |   Share of units with CI > α | Criterion met   |
 |:------------------|:--------------|:-------------------------------------|----:|--------:|:--------------------|:-----------------|------------------------:|:--------------------|-----------------------------:|:----------------|

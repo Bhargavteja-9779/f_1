@@ -198,6 +198,14 @@ def sens_mech():
 
 def design_counts():
     """Effective partitions per unit (infeasible E2 partitions are skipped) and candidate-set sizes (release)."""
+    # E4 (development): effective partitions per unit by design
+    import glob as _g
+    fs = _g.glob(str(R / "runs" / "E4" / "*" / "dev" / "*" / "*__none" / "metrics.csv.gz"))
+    if fs:
+        e4 = pd.concat([pd.read_csv(f, usecols=["design", "model", "rep", "dataset", "trait"]) for f in fs])
+        n = e4[e4.model == "GBLUP"].groupby(["design", "dataset", "trait"]).rep.nunique()
+        for de, v in n.groupby(level=0):
+            N[f"e4.nrep.{de}.mean"] = f"{v.mean():.1f}"; N[f"e4.nrep.{de}.min"] = str(int(v.min())); N[f"e4.nrep.{de}.total"] = str(int(v.sum()))
     u = pd.read_csv(R / "release" / "unit_summary_E1E2.csv")
     u = u[(u.rule == "RM-CS") & (u.alpha == 0.2) & (u.q == 0.2)]
     for (exp, g), d in u.groupby(["exp", "grouping"]):
