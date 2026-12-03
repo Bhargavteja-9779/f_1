@@ -1,0 +1,2 @@
+unit E4/rice/FT_ratio_of_Arkansas_Aberdeen/none: 7056 rows
+wall_seconds: 7687.5
