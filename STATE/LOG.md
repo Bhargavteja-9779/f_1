@@ -89,3 +89,4 @@
 2026-12-03T11:30:33Z session 14 end: runs stopped, state saved for resume
 - 2026-12-03T11:44:34Z [resume] session 15 on claude/optimistic-cori-fzwkbg: merged sharp-knuth-vtz61f (session 14, most advanced; contains all other branches); E4 unit conflicts from parallel duplicate runs resolved by keeping session-14 copies (identical metrics apart from timings)
 - 2026-12-03T13:38:36Z [stop] session 15 stop (user, usage limit): release E10 201 units DONE, dev E11 63 units DONE; runs killed; all committed
+- 2026-12-03T13:46:35Z [resume] session 16 on claude/nifty-ritchie-k98icy: merged optimistic-cori-fzwkbg (session 15, most advanced; contains all other branches); data checksums ok; verify_state OK; 21 tests pass; restarting release E10 and dev E11
