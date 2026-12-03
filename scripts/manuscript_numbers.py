@@ -367,6 +367,7 @@ def r1():
                 for q in ("p10", "median", "p90"):
                     N[f"{b}.{c}_{q}"] = f"{r[f'{c}_{q}']:.0f}"
             N[f"{b}.no_sup"] = f"{100 * r.share_no_superior:.0f}%"; N[f"{b}.partitions"] = f"{int(r.partitions):,}"
+            N[f"{b}.units"] = str(int(r.units))
     f = rel / "r01_strata.csv"
     if f.exists():
         for _, r in pd.read_csv(f).iterrows():
