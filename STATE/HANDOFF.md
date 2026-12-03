@@ -2,7 +2,7 @@
 
 ## Session 8 (branch claude/pensive-faraday-mkp7ty) — read first
 - Fast-forwarded to practical-keller-7zjib4 (session 7). Moved this session onto the personal env "f_1" (zenodo allowed); data re-downloaded, checksums OK, verify_state OK, 19 tests pass.
-- E4 restarted from 140 checkpoints (6/18 DONE): results/full_dev_run_E4_s8b.log (restarted after container restart at 158 checkpoints), commit_loop pushes every 10 min. If killed: same command as in state.json next_action.
+- E4 restarted from 140 checkpoints (6/18 DONE): results/full_dev_run_E4_s8c.log (restarted after container restart at 158 checkpoints), commit_loop pushes every 10 min. If killed: same command as in state.json next_action.
 - Verifier pass 3: R00-03, R00-10 closed; R00-12 and R00-23 one text edit each, applied (response_R00.md Addendum 3); statuses stay partial until a verifier confirms.
 
 ## STOP POINT session 7 (user stop; continuing in a new account) — read first
