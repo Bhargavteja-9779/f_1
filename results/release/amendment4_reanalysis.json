@@ -1,0 +1,87 @@
+{
+ "newgroup": {
+  "units": 124,
+  "partitions": 9909,
+  "m_median": 11.0,
+  "m_q1": 7.0,
+  "m_q3": 19.0,
+  "nsup_median": 2.0,
+  "share_no_superior": 0.26541527903925727,
+  "share_superior_mean": 0.20639019058964014
+ },
+ "random": {
+  "units": 77,
+  "partitions": 7700,
+  "m_median": 74.0,
+  "m_q1": 70.0,
+  "m_q3": 111.0,
+  "nsup_median": 17.0,
+  "share_no_superior": 0.0037662337662337664,
+  "share_superior_mean": 0.19312123097394118
+ },
+ "h2_by_dataset": {
+  "barley": {
+   "median": 0.52,
+   "min": 0.351,
+   "max": 0.688
+  },
+  "bean": {
+   "median": 0.496,
+   "min": 0.185,
+   "max": 0.725
+  },
+  "lentil": {
+   "median": 0.787,
+   "min": 0.541,
+   "max": 0.886
+  },
+  "pine": {
+   "median": 0.866,
+   "min": 0.723,
+   "max": 0.942
+  },
+  "rice": {
+   "median": 0.417,
+   "min": 0.0,
+   "max": 0.749
+  },
+  "soybean": {
+   "median": 0.476,
+   "min": 0.22,
+   "max": 0.732
+  },
+  "wheatG": {
+   "median": 0.558,
+   "min": 0.094,
+   "max": 0.875
+  }
+ },
+ "newgroup_truncation_fdr_by_size": {
+  "small": 0.673,
+  "medium": 0.683,
+  "large": 0.666
+ },
+ "newgroup_size_tercile_bounds": [
+  8.0,
+  16.0
+ ],
+ "random_truncation_fdr_by_size": {
+  "small": 0.579,
+  "medium": 0.516,
+  "large": 0.418
+ },
+ "random_size_tercile_bounds": [
+  70.0,
+  87.0
+ ],
+ "newgroup_RM-CS_p_list_by_size": {
+  "small": 0.375,
+  "medium": 0.387,
+  "large": 0.362
+ },
+ "newgroup_LGO-CS_p_list_by_size": {
+  "small": 0.311,
+  "medium": 0.32,
+  "large": 0.269
+ }
+}
