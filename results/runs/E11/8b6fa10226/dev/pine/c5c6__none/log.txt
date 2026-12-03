@@ -1,0 +1,2 @@
+unit E11/pine/c5c6/none: 21600 rows
+wall_seconds: 67.0
