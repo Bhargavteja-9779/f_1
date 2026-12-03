@@ -1,3 +1,9 @@
+## Session 16 (branch claude/nifty-ritchie-k98icy) — read first
+- Merged optimistic-cori-fzwkbg (session 15). Data checksums OK; verify_state OK; 21 tests pass.
+- Dev E11 was already complete (63 units); analyze_r1.py dev run; R01-13 numbers in response_R01.md (fixed cohort 11/63 RM-CS, 17/63 LGO-CS unit violations vs 0/0 re-drawn).
+- Release E10 resumed at 201/360 units DONE: results/full_release_run_E10_s16.log, commit_loop (E10) pushes every 10 min; ~3 h left. Memory is tight (4 workers use ~12 of 15 GB): do not run heavy analyses alongside (analyze_r1 dev triggered an OOM kill once).
+- If killed: same E10 command as in state.json next_action (log _s17). Then python scripts/check_reproduces.py release E10; python scripts/analyze_r1.py release; fill R01-11 in REVIEW/response_R01.md; render/tables/figures/supplement/assemble; verifier on R1; then R2.
+
 ## STOP POINT session 15 (user stop; continuing in a new account) — read first
 - Branch: claude/optimistic-cori-fzwkbg, all work pushed. Contains everything from sharp-knuth-vtz61f (session 14) + session 15.
 - Release E10 stopped at 201 units DONE; dev E11 stopped at 63 units DONE (pine remaining). Restart commands in state.json next_action (finished units are skipped).
