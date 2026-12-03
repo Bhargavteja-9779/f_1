@@ -172,7 +172,7 @@ def main():
     with Pool(a.workers) as p:
         for i, r in enumerate(p.imap_unordered(job, jobs)):
             rows += r
-            if (i + 1) % 10 == 0:
+            if True:
                 print(f"{i + 1}/{len(jobs)} jobs, {time.time() - t0:.0f}s", flush=True)
     df = pd.DataFrame(rows); Path(a.out).parent.mkdir(parents=True, exist_ok=True); df.to_csv(a.out, index=False)
     print(f"wrote {a.out}: {len(df)} rows, {time.time() - t0:.0f}s")
