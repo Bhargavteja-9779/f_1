@@ -1,0 +1,2 @@
+unit E12/rice/Seed_surface_area/km10: 4416 rows
+wall_seconds: 1.0
