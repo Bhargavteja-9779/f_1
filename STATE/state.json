@@ -21,7 +21,7 @@
     "G.exp",
     "J.R0"
   ],
-  "next_action": "R1 domain-expert review running (fresh subagent) -> REVIEW/review_R01.md + issues.csv. If lost, rerun it with only the manuscript/supplement/figures/tables/repo + real_reviewer_patterns.md. Then fix R01 issues (author mode), response_R01.md, verifier, then R2.",
+  "next_action": "Read STATE/HANDOFF.md 'STOP POINT session 13'. R1 author mode: (1) dev E9 run: python run_all.py --mode full --exp E9 --workers 4 > results/full_dev_run_E9.log 2>&1 (DONE markers skip finished units); check direction +1 rows reproduce E1/E2 dev rows exactly; (2) release E9: python run_all.py --mode full --exp E9 --release --reason 'Amendment 4 (post hoc, review R01): desirable trait direction' --workers 4; (3) python scripts/amendment4_reanalysis.py (written, not yet run); (4) analysis of E9 (desirable-direction pooled results, predictive ability), manuscript: relabel 'superior' as upper phenotypic tail, add desirable-direction results, random baseline, group sizes, seldiff, h2, abstention as go/no-go; (5) address R01-02..R01-22 (see REVIEW/review_R01.md), response_R01.md, verifier, then R2.",
   "target_journal": "Frontiers in Plant Science (section TBD with topic)",
   "topic": "Error-controlled (FDR) selection of breeding candidates from genomic predictions via conformal selection, robust to relatedness/population shift between training and candidate sets",
   "method": "Conformal selection (Jin & Candes 2023) with relationship-matched (group-disjoint) calibration; GBLUP/RKHS/LightGBM scores; baselines truncation, plug-in, interval, Bayesian FDR, shared-calibration CS, relatedness-weighted CS",
@@ -38,5 +38,5 @@
   "session_seq": 13,
   "working_branch": "claude/pensive-faraday-mkp7ty",
   "last_commit": null,
-  "updated_utc": "2026-12-03T10:18:43Z"
+  "updated_utc": "2026-12-03T10:40:16Z"
 }

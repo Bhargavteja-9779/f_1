@@ -77,3 +77,4 @@
 - 2026-12-03T10:18:12Z [J.R0] R00-02 verifier: numbers 0 mismatches; fixes (a)-(d) applied (S1 caption, skipped partitions 323/360, RM-CS per-model verdict, hyperparameter sharing); R00-02 closed. Open: human-only R00-08/09/27
 - 2026-12-03T10:18:43Z [J.R0] R0 revision complete (all author-fixable R00 issues closed); milestone review-R0. [J.R1] R1 domain-expert review launched
 - 2026-12-03T10:28:43Z [J.R1] R01-01 verified (no per-trait direction in code). Amendment 4 + data/trait_direction.csv committed before any run (26 directed traits)
+- 2026-12-03T10:40:16Z [stop] user stop (new account): R1 author mode in progress; Amendment 4 + E9 runner committed; dev E9 stopped at 54 units DONE; see HANDOFF STOP POINT session 13

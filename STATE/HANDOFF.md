@@ -1,5 +1,11 @@
 ## STOP POINT session 11 (user stop; continuing in a new account) — read first
 
+## STOP POINT session 13 (user stop; continuing in a new account) — read first
+- Branch: claude/pensive-faraday-mkp7ty, all work pushed. R0 revision COMPLETE (R00-02 closed; only human-only R00-08/09/27 open). E4 complete.
+- Review R1 (domain expert, REVIEW/review_R01.md): Reject; 22 issues in issues.csv (1 FATAL, 7 MAJOR, 8 MODERATE, 6 MINOR). R01-01 FATAL verified: no per-trait selection direction (disease scores count susceptible lines as superior).
+- Response started: Amendment 4 in experiments/PREREGISTRATION.md + data/trait_direction.csv (26 directed traits) committed BEFORE any run; DECISIONS.md entry. E9 runner implemented (run_all.py, data.trait_directions, pa column in experiments.run_replicate); quick mode OK; dev E9 run stopped by user at 54 units DONE (resume with same command). scripts/amendment4_reanalysis.py written, not yet run.
+- Next steps: see state.json next_action.
+
 ## Session 13 (branch claude/pensive-faraday-mkp7ty) — read first
 - ff to practical-keller-7zjib4 (session 12): E4 COMPLETE 18/18. Dev analysis re-run; manuscript_numbers, tables, figures, supplement (S1 now 18 units with LGO-CS), render (0 unknown placeholders), assemble (8,009 words), style_lint 0.
 - {{e4.text}} and {{e4.cs_shared_sentence}} written (Results 'Score model'; Discussion). response_R00.md Addendum 5 (R00-02). Next: verifier on R00-02, then review cycle R1.
