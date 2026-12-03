@@ -1,0 +1,10 @@
+exp: "E10"
+ds: "rice"
+release: false
+mode: "full"
+settings: {"R": 100, "models": ["GBLUP", "GBLUP-PC"], "n_pc": 5}
+alphas: [0.05, 0.1, 0.2, 0.3]
+qs: [0.1, 0.2, 0.3]
+prereg: "v1+amendment5"
+trait: "Florets_per_panicle"
+grouping: "km10"
