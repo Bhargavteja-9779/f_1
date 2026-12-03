@@ -1,3 +1,4 @@
 3 jobs; workers=2
 OK E11 rice trait_idx=None 0s
 OK E11 wheatG trait_idx=None 1s
+OK E11 pine trait_idx=None 133s
