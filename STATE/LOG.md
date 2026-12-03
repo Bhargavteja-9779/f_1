@@ -106,3 +106,4 @@
 - 2026-12-03T20:35:02Z [J.R2] verifier fixes applied; R02-01..07 closed; final docx/pdf built
 - 2026-12-03T21:51:22Z [resume] session 20 on claude/optimistic-cori-fzwkbg: ff to sharp-knuth-vtz61f (session 19). USER: stop reviews, improve novelty, run experiments, then write. Started novelty iteration 4 (pilot-matched LGO-CS, dev only): scripts/explore_pilot.py
 - 2026-12-03T22:32:59Z [E.6.5] pilot_v1 (dev, random pilot): PM-LGO vs LGO-CS at a0.2 m10: units above alpha 6.5% vs 15.1%, power 0.226 vs 0.200, lists 28% vs 25%, cFDR 0.419 vs 0.445; pine power 0.337 vs 0.236. Next: design-matched covering pilot (pilot_v2_cover)
+- 2026-12-03T22:55:58Z [E.6.5] pilot_v2 (dev, covering pilot): no PA gain over random pilot (0.375 vs 0.372); PM-LGO a0.2 m10 power 0.229 vs LGO-CS 0.197, units above alpha 11.8% vs 15.1%. Next: early secondary traits (explore_secondary.py)

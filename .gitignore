@@ -13,3 +13,4 @@ results/quick/
 results/*/raw_results_*.csv.gz
 results/exploratory/pilot_v*.csv
 results/exploratory/pilot_v*.log
+results/exploratory/secondary_v*.csv
