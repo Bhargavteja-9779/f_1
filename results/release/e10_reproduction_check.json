@@ -1,0 +1,18 @@
+{
+ "scope": "release",
+ "exp": "E10",
+ "rows_checked": 2064000,
+ "matched": 2064000,
+ "unmatched": 0,
+ "max_abs_diff": {
+  "fdp": 0.0,
+  "power": 0.0,
+  "nsel": 0.0,
+  "seldiff": 0.0,
+  "n_sup": 0.0,
+  "m": 0.0,
+  "n_cal": 0.0,
+  "n_tr": 0.0
+ },
+ "exact": true
+}

@@ -92,7 +92,7 @@ We thank the reviewer for a detailed and constructive report. We made the change
 **Response.** Addressed by a new experiment.
 - **E10 (Amendment 5)** fitted GBLUP with the first five principal components as fixed covariates (GBLUP-PC; REML with the fixed effects in the criterion; unit-tested) and re-ran E1/E2 on the locked data.
 - The Results ("Score model") and Supplementary Table S12 report its predictive ability, the FDR and validity of all rules, and the association of FDP with the target group's relative mean, for both models.
-- *[Numbers pending: release E10 running at the time of writing.]*
+- Results (locked data, plant pool, α = 0.2, q = 0.2, new-group shift): predictive ability within new groups 0.30 with GBLUP-PC vs 0.31 with GBLUP. Truncation FDR 0.686 (GBLUP 0.680); RM-CS 0.232, criterion no; LGO-CS 0.129 (4.0% of units above α, criterion yes), returned lists 0.476. Two secondary results changed: shared calibration failed the criterion with GBLUP-PC (FDR 0.188, 9.7% of units above α), and the Bayesian rule's returned lists had an error of 0.457 instead of 0.188. The Results sentence was corrected from 'did not change these conclusions' to state which conclusions held and which changed, and the Discussion now qualifies the reliability of the Bayesian rule's returned lists as GBLUP-specific. Reproduction check: E10's GBLUP rows equal the original E1/E2 rows exactly (results/release/e10_reproduction_check.json).
 
 ## R01-12 (MODERATE): h², phenotype type, accuracy not reported; pine h² implausible
 
