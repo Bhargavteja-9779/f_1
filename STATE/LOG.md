@@ -79,3 +79,4 @@
 - 2026-12-03T10:28:43Z [J.R1] R01-01 verified (no per-trait direction in code). Amendment 4 + data/trait_direction.csv committed before any run (26 directed traits)
 - 2026-12-03T10:40:16Z [stop] user stop (new account): R1 author mode in progress; Amendment 4 + E9 runner committed; dev E9 stopped at 54 units DONE; see HANDOFF STOP POINT session 13
 - 2026-12-03T10:46:59Z session 14: ff to pensive-faraday-mkp7ty (session 13); env f_1; data checksums OK; verify_state OK; 19 tests; restarting dev E9 (54 units DONE)
+- 2026-12-03T10:49:00Z R1: scripts/r01_reanalysis.py -> results/release/r01_{sizes,strata,dataset_weighted,calibration_groups,h2_by_trait,h2_by_dataset}.csv (R01-02/09/10/12; post hoc, stored outputs only)
