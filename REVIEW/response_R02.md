@@ -24,7 +24,7 @@ We thank the reviewer. The review identified prior and concurrent work that we h
 **Response.** We cite Gazin et al. (2024), Song et al. (2026) and Zhu & Simeone (2026), and we removed the claim that these methods keep only a marginal guarantee.
 - In E12 we computed a simultaneous 90% upper bound on the FDP of every returned list: a DKW envelope on the conformal p-values (src/gscs/hierarchical.py).
 - Under random splits the bound held for all lists but was uninformative (median bound 1.00).
-- Under shift it held for only 75% of RM-CS lists (95% CI 70–76%) and 80% of hCe-U lists. The bound needs the same exchangeability that a new group breaks.
+- Under shift it held for only 73% of RM-CS lists (95% CI 70–76%) and 80% of hCe-U lists (unit-weighted). The bound needs the same exchangeability that a new group breaks.
 - The Results and Discussion now report this. List-level bounds therefore do not resolve the problem the paper describes.
 
 ## R02-05 (MAJOR): framing conclusions pre-empted; size-matched truncation equality is an identity
