@@ -1,3 +1,10 @@
+## STOP POINT session 15 (user stop; continuing in a new account) — read first
+- Branch: claude/optimistic-cori-fzwkbg, all work pushed. Contains everything from sharp-knuth-vtz61f (session 14) + session 15.
+- Release E10 stopped at 201 units DONE; dev E11 stopped at 63 units DONE (pine remaining). Restart commands in state.json next_action (finished units are skipped).
+- No manuscript/text changes in session 15 beyond the merge; R1 text revision was done in session 14, only E10/E11-dependent numbers (R01-11, R01-13) remain.
+- Environment: needs zenodo.org (personal env 'f_1', or create one allowing zenodo.org, api.crossref.org, eutils.ncbi.nlm.nih.gov, export.arxiv.org, www.ebi.ac.uk, www.frontiersin.org) then scripts/setup_env.sh.
+- Fix from session 10 kept: atomic bundle cache write (src/gscs/bundle.py) — parallel workers no longer read half-written caches.
+
 ## STOP POINT session 11 (user stop; continuing in a new account) — read first
 
 ## Session 14 (branch claude/sharp-knuth-vtz61f) — read first

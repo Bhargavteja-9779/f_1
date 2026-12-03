@@ -88,3 +88,4 @@
 - 2026-12-03T11:05:03Z Amendment 6 logged (E11 fixed vs re-drawn candidate cohort, dev only, R01-13) and implemented; quick OK
 2026-12-03T11:30:33Z session 14 end: runs stopped, state saved for resume
 - 2026-12-03T11:44:34Z [resume] session 15 on claude/optimistic-cori-fzwkbg: merged sharp-knuth-vtz61f (session 14, most advanced; contains all other branches); E4 unit conflicts from parallel duplicate runs resolved by keeping session-14 copies (identical metrics apart from timings)
+- 2026-12-03T13:38:36Z [stop] session 15 stop (user, usage limit): release E10 201 units DONE, dev E11 63 units DONE; runs killed; all committed
