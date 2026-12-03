@@ -1,0 +1,2 @@
+unit E12/rice/Brown_rice_surface_area/subpop: 2448 rows
+wall_seconds: 0.6

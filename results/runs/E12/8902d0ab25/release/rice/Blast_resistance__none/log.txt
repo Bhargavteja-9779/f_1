@@ -1,0 +1,2 @@
+unit E12/rice/Blast_resistance/none: 4800 rows
+wall_seconds: 6.7

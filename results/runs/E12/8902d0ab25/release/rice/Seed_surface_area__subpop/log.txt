@@ -1,0 +1,2 @@
+unit E12/rice/Seed_surface_area/subpop: 2112 rows
+wall_seconds: 0.5
