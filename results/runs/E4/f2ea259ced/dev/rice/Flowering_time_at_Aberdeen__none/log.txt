@@ -1,0 +1,2 @@
+unit E4/rice/Flowering_time_at_Aberdeen/none: 7704 rows
+wall_seconds: 4017.5
