@@ -1,6 +1,7 @@
 """Per-dataset cached bundle: line IDs, phenotypes, VanRaden GRM (all analysed lines; genotype-only),
 top principal components, genetic clusters, near-duplicate atoms, and optional real group labels."""
 from __future__ import annotations
+import os
 import hashlib, json
 from pathlib import Path
 import numpy as np
@@ -99,8 +100,11 @@ def build(ds, part="dev", release=False, reason="", method_version="", k_list=(5
     from sklearn.cluster import KMeans
     clusters = {f"km{k}": KMeans(n_clusters=k, n_init=20, random_state=0).fit_predict(P).tolist() for k in k_list}
     atoms, pairs = _atoms(X, K)
-    np.savez_compressed(fn, ids=np.array(ids), K=K, P=P, atoms=atoms, clusters=json.dumps(clusters),
+    # atomic write: parallel workers may build the same cache; never expose a half-written file
+    tmp = fn.with_name(f"{key}.{os.getpid()}.tmp.npz")
+    np.savez_compressed(tmp, ids=np.array(ids), K=K, P=P, atoms=atoms, clusters=json.dumps(clusters),
                         n_markers=X.shape[1], near_dup_pairs=np.array(pairs).reshape(-1, 2))
+    os.replace(tmp, fn)
     return {"ids": ids, "Y": Y.loc[ids], "K": K, "P": P, "atoms": atoms,
             "clusters": {k: np.array(v) for k, v in clusters.items()}, "n_markers": X.shape[1],
             "near_dup_pairs": np.array(pairs).reshape(-1, 2)}
