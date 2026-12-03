@@ -1,0 +1,2 @@
+unit E12/lentil/DTM/km10: 4464 rows
+wall_seconds: 1.3

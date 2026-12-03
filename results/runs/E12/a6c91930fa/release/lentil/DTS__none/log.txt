@@ -1,0 +1,2 @@
+unit E12/lentil/DTS/none: 4800 rows
+wall_seconds: 7.9
