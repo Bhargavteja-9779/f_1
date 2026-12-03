@@ -42,7 +42,7 @@ We also evaluated two corrections for covariate shift: weighted conformal select
 
 ## Experiments
 
-Each experiment was replicated over random partitions with seeds fixed in advance (100 partitions per dataset–trait in E1 and E2). In E2, partitions that left fewer than 15 calibration lines, 30 training lines or 5 candidates were skipped, so the effective number per unit was lower on the locked data (mean 89 for genetic clusters, 95 for pine families and 48 for rice subpopulations, minimum 39). On the locked data of the development datasets, candidates were the locked lines of the target group only.
+Each experiment was replicated over random partitions with seeds fixed in advance (100 partitions per dataset–trait in E1 and E2). In E2, partitions that left fewer than 15 calibration lines, 30 training lines or 5 candidates were skipped, so the effective number per unit was lower on the locked data (mean 89 for genetic clusters, 95 for pine families and 48 for rice subpopulations, minimum 39). On the locked data of the development datasets, candidates were the locked lines of the target group only. On the locked data, partitions had a median of 198 training lines, 99 calibration lines and 74 candidates with random splits, and 116 (59–279, 10th–90th percentile), 95 (57–223) and 11 (6–34) under new-group shift, with a median of 2 truly superior candidates. With so few truly superior candidates per partition, an α-controlled rule can often return no list without exceeding α, which matters for the interpretation of returned lists below.
 
 *E1, random split.* Lines were split 50% training, 25% calibration and 25% candidates (near-identical genotype pairs, ≥ 99% identical calls, were kept in the same part).
 

@@ -168,3 +168,11 @@ No traits were excluded post hoc.
 - InfoSCOP (Gazin et al. 2025).
 
 They are cited in the Introduction and Discussion.
+
+## Addendum (session 17): fixes after verification R01
+
+- **R01-11.** The Abstract now says only the main results were unchanged with principal-component covariates and names the two that changed (shared calibration lost validity; the Bayesian rule's returned lists became unreliable). The breeder section qualifies the Bayesian posterior error as a guide "with GBLUP, but not once population-structure covariates were added". The LGO-CS shift association pre-specified in Amendment 5 is now reported next to RM-CS. E3 was not re-run with GBLUP-PC (stated as not done).
+- **R01-01.** The Abstract states that the desirable-direction repetition covers the traits with a documented direction (25 of 77). E7 and E3 were not repeated in the desirable direction; this remains partial.
+- **R01-02.** Methods now report training, calibration and candidate set sizes and the number of truly superior candidates per partition on the locked data (median 2 under new-group shift), from results/release/r01_sizes.csv. No realistic-size scenario was added; remains partial.
+- **R01-08.** The unsupported claim that within-group predictive ability "can be estimated from a few phenotyped lines" was replaced by estimation through leave-group-out cross-validation on historical data, which E10 reports.
+- Not addressed (need new data, analyses or author decisions): R01-06 (no cycle-structured dataset), R01-07 (independent registry deposit — authors), R01-12 (per-trait h²/environments; pine phenotype check), R01-15 (within-cohort threshold sensitivity; acceptable α).
