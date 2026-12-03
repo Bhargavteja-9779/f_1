@@ -67,3 +67,4 @@
 - 2026-12-03T06:15:25Z session 9 stop (user): E4 13/18 DONE, 305 checkpoints; verifier pass 4 R00-12 closed, R00-23 fixes applied
 - 2026-12-03T06:30:34Z [resume] session 10 on claude/optimistic-cori-fzwkbg; ff-merged sharp-knuth-vtz61f (session 9, most advanced; all other branches already merged); switched to env f_1; data checksums ok; verify_state OK; 19 tests pass; restarting E4 from 305 checkpoints (13/18 DONE)
 - 2026-12-03T06:37:33Z [J.R0] verifier pass 5: R00-23 partial (supplement re-drew intervals for repeated estimates); fixed in build_supplementary.py (one interval per estimate, checked point estimates); supplement and manuscript build re-rendered
+- 2026-12-03T06:40:46Z [J.R0] verifier pass 6: R00-23 partial (S7 truncation rows per-alpha CIs); fixed (unify_alpha_free over strata incl. dataset-level CIs); S8(c) caption clause

@@ -533,3 +533,66 @@ The main text and Table 2 agree. The Supplement, however, re-bootstraps the same
   - S7 (line 261 of build_supplementary.py) and S9 (line 290): replace "Rules without α (truncation, plug-in) are bootstrapped separately within each α block, so their intervals can differ from Table 2 and between blocks in the third decimal" with: "Unit intervals in this table come from a separate bootstrap draw for every rule (and, for rules without α, for each α block), so they can differ from Table 2 [S9: and from Supplementary Table S7] in the third decimal; the point estimates are identical."
   - S8(a) (line 283): replace "the top-20% truncation row repeats the estimate of Table 2, but its interval comes from a separate bootstrap draw" with "rows that repeat an estimate of Table 2 (the top-20% truncation row and every rule at α = 0.1 and 0.2) have intervals from a separate bootstrap draw".
 - **After either fix:** rebuild the Supplement, and re-render manuscript/build (stale for 02 and 03).
+
+## Verifier pass 6 (R00-23)
+
+**Date:** 2026-12-03. **Tree checked:** HEAD bfbeea3 (authors' Addendum 5). Uncommitted: E4 run files only. **Scope:** R00-23 only. `{{e4.*}}` ignored. STATE/ and DECISIONS.md not read.
+**Method:**
+- manuscript/source/*.md was rendered into a scratch directory from results/manuscript_numbers.json. All nine files are identical to manuscript/build/, so the build is no longer stale. The only unknown keys are `e4.text` and `e4.cs_shared_sentence`.
+- results/manuscript_numbers.json changed in bfbeea3 only in formatting: no key added, removed or changed.
+- A parser read every table row that carries an interval in tables/release/Table2–4 and in supplementary/Supplementary_Material.md: 1,187 estimate–interval records. It keyed each record by scenario, data stratum, rule, α (pooled for α-free rules), units, metric and interval type (unit or dataset-level), and listed every key with more than one distinct interval.
+  - False positives were discarded after inspection: different score models in S1, different settings in S5, and the "c from all non-candidate lines" rows in S8(c).
+- Every "estimate (lo–hi)" in the rendered abstract, Results and figure captions was looked up in the tables.
+
+**Verdict: partial.** Addendum 5 fixed everything pass 5 listed. One family of duplicates is left, in Supplementary Table S7, and that table's caption now claims the opposite.
+
+### Confirmed fixed
+- **Supplementary Table S8(a).** Every α-controlled row and the top-20% truncation row now print the Table 2 interval.
+  - Line 711: LGO-CS, new group, α 0.2, FDR 0.120 (0.104–0.135). Table 2 line 33: [0.104, 0.135].
+  - Line 699: truncation 0.680 (0.661–0.701) and power 0.326 (0.303–0.348), as in Table 2.
+  - Caption (line 689) is accurate.
+- **Supplementary Table S7, seven-plant and all-nine rows, unit CI column.** These equal Table 2 and Supplementary Table S9.
+  - Line 639/643: truncation 0.510 (0.470–0.553) in both α blocks.
+  - Line 679/683: 0.680 (0.661–0.701).
+  - Line 638/642 (all nine): 0.513 (0.470–0.552), the same as S9.
+- **Supplementary Tables S2, S3, S6 and S9.** Truncation and plug-in carry one interval in every α block; the parser found no conflict in these tables. Example: S2 plug-in, lines 332 and 341, 0.228 (0.176–0.279).
+- **Main text.** Every interval quoted in the abstract, Results and captions matches its table. Where an estimate (the matched E3 comparison) has its interval only in the text, it has one interval and appears in no table with another.
+- **Earlier items still hold:**
+  - Table 4 prints "[n/a]" for datasets with fewer than 3 units, and Figure 3 drops bars for them.
+  - Plug-in E2 FDR is 0.094 (0.081–0.109).
+  - Methods line 63 states which shares and columns are reported without intervals.
+  - Results line 21 gives the Bayesian FDR power interval (0.025–0.050).
+  - Results line 27 cites S8(b), which holds -0.001 (-0.003–0.000), -0.030 (-0.061–-0.010) and -0.015 (-0.041–0.023).
+
+### Still open: truncation in Supplementary Table S7
+The S7 caption (line 610) now says "rules without α (truncation, plug-in) carry one interval for all α". That is true only for the unit CI of the seven-plant and all-nine rows. In the α = 0.1 and α = 0.2 blocks, the same truncation estimate still has different intervals:
+- **Unit CI, the two development-data and independent-data strata:**
+  - "locked lines of wheat, rice, pine": random split 0.516 (0.468–0.566) at line 640 against (0.472–0.563) at line 644; new group 0.679 (0.657–0.702) at line 680 against (0.657–0.700) at line 684.
+  - "barley, bean, lentil, soybean": 0.482 (0.413–0.551) at line 641 against (0.415–0.550) at line 645; 0.689 (0.642–0.726) at line 681 against (0.644–0.725) at line 685.
+- **Dataset-level CIs (FDR, FDR of returned lists, power), all four strata:**
+  - Seven plant, random split: FDR 0.510 (0.397–0.587) at line 639 against (0.399–0.584) at line 643.
+  - Seven plant, new group: power 0.326 (0.259–0.435) at line 679 against (0.258–0.432) at line 683.
+- **Cause.** scripts/build_supplementary.py lines 275–283 copy canonical intervals only into `fdr_lo/fdr_hi` of the "plant" and "all" strata. `unify_alpha_free` is not applied to strata_E1E2.csv, and CI_COLS (line 66) has no `*_lo2/*_hi2` columns.
+- **Effect.** No text cites these rows and every difference is ≤ 0.005, but requirement (1) fails and the caption is incorrect.
+
+**Smallest fix (code only; no new analysis):**
+1. In scripts/build_supplementary.py, add the two-stage columns to CI_COLS: `"fdr_lo2", "fdr_hi2", "power_lo2", "power_hi2", "cfdr_lo2", "cfdr_hi2"`.
+2. Add `"stratum"` to the keys tuple in `unify_alpha_free` (line 71).
+3. Call `st = unify_alpha_free(st)` right after line 276, before the canonical-interval loop.
+4. Rebuild the Supplement.
+
+The caption then becomes true as written. Alternative (caption only): "…rules without α carry one unit interval for all α in the seven-plant and all-nine rows; their other intervals are drawn separately in each α block and can differ in the third decimal." This keeps duplicates, so it is weaker than the code fix.
+
+### S8(c): acceptable as disclosed (not blocking)
+The "c from training lines" rows of S8(c) re-draw the main analysis. Examples:
+- LGO-CS, new group, α 0.2: 0.120 (0.105–0.135) at line 770, against Table 2 [0.104, 0.135].
+- RM-CS, random split, α 0.2: 0.117 (0.096–0.142) at line 782, against [0.094, 0.143].
+
+I accept this re-draw for three reasons:
+- The caption (line 689) says so explicitly, and states its consequence (7 instead of 6 of 124 units) with a pointer to the seed-stability analysis.
+- The rows serve a paired sensitivity comparison: both threshold definitions go through the same bootstrap, so the "share of units with CI > α" and verdict columns compare like with like.
+- Copying Table 2 intervals into these rows while keeping the paired share column would mix two bootstrap draws within one row.
+
+Optional, not required: add the reason to the caption, for example "…with an independent bootstrap, drawn jointly with the rows for c from all non-candidate lines so that the two definitions are compared on the same resamples…".
+
+**R00-23 stays "partial" in REVIEW/issues.csv.** Close it once the S7 fix above is applied and S7 shows identical truncation intervals at lines 640/644, 641/645, 680/684, 681/685 and in the dataset-level columns.

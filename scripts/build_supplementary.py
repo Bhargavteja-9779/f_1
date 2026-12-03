@@ -63,12 +63,12 @@ EXPL_TEXT = [("CS_hist+local", "historical + local calibration"), ("CS_hist", "h
 
 TRUNC_NOTE = ("Truncation and plug-in do not depend on α; their rows at different α are the same estimate and carry the same interval "
               "(the bootstrap of the α = 0.2 block, as in Table 2); only the validity verdict changes with α.")
-CI_COLS = ["fdr_lo", "fdr_hi", "power_lo", "power_hi", "cfdr_lo", "cfdr_hi"]
+CI_COLS = ["fdr_lo", "fdr_hi", "power_lo", "power_hi", "cfdr_lo", "cfdr_hi", "fdr_lo2", "fdr_hi2", "power_lo2", "power_hi2", "cfdr_lo2", "cfdr_hi2"]
 
 
 def unify_alpha_free(p):
     """R00-23: one interval per estimate. Alpha-free rules are bootstrapped in every alpha block; use the alpha = 0.2 draw everywhere."""
-    p = p.copy(); keys = [k for k in ("exp", "design", "grouping", "q") if k in p]
+    p = p.copy(); keys = [k for k in ("exp", "design", "grouping", "stratum", "q") if k in p]
     ref = p[p.rule.isin(["truncation", "plugin"]) & (p.alpha == 0.2)].set_index(keys + ["rule"])
     cols = [c for c in CI_COLS if c in p]
     for i in p.index[p.rule.isin(["truncation", "plugin"])]:
@@ -273,7 +273,7 @@ def main():
 
     rel = R / "release"
     if (rel / "strata_E1E2.csv").exists():
-        st = pd.read_csv(rel / "strata_E1E2.csv"); st = st[st.rule.isin(["LGO-CS", "RM-CS", "CS-shared", "bayesFDR", "truncation"])].copy()
+        st = pd.read_csv(rel / "strata_E1E2.csv"); st = unify_alpha_free(st[st.rule.isin(["LGO-CS", "RM-CS", "CS-shared", "bayesFDR", "truncation"])])
         # R00-23: unit intervals of the seven-plant and all-nine strata are those of Table 2 and Supplementary Table S9
         srcs = {"plant": p, "all": unify_alpha_free(pd.read_csv(rel / "pooled_E1E2_allgroupings_with_external.csv"))}
         for i, r in st.iterrows():
@@ -320,7 +320,7 @@ def main():
                            "α": th.alpha, "Units": th.units, "FDR (95% CI)": [ci(*x) for x in zip(th.fdr, th.fdr_lo, th.fdr_hi)], "Power": th.power.round(3),
                            "Share of units with CI > α": th.share_units_ci_above_alpha.round(3), "Criterion met": th.valid.map({True: "yes", False: "no"})})
         S += ["## Supplementary Table S8. Post hoc analyses E7 on the locked data (Amendment 3), seven plant datasets, q = 0.2", "",
-              "(a) Truncation of fixed fractions of the candidates and the α-controlled rules (FDR–power frontier). (b) Each rule against truncation of exactly as many lines in the same partition; with the GBLUP score, the split conformal rules select the top-ranked candidates, so their lists are identical to size-matched truncation. (c) Threshold c computed from all non-candidate lines instead of the training lines; the rows with c from the training lines repeat the main analysis with an independent bootstrap of the unit intervals, so their share of units above α can differ by one unit from Table 2 (for LGO-CS at α = 0.2, 7 instead of 6 of 124 units; see the seed-stability analysis in Results). Intervals: bootstrap over units unless stated; in (a), the top-20% truncation row and the rows of the α-controlled rules repeat estimates of the main analysis and print the same intervals as Table 2 (and as the main analysis at α = 0.05 and 0.3).", "",
+              "(a) Truncation of fixed fractions of the candidates and the α-controlled rules (FDR–power frontier). (b) Each rule against truncation of exactly as many lines in the same partition; with the GBLUP score, the split conformal rules select the top-ranked candidates, so their lists are identical to size-matched truncation. (c) Threshold c computed from all non-candidate lines instead of the training lines; the rows with c from the training lines repeat the main analysis with an independent bootstrap of the unit intervals, so their share of units above α can differ by one unit from Table 2 (for LGO-CS at α = 0.2, 7 instead of 6 of 124 units; see the seed-stability analysis in Results); both threshold definitions are resampled in the same draw, so each row compares like with like. Intervals: bootstrap over units unless stated; in (a), the top-20% truncation row and the rows of the α-controlled rules repeat estimates of the main analysis and print the same intervals as Table 2 (and as the main analysis at α = 0.05 and 0.3).", "",
               "(a)", "", md(fr), "", "(b)", "", md(mt), "", "(c)", "", md(th), ""]
     fx = rel / "pooled_E1E2_allgroupings_with_external.csv"
     if fx.exists():
