@@ -212,7 +212,7 @@ def r01_tables():
                 h[f"Partitions, {lab}"] = h[f"n_{de}"].map(lambda x: "–" if pd.isna(x) else f"{int(x)}")
                 cols += [f"Predictive ability, {lab}", f"Partitions, {lab}"]
         S += ["## Supplementary Table S16. Heritability and predictive ability by trait, locked data (post hoc)", "",
-              "h²: mean GBLUP REML estimate over random-split partitions (training lines). Predictive ability: mean Pearson correlation between GBLUP predictions and phenotypes of the candidates (E10, GBLUP rows), with the number of partitions. New-group values are pooled over groupings. EasyGeSe does not report the number of environments or, for pine, whether phenotypes are individual-tree, family or clonal values.", "",
+              "h²: mean GBLUP REML estimate over random-split partitions (training lines). Predictive ability: mean Pearson correlation between GBLUP predictions and phenotypes of the candidates (E10, GBLUP rows), with the number of partitions. New-group values are pooled over groupings. EasyGeSe does not report the number of environments or which pine values it distributes; the original pine study analysed estimated breeding values deregressed into phenotypes (Resende et al., 2012).", "",
               md(h[cols]), ""]
     return S
 

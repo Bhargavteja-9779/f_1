@@ -1134,7 +1134,7 @@ Sensitivity: share of partitions containing the target in which the rule returne
 
 ## Supplementary Table S16. Heritability and predictive ability by trait, locked data (post hoc)
 
-h²: mean GBLUP REML estimate over random-split partitions (training lines). Predictive ability: mean Pearson correlation between GBLUP predictions and phenotypes of the candidates (E10, GBLUP rows), with the number of partitions. New-group values are pooled over groupings. EasyGeSe does not report the number of environments or, for pine, whether phenotypes are individual-tree, family or clonal values.
+h²: mean GBLUP REML estimate over random-split partitions (training lines). Predictive ability: mean Pearson correlation between GBLUP predictions and phenotypes of the candidates (E10, GBLUP rows), with the number of partitions. New-group values are pooled over groupings. EasyGeSe does not report the number of environments or which pine values it distributes; the original pine study analysed estimated breeding values deregressed into phenotypes (Resende et al., 2012).
 
 | Dataset       | Trait                            |   h² (GBLUP, REML) |   Predictive ability, random split |   Partitions, random split |   Predictive ability, new group |   Partitions, new group |
 |:--------------|:---------------------------------|-------------------:|-----------------------------------:|---------------------------:|--------------------------------:|------------------------:|

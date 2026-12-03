@@ -268,3 +268,55 @@ The fix needs new data: a dataset with cycle or year structure. The gap is state
 - Partial, each with a text-level or re-analysis-level fix that needs no new data: R01-01, R01-02, R01-08, R01-11, R01-12, R01-15.
 - No new FATAL or MAJOR problem was found.
 - New MINOR problems: the response addendum wrongly states that E10 reports leave-group-out CV predictive ability (R01-08), and Table S12 has a duplicated "α" column header.
+
+## Pass 3 (session 18)
+
+Independent verifier, HEAD 7bac289, 2026-12-03. Scope: the six issues left partial by pass 2 (R01-01, -02, -08, -11, -12, -15). Checked against manuscript/build/Manuscript.md (line numbers below), supplementary/Supplementary_Material.md (Table S16) and results/release/{r01_strata, pooled_E10, r01_h2_by_trait}.csv, plus results/runs/E10/*/release/*/*/metrics.csv.gz for the S16 predictive abilities.
+
+New numbers spot-checked, all match:
+- LGO-CS by set size (l.129): r01_strata.csv `newgroup,LGO-CS,m_bin`: p_list 0.328/0.271/0.281/0.276 and FDR 0.147/0.087/0.097/0.124; > 50 stratum 453 partitions, 14 units. Plug-in FDR 0.067 (m ≤ 10) to 0.256 (m > 50).
+- Plug-in under shift (l.159, Abstract l.19): pooled_E10.csv `newgroup,GBLUP,plugin,0.2,0.2` FDR 0.094, 3.2% of units, criterion True; `newgroup,GBLUP-PC,plugin,0.2,0.2` FDR 0.184, 15.3% of units, criterion False.
+- Table S16 h² = mean of r01_h2_by_trait.csv `random` rows (pine density 0.949 → 0.95; wheat EW 0.117 → 0.12). Predictive ability recomputed from the E10 GBLUP truncation rows: pine density 0.95 (100) / 0.74 (196), wheat EW 0.55 (100) / 0.17 (81), lentil DTF 0.76 / 0.15 (89), rice Flowering_time_at_Aberdeen −0.00 / −0.09 (127). All match S16; S16 has the 77 plant traits.
+
+| Issue | Pass 2 | Pass 3 |
+|---|---|---|
+| R01-01 | partial | closed |
+| R01-02 | partial | closed |
+| R01-08 | partial | closed |
+| R01-11 | partial | closed |
+| R01-12 | partial | partial |
+| R01-15 | partial | closed |
+
+### R01-01: closed
+- (a) l.135 now ends "does not change the conclusions drawn from E1 and E2 (E3, E5 and E7 were run in the upper tail only)". Met.
+- (b) Methods l.99 states that the barley BaMMV/BaYMV and bean PHI directions were not assigned because the EasyGeSe documentation gives neither the scoring direction nor, for PHI, the code meaning, and that they were not inferred. This is the "state why not determinable" option. Met.
+
+### R01-02: closed
+- The Limitations ("Fifth", l.201) state the median new group of 11 candidates (6–34) against breeding cohorts of hundreds, and that evidence for > 50 candidates comes only from 453 partitions of the independent datasets. Results l.129 is now scoped to LGO-CS and reports that the plug-in FDR rises with set size (0.067 to 0.256). Met.
+- Non-blocking: l.129 still opens "Two features of the design could drive these verdicts, and neither did" right before reporting that the plug-in rule did depend on set size; "within the range studied" was not added. l.117 still cites "Figures 7A and 7B" for values tabulated in Table S8.
+
+### R01-08: closed (literature-citation option)
+- l.193 now says within-group predictive ability "can be approximated from historical data by validating the model across groups (leave-group-out cross-validation; Pszczola et al., 2012; Clark et al., 2012)" and adds "(we did not test how well such an estimate tracks the realised ability in a new group)". Both references are in the reference list. The claim is cited and hedged.
+- The response addendum states that novelty and article type are left to the editor. This meets option (b) of pass 2. The novelty concern itself is an editorial judgement and is not resolved by the authors.
+
+### R01-11: closed
+- l.159 now says "altered three secondary ones" and adds the plug-in result (GBLUP FDR 0.094, criterion met; GBLUP-PC 0.184, 15.3% of units above α). The Abstract (l.19) names shared calibration, the plug-in rule and the Bayesian returned lists. Numbers match pooled_E10.csv. Met.
+- Non-blocking: Table S12's duplicated "α" header (second should be "q") was not checked as part of this pass's demand.
+
+### R01-12: partial
+- Done: (a) Table S16 gives per-trait GBLUP h² and predictive ability (random split and new group) with partition counts; values verified above. (c) The Limitations (l.201) and the S16 caption state that EasyGeSe does not report the number of environments. Accepted as "not reported in source".
+- Still open: (b) the pine phenotype unit is still attributed only to EasyGeSe, and l.201 still infers it from the h² ("suggest family- or clone-level values"). Pass 2 asked for a check against the original publication, Resende et al. (2012), which is already in the reference list.
+- **To close:** read Resende et al. (2012, Genetics) and state in l.201 and the S16 caption how the pine phenotypes were defined there (the verifier's recollection is that they were de-regressed breeding values from clonally replicated trials, but this must be confirmed from the paper, not taken from here). If the paper does not specify it, say "neither EasyGeSe nor Resende et al. (2012) specify…". Remove the h²-based inference or keep it only as supporting.
+
+### R01-15: closed
+- (a) Limitations "Third" (l.201): "every FDR reported here is relative to that reference population, not to the candidate cohort or to check cultivars", and checks are not identified in these data. This is the limitation option. Met.
+- (b) l.193 adds that a lower α buys fewer false entries only at the cost of fewer returned lists and lower power (Table 2), that α should be set to the share of advanced lines the programme can afford to lose, and what to do when no list is returned. Together with the "Third" point (compare the best prediction with the threshold), this meets the demand.
+- Non-blocking: l.193 opens "Three practical points follow" but now has a fourth ("Finally").
+
+### Summary of pass 3
+- Closed: R01-01, R01-02, R01-08, R01-11, R01-15. Together with R01-06 and R01-07 from pass 2, every R01 issue is closed except R01-12.
+- Partial: R01-12, a text-level fix that needs only the cited source paper (pine phenotype definition from Resende et al., 2012).
+- No new FATAL, MAJOR or MODERATE problem was found. Non-blocking wording items: l.129 opening sentence, l.193 "Three practical points" (now four), l.117 figure reference, Table S12 header. A side observation outside the R01 scope: commit 7bac289 dropped the `cand.E*` and `units.E2.*` keys from results/manuscript_numbers.json; no manuscript or supplement source references them, so no text is affected.
+
+### R01-12 closure note (author side, session 18)
+Pass 3's single remaining fix applied: Limitations "Fourth" and the S16 caption now give the pine phenotype definition from the source paper (Resende et al., 2012: "the estimated breeding values were deregressed into phenotypes (DP) following ... Garrick et al. (2009)", checked in the Europe PMC full text of PMC3316659) and no longer infer it from h². Also "Three practical points" -> "Four". Status set to closed per pass 3 ("Remaining fix" was the only open item).
