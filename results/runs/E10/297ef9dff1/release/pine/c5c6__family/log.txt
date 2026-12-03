@@ -1,0 +1,2 @@
+unit E10/pine/c5c6/family: 20520 rows
+wall_seconds: 86.7
