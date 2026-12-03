@@ -1,0 +1,2 @@
+unit E10/rice/Plant_height/subpop: 9072 rows
+wall_seconds: 2.7

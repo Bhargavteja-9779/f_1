@@ -1,0 +1,2 @@
+unit E10/rice/Culm_habit/subpop: 9072 rows
+wall_seconds: 4.5

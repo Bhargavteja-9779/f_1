@@ -9,7 +9,7 @@ while kill -0 "$PID" 2>/dev/null; do
   if ! git diff --cached --quiet; then
     n=$(find "results/runs/$EXP" -name 'rep_*.pkl.gz' | wc -l); d=$(find "results/runs/$EXP" -name DONE | wc -l)
     git commit -qm "[G.exp] $EXP progress: $d units DONE, $n replicate checkpoints | next: $EXP continues" \
-      -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_01Hw1gvCRHMSAzrKRN7WwfPC"
+      -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_01Y77AU3zQu8hRigpkRj7hfx"
     for i in 1 2 3 4; do git push -q origin HEAD && break; sleep $((i*10)); done
   fi
 done

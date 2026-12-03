@@ -1,0 +1,2 @@
+unit E10/rice/Seed_number_per_panicle/none: 19200 rows
+wall_seconds: 18.5
