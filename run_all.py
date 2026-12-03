@@ -411,7 +411,7 @@ def main():
     ap.add_argument("--release", action="store_true"); ap.add_argument("--reason", default="")
     ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2)))
     ap.add_argument("--no-resume", action="store_true")
-    ap.add_argument("--split-traits", action="store_true", help="E4: one job per trait (needs settings ntraits)")
+    ap.add_argument("--split-traits", action="store_true", help="one job per trait (E4: first ntraits; other experiments: all traits)")
     a = ap.parse_args()
     if a.release and not a.reason:
         sys.exit("refusing: --release requires --reason (test-set lock, PREREGISTRATION.md §8)")
@@ -419,7 +419,7 @@ def main():
     if a.datasets:
         U = [u for u in U if u["ds"] in a.datasets]
     if a.split_traits:   # one job per (dataset, trait index); unit outputs and seeds are unchanged
-        U = [dict(u, trait_idx=i) for u in U for i in range(u["cfg"].get("ntraits", 1))]
+        U = [dict(u, trait_idx=i) for u in U for i in range(u["cfg"].get("ntraits", 40))]   # 40 >= traits of any dataset; extra indices are no-ops
     for u in U:
         u["reason"] = a.reason
     if a.no_resume:
