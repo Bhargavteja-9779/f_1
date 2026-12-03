@@ -62,3 +62,4 @@
 - 2026-12-02T22:43:26Z [J.R0] verifier pass 3: R00-03, R00-10 closed; R00-12/23 text fixes applied (response Addendum 3), await verifier pass 4; render: only e4 placeholders remain
 - 2026-12-02T23:53:10Z [G.exp] container restart killed E4 (158 checkpoints, 6/18 DONE); restarted (results/full_dev_run_E4_s8b.log)
 - 2026-12-03T04:08:18Z [G.exp] E4 died again (container restart; 265 checkpoints, 11/18 DONE); restarted (results/full_dev_run_E4_s8c.log)
+- 2026-12-03T04:26:49Z [stop] user stop (new account): E4 stopped at 12/18 DONE, 278 checkpoints; see HANDOFF STOP POINT session 8
