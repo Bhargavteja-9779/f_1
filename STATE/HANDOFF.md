@@ -1,3 +1,7 @@
+## Session 10 (branch claude/optimistic-cori-fzwkbg) — read first
+- Fast-forwarded to sharp-knuth-vtz61f (session 9). Switched to env f_1; data checksums OK; verify_state OK; 19 tests pass.
+- E4 restarted from 305 checkpoints (13/18 DONE): results/full_dev_run_E4_s10.log; commit_loop pushes every 10 min. If killed: python run_all.py --mode full --exp E4 --split-traits --workers 4 > results/full_dev_run_E4_s11.log 2>&1 & then bash scripts/commit_loop.sh $! results/full_dev_run_E4_s11.log &
+
 # HANDOFF (updated 2026-12-02, session 7)
 
 ## STOP POINT session 9 (user stop; continuing in a new account) — read first
