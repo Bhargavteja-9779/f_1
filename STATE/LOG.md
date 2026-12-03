@@ -85,3 +85,4 @@
 - 2026-12-03T10:53:47Z Amendment 5 implemented: GBLUPKF (GBLUP-PC), E10 runner (GBLUP + GBLUP-PC, pa/pa_s/shift columns), tests/test_gblup_pc.py; quick E10 OK; 21 tests pass
 - 2026-12-03T10:54:18Z R01-16: scripts/r01_relatedness.py -> results/dev/r01_relatedness.csv (RM-CS/LGO-CS calibration matched, SMD ~0 except wheat 0.41/0.23; shared calibration SMD 1.3-3.8)
 - 2026-12-03T11:02:20Z release E9 complete (63 units); +1 rows reproduce E1/E2 release exactly (466,800 rows); pooled_E9: shift LGO-CS FDR 0.113 (unit share 5.3%, not valid), RM-CS 0.217, truncation 0.724; random RM-CS valid 0.106
+- 2026-12-03T11:05:03Z Amendment 6 logged (E11 fixed vs re-drawn candidate cohort, dev only, R01-13) and implemented; quick OK

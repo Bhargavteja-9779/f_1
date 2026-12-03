@@ -29,10 +29,12 @@ FULL = dict(E1=dict(R=100), E2=dict(R=100), E3=dict(R=50, m_local=(10, 20)), E4=
             # Amendment 4 (post hoc, review R01): E1+E2 in the desirable trait direction, same partitions
             E9=dict(R=100),
             # Amendment 5 (post hoc, review R01): E1+E2 with GBLUP (reproduction + predictive ability) and GBLUP-PC
-            E10=dict(R=100, models=("GBLUP", "GBLUP-PC"), n_pc=5))
+            E10=dict(R=100, models=("GBLUP", "GBLUP-PC"), n_pc=5),
+            # Amendment 6 (post hoc, review R01-13; development data only): fixed vs re-drawn candidate cohort
+            E11=dict(R=100))
 QUICK = dict(E1=dict(R=2), E2=dict(R=2), E3=dict(R=2, m_local=(10,)), E4=dict(R=1, ntraits=1, models=("GBLUP", "RKHS", "LightGBM")),
              E5=dict(R=1, h2=(0.5,), arch=("qtl",)), E6=dict(R=2), E7=dict(R=2, fracs=(0.05, 0.2)), E8=dict(R=1, h2=(0.5,), arch=("qtl",)), E9=dict(R=2),
-             E10=dict(R=2, models=("GBLUP", "GBLUP-PC"), n_pc=5))
+             E10=dict(R=2, models=("GBLUP", "GBLUP-PC"), n_pc=5), E11=dict(R=2))
 
 
 def commit():
@@ -71,7 +73,7 @@ def units(mode, exps, release):
     if mode == "quick":
         dsets = ["wheatG"]
     for exp in exps:
-        if exp in ("E4", "E6") and release:
+        if exp in ("E4", "E6", "E11") and release:
             continue                                         # dev-only experiments
         for ds in dsets:
             out.append(dict(exp=exp, ds=ds, release=release, cfg=S[exp], mode=mode))
@@ -92,7 +94,7 @@ def run_unit(u):
     exp, ds, release, S, mode = u["exp"], u["ds"], u["release"], u["cfg"], u["mode"]
     reason = u.get("reason", "")
     cfg = dict(exp=exp, ds=ds, release=release, mode=mode, settings=S, alphas=E.ALPHAS, qs=E.QS,
-               prereg={"E4": "v1+amendment1+amendment2", "E7": "v1+amendment3", "E8": "v1+amendment3", "E9": "v1+amendment4", "E10": "v1+amendment5"}.get(exp, "v1+amendment1"))
+               prereg={"E4": "v1+amendment1+amendment2", "E7": "v1+amendment3", "E8": "v1+amendment3", "E9": "v1+amendment4", "E10": "v1+amendment5", "E11": "v1+amendment6"}.get(exp, "v1+amendment1"))
     h = chash(cfg); root = RUNS if mode == "full" else ROOT / "results" / "quick"
     base = root / exp / h / ("release" if release else "dev") / ds
     part = "full" if release else "dev"
@@ -118,7 +120,7 @@ def run_unit(u):
         for ti, t in tidx:
             if u.get("trait_idx") is not None and ti != u["trait_idx"]:
                 continue
-            gl = ([("none", None)] if exp in ("E1", "E4", "E5", "E8") else list(groupings(ds, b, "E2" if exp in ("E9", "E10") else exp).items()))
+            gl = ([("none", None)] if exp in ("E1", "E4", "E5", "E8", "E11") else list(groupings(ds, b, "E2" if exp in ("E9", "E10") else exp).items()))
             if exp in ("E7", "E9", "E10"):
                 gl = [("none", None)] + gl
             for gname, grp in gl:
@@ -132,6 +134,8 @@ def run_unit(u):
                 rows = []
                 if exp in ("E1", "E2", "E6", "E9", "E10"):
                     rows = _run_e12(exp, ds, ti, y, ok, b, grp, gname, S, locked_mask)
+                elif exp == "E11":
+                    rows = _run_e11(ds, ti, y, ok, b, S)
                 elif exp == "E3":
                     rows = _run_e3(ds, ti, y, ok, b, grp, gname, S, locked_mask)
                 elif exp == "E4":
@@ -177,6 +181,25 @@ def _run_e12(exp, ds, ti, y, ok, b, grp, gname, S, locked_mask):
             tr, ca, sh, te, tg = sp
             rows += E.run_replicate(b, y, tr, ca, te, shared_ca=sh, tag=dict(rep=r, design="newgroup", target=tg))
             rows += _lgo(b, y, np.r_[tr, ca, sh], te, grp, e_idx, ds, ti, r, tr, dict(rep=r, design="newgroup", target=tg))
+    return rows
+
+
+def _run_e11(ds, ti, y, ok, b, S):
+    """E11 (Amendment 6): random split with a fixed 20% candidate cohort vs a re-drawn 20% cohort (development lines)."""
+    rows = []; idx = np.nonzero(ok)[0]
+    rng0 = np.random.default_rng(E.seed_for(11, ds, ti, 99))
+    fixed = np.zeros(len(y), bool); fixed[E.split_atoms(b["atoms"], idx, [1, 4], rng0)[0]] = True
+    for r in range(S["R"]):
+        for design in ("fixed_cohort", "redrawn_cohort"):
+            rng = np.random.default_rng(E.seed_for(11, ds, ti, r))
+            if design == "fixed_cohort":
+                mask = fixed
+            else:
+                mask = np.zeros(len(y), bool); mask[E.split_atoms(b["atoms"], idx, [1, 4], np.random.default_rng(E.seed_for(11, ds, ti, r) + 333_333))[0]] = True
+            tr, ca, te = E.e1_split(b, ok, rng, locked_mask=mask)
+            tag = dict(rep=r, design=design)
+            rows += E.run_replicate(b, y, tr, ca, te, tag=tag)
+            rows += _lgo(b, y, np.r_[tr, ca], te, None, 11, ds, ti, r, tr, dict(tag))
     return rows
 
 
