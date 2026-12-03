@@ -27,9 +27,12 @@ FULL = dict(E1=dict(R=100), E2=dict(R=100), E3=dict(R=50, m_local=(10, 20)), E4=
             # Amendment 3 (post hoc, review R00): same partitions as E1/E2 (E7) and E5 (E8)
             E7=dict(R=100, fracs=(0.01, 0.02, 0.05, 0.1, 0.2)), E8=dict(R=50, h2=(0.2, 0.5, 0.8), arch=("qtl", "poly")),
             # Amendment 4 (post hoc, review R01): E1+E2 in the desirable trait direction, same partitions
-            E9=dict(R=100))
+            E9=dict(R=100),
+            # Amendment 5 (post hoc, review R01): E1+E2 with GBLUP (reproduction + predictive ability) and GBLUP-PC
+            E10=dict(R=100, models=("GBLUP", "GBLUP-PC"), n_pc=5))
 QUICK = dict(E1=dict(R=2), E2=dict(R=2), E3=dict(R=2, m_local=(10,)), E4=dict(R=1, ntraits=1, models=("GBLUP", "RKHS", "LightGBM")),
-             E5=dict(R=1, h2=(0.5,), arch=("qtl",)), E6=dict(R=2), E7=dict(R=2, fracs=(0.05, 0.2)), E8=dict(R=1, h2=(0.5,), arch=("qtl",)), E9=dict(R=2))
+             E5=dict(R=1, h2=(0.5,), arch=("qtl",)), E6=dict(R=2), E7=dict(R=2, fracs=(0.05, 0.2)), E8=dict(R=1, h2=(0.5,), arch=("qtl",)), E9=dict(R=2),
+             E10=dict(R=2, models=("GBLUP", "GBLUP-PC"), n_pc=5))
 
 
 def commit():
@@ -89,7 +92,7 @@ def run_unit(u):
     exp, ds, release, S, mode = u["exp"], u["ds"], u["release"], u["cfg"], u["mode"]
     reason = u.get("reason", "")
     cfg = dict(exp=exp, ds=ds, release=release, mode=mode, settings=S, alphas=E.ALPHAS, qs=E.QS,
-               prereg={"E4": "v1+amendment1+amendment2", "E7": "v1+amendment3", "E8": "v1+amendment3", "E9": "v1+amendment4"}.get(exp, "v1+amendment1"))
+               prereg={"E4": "v1+amendment1+amendment2", "E7": "v1+amendment3", "E8": "v1+amendment3", "E9": "v1+amendment4", "E10": "v1+amendment5"}.get(exp, "v1+amendment1"))
     h = chash(cfg); root = RUNS if mode == "full" else ROOT / "results" / "quick"
     base = root / exp / h / ("release" if release else "dev") / ds
     part = "full" if release else "dev"
@@ -115,8 +118,8 @@ def run_unit(u):
         for ti, t in tidx:
             if u.get("trait_idx") is not None and ti != u["trait_idx"]:
                 continue
-            gl = ([("none", None)] if exp in ("E1", "E4", "E5", "E8") else list(groupings(ds, b, "E2" if exp == "E9" else exp).items()))
-            if exp in ("E7", "E9"):
+            gl = ([("none", None)] if exp in ("E1", "E4", "E5", "E8") else list(groupings(ds, b, "E2" if exp in ("E9", "E10") else exp).items()))
+            if exp in ("E7", "E9", "E10"):
                 gl = [("none", None)] + gl
             for gname, grp in gl:
                 unitdir = base / f"{t}__{gname}"
@@ -127,7 +130,7 @@ def run_unit(u):
                 if exp == "E9":
                     y = y * dirs[t]                          # desirable tail becomes the upper tail
                 rows = []
-                if exp in ("E1", "E2", "E6", "E9"):
+                if exp in ("E1", "E2", "E6", "E9", "E10"):
                     rows = _run_e12(exp, ds, ti, y, ok, b, grp, gname, S, locked_mask)
                 elif exp == "E3":
                     rows = _run_e3(ds, ti, y, ok, b, grp, gname, S, locked_mask)
@@ -149,7 +152,14 @@ def run_unit(u):
 
 def _run_e12(exp, ds, ti, y, ok, b, grp, gname, S, locked_mask):
     rows = []
-    e_idx = {"E1": 1, "E2": 2, "E6": 6, "E9": 1 if grp is None else 2}[exp]   # E9 reuses E1/E2 seeds
+    e_idx = {"E1": 1, "E2": 2, "E6": 6}.get(exp, 1 if grp is None else 2)   # E9/E10 reuse E1/E2 seeds
+    models = S.get("models", ("GBLUP",)); F = b["P"][:, : S.get("n_pc", 5)]
+    if exp == "E10":
+        rows = []
+        for model in models:
+            Xm = F if model == "GBLUP-PC" else None
+            rows += _run_e12_model(ds, ti, y, ok, b, grp, gname, S, locked_mask, e_idx, model, Xm)
+        return rows
     for r in range(S["R"]):
         rng = np.random.default_rng(E.seed_for(e_idx, ds, ti, r))
         if exp == "E1" or grp is None:
@@ -167,6 +177,28 @@ def _run_e12(exp, ds, ti, y, ok, b, grp, gname, S, locked_mask):
             tr, ca, sh, te, tg = sp
             rows += E.run_replicate(b, y, tr, ca, te, shared_ca=sh, tag=dict(rep=r, design="newgroup", target=tg))
             rows += _lgo(b, y, np.r_[tr, ca, sh], te, grp, e_idx, ds, ti, r, tr, dict(rep=r, design="newgroup", target=tg))
+    return rows
+
+
+def _run_e12_model(ds, ti, y, ok, b, grp, gname, S, locked_mask, e_idx, model, Xm):
+    """E10 (Amendment 5): E1/E2 partitions (same seeds) with one score model; E2 rows carry the target-group shift."""
+    rows = []
+    for r in range(S["R"]):
+        rng = np.random.default_rng(E.seed_for(e_idx, ds, ti, r))
+        if grp is None:
+            tr, ca, te = E.e1_split(b, ok, rng, locked_mask=locked_mask)
+            tag = dict(rep=r, design="random")
+            rows += E.run_replicate(b, y, tr, ca, te, model=model, X=Xm, tag=tag)
+            rows += _lgo(b, y, np.r_[tr, ca], te, None, e_idx, ds, ti, r, tr, dict(tag), model=model, X=Xm)
+        else:
+            sp = E.e2_split(grp, ok, rng, "family" if gname == "family" else "group", locked_mask=locked_mask)
+            if sp is None:
+                continue
+            tr, ca, sh, te, tg = sp
+            N = np.r_[tr, ca, sh]; shift = float((y[te].mean() - y[N].mean()) / y[ok].std())
+            tag = dict(rep=r, design="newgroup", target=tg, shift=shift)
+            rows += E.run_replicate(b, y, tr, ca, te, model=model, X=Xm, shared_ca=sh, tag=tag)
+            rows += _lgo(b, y, N, te, grp, e_idx, ds, ti, r, tr, dict(tag), model=model, X=Xm)
     return rows
 
 

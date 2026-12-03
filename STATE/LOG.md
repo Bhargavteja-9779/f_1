@@ -82,3 +82,4 @@
 - 2026-12-03T10:49:00Z R1: scripts/r01_reanalysis.py -> results/release/r01_{sizes,strata,dataset_weighted,calibration_groups,h2_by_trait,h2_by_dataset}.csv (R01-02/09/10/12; post hoc, stored outputs only)
 - 2026-12-03T10:49:44Z dev E9 complete 57/57; +1 rows reproduce E1/E2 dev exactly; Amendment 4 erratum (25 directed traits, not 26); starting release E9
 - 2026-12-03T10:51:59Z R01-04: scripts/r01_abstention.py -> r01_abstention.csv: LGO-CS go/no-go Youden 0.31 (k=1), plug-in baseline (max yhat>c) 0.28/0.32; abstention informative but not better than baseline
+- 2026-12-03T10:53:47Z Amendment 5 implemented: GBLUPKF (GBLUP-PC), E10 runner (GBLUP + GBLUP-PC, pa/pa_s/shift columns), tests/test_gblup_pc.py; quick E10 OK; 21 tests pass

@@ -2,8 +2,9 @@
 from __future__ import annotations
 import time
 import numpy as np
+import pandas as pd
 from . import selection as S
-from .models import GBLUPK, RKHS, LGBM
+from .models import GBLUPK, GBLUPKF, RKHS, LGBM
 from .shift import scalar_density_ratio_weights
 
 ALPHAS = (0.05, 0.1, 0.2, 0.3)
@@ -48,6 +49,12 @@ def score_models(name, K, X, tr, others, y):
         for key, ix in others.items():
             mu, vg, vy = m.predict(K[np.ix_(ix, tr)], np.diag(K)[ix]); out[key] = (mu, np.sqrt(vy))
         return out, {"h2_hat": m.s2g / (m.s2g + m.s2e)}
+    if name == "GBLUP-PC":                                   # Amendment 5: X holds the PC covariates
+        m = GBLUPKF().fit(K[np.ix_(tr, tr)], y[tr], X[tr])
+        out = {}
+        for key, ix in others.items():
+            mu, vg, vy = m.predict(K[np.ix_(ix, tr)], X[ix], np.diag(K)[ix]); out[key] = (mu, np.sqrt(vy))
+        return out, {"h2_hat": m.s2g / (m.s2g + m.s2e)}
     M = {"RKHS": RKHS, "LightGBM": LGBM}[name]().fit(X[tr], y[tr])
     return {key: (M.predict(X[ix]), None) for key, ix in others.items()}, {}
 
@@ -84,6 +91,7 @@ def run_replicate(b, y, tr, ca, te, model="GBLUP", X=None, shared_ca=None, weigh
     ye = y if y_eval is None else y_eval
     pte = np.asarray(P["te"][0] if isinstance(P["te"], tuple) else P["te"], dtype=float)
     pa = float(np.corrcoef(pte, ye[te])[0, 1]) if len(te) > 2 and np.std(ye[te]) > 0 and np.std(pte) > 0 else np.nan
+    pa_s = float(pd.Series(pte).corr(pd.Series(ye[te]), method="spearman")) if not np.isnan(pa) else np.nan
     cf = y[tr] if c_from is None else c_from          # values defining the evaluation threshold
     extra = {}
     if shared_ca is not None:
@@ -100,7 +108,7 @@ def run_replicate(b, y, tr, ca, te, model="GBLUP", X=None, shared_ca=None, weigh
             for rule, sel in R.items():
                 f, p, n, sdiff = metrics(sel, ye[te], ce, ye[te])
                 rows.append(dict(rule=rule, alpha=a, q=q, fdp=f, power=p, nsel=n, seldiff=sdiff,
-                                 n_sup=int((ye[te] > ce).sum()), m=len(te), n_cal=len(ca), n_tr=len(tr), model=model, pa=pa, **(tag or {})))
+                                 n_sup=int((ye[te] > ce).sum()), m=len(te), n_cal=len(ca), n_tr=len(tr), model=model, pa=pa, pa_s=pa_s, **(tag or {})))
     for r in rows:
         r["sec"] = time.time() - t0; r.update(info)
     return rows
@@ -156,7 +164,7 @@ def lgo_rows(b, y, N, te, grp, rng, c_by_q, alphas=ALPHAS, K=10, tag=None, y_eva
     model != GBLUP (Amendment 2, E4 only): hyperparameters are tuned once by the model's inner CV on all of N
     (never on candidates) and the K fold models are refitted with those fixed hyperparameters."""
     from .conformal import cross_conformal_selection
-    if model != "GBLUP":
+    if model not in ("GBLUP", "GBLUP-PC"):
         from .models import MODELS, fixed_like
         tuned = MODELS[model]().fit(X[N], y[N])
     Kmat = b["K"]; units = grp[N] if grp is not None else b["atoms"][N]
@@ -169,6 +177,9 @@ def lgo_rows(b, y, N, te, grp, rng, c_by_q, alphas=ALPHAS, K=10, tag=None, y_eva
         if model == "GBLUP":
             m = GBLUPK().fit(Kmat[np.ix_(tr, tr)], y[tr])
             mu_own[fold == f] = m.predict(Kmat[np.ix_(ca, tr)]); mu_te[f] = m.predict(Kmat[np.ix_(te, tr)])
+        elif model == "GBLUP-PC":
+            m = GBLUPKF().fit(Kmat[np.ix_(tr, tr)], y[tr], X[tr])
+            mu_own[fold == f] = m.predict(Kmat[np.ix_(ca, tr)], X[ca]); mu_te[f] = m.predict(Kmat[np.ix_(te, tr)], X[te])
         else:
             m = fixed_like(tuned).fit(X[tr], y[tr])
             mu_own[fold == f] = m.predict(X[ca]); mu_te[f] = m.predict(X[te])

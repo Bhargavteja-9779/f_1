@@ -185,3 +185,40 @@ class GBLUPK:
         A = Kte @ self.U
         vg = self.s2g * np.clip(kdiag - np.einsum("ij,ij->i", A / self.h, A), 1e-12, None)
         return mean, vg, vg + self.s2e
+
+
+class GBLUPKF:
+    """GBLUP with fixed covariates (Amendment 5, GBLUP-PC): y = F b + g + e, g ~ N(0, s2g K).
+    fit(K_tr, y, F_tr) with F excluding the intercept (added here); REML in the eigenbasis of K."""
+    name = "GBLUP-PC"
+
+    def fit(self, K, y, F):
+        y = np.asarray(y, float); n = y.size
+        F = np.column_stack([np.ones(n), np.asarray(F, float)]); p = F.shape[1]
+        d, U = np.linalg.eigh(K); d = np.clip(d, 0, None)
+        UF, Uy = U.T @ F, U.T @ y
+
+        def gls(h):
+            A = (UF / h[:, None]).T @ UF; b = np.linalg.solve(A, (UF / h[:, None]).T @ Uy)
+            return A, b
+
+        def nreml(ld):
+            h = d + np.exp(ld); A, b = gls(h); r = Uy - UF @ b; s = (r ** 2 / h).sum()
+            return (n - p) * np.log(s / (n - p)) + np.log(h).sum() + np.linalg.slogdet(A)[1]
+
+        ld = minimize_scalar(nreml, bounds=(-9, 9), method="bounded").x
+        self.delta = float(np.exp(ld)); h = d + self.delta; A, self.b = gls(h)
+        r = Uy - UF @ self.b
+        self.s2g = float((r ** 2 / h).sum() / (n - p)); self.s2e = self.delta * self.s2g
+        self.U, self.h = U, h
+        self.alpha = U @ (r / h)
+        return self
+
+    def predict(self, Kte, Fte, kdiag=None):
+        Fte = np.column_stack([np.ones(Kte.shape[0]), np.asarray(Fte, float)])
+        mean = Fte @ self.b + Kte @ self.alpha
+        if kdiag is None:
+            return mean
+        A = Kte @ self.U
+        vg = self.s2g * np.clip(kdiag - np.einsum("ij,ij->i", A / self.h, A), 1e-12, None)
+        return mean, vg, vg + self.s2e
