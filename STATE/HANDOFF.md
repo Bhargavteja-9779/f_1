@@ -1,5 +1,13 @@
 ## STOP POINT session 11 (user stop; continuing in a new account) — read first
 
+## Session 14 (branch claude/sharp-knuth-vtz61f) — read first
+- ff to pensive-faraday-mkp7ty (session 13). Env f_1 (zenodo OK); data checksums OK; verify_state OK; 21 tests pass.
+- Dev E9 complete (57 units); direction +1 rows reproduce E1/E2 dev exactly (results/dev/e9_reproduction_check.json). Amendment 4 erratum: table has 25 directed traits (18 +1, 7 -1), not 26.
+- Release E9 started (results/release_run_E9_s14.log); commit_loop pushes every 10 min.
+- Amendment 5 logged then implemented (GBLUP-PC = GBLUP + 5 PCs fixed; E10 = E1/E2 partitions with GBLUP and GBLUP-PC; rows add pa, pa_s, shift). Dev E10 running (results/full_dev_run_E10_s14.log).
+- Re-analyses done (post hoc, stored outputs): results/release/amendment4_reanalysis.* (random baseline FDR 0.79-0.81; seldiff; P(list|superior)); r01_sizes/strata/dataset_weighted/calibration_groups/h2_* (scripts/r01_reanalysis.py); r01_abstention.csv (LGO-CS go/no-go Youden 0.31 vs max-prediction baseline 0.28-0.32); results/dev/r01_relatedness.csv (RM-CS/LGO-CS calibration matched in relatedness, shared calibration far more related).
+- Key facts for text: E2 candidate sets median 11 (IQR 7-19), 26.5% partitions without a superior line; rice subpop RM-CS calibrates on ONE group (FDR 0.249), km10 on 3; pine h2 0.71-0.95.
+
 ## STOP POINT session 13 (user stop; continuing in a new account) — read first
 - Branch: claude/pensive-faraday-mkp7ty, all work pushed. R0 revision COMPLETE (R00-02 closed; only human-only R00-08/09/27 open). E4 complete.
 - Review R1 (domain expert, REVIEW/review_R01.md): Reject; 22 issues in issues.csv (1 FATAL, 7 MAJOR, 8 MODERATE, 6 MINOR). R01-01 FATAL verified: no per-trait selection direction (disease scores count susceptible lines as superior).
