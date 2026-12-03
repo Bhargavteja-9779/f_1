@@ -34,13 +34,14 @@ Genotype-level checks (no phenotype values are read). Near-duplicate = proportio
 - Temporal leakage: EasyGeSe datasets carry no usable year information for the lines used; not applicable.
 - Pretrained-model contamination: no pretrained models are used.
 
-The locked-data access log (results/test_access_log.csv) has 87 entries. Each entry records the repository commit checked out at the time of access; during a long run this advances when unrelated files are committed, while the running jobs keep the code they were started with. The table groups the entries by run and lists every change to the analysis code (src/ and run_all.py) between the first and the last commit recorded for that run.
+The locked-data access log (results/test_access_log.csv) has 96 entries. Each entry records the repository commit checked out at the time of access; during a long run this advances when unrelated files are committed, while the running jobs keep the code they were started with. The table groups the entries by run and lists every change to the analysis code (src/ and run_all.py) between the first and the last commit recorded for that run.
 
 | Run                                                                    | First access (UTC)   | Last access (UTC)    |   Entries |   Datasets |   Commits recorded | Analysis-code changes during the run                                                                                                                                            |
 |:-----------------------------------------------------------------------|:---------------------|:---------------------|----------:|-----------:|-------------------:|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | confirmatory release v1                                                | 2026-11-30T04:37:01Z | 2026-11-30T10:02:52Z |        49 |          9 |                  9 | streaming genotype reader (15x faster, identical output; test); lock-safe access log; abort+restart release attempt 1 (unsafe concurrent cache build), documented in access log |
 | E5 re-run after h2-tag bug fix (Deviation 3, Supplementary Methods S2) | 2026-12-01T21:32:53Z | 2026-12-01T21:33:55Z |         9 |          9 |                  1 | none                                                                                                                                                                            |
 | Amendment 3 (post hoc, internal review)                                | 2026-12-01T22:45:59Z | 2026-12-02T03:51:18Z |        29 |          9 |                  6 | none                                                                                                                                                                            |
+| Amendment 4 (post hoc, review R01)                                     | 2026-12-03T10:49:51Z | 2026-12-03T10:52:31Z |         9 |          9 |                  2 | none                                                                                                                                                                            |
 
 Entries of the confirmatory release v1 by job. Barley appears twice under cache construction because the first cache-build attempt left no output and was repeated.
 
@@ -172,6 +173,29 @@ All items below are post hoc and are reported as such. None changes a pre-regist
 
 #### Deviation 9 (2026-12-02): per-replicate checkpoints in E4 (engineering only)
 Each E4 unit (one trait, 20 replicates, three score models) takes 1.5-2 h, and repeated interruptions of the compute environment prevented any unit from finishing. The E4 runner now stores the results of each replicate as soon as it finishes and reloads them when a run is restarted. Replicates are seeded independently, so the outputs are unchanged; on wheat, a run interrupted after the first of two replicates and then resumed gave rows identical to an uninterrupted run, apart from wall-clock timings. Design, seeds, metrics and analysis are unchanged.
+
+#### Amendment 4 — 2026-12-03T10:28:43Z (post hoc, after the release run; response to review R01; one additional logged access to locked data)
+All items below are post hoc and reported as such. None changes a pre-registered verdict.
+- **Reason.** The pre-registered definition (§1) calls a candidate superior when its phenotype is in the upper q tail of the training phenotypes, for every trait. For disease scores and some other traits the upper tail is the undesirable one, so "superior" in the pre-registered analysis means "upper phenotypic tail", not "agronomically better" (review R01-01).
+- **A4.1 Trait direction table (fixed before any run under this amendment).** data/trait_direction.csv assigns each analysed trait direction +1 (higher is better), −1 (lower is better) or 0 (no single breeding direction, or scoring direction not documented in EasyGeSe), with a one-line reason. It was written from trait names and standard trait meanings only, before any result in the desirable direction was seen; it is not changed after the run.
+- **A4.2 E9 (release; development pool also run first as a check).** E1 and E2 (all pre-registered groupings, LGO-CS included) re-run on traits with direction ±1, with the phenotype multiplied by the direction, so that "superior" means the desirable tail. Partitions and seeds are those of E1/E2 (identical split seeds); for direction +1 traits the rows must reproduce E1/E2 exactly, which is checked. Rows also record the predictive ability of GBLUP on the candidates (Pearson correlation of predictions with phenotypes).
+- **A4.3 Re-analyses of existing E1/E2 outputs (no new runs):** candidate-set and superior-line counts per partition; FDR of random selection of the same list size (1 − share of superior candidates); realised selection differential (pre-registered secondary endpoint, now reported); heritability estimates; the probability that a conformal rule returns a list given that the candidate set does or does not contain a superior line.
+- **Analysis.** The pre-registered analysis (upper tail) stays primary and is relabelled "upper phenotypic tail". The desirable-direction analysis is reported alongside it, on the 26 directed traits (18 with direction +1, 8 with −1), pooled and by stratum, with the same validity criterion. Traits with direction 0 are reported as such and are not used in the desirable-direction analysis.
+- **Access.** E9 reads the locked lines and datasets once, with --release and reason "Amendment 4 (post hoc, review R01)"; logged in results/test_access_log.csv. No method, threshold or setting is changed.
+- **Erratum (2026-12-03, before the release E9 run).** The direction table committed with this amendment (commit 2ba437a, unchanged since) holds 25 directed traits (18 with direction +1, 7 with −1) and 54 with direction 0; the count "26 (18 with +1, 8 with −1)" above is a counting error in this text. The table is authoritative. Development check: E9 rows for direction +1 traits reproduce the E1/E2 development rows exactly (results/dev/e9_reproduction_check.json, 439,200 rows, maximum difference 0).
+
+#### Amendment 5 — 2026-12-03T10:52:40Z (post hoc, after the release run; response to review R01; one additional logged access to locked data)
+All items are post hoc and reported as such. None changes a pre-registered verdict.
+- **Reason.** (R01-11) The pre-registered GBLUP has an intercept as its only fixed effect; with structured panels a model with principal components (PCs) as fixed covariates is standard, and the observed failure in groups with a high phenotypic mean is the expected bias of shrinking to one mean. (R01-03) Predictive ability on the candidates was not recorded for the pre-registered runs.
+- **A5.1 Model GBLUP-PC.** y = Fβ + g + e with F = [1, first 5 PCs of the marker matrix]; g ~ N(0, σ²_g K) with the same VanRaden K; variance components by REML (eigen formulation, determinant of F'H⁻¹F in the REML criterion). PCs are those already stored in the data bundle (computed from genotypes of all lines of the partition pool, like K; no phenotypes). The number of PCs (5) is fixed here and not tuned.
+- **A5.2 E10.** E1 and E2 (all pre-registered groupings) on all analysed traits in the pre-registered (upper-tail) direction, with identical seeds and partitions, for two score models: GBLUP (must reproduce the E1/E2 rows exactly; adds predictive ability) and GBLUP-PC. All rules including LGO-CS (fold models of the same class). Rows additionally record the Pearson and Spearman correlations of predictions with phenotypes among the candidates and, for E2, the phenotypic mean of the target group relative to the non-target lines (in phenotypic SD).
+- **Analysis.** For each model: pooled FDR, power, FDR of returned lists, validity criterion (as pre-registered), predictive ability; and the Spearman correlation of partition-level FDP of LGO-CS and RM-CS with the target group's relative mean (does the dependence weaken with PCs?). Development pool first (check that GBLUP rows reproduce E1/E2), then release.
+- **Access.** E10 reads the locked lines and datasets once, with --release and reason "Amendment 5 (post hoc, review R01): GBLUP-PC and predictive ability"; logged in results/test_access_log.csv.
+
+#### Amendment 6 — 2026-12-03T11:04:44Z (post hoc; response to review R01-13; development data only, no access to locked data)
+- **Reason.** In the release E1 analysis of the development datasets the candidates were the same locked 20% of lines in every partition (only training and calibration lines were re-drawn), so the FDR there is conditional on one candidate cohort; the manuscript explained the unit-level failures of E1 by this, without testing it (R01-13).
+- **E11 (development pool only).** For each development dataset and trait, two random-split designs on the development lines with identical training/calibration draws: (a) *fixed cohort*: one random 20% of lines (near-duplicate atoms kept together; seed fixed per trait) is the candidate set in all 100 partitions, the remaining lines split 2:1 into training and calibration each partition, as in the release E1 of the development datasets; (b) *re-drawn cohort*: a new random 20% candidate set in every partition, the rest split 2:1. GBLUP scores; all rules including LGO-CS.
+- **Hypothesis (stated before the run).** The share of units whose FDR interval lies entirely above α is larger under (a) than under (b) for RM-CS and LGO-CS at α = 0.2, while the pooled FDR is similar. The comparison is descriptive (paired by unit); no verdict of the pre-registered analysis depends on it.
 
 ## Supplementary Results S1. Exploratory runs on the development pool before pre-registration
 
@@ -322,50 +346,88 @@ Means over dataset × trait units with 95% bootstrap confidence intervals over u
 | random split      | RKHS          | Plug-in                              | 0.2 |      18 | 0.298 (0.238–0.357) | 79%              |                   0.396 | 0.218 (0.126–0.320) |                        0.444 | no              |
 | random split      | RKHS          | Truncation (top q)                   | 0.2 |      18 | 0.515 (0.450–0.584) | 100%             |                   0.515 | 0.476 (0.407–0.545) |                        1     | no              |
 
-## Supplementary Table S2. Stricter definition of superiority (top 10%, q = 0.1), locked data
+## Supplementary Table S2. Other definitions of the upper tail (top 10%, q = 0.1; top 30%, q = 0.3; both pre-registered), locked data
 
 Means over dataset × trait × grouping units with 95% bootstrap confidence intervals over units (2,000 resamples). The validity criterion requires a pooled FDR ≤ α, an upper confidence limit ≤ α + 0.02 and at most 5% of units whose own interval lies entirely above α. Truncation and plug-in do not depend on α; their rows at different α are the same estimate and carry the same interval (the bootstrap of the α = 0.2 block, as in Table 2); only the validity verdict changes with α. CS-z is conformal selection with the score (c − μ̂)/√PEV, i.e. the GBLUP margin divided by its predictive standard deviation; it was carried along from the exploratory development runs (Supplementary Results S1), is not part of any pre-registered hypothesis and is reported for completeness. Weighted rules use the one-dimensional relatedness weights described in Methods.
 
-| Scenario          | Rule                                 |   α |   Units | FDR (95% CI)        | Lists returned   |   FDR of returned lists | Power (95% CI)      |   Share of units with CI > α | Criterion met   |
-|:------------------|:-------------------------------------|----:|--------:|:--------------------|:-----------------|------------------------:|:--------------------|-----------------------------:|:----------------|
-| random split      | CS, standardised-margin score (CS-z) | 0.1 |      77 | 0.012 (0.006–0.020) | 5%               |                   0.489 | 0.027 (0.007–0.055) |                        0.013 | yes             |
-| random split      | LGO-CS                               | 0.1 |      77 | 0.024 (0.010–0.044) | 11%              |                   0.355 | 0.043 (0.017–0.077) |                        0.052 | no              |
-| random split      | RM-CS                                | 0.1 |      77 | 0.011 (0.006–0.020) | 5%               |                   0.482 | 0.027 (0.008–0.051) |                        0.013 | yes             |
-| random split      | Weighted BH (relatedness weights)    | 0.1 |      77 | 0.010 (0.004–0.018) | 4%               |                   0.452 | 0.025 (0.005–0.049) |                        0.013 | yes             |
-| random split      | Weighted CS (relatedness weights)    | 0.1 |      77 | 0.009 (0.004–0.016) | 4%               |                   0.433 | 0.023 (0.006–0.045) |                        0.013 | yes             |
-| random split      | Bayesian FDR                         | 0.1 |      77 | 0.017 (0.006–0.032) | 13%              |                   0.19  | 0.038 (0.017–0.065) |                        0.039 | yes             |
-| random split      | Gaussian interval                    | 0.1 |      77 | 0.014 (0.003–0.029) | 13%              |                   0.173 | 0.025 (0.011–0.044) |                        0.026 | yes             |
-| random split      | Plug-in                              | 0.1 |      77 | 0.228 (0.176–0.279) | 53%              |                   0.458 | 0.151 (0.109–0.197) |                        0.545 | no              |
-| random split      | Truncation (top q)                   | 0.1 |      77 | 0.622 (0.575–0.669) | 100%             |                   0.622 | 0.387 (0.348–0.427) |                        0.987 | no              |
-| random split      | CS, standardised-margin score (CS-z) | 0.2 |      77 | 0.082 (0.064–0.101) | 21%              |                   0.558 | 0.095 (0.062–0.135) |                        0.052 | no              |
-| random split      | LGO-CS                               | 0.2 |      77 | 0.069 (0.040–0.104) | 21%              |                   0.407 | 0.081 (0.045–0.124) |                        0.065 | no              |
-| random split      | RM-CS                                | 0.2 |      77 | 0.083 (0.064–0.104) | 22%              |                   0.546 | 0.096 (0.061–0.138) |                        0.052 | no              |
-| random split      | Weighted BH (relatedness weights)    | 0.2 |      77 | 0.069 (0.053–0.088) | 19%              |                   0.541 | 0.088 (0.055–0.129) |                        0.039 | yes             |
-| random split      | Weighted CS (relatedness weights)    | 0.2 |      77 | 0.061 (0.046–0.077) | 17%              |                   0.54  | 0.079 (0.049–0.117) |                        0.013 | yes             |
-| random split      | Bayesian FDR                         | 0.2 |      77 | 0.049 (0.029–0.074) | 21%              |                   0.324 | 0.068 (0.035–0.108) |                        0.065 | no              |
-| random split      | Gaussian interval                    | 0.2 |      77 | 0.035 (0.018–0.058) | 21%              |                   0.29  | 0.045 (0.024–0.070) |                        0.026 | yes             |
-| random split      | Plug-in                              | 0.2 |      77 | 0.228 (0.176–0.279) | 53%              |                   0.458 | 0.151 (0.109–0.197) |                        0.403 | no              |
-| random split      | Truncation (top q)                   | 0.2 |      77 | 0.622 (0.575–0.669) | 100%             |                   0.622 | 0.387 (0.348–0.427) |                        0.974 | no              |
-| new genetic group | CS, shared calibration               | 0.1 |     124 | 0.045 (0.039–0.052) | 8%               |                   0.608 | 0.102 (0.082–0.123) |                        0     | yes             |
-| new genetic group | CS, standardised-margin score (CS-z) | 0.1 |     124 | 0.141 (0.129–0.153) | 20%              |                   0.704 | 0.222 (0.194–0.251) |                        0.266 | no              |
-| new genetic group | LGO-CS                               | 0.1 |     124 | 0.048 (0.037–0.059) | 11%              |                   0.43  | 0.162 (0.128–0.199) |                        0.032 | yes             |
-| new genetic group | RM-CS                                | 0.1 |     124 | 0.148 (0.135–0.160) | 21%              |                   0.704 | 0.234 (0.205–0.263) |                        0.282 | no              |
-| new genetic group | Weighted BH (relatedness weights)    | 0.1 |     124 | 0.133 (0.121–0.145) | 19%              |                   0.708 | 0.223 (0.194–0.252) |                        0.21  | no              |
-| new genetic group | Weighted CS (relatedness weights)    | 0.1 |     124 | 0.116 (0.105–0.128) | 17%              |                   0.701 | 0.202 (0.174–0.230) |                        0.121 | no              |
-| new genetic group | Bayesian FDR                         | 0.1 |     124 | 0.000 (0.000–0.001) | 1%               |                   0.073 | 0.006 (0.003–0.010) |                        0     | yes             |
-| new genetic group | Gaussian interval                    | 0.1 |     124 | 0.000 (0.000–0.000) | 1%               |                   0.06  | 0.005 (0.002–0.008) |                        0     | yes             |
-| new genetic group | Plug-in                              | 0.1 |     124 | 0.029 (0.023–0.035) | 7%               |                   0.478 | 0.056 (0.040–0.073) |                        0     | yes             |
-| new genetic group | Truncation (top q)                   | 0.1 |     124 | 0.804 (0.785–0.821) | 100%             |                   0.804 | 0.229 (0.207–0.251) |                        1     | no              |
-| new genetic group | CS, shared calibration               | 0.2 |     124 | 0.113 (0.102–0.125) | 17%              |                   0.655 | 0.219 (0.190–0.246) |                        0.016 | yes             |
-| new genetic group | CS, standardised-margin score (CS-z) | 0.2 |     124 | 0.225 (0.211–0.239) | 31%              |                   0.728 | 0.326 (0.294–0.363) |                        0.194 | no              |
-| new genetic group | LGO-CS                               | 0.2 |     124 | 0.121 (0.103–0.138) | 21%              |                   0.576 | 0.303 (0.258–0.351) |                        0.048 | yes             |
-| new genetic group | RM-CS                                | 0.2 |     124 | 0.228 (0.214–0.241) | 31%              |                   0.727 | 0.336 (0.303–0.370) |                        0.21  | no              |
-| new genetic group | Weighted BH (relatedness weights)    | 0.2 |     124 | 0.218 (0.204–0.234) | 30%              |                   0.727 | 0.327 (0.295–0.360) |                        0.169 | no              |
-| new genetic group | Weighted CS (relatedness weights)    | 0.2 |     124 | 0.197 (0.183–0.212) | 28%              |                   0.721 | 0.309 (0.276–0.343) |                        0.129 | no              |
-| new genetic group | Bayesian FDR                         | 0.2 |     124 | 0.002 (0.001–0.003) | 1%               |                   0.254 | 0.013 (0.007–0.020) |                        0     | yes             |
-| new genetic group | Gaussian interval                    | 0.2 |     124 | 0.002 (0.001–0.003) | 1%               |                   0.241 | 0.010 (0.005–0.015) |                        0     | yes             |
-| new genetic group | Plug-in                              | 0.2 |     124 | 0.029 (0.023–0.035) | 7%               |                   0.478 | 0.056 (0.040–0.073) |                        0     | yes             |
-| new genetic group | Truncation (top q)                   | 0.2 |     124 | 0.804 (0.785–0.821) | 100%             |                   0.804 | 0.229 (0.207–0.251) |                        1     | no              |
+| Target            | Scenario          | Rule                                 |   α |   Units | FDR (95% CI)        | Lists returned   |   FDR of returned lists | Power (95% CI)      |   Share of units with CI > α | Criterion met   |
+|:------------------|:------------------|:-------------------------------------|----:|--------:|:--------------------|:-----------------|------------------------:|:--------------------|-----------------------------:|:----------------|
+| top 10% (q = 0.1) | random split      | CS, standardised-margin score (CS-z) | 0.1 |      77 | 0.012 (0.006–0.020) | 5%               |                   0.489 | 0.027 (0.007–0.055) |                        0.013 | yes             |
+| top 10% (q = 0.1) | random split      | LGO-CS                               | 0.1 |      77 | 0.024 (0.010–0.044) | 11%              |                   0.355 | 0.043 (0.017–0.077) |                        0.052 | no              |
+| top 10% (q = 0.1) | random split      | RM-CS                                | 0.1 |      77 | 0.011 (0.006–0.020) | 5%               |                   0.482 | 0.027 (0.008–0.051) |                        0.013 | yes             |
+| top 10% (q = 0.1) | random split      | Weighted BH (relatedness weights)    | 0.1 |      77 | 0.010 (0.004–0.018) | 4%               |                   0.452 | 0.025 (0.005–0.049) |                        0.013 | yes             |
+| top 10% (q = 0.1) | random split      | Weighted CS (relatedness weights)    | 0.1 |      77 | 0.009 (0.004–0.016) | 4%               |                   0.433 | 0.023 (0.006–0.045) |                        0.013 | yes             |
+| top 10% (q = 0.1) | random split      | Bayesian FDR                         | 0.1 |      77 | 0.017 (0.006–0.032) | 13%              |                   0.19  | 0.038 (0.017–0.065) |                        0.039 | yes             |
+| top 10% (q = 0.1) | random split      | Gaussian interval                    | 0.1 |      77 | 0.014 (0.003–0.029) | 13%              |                   0.173 | 0.025 (0.011–0.044) |                        0.026 | yes             |
+| top 10% (q = 0.1) | random split      | Plug-in                              | 0.1 |      77 | 0.228 (0.176–0.279) | 53%              |                   0.458 | 0.151 (0.109–0.197) |                        0.545 | no              |
+| top 10% (q = 0.1) | random split      | Truncation (top q)                   | 0.1 |      77 | 0.622 (0.575–0.669) | 100%             |                   0.622 | 0.387 (0.348–0.427) |                        0.987 | no              |
+| top 10% (q = 0.1) | random split      | CS, standardised-margin score (CS-z) | 0.2 |      77 | 0.082 (0.064–0.101) | 21%              |                   0.558 | 0.095 (0.062–0.135) |                        0.052 | no              |
+| top 10% (q = 0.1) | random split      | LGO-CS                               | 0.2 |      77 | 0.069 (0.040–0.104) | 21%              |                   0.407 | 0.081 (0.045–0.124) |                        0.065 | no              |
+| top 10% (q = 0.1) | random split      | RM-CS                                | 0.2 |      77 | 0.083 (0.064–0.104) | 22%              |                   0.546 | 0.096 (0.061–0.138) |                        0.052 | no              |
+| top 10% (q = 0.1) | random split      | Weighted BH (relatedness weights)    | 0.2 |      77 | 0.069 (0.053–0.088) | 19%              |                   0.541 | 0.088 (0.055–0.129) |                        0.039 | yes             |
+| top 10% (q = 0.1) | random split      | Weighted CS (relatedness weights)    | 0.2 |      77 | 0.061 (0.046–0.077) | 17%              |                   0.54  | 0.079 (0.049–0.117) |                        0.013 | yes             |
+| top 10% (q = 0.1) | random split      | Bayesian FDR                         | 0.2 |      77 | 0.049 (0.029–0.074) | 21%              |                   0.324 | 0.068 (0.035–0.108) |                        0.065 | no              |
+| top 10% (q = 0.1) | random split      | Gaussian interval                    | 0.2 |      77 | 0.035 (0.018–0.058) | 21%              |                   0.29  | 0.045 (0.024–0.070) |                        0.026 | yes             |
+| top 10% (q = 0.1) | random split      | Plug-in                              | 0.2 |      77 | 0.228 (0.176–0.279) | 53%              |                   0.458 | 0.151 (0.109–0.197) |                        0.403 | no              |
+| top 10% (q = 0.1) | random split      | Truncation (top q)                   | 0.2 |      77 | 0.622 (0.575–0.669) | 100%             |                   0.622 | 0.387 (0.348–0.427) |                        0.974 | no              |
+| top 10% (q = 0.1) | new genetic group | CS, shared calibration               | 0.1 |     124 | 0.045 (0.039–0.052) | 8%               |                   0.608 | 0.102 (0.082–0.123) |                        0     | yes             |
+| top 10% (q = 0.1) | new genetic group | CS, standardised-margin score (CS-z) | 0.1 |     124 | 0.141 (0.129–0.153) | 20%              |                   0.704 | 0.222 (0.194–0.251) |                        0.266 | no              |
+| top 10% (q = 0.1) | new genetic group | LGO-CS                               | 0.1 |     124 | 0.048 (0.037–0.059) | 11%              |                   0.43  | 0.162 (0.128–0.199) |                        0.032 | yes             |
+| top 10% (q = 0.1) | new genetic group | RM-CS                                | 0.1 |     124 | 0.148 (0.135–0.160) | 21%              |                   0.704 | 0.234 (0.205–0.263) |                        0.282 | no              |
+| top 10% (q = 0.1) | new genetic group | Weighted BH (relatedness weights)    | 0.1 |     124 | 0.133 (0.121–0.145) | 19%              |                   0.708 | 0.223 (0.194–0.252) |                        0.21  | no              |
+| top 10% (q = 0.1) | new genetic group | Weighted CS (relatedness weights)    | 0.1 |     124 | 0.116 (0.105–0.128) | 17%              |                   0.701 | 0.202 (0.174–0.230) |                        0.121 | no              |
+| top 10% (q = 0.1) | new genetic group | Bayesian FDR                         | 0.1 |     124 | 0.000 (0.000–0.001) | 1%               |                   0.073 | 0.006 (0.003–0.010) |                        0     | yes             |
+| top 10% (q = 0.1) | new genetic group | Gaussian interval                    | 0.1 |     124 | 0.000 (0.000–0.000) | 1%               |                   0.06  | 0.005 (0.002–0.008) |                        0     | yes             |
+| top 10% (q = 0.1) | new genetic group | Plug-in                              | 0.1 |     124 | 0.029 (0.023–0.035) | 7%               |                   0.478 | 0.056 (0.040–0.073) |                        0     | yes             |
+| top 10% (q = 0.1) | new genetic group | Truncation (top q)                   | 0.1 |     124 | 0.804 (0.785–0.821) | 100%             |                   0.804 | 0.229 (0.207–0.251) |                        1     | no              |
+| top 10% (q = 0.1) | new genetic group | CS, shared calibration               | 0.2 |     124 | 0.113 (0.102–0.125) | 17%              |                   0.655 | 0.219 (0.190–0.246) |                        0.016 | yes             |
+| top 10% (q = 0.1) | new genetic group | CS, standardised-margin score (CS-z) | 0.2 |     124 | 0.225 (0.211–0.239) | 31%              |                   0.728 | 0.326 (0.294–0.363) |                        0.194 | no              |
+| top 10% (q = 0.1) | new genetic group | LGO-CS                               | 0.2 |     124 | 0.121 (0.103–0.138) | 21%              |                   0.576 | 0.303 (0.258–0.351) |                        0.048 | yes             |
+| top 10% (q = 0.1) | new genetic group | RM-CS                                | 0.2 |     124 | 0.228 (0.214–0.241) | 31%              |                   0.727 | 0.336 (0.303–0.370) |                        0.21  | no              |
+| top 10% (q = 0.1) | new genetic group | Weighted BH (relatedness weights)    | 0.2 |     124 | 0.218 (0.204–0.234) | 30%              |                   0.727 | 0.327 (0.295–0.360) |                        0.169 | no              |
+| top 10% (q = 0.1) | new genetic group | Weighted CS (relatedness weights)    | 0.2 |     124 | 0.197 (0.183–0.212) | 28%              |                   0.721 | 0.309 (0.276–0.343) |                        0.129 | no              |
+| top 10% (q = 0.1) | new genetic group | Bayesian FDR                         | 0.2 |     124 | 0.002 (0.001–0.003) | 1%               |                   0.254 | 0.013 (0.007–0.020) |                        0     | yes             |
+| top 10% (q = 0.1) | new genetic group | Gaussian interval                    | 0.2 |     124 | 0.002 (0.001–0.003) | 1%               |                   0.241 | 0.010 (0.005–0.015) |                        0     | yes             |
+| top 10% (q = 0.1) | new genetic group | Plug-in                              | 0.2 |     124 | 0.029 (0.023–0.035) | 7%               |                   0.478 | 0.056 (0.040–0.073) |                        0     | yes             |
+| top 10% (q = 0.1) | new genetic group | Truncation (top q)                   | 0.2 |     124 | 0.804 (0.785–0.821) | 100%             |                   0.804 | 0.229 (0.207–0.251) |                        1     | no              |
+| top 30% (q = 0.3) | random split      | CS, standardised-margin score (CS-z) | 0.1 |      77 | 0.041 (0.030–0.053) | 27%              |                   0.267 | 0.122 (0.083–0.164) |                        0.091 | no              |
+| top 30% (q = 0.3) | random split      | LGO-CS                               | 0.1 |      77 | 0.043 (0.026–0.062) | 37%              |                   0.158 | 0.134 (0.091–0.181) |                        0.117 | no              |
+| top 30% (q = 0.3) | random split      | RM-CS                                | 0.1 |      77 | 0.040 (0.029–0.053) | 27%              |                   0.269 | 0.120 (0.083–0.162) |                        0.104 | no              |
+| top 30% (q = 0.3) | random split      | Weighted BH (relatedness weights)    | 0.1 |      77 | 0.035 (0.025–0.047) | 24%              |                   0.268 | 0.112 (0.076–0.153) |                        0.078 | no              |
+| top 30% (q = 0.3) | random split      | Weighted CS (relatedness weights)    | 0.1 |      77 | 0.029 (0.021–0.039) | 20%              |                   0.263 | 0.095 (0.061–0.131) |                        0.039 | yes             |
+| top 30% (q = 0.3) | random split      | Bayesian FDR                         | 0.1 |      77 | 0.043 (0.031–0.058) | 40%              |                   0.156 | 0.128 (0.085–0.177) |                        0.117 | no              |
+| top 30% (q = 0.3) | random split      | Gaussian interval                    | 0.1 |      77 | 0.024 (0.015–0.035) | 40%              |                   0.125 | 0.080 (0.051–0.111) |                        0.039 | yes             |
+| top 30% (q = 0.3) | random split      | Plug-in                              | 0.1 |      77 | 0.308 (0.275–0.344) | 95%              |                   0.329 | 0.439 (0.385–0.493) |                        0.948 | no              |
+| top 30% (q = 0.3) | random split      | Truncation (top q)                   | 0.1 |      77 | 0.406 (0.369–0.444) | 100%             |                   0.406 | 0.603 (0.573–0.632) |                        1     | no              |
+| top 30% (q = 0.3) | random split      | CS, standardised-margin score (CS-z) | 0.2 |      77 | 0.134 (0.114–0.153) | 54%              |                   0.314 | 0.269 (0.209–0.328) |                        0.13  | no              |
+| top 30% (q = 0.3) | random split      | LGO-CS                               | 0.2 |      77 | 0.106 (0.082–0.132) | 54%              |                   0.23  | 0.267 (0.205–0.336) |                        0.156 | no              |
+| top 30% (q = 0.3) | random split      | RM-CS                                | 0.2 |      77 | 0.133 (0.114–0.153) | 54%              |                   0.308 | 0.268 (0.214–0.327) |                        0.143 | no              |
+| top 30% (q = 0.3) | random split      | Weighted BH (relatedness weights)    | 0.2 |      77 | 0.124 (0.104–0.143) | 50%              |                   0.321 | 0.260 (0.204–0.321) |                        0.13  | no              |
+| top 30% (q = 0.3) | random split      | Weighted CS (relatedness weights)    | 0.2 |      77 | 0.102 (0.085–0.120) | 41%              |                   0.321 | 0.217 (0.164–0.268) |                        0.104 | no              |
+| top 30% (q = 0.3) | random split      | Bayesian FDR                         | 0.2 |      77 | 0.126 (0.096–0.155) | 58%              |                   0.246 | 0.233 (0.174–0.297) |                        0.221 | no              |
+| top 30% (q = 0.3) | random split      | Gaussian interval                    | 0.2 |      77 | 0.077 (0.055–0.101) | 58%              |                   0.188 | 0.144 (0.106–0.185) |                        0.065 | no              |
+| top 30% (q = 0.3) | random split      | Plug-in                              | 0.2 |      77 | 0.308 (0.275–0.344) | 95%              |                   0.329 | 0.439 (0.385–0.493) |                        0.675 | no              |
+| top 30% (q = 0.3) | random split      | Truncation (top q)                   | 0.2 |      77 | 0.406 (0.369–0.444) | 100%             |                   0.406 | 0.603 (0.573–0.632) |                        0.87  | no              |
+| top 30% (q = 0.3) | new genetic group | CS, shared calibration               | 0.1 |     124 | 0.056 (0.050–0.062) | 19%              |                   0.358 | 0.168 (0.145–0.193) |                        0.008 | yes             |
+| top 30% (q = 0.3) | new genetic group | CS, standardised-margin score (CS-z) | 0.1 |     124 | 0.120 (0.111–0.129) | 30%              |                   0.436 | 0.249 (0.225–0.274) |                        0.169 | no              |
+| top 30% (q = 0.3) | new genetic group | LGO-CS                               | 0.1 |     124 | 0.047 (0.039–0.055) | 23%              |                   0.23  | 0.199 (0.171–0.229) |                        0.032 | yes             |
+| top 30% (q = 0.3) | new genetic group | RM-CS                                | 0.1 |     124 | 0.121 (0.112–0.130) | 30%              |                   0.434 | 0.252 (0.228–0.276) |                        0.169 | no              |
+| top 30% (q = 0.3) | new genetic group | Weighted BH (relatedness weights)    | 0.1 |     124 | 0.108 (0.100–0.117) | 27%              |                   0.434 | 0.230 (0.206–0.255) |                        0.097 | no              |
+| top 30% (q = 0.3) | new genetic group | Weighted CS (relatedness weights)    | 0.1 |     124 | 0.093 (0.085–0.101) | 24%              |                   0.426 | 0.208 (0.185–0.230) |                        0.048 | yes             |
+| top 30% (q = 0.3) | new genetic group | Bayesian FDR                         | 0.1 |     124 | 0.005 (0.003–0.007) | 6%               |                   0.11  | 0.032 (0.022–0.045) |                        0     | yes             |
+| top 30% (q = 0.3) | new genetic group | Gaussian interval                    | 0.1 |     124 | 0.004 (0.002–0.006) | 6%               |                   0.099 | 0.025 (0.016–0.035) |                        0     | yes             |
+| top 30% (q = 0.3) | new genetic group | Plug-in                              | 0.1 |     124 | 0.173 (0.155–0.191) | 45%              |                   0.391 | 0.259 (0.226–0.290) |                        0.5   | no              |
+| top 30% (q = 0.3) | new genetic group | Truncation (top q)                   | 0.1 |     124 | 0.572 (0.553–0.591) | 100%             |                   0.572 | 0.457 (0.436–0.476) |                        1     | no              |
+| top 30% (q = 0.3) | new genetic group | CS, shared calibration               | 0.2 |     124 | 0.137 (0.127–0.147) | 35%              |                   0.42  | 0.316 (0.287–0.344) |                        0.008 | yes             |
+| top 30% (q = 0.3) | new genetic group | CS, standardised-margin score (CS-z) | 0.2 |     124 | 0.199 (0.189–0.210) | 44%              |                   0.468 | 0.387 (0.357–0.415) |                        0.113 | no              |
+| top 30% (q = 0.3) | new genetic group | LGO-CS                               | 0.2 |     124 | 0.124 (0.109–0.139) | 38%              |                   0.358 | 0.349 (0.311–0.385) |                        0.04  | yes             |
+| top 30% (q = 0.3) | new genetic group | RM-CS                                | 0.2 |     124 | 0.201 (0.190–0.213) | 44%              |                   0.469 | 0.389 (0.360–0.418) |                        0.113 | no              |
+| top 30% (q = 0.3) | new genetic group | Weighted BH (relatedness weights)    | 0.2 |     124 | 0.190 (0.179–0.202) | 42%              |                   0.466 | 0.368 (0.341–0.397) |                        0.097 | no              |
+| top 30% (q = 0.3) | new genetic group | Weighted CS (relatedness weights)    | 0.2 |     124 | 0.170 (0.159–0.182) | 38%              |                   0.46  | 0.343 (0.316–0.371) |                        0.056 | no              |
+| top 30% (q = 0.3) | new genetic group | Bayesian FDR                         | 0.2 |     124 | 0.021 (0.016–0.026) | 12%              |                   0.19  | 0.072 (0.053–0.092) |                        0     | yes             |
+| top 30% (q = 0.3) | new genetic group | Gaussian interval                    | 0.2 |     124 | 0.016 (0.012–0.021) | 12%              |                   0.154 | 0.053 (0.038–0.069) |                        0     | yes             |
+| top 30% (q = 0.3) | new genetic group | Plug-in                              | 0.2 |     124 | 0.173 (0.155–0.191) | 45%              |                   0.391 | 0.259 (0.226–0.290) |                        0.161 | no              |
+| top 30% (q = 0.3) | new genetic group | Truncation (top q)                   | 0.2 |     124 | 0.572 (0.553–0.591) | 100%             |                   0.572 | 0.457 (0.436–0.476) |                        0.992 | no              |
 
 ## Supplementary Table S3. New-genetic-group scenario by grouping, locked data, q = 0.2
 
@@ -878,4 +940,165 @@ Distribution of the number of selected lines over all non-empty selections (repl
 | new genetic group | 0.2 | Gaussian interval                    |              581 | 2 [1–4]             |                 7 | 42%                 | 71%                  |
 | new genetic group | 0.2 | Plug-in                              |             2459 | 2 [1–5]             |                 9 | 35%                 | 66%                  |
 | new genetic group | 0.2 | Truncation (top q)                   |             9909 | 2 [1–4]             |                 7 | 28%                 | 71%                  |
+
+## Supplementary Table S11. Relatedness to the training lines of candidates and calibration lines, new-group design, development genotypes (post hoc)
+
+Relatedness of a line is the mean of its five largest genomic relationships with the training lines (as used by the weighted rules). Partitions drawn with the E2 split code on all genotyped development lines (no phenotypes used; up to 50 partitions per grouping). SMD: standardised mean difference to the candidates, averaged over partitions; for LGO-CS, calibration lines and candidates are both compared with the training lines of each fold. RM-CS and LGO-CS calibration lines were about as related to their training lines as the candidates were (except in wheat), whereas shared calibration lines were much more related.
+
+| Dataset       | Grouping                  | Set                                                                |   Partitions | Relatedness, median (IQR)   | SMD vs candidates   |
+|:--------------|:--------------------------|:-------------------------------------------------------------------|-------------:|:----------------------------|:--------------------|
+| Wheat         | genetic clusters (k = 10) | Candidates (target group)                                          |           39 | 0.28 (0.20–0.36)            | –                   |
+| Wheat         | genetic clusters (k = 10) | RM-CS calibration lines                                            |           39 | 0.31 (0.22–0.41)            | 0.41                |
+| Wheat         | genetic clusters (k = 10) | Shared calibration lines                                           |           39 | 0.52 (0.37–0.71)            | 1.52                |
+| Wheat         | genetic clusters (k = 10) | LGO-CS calibration lines (relative to their fold's training lines) |           39 | 0.41 (0.31–0.52)            | 0.23                |
+| Wheat         | genetic clusters (k = 10) | Candidates (relative to the LGO-CS fold training lines)            |           39 | 0.38 (0.30–0.48)            | –                   |
+| Rice          | genetic clusters (k = 10) | Candidates (target group)                                          |           46 | 0.74 (0.58–0.94)            | –                   |
+| Rice          | genetic clusters (k = 10) | RM-CS calibration lines                                            |           46 | 0.78 (0.54–1.15)            | -0.02               |
+| Rice          | genetic clusters (k = 10) | Shared calibration lines                                           |           46 | 1.10 (0.89–1.55)            | 1.26                |
+| Rice          | genetic clusters (k = 10) | LGO-CS calibration lines (relative to their fold's training lines) |           46 | 0.83 (0.65–1.30)            | -0.08               |
+| Rice          | genetic clusters (k = 10) | Candidates (relative to the LGO-CS fold training lines)            |           46 | 0.79 (0.67–1.06)            | –                   |
+| Rice          | rice subpopulations       | Candidates (target group)                                          |           33 | 0.99 (0.77–1.41)            | –                   |
+| Rice          | rice subpopulations       | RM-CS calibration lines                                            |           33 | 0.99 (0.77–1.43)            | 0.02                |
+| Rice          | rice subpopulations       | Shared calibration lines                                           |           33 | 1.11 (0.88–1.57)            | 0.35                |
+| Rice          | rice subpopulations       | LGO-CS calibration lines (relative to their fold's training lines) |           33 | 1.04 (0.83–1.50)            | -0.02               |
+| Rice          | rice subpopulations       | Candidates (relative to the LGO-CS fold training lines)            |           33 | 1.04 (0.83–1.50)            | –                   |
+| Loblolly pine | genetic clusters (k = 10) | Candidates (target group)                                          |           50 | 0.21 (0.13–0.24)            | –                   |
+| Loblolly pine | genetic clusters (k = 10) | RM-CS calibration lines                                            |           50 | 0.21 (0.13–0.24)            | 0.10                |
+| Loblolly pine | genetic clusters (k = 10) | Shared calibration lines                                           |           50 | 0.42 (0.36–0.46)            | 3.75                |
+| Loblolly pine | genetic clusters (k = 10) | LGO-CS calibration lines (relative to their fold's training lines) |           50 | 0.25 (0.23–0.26)            | 0.06                |
+| Loblolly pine | genetic clusters (k = 10) | Candidates (relative to the LGO-CS fold training lines)            |           50 | 0.25 (0.23–0.26)            | –                   |
+| Loblolly pine | pine families             | Candidates (target group)                                          |           50 | 0.26 (0.24–0.27)            | –                   |
+| Loblolly pine | pine families             | RM-CS calibration lines                                            |           50 | 0.26 (0.24–0.27)            | 0.03                |
+| Loblolly pine | pine families             | Shared calibration lines                                           |           50 | 0.45 (0.42–0.48)            | 3.75                |
+| Loblolly pine | pine families             | LGO-CS calibration lines (relative to their fold's training lines) |           50 | 0.27 (0.26–0.29)            | 0.06                |
+| Loblolly pine | pine families             | Candidates (relative to the LGO-CS fold training lines)            |           50 | 0.27 (0.26–0.29)            | –                   |
+
+## Supplementary Table S13. Desirable trait direction, locked data of the seven plant datasets, α = 0.2, q = 0.2 (post hoc, E9, Amendment 4)
+
+E1 and E2 repeated on the traits with a documented desirable direction (data/trait_direction.csv), with the phenotype multiplied by −1 where lower values are desirable, so that the target is the desirable top 20%. Same partitions and seeds as the planned analysis; rows of higher-is-better traits reproduce it exactly. Truncation and plug-in do not depend on α; their rows at different α are the same estimate and carry the same interval (the bootstrap of the α = 0.2 block, as in Table 2); only the validity verdict changes with α. CS-z is conformal selection with the score (c − μ̂)/√PEV, i.e. the GBLUP margin divided by its predictive standard deviation; it was carried along from the exploratory development runs (Supplementary Results S1), is not part of any pre-registered hypothesis and is reported for completeness. Weighted rules use the one-dimensional relatedness weights described in Methods.
+
+| Traits                 | Scenario          | Rule                   |   α |   Units | FDR (95% CI)        | Lists returned   |   FDR of returned lists | Power (95% CI)      |   Share of units with CI > α | Criterion met   |
+|:-----------------------|:------------------|:-----------------------|----:|--------:|:--------------------|:-----------------|------------------------:|:--------------------|-----------------------------:|:----------------|
+| all directed traits    | new genetic group | CS, shared calibration | 0.2 |      38 | 0.117 (0.101–0.134) | 21%              |                   0.586 | 0.220 (0.171–0.279) |                        0     | yes             |
+| all directed traits    | new genetic group | LGO-CS                 | 0.2 |      38 | 0.113 (0.089–0.140) | 27%              |                   0.459 | 0.289 (0.222–0.361) |                        0.053 | no              |
+| all directed traits    | new genetic group | RM-CS                  | 0.2 |      38 | 0.217 (0.194–0.242) | 35%              |                   0.62  | 0.328 (0.277–0.383) |                        0.184 | no              |
+| all directed traits    | new genetic group | Bayesian FDR           | 0.2 |      38 | 0.006 (0.002–0.010) | 3%               |                   0.186 | 0.032 (0.011–0.060) |                        0     | yes             |
+| all directed traits    | new genetic group | Gaussian interval      | 0.2 |      38 | 0.004 (0.002–0.007) | 3%               |                   0.181 | 0.026 (0.008–0.049) |                        0     | yes             |
+| all directed traits    | new genetic group | Plug-in                | 0.2 |      38 | 0.092 (0.068–0.116) | 20%              |                   0.492 | 0.113 (0.072–0.162) |                        0.026 | yes             |
+| all directed traits    | new genetic group | Truncation (top q)     | 0.2 |      38 | 0.724 (0.689–0.759) | 100%             |                   0.724 | 0.339 (0.297–0.381) |                        1     | no              |
+| all directed traits    | random split      | LGO-CS                 | 0.2 |      25 | 0.089 (0.046–0.138) | 41%              |                   0.289 | 0.163 (0.076–0.268) |                        0.12  | no              |
+| all directed traits    | random split      | RM-CS                  | 0.2 |      25 | 0.106 (0.080–0.132) | 37%              |                   0.419 | 0.167 (0.087–0.263) |                        0     | yes             |
+| all directed traits    | random split      | Bayesian FDR           | 0.2 |      25 | 0.055 (0.030–0.085) | 33%              |                   0.253 | 0.122 (0.042–0.225) |                        0     | yes             |
+| all directed traits    | random split      | Gaussian interval      | 0.2 |      25 | 0.029 (0.015–0.044) | 33%              |                   0.222 | 0.080 (0.023–0.151) |                        0     | yes             |
+| all directed traits    | random split      | Plug-in                | 0.2 |      25 | 0.296 (0.230–0.361) | 79%              |                   0.427 | 0.260 (0.170–0.352) |                        0.68  | no              |
+| all directed traits    | random split      | Truncation (top q)     | 0.2 |      25 | 0.536 (0.464–0.615) | 100%             |                   0.536 | 0.509 (0.431–0.586) |                        0.96  | no              |
+| lower-is-better traits | new genetic group | CS, shared calibration | 0.2 |      10 | 0.113 (0.082–0.144) | 22%              |                   0.51  | 0.270 (0.174–0.366) |                        0     | yes             |
+| lower-is-better traits | new genetic group | LGO-CS                 | 0.2 |      10 | 0.124 (0.093–0.157) | 30%              |                   0.415 | 0.369 (0.265–0.474) |                        0     | yes             |
+| lower-is-better traits | new genetic group | RM-CS                  | 0.2 |      10 | 0.208 (0.161–0.267) | 35%              |                   0.574 | 0.383 (0.278–0.497) |                        0.1   | no              |
+| lower-is-better traits | new genetic group | Bayesian FDR           | 0.2 |      10 | 0.004 (0.001–0.007) | 3%               |                   0.17  | 0.023 (0.002–0.051) |                        0     | yes             |
+| lower-is-better traits | new genetic group | Gaussian interval      | 0.2 |      10 | 0.004 (0.001–0.007) | 3%               |                   0.238 | 0.019 (0.001–0.041) |                        0     | yes             |
+| lower-is-better traits | new genetic group | Plug-in                | 0.2 |      10 | 0.105 (0.071–0.141) | 20%              |                   0.495 | 0.121 (0.059–0.188) |                        0     | yes             |
+| lower-is-better traits | new genetic group | Truncation (top q)     | 0.2 |      10 | 0.712 (0.679–0.747) | 100%             |                   0.712 | 0.344 (0.281–0.417) |                        1     | no              |
+| lower-is-better traits | random split      | LGO-CS                 | 0.2 |       7 | 0.150 (0.046–0.284) | 51%              |                   0.33  | 0.186 (0.050–0.341) |                        0.286 | no              |
+| lower-is-better traits | random split      | RM-CS                  | 0.2 |       7 | 0.142 (0.090–0.196) | 45%              |                   0.395 | 0.188 (0.073–0.319) |                        0     | yes             |
+| lower-is-better traits | random split      | Bayesian FDR           | 0.2 |       7 | 0.040 (0.014–0.070) | 32%              |                   0.31  | 0.117 (0.002–0.233) |                        0     | yes             |
+| lower-is-better traits | random split      | Gaussian interval      | 0.2 |       7 | 0.019 (0.005–0.035) | 32%              |                   0.304 | 0.064 (0.001–0.130) |                        0     | yes             |
+| lower-is-better traits | random split      | Plug-in                | 0.2 |       7 | 0.346 (0.269–0.434) | 93%              |                   0.378 | 0.297 (0.153–0.467) |                        1     | no              |
+| lower-is-better traits | random split      | Truncation (top q)     | 0.2 |       7 | 0.507 (0.452–0.569) | 100%             |                   0.507 | 0.554 (0.423–0.721) |                        1     | no              |
+
+## Supplementary Table S14. Returning a list as a group-level go/no-go test, new-group design, locked data of the seven plant datasets, α = 0.2, q = 0.2 (post hoc)
+
+Sensitivity: share of partitions containing the target in which the rule returned a list; specificity: share of partitions without it in which the rule abstained; PPV: share of returned lists from partitions containing the target; base rate: share of partitions containing the target. The plug-in rule returns a list exactly when the largest prediction exceeds c, so its row is the baseline 'best prediction above the threshold'. 95% bootstrap intervals over units (2,000 resamples).
+
+| Target                 | Rule                   | Base rate   | Sensitivity   | Specificity    | PPV          | Youden index     |
+|:-----------------------|:-----------------------|:------------|:--------------|:---------------|:-------------|:-----------------|
+| ≥ 1 candidate above c  | CS, shared calibration | 73%         | 32% (29–35)   | 92% (90–94)    | 92% (90–94)  | 0.24 (0.21–0.28) |
+| ≥ 3 candidates above c | CS, shared calibration | 41%         | 40% (36–45)   | 84% (82–86)    | 64% (58–69)  | 0.25 (0.20–0.30) |
+| ≥ 1 candidate above c  | LGO-CS                 | 73%         | 38% (35–43)   | 93% (90–95)    | 94% (91–96)  | 0.31 (0.26–0.36) |
+| ≥ 3 candidates above c | LGO-CS                 | 41%         | 48% (42–55)   | 82% (80–85)    | 65% (59–70)  | 0.31 (0.24–0.37) |
+| ≥ 1 candidate above c  | RM-CS                  | 73%         | 45% (42–48)   | 83% (81–86)    | 88% (86–90)  | 0.28 (0.24–0.32) |
+| ≥ 3 candidates above c | RM-CS                  | 41%         | 52% (48–56)   | 72% (70–74)    | 56% (51–60)  | 0.24 (0.19–0.29) |
+| ≥ 1 candidate above c  | Bayesian FDR           | 73%         | 8% (6–10)     | 100% (100–100) | 99% (98–100) | 0.08 (0.06–0.10) |
+| ≥ 3 candidates above c | Bayesian FDR           | 41%         | 12% (9–16)    | 99% (98–99)    | 86% (81–91)  | 0.11 (0.08–0.14) |
+| ≥ 1 candidate above c  | Plug-in                | 73%         | 32% (28–36)   | 95% (94–97)    | 95% (94–96)  | 0.28 (0.24–0.32) |
+| ≥ 3 candidates above c | Plug-in                | 41%         | 44% (38–49)   | 88% (86–90)    | 71% (66–76)  | 0.32 (0.27–0.37) |
+
+## Supplementary Table S15. Design diagnostics, locked data of the seven plant datasets, α = 0.2, q = 0.2 (post hoc)
+
+(a) New-group design stratified by the number of candidates per partition and by the number of candidates above c (partition-level means; no intervals, descriptive). (b) Number of calibration groups used by RM-CS under the pre-registered 70:30 split of the non-target groups, and RM-CS FDR (95% bootstrap interval over units). (c) Pooled FDR with units weighted equally (planned analysis) and with the seven datasets weighted equally (units averaged within dataset; interval from resampling datasets), and the units whose FDR interval lies entirely above α, by dataset.
+
+(a)
+
+| Stratum                  | Level   | Rule                   |   Partitions |   FDR | Lists returned   |   FDR of returned lists | Power   |
+|:-------------------------|:--------|:-----------------------|-------------:|------:|:-----------------|------------------------:|:--------|
+| candidates per partition | ≤10     | CS, shared calibration |         4882 | 0.141 | 27%              |                   0.514 | 0.299   |
+| candidates per partition | 10<≤20  | CS, shared calibration |         2689 | 0.106 | 25%              |                   0.416 | 0.245   |
+| candidates per partition | 20<≤50  | CS, shared calibration |         1885 | 0.095 | 22%              |                   0.431 | 0.183   |
+| candidates per partition | >50     | CS, shared calibration |          453 | 0.139 | 23%              |                   0.606 | 0.167   |
+| candidates per partition | ≤10     | LGO-CS                 |         4882 | 0.147 | 33%              |                   0.449 | 0.372   |
+| candidates per partition | 10<≤20  | LGO-CS                 |         2689 | 0.087 | 27%              |                   0.322 | 0.280   |
+| candidates per partition | 20<≤50  | LGO-CS                 |         1885 | 0.097 | 28%              |                   0.344 | 0.230   |
+| candidates per partition | >50     | LGO-CS                 |          453 | 0.124 | 28%              |                   0.449 | 0.147   |
+| candidates per partition | ≤10     | RM-CS                  |         4882 | 0.223 | 38%              |                   0.582 | 0.388   |
+| candidates per partition | 10<≤20  | RM-CS                  |         2689 | 0.194 | 37%              |                   0.526 | 0.331   |
+| candidates per partition | 20<≤50  | RM-CS                  |         1885 | 0.192 | 37%              |                   0.526 | 0.279   |
+| candidates per partition | >50     | RM-CS                  |          453 | 0.235 | 37%              |                   0.638 | 0.231   |
+| candidates per partition | ≤10     | Bayesian FDR           |         4882 | 0.004 | 4%               |                   0.127 | 0.033   |
+| candidates per partition | 10<≤20  | Bayesian FDR           |         2689 | 0.009 | 7%               |                   0.13  | 0.051   |
+| candidates per partition | 20<≤50  | Bayesian FDR           |         1885 | 0.015 | 9%               |                   0.167 | 0.042   |
+| candidates per partition | >50     | Bayesian FDR           |          453 | 0.029 | 11%              |                   0.26  | 0.037   |
+| candidates per partition | ≤10     | Truncation (top q)     |         4882 | 0.683 | 100%             |                   0.683 | 0.342   |
+| candidates per partition | 10<≤20  | Truncation (top q)     |         2689 | 0.667 | 100%             |                   0.667 | 0.332   |
+| candidates per partition | 20<≤50  | Truncation (top q)     |         1885 | 0.66  | 100%             |                   0.66  | 0.373   |
+| candidates per partition | >50     | Truncation (top q)     |          453 | 0.684 | 100%             |                   0.684 | 0.303   |
+| candidates above c       | 0       | CS, shared calibration |         2630 | 0.078 | 8%               |                   1     | –       |
+| candidates above c       | 1-2     | CS, shared calibration |         3264 | 0.129 | 22%              |                   0.583 | 0.169   |
+| candidates above c       | 3-5     | CS, shared calibration |         2202 | 0.146 | 37%              |                   0.394 | 0.288   |
+| candidates above c       | >5      | CS, shared calibration |         1813 | 0.147 | 44%              |                   0.333 | 0.348   |
+| candidates above c       | 0       | LGO-CS                 |         2630 | 0.071 | 7%               |                   1     | –       |
+| candidates above c       | 1-2     | LGO-CS                 |         3264 | 0.13  | 26%              |                   0.495 | 0.208   |
+| candidates above c       | 3-5     | LGO-CS                 |         2202 | 0.149 | 46%              |                   0.327 | 0.355   |
+| candidates above c       | >5      | LGO-CS                 |         1813 | 0.138 | 52%              |                   0.269 | 0.399   |
+| candidates above c       | 0       | RM-CS                  |         2630 | 0.167 | 17%              |                   1     | –       |
+| candidates above c       | 1-2     | RM-CS                  |         3264 | 0.241 | 37%              |                   0.656 | 0.280   |
+| candidates above c       | 3-5     | RM-CS                  |         2202 | 0.223 | 50%              |                   0.448 | 0.376   |
+| candidates above c       | >5      | RM-CS                  |         1813 | 0.198 | 54%              |                   0.367 | 0.397   |
+| candidates above c       | 0       | Bayesian FDR           |         2630 | 0.002 | 0%               |                   1     | –       |
+| candidates above c       | 1-2     | Bayesian FDR           |         3264 | 0.005 | 2%               |                   0.213 | 0.015   |
+| candidates above c       | 3-5     | Bayesian FDR           |         2202 | 0.01  | 7%               |                   0.136 | 0.043   |
+| candidates above c       | >5      | Bayesian FDR           |         1813 | 0.024 | 19%              |                   0.131 | 0.084   |
+| candidates above c       | 0       | Truncation (top q)     |         2630 | 1     | 100%             |                   1     | –       |
+| candidates above c       | 1-2     | Truncation (top q)     |         3264 | 0.691 | 100%             |                   0.691 | 0.370   |
+| candidates above c       | 3-5     | Truncation (top q)     |         2202 | 0.474 | 100%             |                   0.474 | 0.337   |
+| candidates above c       | >5      | Truncation (top q)     |         1813 | 0.414 | 100%             |                   0.414 | 0.303   |
+
+(b)
+
+| Dataset       | Grouping                  |   Groups |   Calibration groups |   Units | RM-CS FDR (95% CI)   |
+|:--------------|:--------------------------|---------:|---------------------:|--------:|:---------------------|
+| Barley        | genetic clusters (k = 10) |       10 |                    3 |       2 | 0.216 (0.209–0.223)  |
+| Common bean   | genetic clusters (k = 10) |       10 |                    3 |       5 | 0.162 (0.145–0.187)  |
+| Lentil        | genetic clusters (k = 10) |       10 |                    3 |       5 | 0.213 (0.171–0.265)  |
+| Loblolly pine | pine families             |       71 |                   20 |      17 | 0.188 (0.168–0.210)  |
+| Loblolly pine | genetic clusters (k = 10) |       10 |                    3 |      17 | 0.209 (0.191–0.225)  |
+| Rice          | genetic clusters (k = 10) |       10 |                    3 |      30 | 0.201 (0.177–0.225)  |
+| Rice          | rice subpopulations       |        6 |                    1 |      30 | 0.249 (0.216–0.281)  |
+| Soybean       | genetic clusters (k = 10) |       10 |                    3 |       2 | 0.205 (0.179–0.231)  |
+| Wheat         | genetic clusters (k = 10) |       10 |                    3 |      16 | 0.228 (0.191–0.270)  |
+
+(c)
+
+| Scenario          | Rule                   |   FDR, unit-weighted | FDR, dataset-weighted (95% CI)   | Units with CI above α, by dataset                                                                  |
+|:------------------|:-----------------------|---------------------:|:---------------------------------|:---------------------------------------------------------------------------------------------------|
+| new genetic group | CS, shared calibration |                0.125 | 0.113 (0.101–0.127)              | Barley 0/2; Common bean 0/5; Lentil 0/5; Loblolly pine 0/34; Rice 1/60; Soybean 0/2; Wheat 2/16    |
+| new genetic group | LGO-CS                 |                0.12  | 0.102 (0.067–0.127)              | Barley 0/2; Common bean 0/5; Lentil 0/5; Loblolly pine 0/34; Rice 4/60; Soybean 0/2; Wheat 2/16    |
+| new genetic group | RM-CS                  |                0.215 | 0.207 (0.190–0.220)              | Barley 0/2; Common bean 0/5; Lentil 1/5; Loblolly pine 2/34; Rice 13/60; Soybean 0/2; Wheat 4/16   |
+| new genetic group | Bayesian FDR           |                0.008 | 0.011 (0.004–0.020)              | Barley 0/2; Common bean 0/5; Lentil 0/5; Loblolly pine 0/34; Rice 0/60; Soybean 0/2; Wheat 0/16    |
+| new genetic group | Plug-in                |                0.094 | 0.142 (0.099–0.192)              | Barley 0/2; Common bean 2/5; Lentil 0/5; Loblolly pine 0/34; Rice 0/60; Soybean 0/2; Wheat 1/16    |
+| new genetic group | Truncation (top q)     |                0.68  | 0.694 (0.649–0.730)              | Barley 2/2; Common bean 5/5; Lentil 5/5; Loblolly pine 34/34; Rice 60/60; Soybean 2/2; Wheat 16/16 |
+| random split      | LGO-CS                 |                0.099 | 0.114 (0.078–0.150)              | Barley 0/2; Common bean 0/5; Lentil 0/5; Loblolly pine 7/17; Rice 2/30; Soybean 0/2; Wheat 2/16    |
+| random split      | RM-CS                  |                0.117 | 0.131 (0.100–0.161)              | Barley 0/2; Common bean 0/5; Lentil 0/5; Loblolly pine 6/17; Rice 2/30; Soybean 0/2; Wheat 1/16    |
+| random split      | Bayesian FDR           |                0.087 | 0.103 (0.051–0.154)              | Barley 0/2; Common bean 0/5; Lentil 1/5; Loblolly pine 7/17; Rice 0/30; Soybean 1/2; Wheat 1/16    |
+| random split      | Plug-in                |                0.295 | 0.365 (0.294–0.446)              | Barley 2/2; Common bean 5/5; Lentil 5/5; Loblolly pine 12/17; Rice 7/30; Soybean 2/2; Wheat 14/16  |
+| random split      | Truncation (top q)     |                0.51  | 0.512 (0.435–0.580)              | Barley 2/2; Common bean 5/5; Lentil 5/5; Loblolly pine 15/17; Rice 30/30; Soybean 2/2; Wheat 16/16 |
 
