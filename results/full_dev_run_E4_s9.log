@@ -1,0 +1,13 @@
+18 jobs; workers=4
+OK E4 wheatG trait_idx=0 2s
+OK E4 wheatG trait_idx=2 2s
+OK E4 wheatG trait_idx=1 2s
+OK E4 wheatG trait_idx=3 2s
+OK E4 wheatG trait_idx=4 0s
+OK E4 wheatG trait_idx=5 0s
+OK E4 rice trait_idx=1 3s
+OK E4 rice trait_idx=0 4s
+OK E4 rice trait_idx=3 3s
+OK E4 rice trait_idx=2 4s
+OK E4 pine trait_idx=0 2s
+OK E4 pine trait_idx=1 2s
