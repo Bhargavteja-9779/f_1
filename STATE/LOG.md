@@ -72,3 +72,4 @@
 - 2026-12-03T07:34:06Z [resume] session 11 on claude/nifty-ritchie-k98icy; merged optimistic-cori-fzwkbg (session 10, most advanced; all others merged); env has zenodo; data checksums ok; verify_state OK; 19 tests pass; restarting E4 from 331 checkpoints (15/18 DONE)
 - 2026-12-03T08:25:37Z [stop] session 11 stop (user): E4 16/18 DONE, 354 checkpoints; see HANDOFF STOP POINT session 11
 - 2026-12-03T08:33:04Z [resume] ff to claude/nifty-ritchie-k98icy (session 11) on claude/practical-keller-7zjib4; E4 restarted for last 2 units
+- 2026-12-03T10:05:37Z [resume] session 13 on claude/pensive-faraday-mkp7ty; ff to practical-keller-7zjib4 (session 12, E4 18/18 DONE); verify_state OK; running dev analysis
