@@ -478,6 +478,8 @@ def r1():
         d = pd.read_csv(f); d = d[(d.alpha == 0.2) & (d.q == 0.2)]
         for _, r in d.iterrows():
             b = f"{ex.lower()}.{r.design}.{r.rule}"
+            if pd.notna(r.get("cfdr_lo")):
+                N[f"{b}.cfdr_lo"] = f3(r.cfdr_lo); N[f"{b}.cfdr_hi"] = f3(r.cfdr_hi)
             N[f"{b}.fdr"] = f3(r.fdr); N[f"{b}.fdr_lo"] = f3(r.fdr_lo); N[f"{b}.fdr_hi"] = f3(r.fdr_hi)
             N[f"{b}.units"] = str(int(r.units)); N[f"{b}.nviol"] = str(int(round(r.share_units_ci_above_alpha * r.units)))
             N[f"{b}.valid"] = "yes" if r.valid else "no"; N[f"{b}.power"] = f3(r.power)

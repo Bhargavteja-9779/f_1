@@ -50,6 +50,8 @@ Habier, D., Tetens, J., Seefried, F. R., Lichtner, P., Thaller, G. (2010). The i
 
 Haile, T. A., Heidecker, T., Wright, D., Neupane, S., Ramsay, L., Vandenberg, A., Bett, K. E. (2020). Genomic selection for lentil breeding: Empirical evidence. *The Plant Genome* 13, e20002. doi: 10.1002/tpg2.20002
 
+Hamblin, J., MJDO, Z. (1986). Breeding Common Bean for Yield in Mixtures. *Plant Breeding Reviews*, 245-272. doi: 10.1002/9781118061015.ch8
+
 Hazel, L. N. (1943). THE GENETIC BASIS FOR CONSTRUCTING SELECTION INDEXES. *Genetics* 28, 476-490. doi: 10.1093/genetics/28.6.476
 
 Hou, K., Xu, Z., Ding, Y., Mandla, R., Shi, Z., Boulier, K., Harpak, A., Pasaniuc, B. (2024). Calibrated prediction intervals for polygenic scores across diverse contexts. *Nature Genetics* 56, 1386-1396. doi: 10.1038/s41588-024-01792-w

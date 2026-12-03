@@ -1,6 +1,6 @@
 {
  "phase": "P6_review_R1_revision",
- "step": "E.6.5_novelty_iter3",
+ "step": "J.R2_major_closed_final_build",
  "status": "in_progress",
  "completed_steps": [
   "C.1",
@@ -22,7 +22,7 @@
   "J.R0",
   "J.R1"
  ],
- "next_action": "Session 19: Amendment 7 logged; E12 wired (run_all._run_e12x; check_reproduces E12). (1) dev E12 running (results/full_dev_run_E12.log; resume: python run_all.py --mode full --exp E12 --workers 3 --split-traits). Then python scripts/check_reproduces.py dev E12 (truncation/RM-CS must equal E1/E2). (2) release E12: python run_all.py --mode full --exp E12 --release --reason \"Amendment 7 (post hoc, review R02): hierarchical conformal e-values and FDP bounds\" --workers 3 --split-traits; check_reproduces release E12. (3) add e12() to scripts/analyze_r1.py (pooled by design x rule; FDP-bound coverage and median width), manuscript_numbers keys, Results/Discussion text; correct novelty claims and cite R02 references (Kumar 2026, Lee & Ren 2025, Song/Jin/Candes 2026, Srivastava & Kassetty 2026, Malekpouri & Lotfi 2026, Choi 2026). (4) response_R02.md, verifier, benchmark gate, then R3.",
+ "next_action": "Session 19 result: R02 MAJOR/MODERATE closed (E12 hCe/FDP bounds, E13 Choi pooling, E14 OptCS-Full, all release; text fixes after independent verification). Final build: manuscript/Final_Manuscript.docx + .pdf, supplementary/Supplementary_Material.docx. USER INSTRUCTION: major issues only; minor issues (R01-18..22, R02-08..12) left open. Remaining human items: second author name/e-mail, author contributions (CRediT), AI model version, suggested reviewers, OSF registration optional. Optional next: further review cycle R3 if the user asks.",
  "target_journal": "Frontiers in Plant Science (section TBD with topic)",
  "topic": "Error-controlled (FDR) selection of breeding candidates from genomic predictions via conformal selection, robust to relatedness/population shift between training and candidate sets",
  "method": "Conformal selection (Jin & Candes 2023) with relationship-matched (group-disjoint) calibration; GBLUP/RKHS/LightGBM scores; baselines truncation, plug-in, interval, Bayesian FDR, shared-calibration CS, relatedness-weighted CS",

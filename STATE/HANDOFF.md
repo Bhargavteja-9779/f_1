@@ -202,3 +202,10 @@
 - dev E10 complete (173 units, 0 FAIL), reproduction exact. Release E10 was started and stopped part-way; dev E11 stopped part-way (pine remaining). Both resume via DONE markers; see state.json next_action.
 - analyze_r1.py now has e11() (dev only) writing results/dev/pooled_E11.csv used by manuscript_numbers e11.* keys.
 - Runs need the f_1 environment (zenodo access) for data download.
+
+## Session 19 (branch claude/sharp-knuth-vtz61f) — read first
+- Merged pensive-faraday-mkp7ty (session 18). Amendments 7-9 logged before runs; E12 (hCe, hCe-U, FDP bound), E13 (Choi 2026 pooling with pilot), E14 (OptCS-Full) run on release; E12 reproduces E1/E2 exactly.
+- Key results (alpha=q=0.2, new group): hCe FDR 0.000, list 0.1%; hCe-U 0.171, list 22%, cFDR 0.743; FDP bound coverage 73% (RM-CS lists); pilot-CS (b=10) 0.041, list 9.8%; corrected pooling 0.004, list 1.6%; OptCS-Full 0.062, list 17.1%, cFDR 0.368 (LGO-CS 0.439).
+- R02 MAJOR/MODERATE closed after independent verification (REVIEW/verification_R02.md, 15 fixes applied; response_R02.md Addendum 1).
+- Authors per user: P N Bhargav Teja (first), second author placeholder (corresponding), both VIT Vellore; no funding; no competing interests; code on request.
+- Final build: manuscript/Final_Manuscript.docx/.pdf (41 pages), supplementary/Supplementary_Material.docx. Main text 11,961 words (limit 12,000); abstract ~340 words.
