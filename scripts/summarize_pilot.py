@@ -11,11 +11,11 @@ d["nonempty"] = d.nsel > 0
 U = ["dataset", "trait", "grouping"]
 out = []
 for (rule, a, m), g in d.groupby(["rule", "alpha", "m"]):
-    unit = g.groupby(U).agg(fdp=("fdp", "mean"), power=("power", "mean"), ne=("nonempty", "mean"), pa=("pa", "mean"))
+    unit = g.groupby(U).agg(fdp=("fdp", "mean"), power=("power", "mean"), pne=("nonempty", "mean"), pa=("pa", "mean"))
     grp = g.groupby(U + ["target"]).fdp.mean()
     ne = g[g.nonempty]
     out.append(dict(rule=rule, alpha=a, m=m, units=len(unit), FDR=unit.fdp.mean(), power=unit.power.mean(),
-                    p_list=unit.ne.mean(), cFDR=ne.fdp.mean() if len(ne) else np.nan,
+                    p_list=unit.pne.mean(), cFDR=ne.fdp.mean() if len(ne) else np.nan,
                     med_list=ne.nsel.median() if len(ne) else 0,
                     groups_above_alpha=(grp > a).mean(), units_above_alpha=(unit.fdp > a).mean(), PA=unit.pa.mean()))
 o = pd.DataFrame(out)

@@ -51,9 +51,23 @@ def fit_pred(K, y, tr, te_list, F=None, Fte_list=None):
     return [m.predict(K[np.ix_(te, tr)], Fte) for te, Fte in zip(te_list, Fte_list)]
 
 
-def one_partition(K, y, grp, T, N, m, rng, kfold=10):
+def choose_pilot(K, idx, m, rng, design):
+    """Pilot of m lines of one group. 'random', or 'cover': greedy facility location on the genomic relationship
+    matrix (maximise the sum over the group's lines of their highest relationship to a pilot line). 'cover' uses
+    genotypes only and is applied identically to target and calibration groups (design-matched calibration)."""
+    if design == "random":
+        return rng.choice(idx, m, replace=False)
+    Kg = K[np.ix_(idx, idx)]; best = np.full(len(idx), -np.inf); chosen = []
+    for _ in range(m):
+        gain = np.maximum(Kg, best[None, :]).sum(1) if chosen else Kg.sum(1)
+        gain = gain + 1e-9 * rng.random(len(idx)); gain[chosen] = -np.inf
+        j = int(np.argmax(gain)); chosen.append(j); best = np.maximum(best, Kg[j])
+    return idx[chosen]
+
+
+def one_partition(K, y, grp, T, N, m, rng, kfold=10, design="random"):
     """Returns list of row dicts for every rule."""
-    perm = rng.permutation(T); PT, C = perm[:m], perm[m:]
+    PT = choose_pilot(K, T, m, rng, design); C = np.setdiff1d(T, PT)
     c = float(np.quantile(y[N], 1 - Q)); yC = y[C]
     rows = []
 
@@ -94,7 +108,7 @@ def one_partition(K, y, grp, T, N, m, rng, kfold=10):
     kf2 = min(kfold, len(elig)); fog2 = {g: i % kf2 for i, g in enumerate(rng.permutation(elig))}
     pilot = {}
     for g in elig:
-        idx = N[gN == g]; pilot[g] = rng.choice(idx, m, replace=False)
+        idx = N[gN == g]; pilot[g] = choose_pilot(K, idx, m, rng, design)
     variants = {"PM-LGO": dict(own=[], te=[]), "PM-LGO-FE": dict(own=[], te=[]), "OFF-LGO": dict(own=[], te=[])}
     cal_y, cal_fold = [], []
     own = {v: [] for v in variants}; te = {v: np.zeros((kf2, len(C))) for v in variants}
@@ -134,7 +148,7 @@ def one_partition(K, y, grp, T, N, m, rng, kfold=10):
 
 
 def job(args):
-    ds, ti, gname, m, R = args
+    ds, ti, gname, m, R, design = args
     b = bundle.build(ds, part="dev"); traits = data.trait_list(b["Y"]); t = traits[ti]
     y = b["Y"][t].values.astype(float); ok = ~np.isnan(y)
     grp = b["clusters"]["km10"] if gname == "km10" else bundle.real_groups(ds, b["ids"])[gname]
@@ -148,15 +162,15 @@ def job(args):
         N = idx[grp[idx] != g]
         for r in range(R):
             rng = np.random.default_rng(zlib.crc32(f'{ds}|{ti}|{gname}|{g}|{m}|{r}'.encode()))
-            for row in one_partition(K, y, grp, T, N, m, rng):
-                row.update(dataset=ds, trait=t, grouping=gname, target=str(g), m=m, rep=r)
+            for row in one_partition(K, y, grp, T, N, m, rng, design=design):
+                row.update(dataset=ds, trait=t, grouping=gname, target=str(g), m=m, rep=r, design=design)
                 out.append(row)
     return out
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--R", type=int, default=10); ap.add_argument("--m", type=int, nargs="*", default=[10])
+    ap.add_argument("--R", type=int, default=10); ap.add_argument("--design", default="random"); ap.add_argument("--m", type=int, nargs="*", default=[10])
     ap.add_argument("--workers", type=int, default=4); ap.add_argument("--out", default="results/exploratory/pilot_v1.csv")
     ap.add_argument("--ds", nargs="*", default=["wheatG", "rice", "pine"]); ap.add_argument("--maxtraits", type=int, default=99)
     a = ap.parse_args()
@@ -167,7 +181,7 @@ def main():
         for ti in range(nt):
             for gname in gl:
                 for m in a.m:
-                    jobs.append((ds, ti, gname, m, a.R))
+                    jobs.append((ds, ti, gname, m, a.R, a.design))
     t0 = time.time(); rows = []
     with Pool(a.workers) as p:
         for i, r in enumerate(p.imap_unordered(job, jobs)):

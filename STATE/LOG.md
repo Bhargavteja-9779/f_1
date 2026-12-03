@@ -105,3 +105,4 @@
 - 2026-12-03T20:26:39Z [J.R2] release E14 done (205 units, 0 FAIL): OptCS-Full newgroup FDR 0.062 valid, list 17.1%, cFDR 0.368 (LGO-CS 0.439); random 20/77 units above alpha. Manuscript: E12-E14 in Methods/Results/Discussion/Abstract (341 words); main text 11,979 words; tables/figures/supplement rebuilt; lint 0; 42 tests.
 - 2026-12-03T20:35:02Z [J.R2] verifier fixes applied; R02-01..07 closed; final docx/pdf built
 - 2026-12-03T21:51:22Z [resume] session 20 on claude/optimistic-cori-fzwkbg: ff to sharp-knuth-vtz61f (session 19). USER: stop reviews, improve novelty, run experiments, then write. Started novelty iteration 4 (pilot-matched LGO-CS, dev only): scripts/explore_pilot.py
+- 2026-12-03T22:32:59Z [E.6.5] pilot_v1 (dev, random pilot): PM-LGO vs LGO-CS at a0.2 m10: units above alpha 6.5% vs 15.1%, power 0.226 vs 0.200, lists 28% vs 25%, cFDR 0.419 vs 0.445; pine power 0.337 vs 0.236. Next: design-matched covering pilot (pilot_v2_cover)
