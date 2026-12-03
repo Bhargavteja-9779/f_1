@@ -20,7 +20,7 @@
     "G.1",
     "G.exp"
   ],
-  "next_action": "E4 complete (18/18). Run python scripts/analyze.py --scope dev; write {{e4.text}} (03_results.md) and {{e4.cs_shared_sentence}} (04_discussion.md) from e4.* keys incl. LGO-CS per model, cite Supp. Table S1; numbers/render (0 unknowns)/tables/figures/supplement/assemble/style_lint; response R00-02; verifier on R00-02; then review cycle R1.",
+  "next_action": "Independent verifier on R00-02 (E4 text, S1, Discussion sentence) and an overall consistency check of the rebuilt manuscript; then review cycle R1 (Part J).",
   "target_journal": "Frontiers in Plant Science (section TBD with topic)",
   "topic": "Error-controlled (FDR) selection of breeding candidates from genomic predictions via conformal selection, robust to relatedness/population shift between training and candidate sets",
   "method": "Conformal selection (Jin & Candes 2023) with relationship-matched (group-disjoint) calibration; GBLUP/RKHS/LightGBM scores; baselines truncation, plug-in, interval, Bayesian FDR, shared-calibration CS, relatedness-weighted CS",
@@ -37,5 +37,5 @@
   "session_seq": 13,
   "working_branch": "claude/pensive-faraday-mkp7ty",
   "last_commit": null,
-  "updated_utc": "2026-12-03T10:05:37Z"
+  "updated_utc": "2026-12-03T10:14:01Z"
 }

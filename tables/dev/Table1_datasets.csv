@@ -1,4 +1,4 @@
 Dataset,Role,Lines,Markers (MAF ≥ 0.05),Traits analysed,Near-duplicate pairs
-wheatG,development,297,12486,16,2
-rice,development,282,25731,30,1
-pine,development,741,3418,17,0
+Wheat,development,297,12486,16,2
+Rice,development,282,25731,30,1
+Loblolly pine,development,741,3418,17,0

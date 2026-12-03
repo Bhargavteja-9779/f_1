@@ -1,30 +1,30 @@
-**Table3_paired.** Paired power comparisons (same partitions). Unit = dataset × trait × grouping; per-unit mean paired difference; Wilcoxon signed-rank test across units; Holm correction over the pre-registered family.
+**Table 3.** Paired comparisons of power on identical partitions, locked data of the seven plant datasets, q = 0.2. For each dataset × trait × grouping unit the paired difference in power is averaged over partitions; the Hodges–Lehmann estimate (median of pairwise means of the unit differences) is the location estimate that corresponds to the Wilcoxon signed-rank test, with a 95% bootstrap interval over units. Holm correction over the pre-registered family of comparisons. The Wilcoxon test and the Hodges–Lehmann interval treat units as independent, although traits of one dataset share lines; the last column (added after the release) gives a 95% interval for the mean difference from a two-stage bootstrap that resamples the seven datasets and then units within them. The pre-registered tests are kept as the primary analysis; where the dataset-level interval includes zero, the difference should not be regarded as established.
 
-| Scenario          |   α | Comparison (power)   |   Units | Median paired difference [95% CI]   |   Wilcoxon p |   Holm-adjusted p |
-|:------------------|----:|:---------------------|--------:|:------------------------------------|-------------:|------------------:|
-| Random split      | 0.1 | RM-CS vs bayesFDR    |      63 | 0.000 [0.000, 0.003]                |      0.74    |           1       |
-| Random split      | 0.1 | RM-CS vs WCS-r       |      63 | 0.004 [0.003, 0.010]                |      2.4e-08 |           3.4e-07 |
-| Random split      | 0.1 | RM-CS vs WBH-r       |      63 | 0.004 [0.000, 0.009]                |      5.3e-08 |           6.3e-07 |
-| Random split      | 0.1 | RM-CS vs CS-z        |      63 | 0.000 [0.000, 0.000]                |      0.62    |           1       |
-| Random split      | 0.1 | LGO-CS vs RM-CS      |      63 | 0.000 [0.000, 0.002]                |      0.031   |           0.19    |
-| Random split      | 0.1 | LGO-CS vs bayesFDR   |      63 | 0.000 [0.000, 0.001]                |      0.39    |           1       |
-| Random split      | 0.2 | RM-CS vs bayesFDR    |      63 | 0.027 [0.016, 0.042]                |      1.4e-05 |           0.00014 |
-| Random split      | 0.2 | RM-CS vs WCS-r       |      63 | 0.031 [0.021, 0.045]                |      5.2e-12 |           8.3e-11 |
-| Random split      | 0.2 | RM-CS vs WBH-r       |      63 | 0.014 [0.011, 0.019]                |      5.2e-12 |           8.3e-11 |
-| Random split      | 0.2 | RM-CS vs CS-z        |      63 | -0.001 [-0.002, 0.001]              |      0.2     |           0.78    |
-| Random split      | 0.2 | LGO-CS vs RM-CS      |      63 | -0.013 [-0.017, -0.005]             |      0.028   |           0.19    |
-| Random split      | 0.2 | LGO-CS vs bayesFDR   |      63 | 0.012 [0.006, 0.021]                |      9.6e-05 |           0.00086 |
-| New genetic group | 0.1 | RM-CS vs bayesFDR    |     110 | 0.170 [0.147, 0.194]                |      8.7e-20 |           2.3e-18 |
-| New genetic group | 0.1 | RM-CS vs CS-shared   |     110 | 0.084 [0.075, 0.100]                |      3e-18   |           6.2e-17 |
-| New genetic group | 0.1 | RM-CS vs WCS-r       |     110 | 0.058 [0.047, 0.071]                |      1.3e-19 |           3.1e-18 |
-| New genetic group | 0.1 | RM-CS vs WBH-r       |     110 | 0.013 [0.011, 0.021]                |      1.2e-15 |           2.1e-14 |
-| New genetic group | 0.1 | RM-CS vs CS-z        |     110 | 0.002 [-0.000, 0.004]               |      0.0058  |           0.047   |
-| New genetic group | 0.1 | LGO-CS vs RM-CS      |     110 | -0.060 [-0.077, -0.044]             |      9.9e-14 |           1.7e-12 |
-| New genetic group | 0.1 | LGO-CS vs bayesFDR   |     110 | 0.093 [0.065, 0.128]                |      5.4e-16 |           1e-14   |
-| New genetic group | 0.2 | RM-CS vs bayesFDR    |     110 | 0.238 [0.221, 0.257]                |      8.7e-20 |           2.3e-18 |
-| New genetic group | 0.2 | RM-CS vs CS-shared   |     110 | 0.091 [0.077, 0.097]                |      4e-17   |           8.1e-16 |
-| New genetic group | 0.2 | RM-CS vs WCS-r       |     110 | 0.063 [0.047, 0.078]                |      4.1e-19 |           9.3e-18 |
-| New genetic group | 0.2 | RM-CS vs WBH-r       |     110 | 0.007 [0.004, 0.013]                |      4e-08   |           5.2e-07 |
-| New genetic group | 0.2 | RM-CS vs CS-z        |     110 | 0.002 [-0.001, 0.004]               |      0.027   |           0.19    |
-| New genetic group | 0.2 | LGO-CS vs RM-CS      |     110 | -0.034 [-0.058, -0.021]             |      2e-07   |           2.2e-06 |
-| New genetic group | 0.2 | LGO-CS vs bayesFDR   |     110 | 0.200 [0.177, 0.234]                |      1.4e-18 |           3.1e-17 |
+| Scenario          |   α | Comparison (power)                            |   Units | Hodges–Lehmann estimate [95% CI]   |   Mean difference | Mean difference, dataset-level 95% CI   |   Wilcoxon p |   Holm-adjusted p |
+|:------------------|----:|:----------------------------------------------|--------:|:-----------------------------------|------------------:|:----------------------------------------|-------------:|------------------:|
+| Random split      | 0.1 | RM-CS vs Bayesian FDR                         |      63 | 0.000 [-0.014, 0.004]              |            -0.011 | –                                       |      0.74    |           1       |
+| Random split      | 0.1 | RM-CS vs relatedness-weighted CS              |      63 | 0.014 [0.005, 0.020]               |             0.022 | –                                       |      2.4e-08 |           3.4e-07 |
+| Random split      | 0.1 | RM-CS vs relatedness-weighted BH              |      63 | 0.009 [0.004, 0.014]               |             0.011 | –                                       |      5.3e-08 |           6.3e-07 |
+| Random split      | 0.1 | RM-CS vs CS, standardised-margin score (CS-z) |      63 | 0.000 [-0.001, 0.000]              |            -0     | –                                       |      0.62    |           1       |
+| Random split      | 0.1 | LGO-CS vs RM-CS                               |      63 | 0.006 [-0.000, 0.019]              |             0.014 | –                                       |      0.031   |           0.19    |
+| Random split      | 0.1 | LGO-CS vs Bayesian FDR                        |      63 | 0.001 [-0.001, 0.004]              |             0.003 | –                                       |      0.39    |           1       |
+| Random split      | 0.2 | RM-CS vs Bayesian FDR                         |      63 | 0.031 [0.019, 0.043]               |             0.033 | –                                       |      1.4e-05 |           0.00014 |
+| Random split      | 0.2 | RM-CS vs relatedness-weighted CS              |      63 | 0.052 [0.031, 0.065]               |             0.055 | –                                       |      5.2e-12 |           8.3e-11 |
+| Random split      | 0.2 | RM-CS vs relatedness-weighted BH              |      63 | 0.018 [0.013, 0.022]               |             0.021 | –                                       |      5.2e-12 |           8.3e-11 |
+| Random split      | 0.2 | RM-CS vs CS, standardised-margin score (CS-z) |      63 | -0.001 [-0.002, 0.000]             |            -0.001 | –                                       |      0.2     |           0.78    |
+| Random split      | 0.2 | LGO-CS vs RM-CS                               |      63 | -0.010 [-0.017, -0.000]            |            -0.008 | –                                       |      0.028   |           0.19    |
+| Random split      | 0.2 | LGO-CS vs Bayesian FDR                        |      63 | 0.016 [0.008, 0.028]               |             0.025 | –                                       |      9.6e-05 |           0.00086 |
+| New genetic group | 0.1 | RM-CS vs Bayesian FDR                         |     110 | 0.174 [0.159, 0.188]               |             0.183 | –                                       |      8.7e-20 |           2.3e-18 |
+| New genetic group | 0.1 | RM-CS vs CS, shared calibration               |     110 | 0.091 [0.078, 0.105]               |             0.099 | –                                       |      3e-18   |           6.2e-17 |
+| New genetic group | 0.1 | RM-CS vs relatedness-weighted CS              |     110 | 0.063 [0.055, 0.073]               |             0.069 | –                                       |      1.3e-19 |           3.1e-18 |
+| New genetic group | 0.1 | RM-CS vs relatedness-weighted BH              |     110 | 0.022 [0.015, 0.030]               |             0.027 | –                                       |      1.2e-15 |           2.1e-14 |
+| New genetic group | 0.1 | RM-CS vs CS, standardised-margin score (CS-z) |     110 | 0.003 [0.001, 0.004]               |             0.004 | –                                       |      0.0058  |           0.047   |
+| New genetic group | 0.1 | LGO-CS vs RM-CS                               |     110 | -0.066 [-0.080, -0.051]            |            -0.073 | –                                       |      9.9e-14 |           1.7e-12 |
+| New genetic group | 0.1 | LGO-CS vs Bayesian FDR                        |     110 | 0.102 [0.086, 0.120]               |             0.11  | –                                       |      5.4e-16 |           1e-14   |
+| New genetic group | 0.2 | RM-CS vs Bayesian FDR                         |     110 | 0.247 [0.229, 0.265]               |             0.26  | –                                       |      8.7e-20 |           2.3e-18 |
+| New genetic group | 0.2 | RM-CS vs CS, shared calibration               |     110 | 0.090 [0.077, 0.102]               |             0.096 | –                                       |      4e-17   |           8.1e-16 |
+| New genetic group | 0.2 | RM-CS vs relatedness-weighted CS              |     110 | 0.068 [0.058, 0.079]               |             0.071 | –                                       |      4.1e-19 |           9.3e-18 |
+| New genetic group | 0.2 | RM-CS vs relatedness-weighted BH              |     110 | 0.011 [0.007, 0.016]               |             0.017 | –                                       |      4e-08   |           5.2e-07 |
+| New genetic group | 0.2 | RM-CS vs CS, standardised-margin score (CS-z) |     110 | 0.002 [0.000, 0.005]               |             0.003 | –                                       |      0.027   |           0.19    |
+| New genetic group | 0.2 | LGO-CS vs RM-CS                               |     110 | -0.047 [-0.063, -0.029]            |            -0.05  | –                                       |      2e-07   |           2.2e-06 |
+| New genetic group | 0.2 | LGO-CS vs Bayesian FDR                        |     110 | 0.201 [0.178, 0.225]               |             0.21  | –                                       |      1.4e-18 |           3.1e-17 |
