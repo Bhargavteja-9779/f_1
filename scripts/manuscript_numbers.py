@@ -139,6 +139,9 @@ def meta():
     N["t1.n_traits_total"] = str(int(t1[tc].sum())); N["t1.n_datasets"] = str(len(t1))
     plant = ~t1["Role"].str.contains("non-plant")
     N["t1.n_traits_plant"] = str(int(t1.loc[plant, tc].sum())); N["t1.n_datasets_plant"] = str(int(plant.sum()))
+    dirs = pd.read_csv(ROOT / "data" / "trait_direction.csv")
+    N["t1.n_directed"] = str(int((dirs.direction != 0).sum())); N["t1.n_dir_pos"] = str(int((dirs.direction == 1).sum()))
+    N["t1.n_dir_neg"] = str(int((dirs.direction == -1).sum())); N["t1.n_dir_none"] = str(int((dirs.direction == 0).sum()))
     lc = [c for c in t1.columns if c.lower().startswith("lines")][0]
     N["t1.n_lines_total"] = f"{int(t1[lc].sum()):,}"
     for _, r in t1.iterrows():
