@@ -6,6 +6,10 @@
 - Release E9 started (results/release_run_E9_s14.log); commit_loop pushes every 10 min.
 - Amendment 5 logged then implemented (GBLUP-PC = GBLUP + 5 PCs fixed; E10 = E1/E2 partitions with GBLUP and GBLUP-PC; rows add pa, pa_s, shift). Dev E10 running (results/full_dev_run_E10_s14.log).
 - Re-analyses done (post hoc, stored outputs): results/release/amendment4_reanalysis.* (random baseline FDR 0.79-0.81; seldiff; P(list|superior)); r01_sizes/strata/dataset_weighted/calibration_groups/h2_* (scripts/r01_reanalysis.py); r01_abstention.csv (LGO-CS go/no-go Youden 0.31 vs max-prediction baseline 0.28-0.32); results/dev/r01_relatedness.csv (RM-CS/LGO-CS calibration matched in relatedness, shared calibration far more related).
+- Release E9 DONE (63 units; +1 rows reproduce E1/E2 exactly; results/release/pooled_E9.csv): desirable direction, shift: LGO-CS FDR 0.113 (unit share 5.3% -> not valid), RM-CS 0.217, truncation 0.724, Bayes 0.006.
+- Table 1 now has directed traits, h2, candidate sizes, lines above c; Supp. Table S2 adds q = 0.3 (build_supplementary.py edited, not yet rebuilt).
+- Amendment 6 / E11 (fixed vs re-drawn cohort, dev only, R01-13) implemented; dev E11 running (results/full_dev_run_E11_s14.log).
+- Planned text-only responses: R01-14 drop phenotyping-cost conclusion, state 1/(m+1) arithmetic; R01-15 c must be known at selection time, no checks in EasyGeSe, q=0.3 reported; R01-17 delete early-generation recommendation, 'over random partitions of these panels'; R01-06 temporal data not available -> limitation, narrow title, pine = half-sib families; R01-07 retitle, exploratory labels; R01-21 human placeholders.
 - Key facts for text: E2 candidate sets median 11 (IQR 7-19), 26.5% partitions without a superior line; rice subpop RM-CS calibrates on ONE group (FDR 0.249), km10 on 3; pine h2 0.71-0.95.
 
 ## STOP POINT session 13 (user stop; continuing in a new account) — read first
