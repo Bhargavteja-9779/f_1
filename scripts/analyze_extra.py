@@ -88,7 +88,7 @@ def exp_C():
         for v in ("power", "FDR", "cFDR", "p_list", "seldiff"):
             print(v); print(x.pivot_table(index="m", columns="rule", values=v)[[r for r in RULES if r in set(x.rule)]].round(3))
     show = ["LGO-CS", "LOCAL", "TRUNC-P", "PM-LGO", "PM-LGO-FE", "PPA-PM"]
-    fig, ax = plt.subplots(1, 3, figsize=(11, 3.4), constrained_layout=True); x = S[S.alpha == 0.2]
+    fig, ax = plt.subplots(1, 3, figsize=(11, 3.8), constrained_layout=True); x = S[S.alpha == 0.2]
     for r in show:
         z = x[x.rule == r].sort_values("m")
         for k, v in enumerate(("power", "FDR", "seldiff")):
@@ -96,7 +96,7 @@ def exp_C():
     ax[1].axhline(0.2, color="#3d3d3a", lw=0.8, ls=":")
     for k, t in enumerate(("power", "FDR (α = 0.2)", "selection differential (SD units)")):
         ax[k].set_title(t, fontsize=10); ax[k].set_xlabel("pilot size m"); ax[k].spines[["top", "right"]].set_visible(False)
-    ax[0].legend(fontsize=7, frameon=False)
+    h_, l_ = ax[0].get_legend_handles_labels(); fig.legend(h_, l_, loc="outside lower center", ncol=6, fontsize=8, frameon=False)
     fig.savefig(FIG / "extra_C_pilotsize.png", dpi=200); fig.savefig(FIG / "extra_C_pilotsize.pdf")
 
 
