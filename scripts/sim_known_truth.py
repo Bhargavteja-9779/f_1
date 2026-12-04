@@ -30,12 +30,19 @@ def geno(ds):
 
 
 def job(args):
-    ds, h2, tau2, r, m = args
+    ds, h2, tau2, r, m = args[:5]; noise = args[5] if len(args) > 5 else "normal"
     K, L, grp = geno(ds)
-    rng = np.random.default_rng(zlib.crc32(f"SIM|{ds}|{h2}|{tau2}|{r}|{m}".encode()))
+    key = f"SIM|{ds}|{h2}|{tau2}|{r}|{m}" + ("" if noise == "normal" else f"|{noise}")
+    rng = np.random.default_rng(zlib.crc32(key.encode()))
     g = L @ rng.standard_normal(L.shape[1]); g = (g - g.mean()) / g.std()
     ug = np.unique(grp); d = dict(zip(ug, rng.normal(0, np.sqrt(tau2), len(ug))))
-    y = np.sqrt(h2) * g + np.sqrt(1 - h2) * rng.standard_normal(len(g)) + np.array([d[x] for x in grp])
+    if noise == "normal":
+        e = rng.standard_normal(len(g))
+    elif noise == "skew":                     # centred, scaled chi-square(2): right-skewed (skewness 2)
+        e = (rng.chisquare(2, len(g)) - 2) / 2
+    else:                                     # t with 3 df scaled to unit variance: heavy tails
+        e = rng.standard_t(3, len(g)) / np.sqrt(3)
+    y = np.sqrt(h2) * g + np.sqrt(1 - h2) * e + np.array([d[x] for x in grp])
     out = []
     for t in ug:
         T = np.nonzero(grp == t)[0]
@@ -43,16 +50,20 @@ def job(args):
             continue
         N = np.nonzero(grp != t)[0]
         for row in one_partition(K, y, grp, T, N, m, rng):
-            row.update(dataset=ds, h2=h2, tau2=tau2, rep=r, target=t, m=m, offset=d[t]); out.append(row)
+            row.update(dataset=ds, h2=h2, tau2=tau2, rep=r, target=t, m=m, offset=d[t], noise=noise); out.append(row)
     return out
 
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--R", type=int, default=25); ap.add_argument("--workers", type=int, default=4)
-    ap.add_argument("--m", type=int, default=10); ap.add_argument("--out", default="results/exploratory/sim_v1.csv")
+    ap.add_argument("--m", type=int, default=10); ap.add_argument("--noise", nargs="*", default=["normal"]); ap.add_argument("--out", default="results/exploratory/sim_v1.csv")
     a = ap.parse_args()
-    jobs = [(ds, h2, t2, r, a.m) for ds in ("wheatG", "rice", "pine") for h2 in (0.2, 0.5, 0.8)
-            for t2 in (0.0, 0.1, 0.25, 0.5) for r in range(a.R)]
+    if a.noise == ["normal"]:
+        jobs = [(ds, h2, t2, r, a.m) for ds in ("wheatG", "rice", "pine") for h2 in (0.2, 0.5, 0.8)
+                for t2 in (0.0, 0.1, 0.25, 0.5) for r in range(a.R)]
+    else:                                     # robustness: non-normal residuals, h2 = 0.5
+        jobs = [(ds, 0.5, t2, r, a.m, nz) for nz in a.noise for ds in ("wheatG", "rice", "pine")
+                for t2 in (0.0, 0.25) for r in range(a.R)]
     t0 = time.time(); rows = []
     with Pool(a.workers) as p:
         for i, res in enumerate(p.imap_unordered(job, jobs)):
