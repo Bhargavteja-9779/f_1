@@ -1,6 +1,6 @@
 {
   "phase": "P6_review_R1_revision",
-  "step": "J.R3_review",
+  "step": "J.R3_author_mode",
   "status": "in_progress",
   "completed_steps": [
     "C.1",
@@ -29,8 +29,8 @@
   "datasets": "EasyGeSe (Zenodo 15348871, CC-BY-4.0): development wheatG, rice, pine; locked barley, bean, lentil, soybean; external pig, oyster (maize excluded: sibling overlap); real groups rice subpopulations, pine families",
   "review_round": 3,
   "open_fatal": 0,
-  "open_major": 2,
-  "open_moderate": 0,
+  "open_major": 8,
+  "open_moderate": 7,
   "novelty_iteration": 3,
   "benchmark_score": 39,
   "benchmark_gate_passed": true,
