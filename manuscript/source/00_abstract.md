@@ -1,6 +1,6 @@
-# False discoveries among genomically selected lines from new genetic groups: conformal selection evaluated in public plant panels
+# Choosing new plant lines from DNA-based predictions: how many picks are wrong, and what statistical error control really delivers
 
-Running title: False discoveries in genomic selection
+Running title: How many genomic picks are wrong
 
 # Abstract
 

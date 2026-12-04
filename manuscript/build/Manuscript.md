@@ -1,14 +1,16 @@
-# False discoveries among genomically selected lines from new genetic groups: conformal selection evaluated in public plant panels
+# Choosing new plant lines from DNA-based predictions: how many picks are wrong, and what statistical error control really delivers
 
-Running title: False discoveries in genomic selection
+Running title: How many genomic picks are wrong
 
-[Author names — to be completed by the authors]¹*
+P N Bhargav Teja¹ and Ragavan K¹*
 
-¹ [Affiliation — to be completed by the authors]
+¹ School of Computer Science and Engineering (SCOPE), Vellore Institute of Technology, Vellore, Tamil Nadu 632014, India
 
-\* Correspondence: [Corresponding author name and e-mail — to be completed by the authors]
+\* Correspondence: Ragavan K, ragavan.k@vit.ac.in
 
-Word count (Introduction to Discussion): 10885. Figures: 7. Tables: 4.
+E-mail addresses: P N Bhargav Teja, bhargavteja.pn2023@vitstudent.ac.in; Ragavan K, ragavan.k@vit.ac.in
+
+Word count (Introduction to Discussion): 11116. Figures: 7. Tables: 4.
 
 ## Abstract
 
@@ -32,7 +34,7 @@ Most studies evaluate genomic prediction by the Pearson correlation between pred
 
 The conditions of a breeding cycle make this harder. Candidates are often new crosses or introduced material that is less related to the training population than the training lines are to each other. Accuracy falls as relatedness between training and candidate lines falls (Habier et al., 2007, 2010; Clark et al., 2012; Pszczola et al., 2012), prediction across families or heterotic pools can fail (Riedelsheimer et al., 2013; Lehermeier et al., 2014; Alagarasan et al., 2026), and random cross-validation overstates accuracy when populations are structured or when cycles change (Guo et al., 2014; Werner et al., 2020; Michel et al., 2016; Auinger et al., 2016). An error statement derived from randomly held-out lines may therefore not hold for the candidates a breeder actually has.
 
-Conformal inference offers error control that does not depend on the prediction model being correct. Conformal selection (Jin and Candès, 2023) converts any predictor into p-values with a labelled calibration set and applies the Benjamini–Hochberg procedure (Benjamini and Hochberg, 1995) to select units whose unobserved outcome exceeds a threshold, with finite-sample control of the false discovery rate (FDR), the expected proportion of selected units that do not exceed it; the procedure is valid because conformal p-values satisfy the positive dependence condition under which the Benjamini–Hochberg procedure controls the FDR (Bates et al., 2023). The FDR is an average over repeated selections in which a selection that returns no unit counts as error-free. The error of a list that is actually returned, the positive FDR (Storey, 2002, 2003), can be much larger when few units are truly above the threshold, a distinction that matters to a breeder who acts on one list per cycle. It has been applied to compound screening, therapeutic discovery and protein mining (Bai et al., 2025; Boger et al., 2025; Jin et al., 2026), and calibrated prediction intervals have been built for human polygenic scores (Hou et al., 2024; Xu et al., 2025). The guarantee, however, requires calibration and candidate units to be exchangeable. Weighted variants correct for covariate shift when the density ratio between candidate and calibration distributions can be estimated (Tibshirani et al., 2019; Jin and Candès, 2026), a task that is ill-posed when candidates come from a genetic group that the calibration set does not contain. Exchangeability can instead be required only at the level of groups. Mondrian conformal prediction calibrates within each category (Vovk et al., 2005), which in breeding requires phenotyped lines of the new group itself; prediction sets for two-layer hierarchical data treat groups as the exchangeable units (Dunn et al., 2023); conformal e-values for hierarchically grouped data extend this to selection (Lee and Ren, 2025); and cross-conformal prediction (Vovk, 2015) and the jackknife+ (Barber et al., 2021) reuse every labelled unit for both fitting and calibration. None of these has been examined with genomic prediction models, whose shrinkage depends on relatedness. We found no application of conformal selection to breeding candidates, and no study measuring the false discovery proportion of the selection rules breeders use.
+Conformal inference offers error control that does not depend on the prediction model being correct. Conformal selection (Jin and Candès, 2023) converts any predictor into p-values with a labelled calibration set and applies the Benjamini–Hochberg procedure (Benjamini and Hochberg, 1995) to select units whose unobserved outcome exceeds a threshold, with finite-sample control of the false discovery rate (FDR), the expected proportion of selected units that do not exceed it; the procedure is valid because conformal p-values satisfy the positive dependence condition under which the Benjamini–Hochberg procedure controls the FDR (Bates et al., 2023). The FDR is an average over repeated selections in which a selection that returns no unit counts as error-free. The error of a list that is actually returned, the positive FDR (Storey, 2002, 2003), can be much larger when few units are truly above the threshold, a distinction that matters to a breeder who acts on one list per cycle. It has been applied to compound screening, therapeutic discovery and protein mining (Bai et al., 2025; Boger et al., 2025; Jin et al., 2026), and calibrated prediction intervals have been built for human polygenic scores (Hou et al., 2024; Xu et al., 2025). The guarantee, however, requires calibration and candidate units to be exchangeable. Weighted variants correct for covariate shift when the density ratio between candidate and calibration distributions can be estimated (Tibshirani et al., 2019; Jin and Candès, 2026), a task that is ill-posed when candidates come from a genetic group that the calibration set does not contain. Exchangeability can instead be required only at the level of groups. Mondrian conformal prediction calibrates within each category (Vovk et al., 2005), which in breeding requires phenotyped lines of the new group itself; prediction sets for two-layer hierarchical data treat groups as the exchangeable units (Dunn et al., 2023); conformal e-values for hierarchically grouped data extend this to selection (Lee and Ren, 2025); and cross-conformal prediction (Vovk, 2015) and the jackknife+ (Barber et al., 2021) reuse every labelled unit for both fitting and calibration. None of these has been examined with genomic prediction models, whose shrinkage depends on relatedness. Conformal selection has recently been applied to genomic selection in simulated sesame panels, where it kept the FDR at 0.2 but often advanced no lines (Kumar et al., 2026), and similar abstention has been reported in molecular and gene-editing screens (Srivastava and Kassetty, 2026; Malekpouri and Lotfi, 2026). How the selection rules breeders use, and conformal selection, behave on real plant panels when the candidates come from a genetic group that the training and calibration sets do not contain has not been examined.
 
 This study asks how often genomically selected lines fall below a selection threshold, and whether conformal selection can bound that error when candidates come from new genetic groups. Using seven public plant panels, with a pig and an oyster dataset as external checks, we (i) measure the FDR, power and selection differential of truncation selection, against random selection and in relation to predictive ability, plug-in thresholds, Gaussian prediction intervals and a Bayesian FDR rule (Figures 2 and 3, Table 2); (ii) evaluate conformal selection with three calibration designs that differ in how the calibration lines relate to the training set, a shared random hold-out, a relationship-matched split and a leave-group-out cross-conformal procedure (Figures 1, 2 and 4A, Tables 2 and 3); (iii) separate the average error from the error of the lists that are actually returned, and compare each rule with truncation of the same number of lines (Figure 7); (iv) quantify the error within individual new groups and the effect of phenotyping a few lines of the group (Figures 4B and 5); (v) relate the error on phenotypes to the error on genetic values (Figure 6); and (vi) check, after the evaluation, that the conclusions hold in the desirable direction of each trait and with a structure-adjusted model. Design choices were made on development data and fixed in a plan committed before a single evaluation on locked lines and locked datasets. The originally proposed rule failed, a rule added by a pre-release amendment kept the pooled error at the target but did not robustly meet the planned limit for individual dataset and trait combinations, and analyses added afterwards showed that the average control is obtained mostly by returning no list. Because the planned (confirmatory) results are negative and the main explanation comes from post hoc analyses, we label each result accordingly.
 
@@ -172,7 +174,7 @@ In these public plant panels, genomic selection lists contained many lines below
 
 ### Average control and the error of a returned list
 
-This gap between the FDR and the error of a returned list is not a defect of conformal selection; it follows from what the FDR measures. The Benjamini–Hochberg procedure bounds the expected false discovery proportion over repetitions, and a repetition that selects nothing contributes zero. When candidate sets are small and few candidates exceed the threshold, as in our new-group partitions (median 11 candidates), the procedure abstains often and the positive FDR, the expected error given that something was selected, approaches FDR / P(list returned) (Storey, 2003): here 0.120 / 29% for LGO-CS under shift. The FDR here is an average over random partitions of fixed panels; it would describe a programme's long-run experience only if its selection cycles behaved like independent draws, which they do not, because training sets accumulate and candidates descend from earlier selections. In either reading, a breeder who receives a list in a given cycle cannot use α as the error of that list. Reporting "the FDR level at which the list was produced", as we had intended to recommend, would mislead. Recent conformal selection methods aim to recover the power lost to abstention, by optimising or adaptively updating the score (Bai and Jin, 2026; Gui et al., 2026), by likelihood-ratio rules (Qin et al., 2025) or by pre-selecting informative units (Gazin et al., 2025); they keep the same marginal guarantee, so the distinction between the average error and the error of a returned list applies to them as well, and with a monotone score their gain is bounded by the ranking accuracy of the model.
+This gap between the FDR and the error of a returned list is not a defect of conformal selection; it follows from what the FDR measures. The Benjamini–Hochberg procedure bounds the expected false discovery proportion over repetitions, and a repetition that selects nothing contributes zero. When candidate sets are small and few candidates exceed the threshold, as in our new-group partitions (median 11 candidates), the procedure abstains often and the positive FDR, the expected error given that something was selected, approaches FDR / P(list returned) (Storey, 2003): here 0.120 / 29% for LGO-CS under shift. The FDR here is an average over random partitions of fixed panels; it would describe a programme's long-run experience only if its selection cycles behaved like independent draws, which they do not, because training sets accumulate and candidates descend from earlier selections. In either reading, a breeder who receives a list in a given cycle cannot use α as the error of that list. Reporting "the FDR level at which the list was produced", as we had intended to recommend, would mislead. Recent conformal selection methods aim to recover the power lost to abstention, by optimising or adaptively updating the score (Bai and Jin, 2026; Gui et al., 2026), by likelihood-ratio rules (Qin et al., 2025) or by pre-selecting informative units (Gazin et al., 2025); they keep a marginal guarantee, so the distinction between the average error and the error of a returned list applies to them as well, and with a monotone score their gain is bounded by the ranking accuracy of the model. Bounds on the error of the returned list itself, valid whatever list size is chosen, are now available (Gazin et al., 2023; Song et al., 2026; Zhu and Simeone, 2026); we did not apply them to these data, and with the 10 to 30 candidates typical of a new group they would be wide.
 
 The matched comparison shows where the value of calibration lies. With a GBLUP score, split conformal selection is a data-dependent choice of how many top-ranked candidates to advance, including the choice of none; it does not change which lines are ranked first. This follows directly from the p-value formula, because the p-value is monotone in the predicted value; the empirical point is how much of the error the stopping rule removes. Its contribution is therefore a stopping rule for the list, and the stopping rule is calibrated only on average. Cross-conformal calibration re-ranked candidates slightly through its fold-specific models and gave returned lists with a few percentage points less error than size-matched truncation; the Bayesian FDR rule gave the most reliable returned lists (0.188 under shift), but only because it returned a list in 5% of partitions. No rule we examined made a list of new-group candidates both frequent and reliable, and truncation showed that the best-predicted line of a new group was usually not in the top fifth of the reference population. The limiting factor under shift is the ranking ability of the score model on unrelated material, which is consistent with the loss of accuracy with decreasing relatedness reported since Habier et al. (2007) and with the failure of across-family prediction (Riedelsheimer et al., 2013; Lehermeier et al., 2014).
 
@@ -182,7 +184,7 @@ Conformal selection is exact when calibration and candidate lines are exchangeab
 
 ### Marginal versus group-level error
 
-A breeder evaluating one new set of crosses experiences their own group, not the average over groups. Within individual groups LGO-CS exceeded the target in 20% of groups, and in about half of the evaluations in which it selected anything. The exploratory analysis points to groups whose phenotypic mean lies above that of the reference lines, the promising new populations a breeder most wants to exploit. Mondrian and hierarchical conformal methods give group-level guarantees but require labelled lines of the group in question (Vovk et al., 2005; Dunn et al., 2023; Lee and Ren, 2025). Our local-calibration experiment restored exchangeability with 10 or 20 phenotyped lines of the new group, but lists were rarely returned, and this follows largely from arithmetic: the smallest attainable p-value with m calibration lines is 1/(m + 1). The experiment therefore does not measure what group-level control would cost a breeder, who would rather add such lines to the training set. Designs that combine a few local phenotypes with the historical calibration lines, for example by estimating the new group's offset from the local lines, may close part of this gap; our early development experiments with such offsets did not restore group-level validity (Supplementary Results S1), so we leave them as an open problem.
+A breeder evaluating one new set of crosses experiences their own group, not the average over groups. Within individual groups LGO-CS exceeded the target in 20% of groups, and in about half of the evaluations in which it selected anything. The exploratory analysis points to groups whose phenotypic mean lies above that of the reference lines, the promising new populations a breeder most wants to exploit. Mondrian conformal methods give group-level guarantees but require labelled lines of the group in question (Vovk et al., 2005). Hierarchical conformal methods instead treat groups as the exchangeable units (Dunn et al., 2023), and hierarchical conformal e-values control the FDR for candidates of an unlabelled new group (Lee and Ren, 2025); Lee and Ren also show that pooling calibration lines from held-out groups, as in our relationship-matched split, need not control the FDR, which our results confirm on real data. When all candidates come from one new group, their e-values are equal within the group, so the rule becomes a valid decision to advance the whole group or nothing rather than a ranking; we did not evaluate it on these data. Our local-calibration experiment restored exchangeability with 10 or 20 phenotyped lines of the new group, but lists were rarely returned, and this follows largely from arithmetic: the smallest attainable p-value with m calibration lines is 1/(m + 1). The experiment therefore does not measure what group-level control would cost a breeder, who would rather add such lines to the training set. Designs that combine a few local phenotypes with the historical calibration lines, for example by estimating the new group's offset from the local lines, may close part of this gap; our early development experiments with such offsets did not restore group-level validity (Supplementary Results S1), and a correction for pooling local and historical calibration lines under a change in the share of superior lines has since been proposed (Choi, 2026); testing it on breeding data is a natural next step.
 
 ### Comparison with model-based uncertainty
 
@@ -206,7 +208,7 @@ In public plant panels, truncation selection gave no control over how many advan
 
 ## Data availability statement
 
-All genotype and phenotype data analysed in this study are publicly available from the EasyGeSe collection (Quesada-Traver et al., 2025), Zenodo record 15348871 (https://zenodo.org/records/15348871), under a CC-BY-4.0 licence; the original data sources are cited in Materials and Methods. Rice subpopulation labels were taken from Zhao et al. (2011) and pine family labels from the pedigree of Resende et al. (2012). The code, the pre-registered study plan with its dated deviation log, the split identifiers, the locked-data access log and all result files from which the numbers, tables and figures of this article were generated are available at [REPOSITORY URL AND ARCHIVED DOI — to be completed by the authors before submission].
+All genotype and phenotype data analysed in this study are publicly available from the EasyGeSe collection (Quesada-Traver et al., 2025), Zenodo record 15348871 (https://zenodo.org/records/15348871), under a CC-BY-4.0 licence; the original data sources are cited in Materials and Methods. Rice subpopulation labels were taken from Zhao et al. (2011) and pine family labels from the pedigree of Resende et al. (2012). The code, the pre-registered study plan with its dated deviation log, the split identifiers, the locked-data access log and all result files from which the numbers, tables and figures of this article were generated are available at https://github.com/Bhargavteja-9779/f_1.
 
 ## Ethics statement
 
@@ -214,11 +216,11 @@ This study used only previously published, publicly available genotype and pheno
 
 ## Author contributions
 
-[To be completed by the authors using the CRediT taxonomy: conceptualization, data curation, formal analysis, investigation, methodology, software, validation, visualization, writing – original draft, writing – review and editing.]
+PNBT: Conceptualization, Data curation, Formal analysis, Investigation, Methodology, Software, Validation, Visualization, Writing – original draft, Writing – review and editing. RK: Conceptualization, Methodology, Project administration, Supervision, Validation, Writing – review and editing. Both authors approved the submitted version.
 
 ## Funding
 
-[To be completed by the authors. If none: "The author(s) declare that no financial support was received for the research and/or publication of this article."]
+The author(s) declare that no financial support was received for the research and/or publication of this article.
 
 ## Conflict of interest
 
@@ -226,15 +228,15 @@ The authors declare that the research was conducted in the absence of any commer
 
 ## Generative AI statement
 
-The author(s) declare that generative AI was used in the creation of this manuscript. Claude Code (Anthropic; model and version: [to be completed by the authors]) was used to search and screen the literature, write and run the analysis code, generate the tables and figures from the result files, draft and revise the text, and carry out internal pre-submission assessments and simulated peer reviews of the draft; several post hoc analyses and two corrections to the analysis code listed in the deviation log (Supplementary Methods S2) were prompted by these assessments. Every number in the article is read by a script from machine-generated result files, and every reference was checked against Crossref or arXiv metadata. The authors reviewed and edited all content, verified the analyses, citations and conclusions, and take full responsibility for the article.
+The author(s) declare that generative AI was used in the creation of this manuscript. Claude Code (Anthropic; model Claude Opus 5.5) was used to search and screen the literature, write and run the analysis code, generate the tables and figures from the result files, draft and revise the text, and carry out internal pre-submission assessments and simulated peer reviews of the draft; several post hoc analyses and two corrections to the analysis code listed in the deviation log (Supplementary Methods S2) were prompted by these assessments. Every number in the article is read by a script from machine-generated result files, and every reference was checked against Crossref or arXiv metadata. The authors reviewed and edited all content, verified the analyses, citations and conclusions, and take full responsibility for the article.
 
 ## Acknowledgements
 
-We thank the authors of the original studies and of the EasyGeSe collection for making their data publicly available. Generative AI use is described in the Generative AI statement.
+We thank the authors of the original studies and of the EasyGeSe collection for making their data publicly available. We thank the School of Computer Science and Engineering, Vellore Institute of Technology, for computing support. Generative AI use is described in the Generative AI statement.
 
 ## Supplementary material
 
-The Supplementary Material for this article (Supplementary Methods S1–S2, Supplementary Results S1 and Supplementary Tables S1–S10) is provided as a separate file.
+The Supplementary Material for this article (Supplementary Methods S1–S2, Supplementary Results S1 and Supplementary Tables S1–S16) is provided as a separate file.
 
 ## References
 
@@ -260,6 +262,8 @@ Blondel, M., Onogi, A., Iwata, H., Ueda, N. (2015). A Ranking Approach to Genomi
 
 Boger, R. S., Chithrananda, S., Angelopoulos, A. N., Yoon, P. H., Jordan, M. I., Doudna, J. A. (2025). Functional protein mining with conformal guarantees. *Nature Communications* 16, 85. doi: 10.1038/s41467-024-55676-y
 
+Choi, S. (2026). Conformal Selection under Prevalence Shift: FDR Bounds and Finite Calibration. *arXiv*. arXiv:2606.22336 [Preprint]
+
 Clark, S. A., Hickey, J. M., Daetwyler, H. D., van der Werf, J. H. (2012). The importance of information on relatives for the prediction of genomic breeding values and the implications for the makeup of reference data sets in livestock breeding schemes. *Genetics Selection Evolution* 44, 4. doi: 10.1186/1297-9686-44-4
 
 Crossa, J., Pérez-Rodríguez, P., Cuevas, J., Montesinos-López, O., Jarquín, D., de los Campos, G., Burgueño, J., González-Camacho, J. M., Pérez-Elizalde, S., Beyene, Y., et al. (2017). Genomic Selection in Plant Breeding: Methods, Models, and Perspectives. *Trends in Plant Science* 22, 961-975. doi: 10.1016/j.tplants.2017.08.011
@@ -267,6 +271,8 @@ Crossa, J., Pérez-Rodríguez, P., Cuevas, J., Montesinos-López, O., Jarquín, 
 Diaz, S., Ariza-Suarez, D., Izquierdo, P., Lobaton, J. D., de la Hoz, J. F., Acevedo, F., Duitama, J., Guerrero, A. F., Cajiao, C., Mayor, V., et al. (2020). Genetic mapping for agronomic traits in a MAGIC population of common bean (Phaseolus vulgaris L.) under drought conditions. *BMC Genomics* 21, 799. doi: 10.1186/s12864-020-07213-6
 
 Dunn, R., Wasserman, L., Ramdas, A. (2023). Distribution-Free Prediction Sets for Two-Layer Hierarchical Models. *Journal of the American Statistical Association* 118, 2491-2502. doi: 10.1080/01621459.2022.2060112
+
+Gazin, U., Blanchard, G., Roquain, E. (2024). Transductive conformal inference with adaptive scores. *arXiv*. arXiv:2310.18108 [Preprint]
 
 Gazin, U., Heller, R., Marandon, A., Roquain, E. (2025). Selecting informative conformal prediction sets with false coverage rate control. *Journal of the Royal Statistical Society Series B: Statistical Methodology* 87, 909-929. doi: 10.1093/jrsssb/qkae120
 
@@ -298,11 +304,15 @@ Kaler, A. S., Ray, J. D., Schapaugh, W. T., King, C. A., Purcell, L. C. (2017). 
 
 Kang, H. M., Zaitlen, N. A., Wade, C. M., Kirby, A., Heckerman, D., Daly, M. J., Eskin, E. (2008). Efficient Control of Population Structure in Model Organism Association Mapping. *Genetics* 178, 1709-1723. doi: 10.1534/genetics.107.080101
 
+Kumar, P., Bharteey, P. K., Swami, P. (2026). Calibrated genomic selection: split-conformal prediction intervals for deep and linear genomic prediction in simulated sesame (Sesamum indicum L.) panels. *Frontiers in Plant Science* 17, 2021142. doi: 10.3389/fpls.2026.2021142
+
 Lee, Y., Ren, Z. (2025). Selection from Hierarchical Data with Conformal e-values. *arXiv*. arXiv:2501.02514 [Preprint]
 
 Lehermeier, C., Krämer, N., Bauer, E., Bauland, C., Camisan, C., Campo, L., Flament, P., Melchinger, A. E., Menz, M., Meyer, N., et al. (2014). Usefulness of Multiparental Populations of Maize (Zea mays L.) for Genome-Based Prediction. *Genetics* 198, 3-16. doi: 10.1534/genetics.114.161943
 
 Lehermeier, C., Teyssèdre, S., Schön, C. C. (2017). Genetic Gain Increases by Applying the Usefulness Criterion with Improved Variance Prediction in Selection of Crosses. *Genetics* 207, 1651-1661. doi: 10.1534/genetics.117.300403
+
+Malekpouri, M., Lotfi, S. (2026). What Conformal Selection Can Certify in CRISPR Off-Target Design:Benchmark Leakage, Free Baselines, and a Finite-Sample Cohort Requirement. *arXiv*. arXiv:2611.15555 [Preprint]
 
 McCarty, A. J., Allen, S. K., Plough, L. V. (2022). Genome-wide analysis of acute low salinity tolerance in the eastern oyster Crassostrea virginica and potential of genomic selection for trait improvement. *G3: Genes, Genomes, Genetics* 12, jkab368. doi: 10.1093/g3journal/jkab368
 
@@ -338,6 +348,10 @@ Rincent, R., Laloë, D., Nicolas, S., Altmann, T., Brunel, D., Revilla, P., Rodr
 
 Rio, S., Akdemir, D., Carvalho, T., Sánchez, J. I. Y. (2022). Assessment of genomic prediction reliability and optimization of experimental designs in multi-environment trials. *Theoretical and Applied Genetics* 135, 405-419. doi: 10.1007/s00122-021-03972-2
 
+Song, Z., Jin, Y., Candès, E. J. (2026). Everywhere Valid Bounds on False Discovery Proportions in Conformal Inference. *arXiv*. arXiv:2605.20726 [Preprint]
+
+Srivastava, A., Kassetty, K. (2026). Abstention Spends Its Budget on Local Label Variance More Than on Novelty: Auditing Conformal Calibration and Selective Prediction under Molecular Scaffold Shift. *arXiv*. arXiv:2611.01512 [Preprint]
+
 Storey, J. D. (2002). A Direct Approach to False Discovery Rates. *Journal of the Royal Statistical Society Series B: Statistical Methodology* 64, 479-498. doi: 10.1111/1467-9868.00346
 
 Storey, J. D. (2003). The positive false discovery rate: a Bayesian interpretation and the q-value. *The Annals of Statistics* 31, 2013-2035. doi: 10.1214/aos/1074290335
@@ -365,6 +379,8 @@ Xie, L., Qin, J., Rao, L., Tang, X., Cui, D., Chen, L., Xu, W., Xiao, S., Zhang,
 Xu, C., Ganesh, S. K., Zhou, X. (2025). Statistical construction of calibrated prediction intervals for polygenic score-based phenotype prediction. *Nature Genetics* 57, 2891-2900. doi: 10.1038/s41588-025-02360-6
 
 Zhao, K., Tung, C. W., Eizenga, G. C., Wright, M. H., Ali, M. L., Price, A. H., Norton, G. J., Islam, M. R., Reynolds, A., Mezey, J., et al. (2011). Genome-wide association mapping reveals a rich genetic architecture of complex traits in Oryza sativa. *Nature Communications* 2, 467. doi: 10.1038/ncomms1467
+
+Zhu, M., Simeone, O. (2026). Beyond Fixed False Discovery Rates: Post-Hoc Conformal Selection With E-Variables. *IEEE Transactions on Pattern Analysis and Machine Intelligence* 48, 17017-17028. doi: 10.1109/TPAMI.2026.3728067
 
 ## Figure captions
 

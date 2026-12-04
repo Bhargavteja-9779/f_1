@@ -202,3 +202,6 @@
 - dev E10 complete (173 units, 0 FAIL), reproduction exact. Release E10 was started and stopped part-way; dev E11 stopped part-way (pine remaining). Both resume via DONE markers; see state.json next_action.
 - analyze_r1.py now has e11() (dev only) writing results/dev/pooled_E11.csv used by manuscript_numbers e11.* keys.
 - Runs need the f_1 environment (zenodo access) for data download.
+
+## Session 19 (2026-12-04)
+Submission zip built: Target_Journal_Submission/Submission_FrontiersPlantSci.zip. No HUMAN BLOCKER for packaging; authors must make repo public, confirm funding/CRediT, and submit. Open: E12 not run; J.5 exit (two minor-only cycles) not met; R2 issues text-fixed but unverified.

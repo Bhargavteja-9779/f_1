@@ -99,3 +99,9 @@
 - 2026-12-03T19:00:26Z [J.R1] verifier pass 3: R01-01/02/08/11/15 closed; R01-12 pine phenotype definition from Resende 2012 (checked in full text) -> closed. All non-minor R1 issues closed
 - 2026-12-03T19:09:13Z [J.R2] R2 references verified (Crossref/arXiv); novelty concern accepted -> E.6.5 iteration 3 plan in DECISIONS.md (E12: Lee & Ren hierarchical e-values + post hoc FDP bounds)
 - 2026-12-03T19:18:49Z [stop] user stop (new account): hierarchical.py + tests committed; E12 not yet wired; see HANDOFF STOP POINT session 18
+
+## 2026-12-04 session 19
+- Added 7 verified refs (Kumar2026, ZhuSimeone2026, Song2026, Gazin2023, Srivastava2026, Malekpouri2026, Choi2026); corrected novelty claims in Introduction/Discussion (R2).
+- Plain-language title; final author block (P N Bhargav Teja; Ragavan K corresponding, VIT SCOPE); CRediT, funding, acknowledgements, cover letter finalized.
+- Built DOCX/PDF (manuscript 31 pp, supplement 34 pp, cover letter 2 pp); tables reflowed by scripts/fix_docx_tables.py; zero placeholders.
+- Packaged Target_Journal_Submission/Submission_FrontiersPlantSci.zip. GitHub push blocked (403, no linked account).
