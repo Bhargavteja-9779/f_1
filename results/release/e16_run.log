@@ -1,2 +1,4 @@
 [1/4 9s] OK oyster__0__km10__m20.csv.gz: 880 rows, 9s
 [2/4 18s] OK oyster__0__km10__m10.csv.gz: 1100 rows, 18s
+[3/4 2023s] OK pig__0__km10__m10.csv.gz: 2200 rows, 2023s
+[4/4 2059s] OK pig__0__km10__m20.csv.gz: 2200 rows, 2059s
