@@ -1,6 +1,6 @@
 {
   "phase": "P6_review_R1_revision",
-  "step": "pilot_paper_rewrite",
+  "step": "pilot_paper_built",
   "status": "in_progress",
   "completed_steps": [
     "C.1",
@@ -22,7 +22,7 @@
     "J.R0",
     "J.R1"
   ],
-  "next_action": "Session 21: experiments A-D, B2 done; E16 (pig/oyster) running or done (python scripts/run_e16.py resumes; analyze with python scripts/analyze_e15.py e16). Manuscript rewritten around pilot-informed selection; fill {{E16_PARAGRAPH}} in manuscript/source/03_results.md, keep body <=12k words, rebuild docx/pdf. See HANDOFF session 21.",
+  "next_action": "Session 21 complete: experiments A-D, B2, E16 done; manuscript rewritten and built (manuscript/Final_Manuscript.docx/.pdf, supplementary/Supplementary_Material.docx). Remaining: human items (author names, figure files upload); optional: page-by-page visual check of the PDF, figure count (12) could be reduced by moving old Figs 4/6 to the supplement.",
   "target_journal": "Frontiers in Plant Science (section TBD with topic)",
   "topic": "Error-controlled (FDR) selection of breeding candidates from genomic predictions via conformal selection, robust to relatedness/population shift between training and candidate sets",
   "method": "Conformal selection (Jin & Candes 2023) with relationship-matched (group-disjoint) calibration; GBLUP/RKHS/LightGBM scores; baselines truncation, plug-in, interval, Bayesian FDR, shared-calibration CS, relatedness-weighted CS",
