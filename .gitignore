@@ -14,3 +14,7 @@ results/*/raw_results_*.csv.gz
 results/exploratory/pilot_v*.csv
 results/exploratory/pilot_v*.log
 results/exploratory/secondary_v*.csv
+results/exploratory/sim_v*.csv
+results/exploratory/sim_v*.log
+results/exploratory/bias_v*.csv
+results/exploratory/bias_v*.log
