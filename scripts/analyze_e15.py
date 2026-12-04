@@ -17,7 +17,13 @@ B = 2000
 
 def load():
     fs = sorted(glob.glob(str(OUT / "e15" / "*.csv.gz")))
-    d = pd.concat([pd.read_csv(f) for f in fs], ignore_index=True)
+    parts = []
+    for f in fs:
+        try:
+            parts.append(pd.read_csv(f))
+        except pd.errors.EmptyDataError:          # job with no eligible target group
+            pass
+    d = pd.concat(parts, ignore_index=True)
     d["nonempty"] = d.nsel > 0
     return d, len(fs)
 
