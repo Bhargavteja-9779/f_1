@@ -1,6 +1,6 @@
 {
   "phase": "P6_review_R1_revision",
-  "step": "E15_done_writing_next",
+  "step": "pilot_paper_rewrite",
   "status": "in_progress",
   "completed_steps": [
     "C.1",
@@ -22,7 +22,7 @@
     "J.R0",
     "J.R1"
   ],
-  "next_action": "E15 done (see DECISIONS). Next: rewrite the paper around pilot-informed selection for new genetic groups: information ceiling (oracle), PM-LGO (confirmed), PPA/PPA-PM (most powerful; H10 narrowly not met), existing negative results as motivation. Build figures/tables from results/release/e15_*.csv and results/exploratory/pilot_v*.csv.gz (dev). Write Amendment-10 results honestly.",
+  "next_action": "Session 21: experiments A-D, B2 done; E16 (pig/oyster) running or done (python scripts/run_e16.py resumes; analyze with python scripts/analyze_e15.py e16). Manuscript rewritten around pilot-informed selection; fill {{E16_PARAGRAPH}} in manuscript/source/03_results.md, keep body <=12k words, rebuild docx/pdf. See HANDOFF session 21.",
   "target_journal": "Frontiers in Plant Science (section TBD with topic)",
   "topic": "Error-controlled (FDR) selection of breeding candidates from genomic predictions via conformal selection, robust to relatedness/population shift between training and candidate sets",
   "method": "Conformal selection (Jin & Candes 2023) with relationship-matched (group-disjoint) calibration; GBLUP/RKHS/LightGBM scores; baselines truncation, plug-in, interval, Bayesian FDR, shared-calibration CS, relatedness-weighted CS",
@@ -36,7 +36,7 @@
   "benchmark_gate_passed": true,
   "consecutive_minor_only_rounds": 0,
   "stall_counter": 0,
-  "session_seq": 20,
+  "session_seq": 21,
   "working_branch": "claude/optimistic-cori-fzwkbg",
   "last_commit": null,
   "updated_utc": "2026-12-04T00:27:35Z"

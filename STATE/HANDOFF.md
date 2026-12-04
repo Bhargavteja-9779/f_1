@@ -1,3 +1,14 @@
+## Session 21 (branch claude/optimistic-cori-fzwkbg) — read first
+- USER: "improvise more, do more and different experiments so reviewers are interested", then write the paper. Reviews stopped.
+- New experiments (all committed; analysis scripts/analyze_extra.py B|C|D; figures scripts/fig_pilot.py -> figures/release/Fig8..Fig12):
+  - A design chart (scripts/design_chart.py): within-group (conditional) power ceiling ~0 for every dataset except pine (0.08 at alpha .2).
+  - B known-truth simulation (scripts/sim_known_truth.py; results/exploratory/sim_v1.csv.gz; extra_B*.csv): all conformal/PPA rules FDR<=alpha in 12 settings; PPA-PM 1.7-4.8x LGO-CS power at alpha .2, gain grows with tau2. B2 non-normal residuals (sim_v2_nonnormal): max FDR 0.161 at alpha .2.
+  - C pilot size m 5..40 (pilot_v5/v6; extra_C.csv): PM-LGO 0.28->0.38, PPA-PM 0.27->0.41, FDR<=0.18; selection differential: PM-LGO highest among FDR rules.
+  - D biased (top-predicted) pilot (scripts/explore_biased_pilot.py; bias_v1; extra_D.csv): unmatched -> PPA-PM FDR 0.345; matched -> 0.198 (design matching principle).
+  - F E16 pig/oyster: Amendment 11 committed before run; scripts/run_e16.py (restart same command: python scripts/run_e16.py; finished jobs skipped); analysis python scripts/analyze_e15.py e16. Then replace the {{E16_PARAGRAPH}} placeholder in manuscript/source/03_results.md with a paragraph using e16.* keys (manuscript_numbers.py pilot() reads e16_*.csv).
+- Manuscript rewritten around pilot-informed selection: new title/abstract, methods section "Pilot-informed selection", results sections (ceiling, dev, E15, simulation, pilot size, biased pilot), discussion section, captions Fig 8-12. Keys: manuscript_numbers.py pilot(). Word count was 15.5k -> condensing first-part sections to <=11.9k (moved detail to manuscript/source/08_supplementary_moved.md).
+- Next: E16 paragraph; check word count; rebuild docx/pdf (see earlier sessions' build commands: render, tables, figures, build_supplementary, assemble, then the docx/pdf builder).
+
 ## Session 20 (branch claude/optimistic-cori-fzwkbg) — read first
 - USER INSTRUCTION: stop review cycles; improve novelty; run experiments (full CPU) until remarkable results; then write the paper.
 - ff to sharp-knuth-vtz61f (session 19, R2 majors closed, final build). Novelty iteration 4 on DEV pool (results/exploratory/pilot_v1..v4.csv.gz; scripts/explore_pilot.py, summarize_pilot.py, oracle_frontier.py, explore_secondary.py):
