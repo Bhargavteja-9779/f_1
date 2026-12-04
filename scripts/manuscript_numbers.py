@@ -622,7 +622,7 @@ def r03():
         for _, r in pd.read_csv(rel / f"{exp}_summary.csv").iterrows():
             N[f"r3sg.{exp}.{r.rule}.{ak(r.alpha)}.m{r.m}"] = f"{100 * r.share_groups_fdr_above_alpha:.0f}%"
     for _, r in pd.read_csv(rel / "r03_e2_sizes.csv").iterrows():
-        N[f"r3e2.m{r.m}.share"] = f"{100 * r.share_partitions_ge_m_plus_15:.0f}%"
+        N[f"r3e2.m{int(r.m)}.share"] = f"{100 * r.share_partitions_ge_m_plus_15:.0f}%"
     for _, r in pd.read_csv(rel / "r03_e15_cluster.csv").iterrows():
         b = f"r3c.{r.rule}.{ak(r.alpha)}.m{r.m}"
         for k, v in (("fdr", r.FDR), ("fdr_glo", r.FDR_glo), ("fdr_ghi", r.FDR_ghi), ("power", r.power), ("power_glo", r.power_glo),
