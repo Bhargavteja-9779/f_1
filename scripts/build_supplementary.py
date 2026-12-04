@@ -439,10 +439,58 @@ def main():
               "Empty selections are excluded; how often a list was returned is given in Table 2. Truncation and plug-in do not depend on α. "
               "The FDR of returned lists at α = 0.05–0.3 for the conformal designs (LGO-CS, RM-CS, shared calibration), the Bayesian FDR rule and the one-sided interval is in Supplementary Table S8(a); for the remaining rules at α = 0.1 and 0.2 it is in Table 2 (pooled) and Supplementary Table S3 (by grouping).", "", md(t.drop(columns=[])), ""]
     S += r01_tables()
+    S += pilot_tables()
     txt = "\n".join(S) + "\n"
     txt = txt.replace("wheat** (wheatG)", "wheat** (WHEATG_DEF)").replace("wheatG", "wheat").replace("WHEATG_DEF", "wheatG")   # R00-10
     (out / "Supplementary_Material.md").write_text(txt)
     print("wrote supplementary/Supplementary_Material.md")
+
+
+def pilot_tables():
+    """Supplementary S3 (moved main-text detail) and Tables S17-S20 (pilot-informed selection, post hoc)."""
+    S = []
+    mv = ROOT / "manuscript" / "build" / "08_supplementary_moved.md"
+    if mv.exists():
+        t = mv.read_text().split("\n", 1)[1]
+        S += ["## Supplementary Methods S3 and Results S3. Details moved from the main text", "", t.replace("\n# ", "\n### ").replace("\n## ", "\n### "), ""]
+    rel = R / "release"; ex = R / "exploratory"
+    def summ(f, title, note):
+        if not f.exists():
+            return []
+        d = pd.read_csv(f)
+        t = pd.DataFrame({"Pilot m": d.m, "α": d.alpha, "Rule": d.rule, "Units": d.units,
+                          "FDR (95% CI)": [f"{a:.3f} ({b:.3f}–{c:.3f})" for a, b, c in zip(d.FDR, d.FDR_lo, d.FDR_hi)],
+                          "Power (95% CI)": [f"{a:.3f} ({b:.3f}–{c:.3f})" for a, b, c in zip(d.power, d.power_lo, d.power_hi)],
+                          "Lists returned": d.p_list.map(lambda x: f"{100 * x:.0f}%"),
+                          "FDR of returned lists": d.cFDR.map(lambda x: "–" if pd.isna(x) else f"{x:.3f}"),
+                          "Units with FDR > α": d.share_units_fdr_above_alpha.map(lambda x: f"{100 * x:.0f}%"),
+                          "Predictive ability": d.PA.round(3)})
+        return [f"## {title}", "", note, "", md(t), ""]
+    note = ("A random pilot of m lines of the target group is phenotyped and removed from the candidates for every rule. TRUNC: truncation; TRUNC-P: truncation with the pilot in training; "
+            "LOCAL: conformal selection calibrated on the pilot only; LGO-CS: leave-group-out cross-conformal selection (no pilot); OFF-LGO: pilot-residual offsets; PM-LGO: pilot-matched LGO-CS; "
+            "PM-LGO-FE: PM-LGO with fixed pilot-group intercepts; EB-FDR / PB-FDR: empirical-Bayes group-offset Bayesian FDR without / with pilot update; PPA: pilot-prevalence adaptive selection; "
+            "PPA-PM: PPA with pilot-matched scores. Intervals: bootstrap over units.")
+    S += summ(rel / "e15_summary.csv", "Supplementary Table S17. Pilot-informed selection on the locked data (E15, Amendment 10, post hoc), five plant datasets with eligible target groups", note)
+    S += summ(rel / "e16_summary.csv", "Supplementary Table S18. Pilot-informed selection in pig and oyster (E16, Amendment 11, post hoc)",
+              note + " One analysed trait per dataset: two units, so intervals are not informative.")
+    f = rel / "e15_paired.csv"
+    if f.exists():
+        p = pd.read_csv(f)
+        t = pd.DataFrame({"Pilot m": p.m, "α": p.alpha, "Rule": p.rule, "Units": p.units,
+                          "Power difference vs LGO-CS (dataset-bootstrap 95% CI)": [f"{a:.3f} ({b:.3f} to {c:.3f})" for a, b, c in zip(p.d_power, p.d_power_lo, p.d_power_hi)],
+                          "Power ratio": p.power_ratio.round(2),
+                          "FDR difference (95% CI)": [f"{a:.3f} ({b:.3f} to {c:.3f})" for a, b, c in zip(p.d_fdr, p.d_fdr_lo, p.d_fdr_hi)],
+                          "Units with higher power": p.units_better.map(lambda x: f"{100 * x:.0f}%")})
+        S += ["## Supplementary Table S19. Paired comparisons with LGO-CS on the locked data (E15)", "",
+              "Paired by unit (dataset × trait × grouping); two-stage bootstrap over datasets, then units within datasets (2,000 resamples). The pre-specified primary comparison (H10) is PPA-PM, α = 0.2, m = 10.", "", md(t), ""]
+    f = ex / "extra_B.csv"
+    if f.exists():
+        b = pd.read_csv(f); b = b[b.rule.isin(["TRUNC", "LGO-CS", "PM-LGO", "PM-LGO-FE", "PPA", "PPA-PM"])]
+        t = b.pivot_table(index=["alpha", "h2", "tau2"], columns="rule", values=["FDR", "power"]).round(3)
+        t.columns = [f"{v} {r}" for v, r in t.columns]; t = t.reset_index().rename(columns={"alpha": "α", "h2": "h²", "tau2": "τ²"})
+        S += ["## Supplementary Table S20. Semi-synthetic simulation with known truth (development genotypes, post hoc)", "",
+              "y = √h²·g + √(1 − h²)·e + d_group, d_group ~ N(0, τ²) independent of genotype; pilot m = 10; 25 simulated datasets per setting; every genetic cluster with at least 25 lines is the target in turn.", "", md(t), ""]
+    return S
 
 
 if __name__ == "__main__":

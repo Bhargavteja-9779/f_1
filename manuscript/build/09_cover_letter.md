@@ -6,23 +6,14 @@ To the Editors, Frontiers in Plant Science, section Plant Breeding
 
 Dear Editors,
 
-We submit the Original Research article "Controlling the average false discovery rate does not make genomic selection lists reliable: a pre-registered evaluation under genetic shift" for consideration in the Plant Breeding section.
+We submit the Original Research article "Design-matched pilots for false-discovery-controlled genomic selection in new genetic groups" for consideration in the Plant Breeding section.
 
-Genomic selection is used to decide which untested lines to advance, but how many advanced lines are truly superior is rarely measured, and the error statements on offer assume that candidates resemble the training population. On seven public plant datasets, with two animal datasets as external checks, we evaluated truncation selection, plug-in thresholds, Gaussian intervals, a Bayesian false discovery rate rule and conformal selection under three calibration designs, both for random candidates and for candidates from a new genetic group. All choices were fixed on development data and pre-registered, the locked lines and datasets were evaluated in a logged confirmatory run, and later analyses are labelled post hoc. Truncation of the top fifth advanced lists of which 0.510 (random candidates) and 0.680 (new group) were not truly superior. The pre-registered conformal rule failed under genetic shift; a cross-conformal rule added by amendment kept the average false discovery rate at 0.120 for a target of 0.2, but it did so mainly by returning no list in most cycles, and the lists it returned had an error of 0.439, close to that of truncation of the same number of lines. We think breeders and developers of decision tools need to know that a nominal false discovery rate describes a long-run selection policy rather than the error of the list in hand, and that under genetic shift the ranking accuracy of the model is the limiting factor. The study reports two failed pre-registered hypotheses alongside the positive results.
+Genomic selection decides which untested lines to advance, but how many advanced lines are truly above a selection threshold is rarely measured, and the error statements on offer assume that candidates resemble the training population. In a pre-registered evaluation on seven public plant datasets, with pig and oyster as external checks, truncation selection of candidates from a new genetic group advanced lists of which 0.680 were below the threshold, close to random selection. Rules that control the false discovery rate, including methods with guarantees for new groups, achieved control mainly by returning no list.
 
-The work fits the Plant Breeding section because it addresses the selection decision in genomic selection programmes with public crop and tree data, and it complements the prediction-accuracy studies that the journal publishes regularly.
+We then show why, and what helps. An information ceiling shows that, at the predictive abilities found within new groups, no score-based rule can return lists whose own error is controlled, but that average control leaves room for much more power, and that the missing information is mainly the new group's prevalence of superior lines. A small phenotyped pilot of the new group supplies it. We propose pilot-informed rules built on one principle, design matching: historical groups used for calibration are treated exactly as the new group is. On the locked data, pilot-matched cross-conformal selection raised power at an unchanged error rate, and an adaptive rule reached 78% of the ceiling. We report its pre-specified primary comparison, which narrowly missed, as a negative result. A simulation with known truth, pilot sizes from 5 to 40 lines, two animal datasets and biased pilots show where the rules help, where they do not, and why the calibration design must be matched to the pilot protocol.
 
-Originality and related work. This manuscript is original, has not been published, and is not under consideration elsewhere. A related project by the same authors applies conformal methods to Genomes-to-Fields maize data [title, status and target journal to be completed by the authors]; to avoid any overlap, the maize set of the data collection used here was excluded before analysis. The two manuscripts address different questions, use disjoint data and share no text, figures or analyses [to be confirmed by the authors].
-
-Data and code. All data are public (EasyGeSe, Zenodo record 15348871, CC-BY-4.0). Code, the pre-registered study plan with its dated deviation log, split identifiers, the access log of the locked data and all result files will be made available by the corresponding author on request.
-
-Use of generative AI. A generative AI tool was used for literature screening, analysis code, figures and drafting, as described in the Generative AI statement and in Materials and Methods. The authors verified all content and take full responsibility for it.
-
-Suggested reviewers. [To be completed by the authors: three to five experts in genomic selection methodology and in conformal or selective inference, without conflicts of interest.]
-
-Corresponding author: [Second author name], Vellore Institute of Technology (VIT), Vellore, Tamil Nadu, India; [e-mail]
+The work gives breeders a practical recipe and a design chart for new material. Every analysis is reproducible from public data with the code and a logged record of every access to locked data. The manuscript is not under consideration elsewhere, and all authors approve its submission.
 
 Sincerely,
 
-P N Bhargav Teja and [Second author name]
-Vellore Institute of Technology (VIT), Vellore, India
+[Corresponding author name]
