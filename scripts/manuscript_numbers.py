@@ -618,6 +618,9 @@ def r03():
     for (e, m), x in g.groupby(["exp", "m"]):
         N[f"r3g.{e}.m{m}.all.groups"] = str(int(x.target_groups.sum())); N[f"r3g.{e}.m{m}.all.units"] = str(int(x.units.sum()))
         N[f"r3g.{e}.m{m}.all.datasets"] = str(len(x))
+    for exp in ("e15", "e16"):   # R03-06: share of target groups whose group-level FDR exceeds alpha
+        for _, r in pd.read_csv(rel / f"{exp}_summary.csv").iterrows():
+            N[f"r3sg.{exp}.{r.rule}.{ak(r.alpha)}.m{r.m}"] = f"{100 * r.share_groups_fdr_above_alpha:.0f}%"
     for _, r in pd.read_csv(rel / "r03_e2_sizes.csv").iterrows():
         N[f"r3e2.m{r.m}.share"] = f"{100 * r.share_partitions_ge_m_plus_15:.0f}%"
     for _, r in pd.read_csv(rel / "r03_e15_cluster.csv").iterrows():
