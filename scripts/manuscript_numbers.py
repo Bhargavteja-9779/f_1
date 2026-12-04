@@ -488,12 +488,125 @@ def r1():
             N[f"{b}.ne"] = f"{100 * (1 - r.prop_empty):.1f}%"
 
 
+def pilot():
+    """Pilot-informed selection (Amendments 10-11, post hoc) and exploratory experiments A-D.
+    e15.<rule>.a<alpha>.m<m>.*, e15p.<rule>.a.m.*, e15o.m<m>.a.<rule>.*, e15d.<dataset>.<rule>.*, e16.* (as e15),
+    dev.<rule>.a.m<m>.*, sim.h<h2>.t<tau2>.<rule>.a.*, sim.maxfdr.<rule>.a, simnn.*, msz.m<m>.<rule>.a.*, bias.<design>.<rule>.a.*,
+    chart.<dataset>.*"""
+    rel = R / "release"; ex = R / "exploratory"
+    for exp in ("e15", "e16"):
+        f = rel / f"{exp}_summary.csv"
+        if not f.exists():
+            continue
+        for _, r in pd.read_csv(f).iterrows():
+            b = f"{exp}.{r.rule}.{ak(r.alpha)}.m{r.m}"
+            for k in ("FDR", "FDR_lo", "FDR_hi", "power", "power_lo", "power_hi", "cFDR", "PA"):
+                if pd.notna(r[k]):
+                    N[f"{b}.{k.lower()}"] = f3(r[k])
+            N[f"{b}.p_list"] = f"{100 * r.p_list:.0f}%"; N[f"{b}.share_units"] = f"{100 * r.share_units_fdr_above_alpha:.0f}%"
+            N[f"{b}.units"] = str(int(r.units)); N[f"{b}.datasets"] = str(int(r.datasets)); N[f"{b}.median_list"] = f"{r.median_list:g}"
+        f = rel / f"{exp}_paired.csv"
+        for _, r in pd.read_csv(f).iterrows():
+            b = f"{exp}p.{r.rule}.{ak(r.alpha)}.m{r.m}"
+            for k in ("d_power", "d_power_lo", "d_power_hi", "d_fdr", "d_fdr_lo", "d_fdr_hi"):
+                N[f"{b}.{k}"] = f3(r[k])
+            N[f"{b}.ratio"] = f"{r.power_ratio:.2f}"; N[f"{b}.better"] = f"{100 * r.units_better:.0f}%"
+        for _, r in pd.read_csv(rel / f"{exp}_oracle.csv").iterrows():
+            b = f"{exp}o.m{r.m}.{ak(r.alpha)}.{r.rule}"; N[f"{b}.fdr"] = f3(r.FDR); N[f"{b}.power"] = f3(r.power)
+            N[f"{b}.p_list"] = f"{100 * r.p_list:.0f}%"
+        o = pd.read_csv(rel / f"{exp}_oracle.csv")
+        for (m, a), g in o.groupby(["m", "alpha"]):
+            om = g[g.rule == "ORACLE-marginal"].power.iloc[0]
+            for _, r in g.iterrows():
+                N[f"{exp}o.m{m}.{ak(a)}.{r.rule}.share"] = f"{100 * r.power / om:.0f}%"
+        for _, r in pd.read_csv(rel / f"{exp}_by_dataset.csv").iterrows():
+            if r.m == 10:
+                N[f"{exp}d.{r.dataset}.{r.rule}.fdr"] = f3(r.FDR); N[f"{exp}d.{r.dataset}.{r.rule}.power"] = f3(r.power)
+    # development pool (pilot_v6: m 10, 20 with selection differential)
+    f = ex / "pilot_v6_msize.csv.gz"
+    if f.exists():
+        d = pd.read_csv(f); d["hasl"] = d.nsel > 0
+        g = d.groupby(["rule", "alpha", "m"])
+        S = g.agg(fdr=("fdp", "mean"), power=("power", "mean"), p_list=("hasl", "mean"), seldiff=("seldiff", "mean"))
+        S["cfdr"] = d[d.hasl].groupby(["rule", "alpha", "m"]).fdp.mean()
+        for (rule, a, m), r in S.iterrows():
+            b = f"dev.{rule}.{ak(a)}.m{m}"
+            for k in ("fdr", "power", "cfdr", "seldiff"):
+                N[f"{b}.{k}"] = f3(r[k])
+            N[f"{b}.p_list"] = f"{100 * r.p_list:.0f}%"
+        N["dev.partitions.m10"] = f"{len(d[(d.m == 10) & (d.rule == 'TRUNC') & (d.alpha == 0.2)]):,}"
+    # simulation
+    f = ex / "extra_B.csv"
+    if f.exists():
+        S = pd.read_csv(f)
+        for _, r in S.iterrows():
+            b = f"sim.h{r.h2:g}.t{r.tau2:g}.{r.rule}.{ak(r.alpha)}"
+            N[f"{b}.fdr"] = f3(r.FDR); N[f"{b}.power"] = f3(r.power)
+            if pd.notna(r.cFDR):
+                N[f"{b}.cfdr"] = f3(r.cFDR)
+        for (rule, a), g in S.groupby(["rule", "alpha"]):
+            N[f"sim.maxfdr.{rule}.{ak(a)}"] = f3(g.FDR.max()); N[f"sim.minfdr.{rule}.{ak(a)}"] = f3(g.FDR.min())
+        for a in (0.1, 0.2):
+            x = S[S.alpha == a].pivot_table(index=["h2", "tau2"], columns="rule", values="power")
+            rt = x["PPA-PM"] / x["LGO-CS"]
+            N[f"sim.ratio.PPA-PM_LGO-CS.{ak(a)}.min"] = f"{rt.min():.1f}"; N[f"sim.ratio.PPA-PM_LGO-CS.{ak(a)}.max"] = f"{rt.max():.1f}"
+        N["sim.settings"] = str(S[["h2", "tau2"]].drop_duplicates().shape[0])
+        O = pd.read_csv(ex / "extra_B_oracle.csv")
+        for _, r in O.iterrows():
+            b = f"simo.h{r.h2:g}.t{r.tau2:g}.{ak(r.alpha)}"
+            N[f"{b}.power_marg"] = f3(r.power_marg); N[f"{b}.power_cond"] = f3(r.power_cond)
+        N["simo.maxcond.a0.2"] = f3(O[O.alpha == 0.2].power_cond.max())
+    f = ex / "extra_B2_nonnormal.csv"
+    if f.exists():
+        S = pd.read_csv(f)
+        for (rule, a), g in S[S.noise != "normal"].groupby(["rule", "alpha"]):
+            N[f"simnn.maxfdr.{rule}.{ak(a)}"] = f3(g.FDR.max())
+        for _, r in S.iterrows():
+            b = f"simnn.{r.noise}.t{r.tau2:g}.{r.rule}.{ak(r.alpha)}"; N[f"{b}.fdr"] = f3(r.FDR); N[f"{b}.power"] = f3(r.power)
+        c = [r for r in S.rule.unique() if r not in ("TRUNC", "TRUNC-P")]
+        N["simnn.maxfdr.any.a0.2"] = f3(S[(S.noise != "normal") & S.rule.isin(c) & (S.alpha == 0.2)].FDR.max())
+        N["simnn.maxfdr.any.a0.1"] = f3(S[(S.noise != "normal") & S.rule.isin(c) & (S.alpha == 0.1)].FDR.max())
+    f = ex / "extra_C.csv"
+    if f.exists():
+        for _, r in pd.read_csv(f).iterrows():
+            b = f"msz.m{r.m}.{r.rule}.{ak(r.alpha)}"
+            for k in ("FDR", "power", "cFDR", "seldiff"):
+                if pd.notna(r[k]):
+                    N[f"{b}.{k.lower()}"] = f3(r[k])
+            N[f"{b}.p_list"] = f"{100 * r.p_list:.0f}%"
+    f = ex / "extra_D.csv"
+    if f.exists():
+        for _, r in pd.read_csv(f).iterrows():
+            b = f"bias.{r.design}.{r.rule}.{ak(r.alpha)}"
+            for k in ("FDR", "power", "cFDR"):
+                if pd.notna(r[k]):
+                    N[f"{b}.{k.lower()}"] = f3(r[k])
+            N[f"{b}.share"] = f"{100 * r.share_fdp_gt_alpha:.0f}%"
+    f = rel / "design_chart_grid.csv"
+    if f.exists():
+        G = pd.read_csv(f)
+        import glob as _g
+        parts = []
+        for fn in _g.glob(str(rel / "e15" / "*.csv.gz")):
+            try:
+                parts.append(pd.read_csv(fn, usecols=["rule", "alpha", "m", "pa", "n_sup", "m_cand", "dataset"]))
+            except Exception:
+                pass
+        d = pd.concat(parts); d = d[(d.rule == "TRUNC") & (d.alpha == 0.2) & (d.m == 10)]; d["pi"] = d.n_sup / d.m_cand
+        P = d.groupby("dataset").agg(rho=("pa", "median"), pi=("pi", "median"))
+        for ds, r in P.iterrows():
+            N[f"chart.{ds}.rho"] = f"{r.rho:.2f}"; N[f"chart.{ds}.pi"] = f"{r.pi:.2f}"
+            for a in (0.1, 0.2):
+                g = G[G.alpha == a]; i = ((g.rho - r.rho) ** 2 + (g.pi - r.pi) ** 2).idxmin()
+                N[f"chart.{ds}.{ak(a)}.maxpower"] = f"{g.loc[i, 'max_power']:.2f}"
+
+
 def main():
     for sc in ("dev", "release"):
         pooled(sc); s = paired(sc); e5(sc)
         if sc == "release":
             e3(s)
-    dev_only(); e1_strat(); meta(); runtime(); sens_mech(); design_counts(); revision(); e7e8(); list_sizes(); r1()
+    dev_only(); e1_strat(); meta(); runtime(); sens_mech(); design_counts(); revision(); e7e8(); list_sizes(); r1(); pilot()
     OUT.write_text(json.dumps(dict(sorted(N.items())), indent=0, ensure_ascii=False))
     print(f"{len(N)} numbers -> {OUT.relative_to(ROOT)}")
 
