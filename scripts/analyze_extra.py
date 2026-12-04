@@ -19,10 +19,10 @@ pd.set_option("display.width", 220)
 
 
 def summ(d, by):
-    d = d.copy(); d["ne"] = d.nsel > 0
+    d = d.copy(); d["hasl"] = d.nsel > 0
     g = d.groupby(by)
-    s = g.agg(FDR=("fdp", "mean"), power=("power", "mean"), p_list=("ne", "mean"), n=("fdp", "size"))
-    s["cFDR"] = d[d.ne].groupby(by).fdp.mean()
+    s = g.agg(FDR=("fdp", "mean"), power=("power", "mean"), p_list=("hasl", "mean"), n=("fdp", "size"))
+    s["cFDR"] = d[d.hasl].groupby(by).fdp.mean()
     s["share_fdp_gt_alpha"] = d.assign(x=d.fdp > d.alpha).groupby(by).x.mean()
     if "seldiff" in d:
         s["seldiff"] = g.seldiff.mean()
@@ -55,7 +55,7 @@ def exp_B():
         print(x.pivot_table(index=["h2", "tau2"], columns="rule", values="cFDR")[RULES].round(3))
         print(O[O.alpha == a].round(3).to_string(index=False))
     show = ["TRUNC", "LGO-CS", "PM-LGO", "PM-LGO-FE", "PPA-PM"]
-    fig, ax = plt.subplots(2, 3, figsize=(11, 6), sharex=True, constrained_layout=True)
+    fig, ax = plt.subplots(2, 3, figsize=(11, 6), sharex=True, sharey="row", constrained_layout=True)
     x = S[S.alpha == 0.2]; o = O[O.alpha == 0.2]
     for j, h2 in enumerate(sorted(x.h2.unique())):
         for r in show:
@@ -63,12 +63,12 @@ def exp_B():
             ax[0, j].plot(z.tau2, z.power, "-o", ms=4, lw=1.8, color=COL[r], label=r)
             ax[1, j].plot(z.tau2, z.FDR, "-o", ms=4, lw=1.8, color=COL[r])
         z = o[o.h2 == h2].sort_values("tau2")
-        ax[0, j].plot(z.tau2, z.power_marg, "--", lw=1.2, color=COL["ORACLE"], label="oracle (marginal)")
+        ax[0, j].plot(z.tau2, z.power_marg, "--", lw=1.2, color=COL["ORACLE"], label="oracle, marginal (score without pilot)")
         ax[1, j].axhline(0.2, color="#3d3d3a", lw=0.8, ls=":")
         ax[0, j].set_title(f"h² = {h2}", fontsize=10); ax[1, j].set_xlabel("group-offset variance τ²")
         ax[1, j].set_ylim(0, 0.8)
     ax[0, 0].set_ylabel("power"); ax[1, 0].set_ylabel("FDR (target α = 0.2)")
-    ax[0, 2].legend(fontsize=7, frameon=False)
+    h_, l_ = ax[0, 0].get_legend_handles_labels(); fig.legend(h_, l_, loc="outside lower center", ncol=6, fontsize=8, frameon=False)
     for a_ in ax.flat:
         a_.spines[["top", "right"]].set_visible(False)
     fig.savefig(FIG / "extra_B_sim.png", dpi=200); fig.savefig(FIG / "extra_B_sim.pdf")
