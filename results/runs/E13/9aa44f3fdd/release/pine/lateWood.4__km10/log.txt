@@ -1,0 +1,2 @@
+unit E13/pine/lateWood.4/km10: 5280 rows
+wall_seconds: 1.4

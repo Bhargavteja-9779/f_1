@@ -1,0 +1,2 @@
+unit E12/lentil/VEG/km10: 4320 rows
+wall_seconds: 1.0

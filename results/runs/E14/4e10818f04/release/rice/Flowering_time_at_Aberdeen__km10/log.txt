@@ -1,0 +1,2 @@
+unit E14/rice/Flowering_time_at_Aberdeen/km10: 996 rows
+wall_seconds: 2.1

@@ -1,0 +1,2 @@
+unit E13/rice/Florets_per_panicle/subpop: 1440 rows
+wall_seconds: 0.2

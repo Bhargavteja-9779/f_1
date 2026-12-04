@@ -40,10 +40,9 @@ def main():
     tables = [(ROOT / "tables" / "release" / f"{t}.md").read_text().strip() for t in TABLES if (ROOT / "tables" / "release" / f"{t}.md").exists()]
     refs = (B / "06_references.md").read_text().split("\n", 1)[1].strip()
     out = [f"# {title}", "", f"Running title: {running}", "",
-           "P N Bhargav Teja¹ and Ragavan K¹*", "",
-           "¹ School of Computer Science and Engineering (SCOPE), Vellore Institute of Technology, Vellore, Tamil Nadu 632014, India", "",
-           "\\* Correspondence: Ragavan K, ragavan.k@vit.ac.in", "",
-           "E-mail addresses: P N Bhargav Teja, bhargavteja.pn2023@vitstudent.ac.in; Ragavan K, ragavan.k@vit.ac.in", "",
+           "P N Bhargav Teja¹, [Second author name]¹*", "",
+           "¹ Vellore Institute of Technology (VIT), Vellore, Tamil Nadu, India", "",
+           "\\* Correspondence: [Second author name], [e-mail]", "",
            f"Word count (Introduction to Discussion): {words}. Figures: {figs_n}. Tables: {len(tables)}.", "",
            "## Abstract", "", abstract, "", "## Keywords", "", keywords, ""]
     for x in body:
@@ -53,7 +52,7 @@ def main():
         if k in back:
             out += [f"## {k}", "", back[k], ""]
     out += ["## Supplementary material", "",
-            "The Supplementary Material for this article (Supplementary Methods S1–S2, Supplementary Results S1 and Supplementary Tables S1–S16) is provided as a separate file.", ""]
+            "The Supplementary Material for this article (Supplementary Methods S1–S3, Supplementary Results S1 and S3 and Supplementary Tables S1–S20) is provided as a separate file.", ""]
     out += ["## References", "", refs, "", "## Figure captions", "", figs, "", "## Tables", ""]
     for t in tables:
         out += [t, ""]

@@ -1,0 +1,2 @@
+unit E13/rice/Flowering_time_at_Aberdeen/subpop: 1980 rows
+wall_seconds: 0.4

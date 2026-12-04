@@ -1,3 +1,29 @@
+## Session 22 (branch claude/nifty-ritchie-k98icy) — read first
+- ff to optimistic-cori-fzwkbg (session 21; contains all branches). verify_state OK; 42 tests pass; render OK; style_lint 0.
+- Session 17 (same container, GitHub was unreachable) duplicated release E10 locally; stopped, outputs discarded unread; access entries kept in results/test_access_log.csv with a note.
+- USER INSTRUCTION (kept): focus on FATAL/MAJOR/MODERATE issues, not minor.
+- state.json issue counts corrected from issues.csv: open MAJOR 2 (R00-08, R00-09, human-only), MODERATE 0; open MINOR 11.
+- The rewritten manuscript (pilot-informed selection) had not been reviewed: R03 independent review launched (fresh subagent, no author notes) -> REVIEW/review_R03.md + issues.csv round 3. If lost, relaunch with the same brief (statistician + competing researcher; majors focus; spot-check numbers vs results/).
+
+## Session 21 (branch claude/optimistic-cori-fzwkbg) — read first
+- USER: "improvise more, do more and different experiments so reviewers are interested", then write the paper. Reviews stopped.
+- New experiments (all committed; analysis scripts/analyze_extra.py B|C|D; figures scripts/fig_pilot.py -> figures/release/Fig8..Fig12):
+  - A design chart (scripts/design_chart.py): within-group (conditional) power ceiling ~0 for every dataset except pine (0.08 at alpha .2).
+  - B known-truth simulation (scripts/sim_known_truth.py; results/exploratory/sim_v1.csv.gz; extra_B*.csv): all conformal/PPA rules FDR<=alpha in 12 settings; PPA-PM 1.7-4.8x LGO-CS power at alpha .2, gain grows with tau2. B2 non-normal residuals (sim_v2_nonnormal): max FDR 0.161 at alpha .2.
+  - C pilot size m 5..40 (pilot_v5/v6; extra_C.csv): PM-LGO 0.28->0.38, PPA-PM 0.27->0.41, FDR<=0.18; selection differential: PM-LGO highest among FDR rules.
+  - D biased (top-predicted) pilot (scripts/explore_biased_pilot.py; bias_v1; extra_D.csv): unmatched -> PPA-PM FDR 0.345; matched -> 0.198 (design matching principle).
+  - F E16 pig/oyster: Amendment 11 committed before run; scripts/run_e16.py (restart same command: python scripts/run_e16.py; finished jobs skipped); analysis python scripts/analyze_e15.py e16. Then replace the {{E16_PARAGRAPH}} placeholder in manuscript/source/03_results.md with a paragraph using e16.* keys (manuscript_numbers.py pilot() reads e16_*.csv).
+- Manuscript rewritten around pilot-informed selection: new title/abstract, methods section "Pilot-informed selection", results sections (ceiling, dev, E15, simulation, pilot size, biased pilot), discussion section, captions Fig 8-12. Keys: manuscript_numbers.py pilot(). Word count was 15.5k -> condensing first-part sections to <=11.9k (moved detail to manuscript/source/08_supplementary_moved.md).
+- DONE: E16 paragraph, 11,920 words, build: python scripts/manuscript_numbers.py; render_manuscript.py; assemble_manuscript.py; build_supplementary.py; pandoc build/Manuscript.md -> Final_Manuscript.docx (--reference-doc = previous docx); soffice --convert-to pdf.
+
+## Session 20 (branch claude/optimistic-cori-fzwkbg) — read first
+- USER INSTRUCTION: stop review cycles; improve novelty; run experiments (full CPU) until remarkable results; then write the paper.
+- ff to sharp-knuth-vtz61f (session 19, R2 majors closed, final build). Novelty iteration 4 on DEV pool (results/exploratory/pilot_v1..v4.csv.gz; scripts/explore_pilot.py, summarize_pilot.py, oracle_frontier.py, explore_secondary.py):
+  - Oracle ceiling: marginal oracle power 0.374 at FDR 0.199 vs truncation 0.393 at 0.606; knowing group prevalence alone 0.343.
+  - PPA-PM (pilot-prevalence adaptive sizing + pilot-matched LGO scores): alpha 0.2, m 10: power 0.290 vs LGO-CS 0.200 (+45%), FDR 0.147; m 20: 0.306 vs 0.184. Returned-list error ~0.55 (caveat). Covering pilot design and early secondary traits: small/no gain.
+- Amendment 10 (E15) committed before any locked run. E15 running: scripts/run_e15.py (restart same command; finished jobs skipped).
+- Use OMP_NUM_THREADS=1 with 4 workers (BLAS oversubscription made runs 5x slower). User's Mac folder (~/Desktop/f_1) is listed but not offered to cloud sessions (app update needed?).
+
 ## Session 17 (branch claude/practical-keller-7zjib4) — read first
 
 ## STOP POINT session 18 (user stop; continuing in a new account) — read first
@@ -203,5 +229,12 @@
 - analyze_r1.py now has e11() (dev only) writing results/dev/pooled_E11.csv used by manuscript_numbers e11.* keys.
 - Runs need the f_1 environment (zenodo access) for data download.
 
-## Session 19 (2026-12-04)
-Submission zip built: Target_Journal_Submission/Submission_FrontiersPlantSci.zip. No HUMAN BLOCKER for packaging; authors must make repo public, confirm funding/CRediT, and submit. Open: E12 not run; J.5 exit (two minor-only cycles) not met; R2 issues text-fixed but unverified.
+## Session 19 (branch claude/sharp-knuth-vtz61f) — read first
+- Merged pensive-faraday-mkp7ty (session 18). Amendments 7-9 logged before runs; E12 (hCe, hCe-U, FDP bound), E13 (Choi 2026 pooling with pilot), E14 (OptCS-Full) run on release; E12 reproduces E1/E2 exactly.
+- Key results (alpha=q=0.2, new group): hCe FDR 0.000, list 0.1%; hCe-U 0.171, list 22%, cFDR 0.743; FDP bound coverage 73% (RM-CS lists); pilot-CS (b=10) 0.041, list 9.8%; corrected pooling 0.004, list 1.6%; OptCS-Full 0.062, list 17.1%, cFDR 0.368 (LGO-CS 0.439).
+- R02 MAJOR/MODERATE closed after independent verification (REVIEW/verification_R02.md, 15 fixes applied; response_R02.md Addendum 1).
+- Authors per user: P N Bhargav Teja (first), second author placeholder (corresponding), both VIT Vellore; no funding; no competing interests; code on request.
+- Final build: manuscript/Final_Manuscript.docx/.pdf (41 pages), supplementary/Supplementary_Material.docx. Main text 11,961 words (limit 12,000); abstract ~340 words.
+
+## Branch pensive-faraday (parallel "session 19", older base c44f535) merged
+Its finalisation edits (plain title, author block, CRediT, cover letter, 7 refs) were made on the pre-R02 manuscript and are superseded; refs merged by id; scripts/fix_docx_tables.py kept for DOCX table layout.

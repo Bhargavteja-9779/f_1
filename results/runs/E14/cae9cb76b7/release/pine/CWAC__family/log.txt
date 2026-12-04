@@ -1,0 +1,2 @@
+unit E14/pine/CWAC/family: 1104 rows
+wall_seconds: 33.7

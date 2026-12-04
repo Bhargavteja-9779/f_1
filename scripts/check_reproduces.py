@@ -1,7 +1,7 @@
 """Amendment 4 check: E9 rows for direction +1 traits must reproduce E1/E2 rows exactly (same seeds and partitions).
 
-Amendment 5: E10 rows with model GBLUP (all traits) must likewise reproduce E1/E2.
-Usage: python scripts/check_e9_reproduces.py [dev|release] [E9|E10]. Exit code 1 on any mismatch. Writes results/<scope>/e9_reproduction_check.json.
+Amendment 7: E12 truncation/RM-CS rows likewise. Amendment 5: E10 rows with model GBLUP (all traits) must likewise reproduce E1/E2.
+Usage: python scripts/check_e9_reproduces.py [dev|release] [E9|E10|E12]. Exit code 1 on any mismatch. Writes results/<scope>/e9_reproduction_check.json.
 """
 import glob, json, sys
 from pathlib import Path
@@ -24,6 +24,8 @@ if EXP == "E9":
     dirs = pd.read_csv(ROOT / "data/trait_direction.csv")
     pos = dirs[dirs.direction == 1][["dataset", "trait"]]
     e9p = e9.merge(pos, on=["dataset", "trait"])
+elif EXP == "E12":                       # Amendment 7: truncation and RM-CS rows
+    e9p = e9[e9.rule.isin(["truncation", "RM-CS"])].copy()
 else:
     e9p = e9[e9.model == "GBLUP"].copy()
 base = pd.concat([load("E1"), load("E2")], ignore_index=True)

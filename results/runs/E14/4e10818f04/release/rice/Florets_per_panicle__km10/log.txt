@@ -1,0 +1,2 @@
+unit E14/rice/Florets_per_panicle/km10: 1032 rows
+wall_seconds: 2.9

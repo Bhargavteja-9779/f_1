@@ -1,0 +1,2 @@
+unit E12/pine/lateWood.4/family: 4656 rows
+wall_seconds: 2.4

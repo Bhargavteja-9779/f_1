@@ -1,0 +1,2 @@
+unit E12/pine/CWAL/km10: 4800 rows
+wall_seconds: 1.8

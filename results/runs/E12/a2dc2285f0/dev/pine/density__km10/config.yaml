@@ -1,0 +1,10 @@
+exp: "E12"
+ds: "pine"
+release: false
+mode: "full"
+settings: {"R": 100}
+alphas: [0.05, 0.1, 0.2, 0.3]
+qs: [0.1, 0.2, 0.3]
+prereg: "v1+amendment7"
+trait: "density"
+grouping: "km10"

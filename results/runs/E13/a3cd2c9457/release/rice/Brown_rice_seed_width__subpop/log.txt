@@ -1,0 +1,2 @@
+unit E13/rice/Brown_rice_seed_width/subpop: 2220 rows
+wall_seconds: 0.3

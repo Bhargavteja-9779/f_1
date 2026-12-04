@@ -1,0 +1,2 @@
+unit E13/lentil/DTF/km10: 9300 rows
+wall_seconds: 0.9

@@ -1,0 +1,2 @@
+unit E13/rice/Seed_width/km10: 780 rows
+wall_seconds: 0.2

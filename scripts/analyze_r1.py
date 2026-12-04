@@ -17,7 +17,7 @@ from analyze import unit_summary, pooled
 scope = sys.argv[1] if len(sys.argv) > 1 else "dev"
 OUT = ROOT / "results" / scope
 PLANT = ["wheatG", "rice", "pine", "barley", "bean", "lentil", "soybean"]
-MAIN = ["truncation", "plugin", "RM-CS", "LGO-CS", "CS-shared", "bayesFDR", "interval"]
+MAIN = ["truncation", "plugin", "RM-CS", "LGO-CS", "CS-shared", "bayesFDR", "interval", "hCe", "hCe-U"]
 
 
 def load(exp):
@@ -101,5 +101,30 @@ def e11():
     print(p[(p.alpha == 0.2) & (p.q == 0.2)][["design", "rule", "units", "fdr", "fdr_hi", "share_units_ci_above_alpha", "valid", "cfdr"]].round(3).to_string())
 
 
+def e12():
+    """Amendment 7: hCe / hCe-U (Lee & Ren 2025) and the simultaneous FDP bound (delta = 0.1)."""
+    d = load("E12")
+    if d.empty:
+        return
+    rng = np.random.default_rng(20261208)
+    us = unit_summary(d, ["design", "dataset", "trait", "grouping", "rule", "alpha", "q"], rng)
+    us.to_csv(OUT / "unit_summary_E12.csv", index=False)
+    p = pooled(us, ["design", "rule", "alpha", "q"], rng); p.to_csv(OUT / "pooled_E12.csv", index=False)
+    r = d[d.nsel > 0].copy(); r["covered"] = r.fdp <= r.fdp_bound + 1e-12
+    rows = []
+    for (de, ru, a, q), g in r.groupby(["design", "rule", "alpha", "q"]):
+        u = g.groupby(["dataset", "trait", "grouping"]).covered.mean().values
+        bs = rng.choice(u, (2000, len(u))).mean(1)
+        rows.append(dict(design=de, rule=ru, alpha=a, q=q, lists=len(g), units=len(u), coverage=float(u.mean()),
+                         coverage_lo=np.quantile(bs, .025), coverage_hi=np.quantile(bs, .975),
+                         coverage_lists=float(g.covered.mean()), median_bound=float(g.fdp_bound.median()),
+                         median_fdp=float(g.fdp.median())))
+    pd.DataFrame(rows).to_csv(OUT / "e12_fdp_bound.csv", index=False)
+    print("E12", scope)
+    print(p[(p.alpha == 0.2) & (p.q == 0.2)][["design", "rule", "units", "fdr", "fdr_hi", "power", "share_units_ci_above_alpha", "valid", "cfdr", "prop_empty"]].round(3).to_string())
+    x = pd.DataFrame(rows); print(x[(x.alpha == 0.2) & (x.q == 0.2)].round(3).to_string())
+
+
 if __name__ == "__main__":
-    e9(); e10(); e11()
+    for f in sys.argv[2:] or ["e9", "e10", "e11", "e12"]:
+        globals()[f]()

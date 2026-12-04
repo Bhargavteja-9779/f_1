@@ -1,0 +1,2 @@
+unit E14/wheatG/EW/km10: 972 rows
+wall_seconds: 3.3

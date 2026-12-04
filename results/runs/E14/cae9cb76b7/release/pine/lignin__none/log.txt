@@ -1,0 +1,2 @@
+unit E14/pine/lignin/none: 1200 rows
+wall_seconds: 102.4

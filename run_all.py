@@ -31,10 +31,10 @@ FULL = dict(E1=dict(R=100), E2=dict(R=100), E3=dict(R=50, m_local=(10, 20)), E4=
             # Amendment 5 (post hoc, review R01): E1+E2 with GBLUP (reproduction + predictive ability) and GBLUP-PC
             E10=dict(R=100, models=("GBLUP", "GBLUP-PC"), n_pc=5),
             # Amendment 6 (post hoc, review R01-13; development data only): fixed vs re-drawn candidate cohort
-            E11=dict(R=100))
+            E11=dict(R=100), E12=dict(R=100), E13=dict(R=100), E14=dict(R=100))
 QUICK = dict(E1=dict(R=2), E2=dict(R=2), E3=dict(R=2, m_local=(10,)), E4=dict(R=1, ntraits=1, models=("GBLUP", "RKHS", "LightGBM")),
              E5=dict(R=1, h2=(0.5,), arch=("qtl",)), E6=dict(R=2), E7=dict(R=2, fracs=(0.05, 0.2)), E8=dict(R=1, h2=(0.5,), arch=("qtl",)), E9=dict(R=2),
-             E10=dict(R=2, models=("GBLUP", "GBLUP-PC"), n_pc=5), E11=dict(R=2))
+             E10=dict(R=2, models=("GBLUP", "GBLUP-PC"), n_pc=5), E11=dict(R=2), E12=dict(R=2), E13=dict(R=2), E14=dict(R=2))
 
 
 def commit():
@@ -94,7 +94,7 @@ def run_unit(u):
     exp, ds, release, S, mode = u["exp"], u["ds"], u["release"], u["cfg"], u["mode"]
     reason = u.get("reason", "")
     cfg = dict(exp=exp, ds=ds, release=release, mode=mode, settings=S, alphas=E.ALPHAS, qs=E.QS,
-               prereg={"E4": "v1+amendment1+amendment2", "E7": "v1+amendment3", "E8": "v1+amendment3", "E9": "v1+amendment4", "E10": "v1+amendment5", "E11": "v1+amendment6"}.get(exp, "v1+amendment1"))
+               prereg={"E4": "v1+amendment1+amendment2", "E7": "v1+amendment3", "E8": "v1+amendment3", "E9": "v1+amendment4", "E10": "v1+amendment5", "E11": "v1+amendment6", "E12": "v1+amendment7", "E13": "v1+amendment8", "E14": "v1+amendment9"}.get(exp, "v1+amendment1"))
     h = chash(cfg); root = RUNS if mode == "full" else ROOT / "results" / "quick"
     base = root / exp / h / ("release" if release else "dev") / ds
     part = "full" if release else "dev"
@@ -120,8 +120,8 @@ def run_unit(u):
         for ti, t in tidx:
             if u.get("trait_idx") is not None and ti != u["trait_idx"]:
                 continue
-            gl = ([("none", None)] if exp in ("E1", "E4", "E5", "E8", "E11") else list(groupings(ds, b, "E2" if exp in ("E9", "E10") else exp).items()))
-            if exp in ("E7", "E9", "E10"):
+            gl = ([("none", None)] if exp in ("E1", "E4", "E5", "E8", "E11") else list(groupings(ds, b, "E2" if exp in ("E9", "E10", "E12", "E13", "E14") else exp).items()))
+            if exp in ("E7", "E9", "E10", "E12", "E14"):
                 gl = [("none", None)] + gl
             for gname, grp in gl:
                 unitdir = base / f"{t}__{gname}"
@@ -136,6 +136,12 @@ def run_unit(u):
                     rows = _run_e12(exp, ds, ti, y, ok, b, grp, gname, S, locked_mask)
                 elif exp == "E11":
                     rows = _run_e11(ds, ti, y, ok, b, S)
+                elif exp == "E14":
+                    rows = _run_e14(ds, ti, y, ok, b, grp, gname, S, locked_mask)
+                elif exp == "E13":
+                    rows = _run_e13(ds, ti, y, ok, b, grp, gname, S, locked_mask)
+                elif exp == "E12":
+                    rows = _run_e12x(ds, ti, y, ok, b, grp, gname, S, locked_mask)
                 elif exp == "E3":
                     rows = _run_e3(ds, ti, y, ok, b, grp, gname, S, locked_mask)
                 elif exp == "E4":
@@ -223,6 +229,118 @@ def _run_e12_model(ds, ti, y, ok, b, grp, gname, S, locked_mask, e_idx, model, X
             rows += E.run_replicate(b, y, tr, ca, te, model=model, X=Xm, shared_ca=sh, tag=tag)
             rows += _lgo(b, y, N, te, grp, e_idx, ds, ti, r, tr, dict(tag), model=model, X=Xm)
     return rows
+
+
+def _run_e12x(ds, ti, y, ok, b, grp, gname, S, locked_mask, delta=0.1):
+    """E12 (Amendment 7): E1/E2 partitions (same seeds); hCe / hCe-U (Lee & Ren 2025) on the RM-CS calibration
+    lines, and a simultaneous (1 - delta) FDP upper bound for truncation, RM-CS, hCe and hCe-U lists."""
+    from gscs.hierarchical import hce_select, fdp_upper_bound, dkw_lambda
+    rows = []; e_idx = 1 if grp is None else 2
+    for r in range(S["R"]):
+        rng = np.random.default_rng(E.seed_for(e_idx, ds, ti, r))
+        if grp is None:
+            tr, ca, te = E.e1_split(b, ok, rng, locked_mask=locked_mask)
+            gc, gt = b["atoms"][ca], b["atoms"][te]; tag = dict(rep=r, design="random")
+        else:
+            sp = E.e2_split(grp, ok, rng, "family" if gname == "family" else "group", locked_mask=locked_mask)
+            if sp is None:
+                continue
+            tr, ca, sh, te, tg = sp
+            gc, gt = grp[ca], grp[te]; tag = dict(rep=r, design="newgroup", target=tg)
+        t0 = time.time()
+        P, info = E.score_models("GBLUP", b["K"], None, tr, {"ca": ca, "te": te}, y)
+        mu_te, mu_ca = np.asarray(P["te"][0], float), np.asarray(P["ca"][0], float)
+        urng = np.random.default_rng(E.seed_for(e_idx, ds, ti, r) + 777_777); U = urng.uniform()
+        lam = dkw_lambda(delta, len(ca), len(te))
+        for q in E.QS:
+            c = float(np.quantile(y[tr], 1 - q))
+            for a in E.ALPHAS:
+                R0 = E.apply_rules(y[te], P["te"], y[ca], P["ca"], c, a, q, {})
+                L = {"truncation": R0["truncation"], "RM-CS": R0["RM-CS"]}
+                L["hCe"], ev = hce_select(mu_ca, y[ca], gc, mu_te, c, a, test_groups=gt, return_evalues=True)
+                L["hCe-U"] = E_ebh(ev / U, a)
+                for rule, sel in L.items():
+                    f, pw, n, sd = E.metrics(sel, y[te], c, y[te])
+                    bd = fdp_upper_bound(y[ca], mu_ca, mu_te, c, sel, delta, lam=lam)
+                    rows.append(dict(rule=rule, alpha=a, q=q, fdp=f, power=pw, nsel=n, seldiff=sd, fdp_bound=bd,
+                                     n_sup=int((y[te] > c).sum()), m=len(te), n_cal=len(ca), n_tr=len(tr),
+                                     n_cal_groups=len(np.unique(gc)), model="GBLUP", sec=time.time() - t0, **info, **tag))
+    return rows
+
+
+def _run_e13(ds, ti, y, ok, b, grp, gname, S, locked_mask):
+    """E13 (Amendment 8): E2 partitions; a random pilot of b lines of the target group is phenotyped and removed
+    from the candidates; Choi (2026) pilot-only, uncorrected and corrected pooling vs RM-CS and truncation."""
+    from gscs.pooling import pooled_select
+    rows = []
+    for r in range(S["R"]):
+        rng = np.random.default_rng(E.seed_for(2, ds, ti, r))
+        sp = E.e2_split(grp, ok, rng, "family" if gname == "family" else "group", locked_mask=locked_mask)
+        if sp is None:
+            continue
+        tr, ca, sh, te, tg = sp
+        prng = np.random.default_rng(E.seed_for(2, ds, ti, r) + 888_888)
+        perm = prng.permutation(te)
+        P, info = E.score_models("GBLUP", b["K"], None, tr, {"ca": ca, "te": te}, y)
+        mu = dict(zip(te, np.asarray(P["te"][0], float))); mu_ca = np.asarray(P["ca"][0], float)
+        for bb in (10, 20):
+            if len(te) < bb + 5:
+                continue
+            pil, cand = perm[:bb], np.sort(perm[bb:])
+            s_p = np.array([mu[i] for i in pil]); s_c = np.array([mu[i] for i in cand])
+            for q in E.QS:
+                c = float(np.quantile(y[tr], 1 - q))
+                for a in E.ALPHAS:
+                    L = {"truncation": E.S.truncation(s_c, q), "RM-CS": E.S.cs(y[ca], mu_ca, s_c, c, a)}
+                    for mode, name in (("pilot_only", "pilot-CS"), ("matched", "pooled"), ("corrected", "pooled-corr")):
+                        L[name] = pooled_select(y[ca], mu_ca, y[pil], s_p, s_c, c, a, mode=mode)
+                    for rule, sel in L.items():
+                        f, pw, n, sd = E.metrics(np.asarray(sel, bool), y[cand], c, y[cand])
+                        rows.append(dict(rule=rule, alpha=a, q=q, fdp=f, power=pw, nsel=n, seldiff=sd, pilot=bb,
+                                         n_sup=int((y[cand] > c).sum()), m=len(cand), n_cal=len(ca), n_tr=len(tr),
+                                         model="GBLUP", rep=r, design=f"newgroup_pilot{bb}", target=tg, **info))
+    return rows
+
+
+def _bh(p, a):
+    p = np.asarray(p, float); m = p.size; sel = np.zeros(m, bool)
+    if m == 0:
+        return sel
+    o = np.argsort(p); ok = p[o] <= a * np.arange(1, m + 1) / m
+    if ok.any():
+        sel[o[: np.nonzero(ok)[0].max() + 1]] = True
+    return sel
+
+
+def _run_e14(ds, ti, y, ok, b, grp, gname, S, locked_mask):
+    """E14 (Amendment 9): OptCS-Full (Bai & Jin 2026, Alg. 2) on the LGO-CS labelled lines, E1/E2 partitions."""
+    from gscs.optcs import optcs_full_select
+    rows = []; e_idx = 1 if grp is None else 2
+    for r in range(S["R"]):
+        rng = np.random.default_rng(E.seed_for(e_idx, ds, ti, r))
+        if grp is None:
+            tr, ca, te = E.e1_split(b, ok, rng, locked_mask=locked_mask); N = np.r_[tr, ca]; tag = dict(rep=r, design="random")
+        else:
+            sp = E.e2_split(grp, ok, rng, "family" if gname == "family" else "group", locked_mask=locked_mask)
+            if sp is None:
+                continue
+            tr, ca, sh, te, tg = sp; N = np.r_[tr, ca, sh]; tag = dict(rep=r, design="newgroup", target=tg)
+        t0 = time.time()
+        for q in E.QS:
+            c = float(np.quantile(y[tr], 1 - q))
+            _, det = optcs_full_select(b["K"], y, N, te, c, 0.5, return_details=True)
+            for a in E.ALPHAS:
+                sel = _bh(det["pvalues"], a)
+                f, pw, n, sd = E.metrics(sel, y[te], c, y[te])
+                rows.append(dict(rule="OptCS-Full", alpha=a, q=q, fdp=f, power=pw, nsel=n, seldiff=sd,
+                                 n_sup=int((y[te] > c).sum()), m=len(te), n_cal=len(N), n_tr=len(N), model="GBLUP",
+                                 sec=time.time() - t0, **tag))
+    return rows
+
+
+def E_ebh(e, a):
+    from gscs.hierarchical import ebh
+    return ebh(e, a)
 
 
 def _lgo(b, y, N, te, grp, e_idx, ds, ti, r, tr, tag, model="GBLUP", X=None):

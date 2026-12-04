@@ -1,0 +1,2 @@
+unit E14/pine/CWAC/none: 1200 rows
+wall_seconds: 81.5
