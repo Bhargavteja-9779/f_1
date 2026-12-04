@@ -10,13 +10,14 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from oracle_frontier import curves      # noqa: E402
 
 OUT = ROOT / "results" / "release"
+EXP = sys.argv[1] if len(sys.argv) > 1 else "e15"
 U = ["dataset", "trait", "grouping"]
 RULES = ["TRUNC", "TRUNC-P", "LOCAL", "LGO-CS", "OFF-LGO", "PM-LGO", "PM-LGO-FE", "EB-FDR", "PB-FDR", "PPA", "PPA-PM"]
 B = 2000
 
 
 def load():
-    fs = sorted(glob.glob(str(OUT / "e15" / "*.csv.gz")))
+    fs = sorted(glob.glob(str(OUT / EXP / "*.csv.gz")))
     parts = []
     for f in fs:
         try:
@@ -61,7 +62,7 @@ def main():
                          share_units_fdr_above_alpha=(u.fdp > a).mean(), share_groups_fdr_above_alpha=(grp > a).mean(), PA=u.pa.mean(),
                          valid=bool(u.fdp.mean() <= a and hi <= a + 0.02)))
     S = pd.DataFrame(rows); S["o"] = S.rule.map({r: i for i, r in enumerate(RULES)})
-    S = S.sort_values(["m", "alpha", "o"]).drop(columns="o"); S.to_csv(OUT / "e15_summary.csv", index=False)
+    S = S.sort_values(["m", "alpha", "o"]).drop(columns="o"); S.to_csv(OUT / f"{EXP}_summary.csv", index=False)
 
     P = []
     for m in sorted(d.m.unique()):
@@ -75,11 +76,11 @@ def main():
                 P.append(dict(rule=r, vs="LGO-CS", alpha=a, m=m, units=len(dp), d_power=dp.mean(), d_power_lo=lo, d_power_hi=hi,
                               power_ratio=j.power.mean() / j.power_lgo.mean(), d_fdr=df.mean(), d_fdr_lo=flo, d_fdr_hi=fhi,
                               units_better=(dp > 0).mean()))
-    P = pd.DataFrame(P); P.to_csv(OUT / "e15_paired.csv", index=False)
+    P = pd.DataFrame(P); P.to_csv(OUT / f"{EXP}_paired.csv", index=False)
 
     D = d[d.alpha == 0.2].groupby(["m", "dataset", "rule"]).agg(FDR=("fdp", "mean"), power=("power", "mean"),
                                                                    p_list=("nonempty", "mean"), PA=("pa", "mean")).reset_index()
-    D.to_csv(OUT / "e15_by_dataset.csv", index=False)
+    D.to_csv(OUT / f"{EXP}_by_dataset.csv", index=False)
 
     O = []
     key = U + ["target", "rep"]
@@ -98,14 +99,14 @@ def main():
             for r in ["LGO-CS", "PM-LGO", "PPA", "PPA-PM", "TRUNC"]:
                 g = d[(d.rule == r) & (d.alpha == a) & (d.m == m)].merge(base[key], on=key)
                 O.append(dict(m=m, alpha=a, rule=r, FDR=g.fdp.mean(), power=g.power.mean(), p_list=g.nonempty.mean()))
-    O = pd.DataFrame(O); O.to_csv(OUT / "e15_oracle.csv", index=False)
+    O = pd.DataFrame(O); O.to_csv(OUT / f"{EXP}_oracle.csv", index=False)
 
     s = S[(S.rule == "PPA-PM") & (S.alpha == 0.2) & (S.m == 10)].iloc[0]
     p = P[(P.rule == "PPA-PM") & (P.alpha == 0.2) & (P.m == 10)].iloc[0]
     h = dict(files=nfiles, units=int(s.units), datasets=int(s.datasets), fdr=s.FDR, fdr_ci=[s.FDR_lo, s.FDR_hi],
              d_power=p.d_power, d_power_ci=[p.d_power_lo, p.d_power_hi], power_ratio=p.power_ratio,
              supported=bool(p.d_power_lo > 0 and s.FDR <= 0.2 and s.FDR_hi <= 0.22))
-    json.dump(h, open(OUT / "e15_h10.json", "w"), indent=2, default=float)
+    json.dump(h, open(OUT / f"{EXP}_h10.json", "w"), indent=2, default=float)
     pd.set_option("display.width", 220)
     print(S.round(3).to_string(index=False)); print(); print(P.round(3).to_string(index=False)); print()
     print(O.round(3).to_string(index=False)); print(); print(json.dumps(h, indent=2, default=float))
