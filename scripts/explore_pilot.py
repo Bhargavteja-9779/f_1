@@ -164,7 +164,8 @@ def one_partition(K, y, grp, T, N, m, rng, kfold=10, design="random"):
     def add(rule, sel, score=None):
         f, p, n = metrics(sel, yC, c)
         pa = float(np.corrcoef(score, yC)[0, 1]) if score is not None and np.std(score) > 0 else np.nan
-        rows.append(dict(rule=rule, fdp=f, power=p, nsel=n, pa=pa, n_sup=int((yC > c).sum()), m_cand=len(C)))
+        sd = (float(yC[sel].mean() - yC.mean()) / float(yC.std())) if n and yC.std() > 0 else 0.0   # selection differential (candidate SD units)
+        rows.append(dict(rule=rule, fdp=f, power=p, nsel=n, pa=pa, n_sup=int((yC > c).sum()), m_cand=len(C), seldiff=sd))
 
     # truncation
     muN = fit_pred(K, y, N, [C, PT])
