@@ -165,7 +165,8 @@ def one_partition(K, y, grp, T, N, m, rng, kfold=10, design="random"):
         f, p, n = metrics(sel, yC, c)
         pa = float(np.corrcoef(score, yC)[0, 1]) if score is not None and np.std(score) > 0 else np.nan
         sd = (float(yC[sel].mean() - yC.mean()) / float(yC.std())) if n and yC.std() > 0 else 0.0   # selection differential (candidate SD units)
-        rows.append(dict(rule=rule, fdp=f, power=p, nsel=n, pa=pa, n_sup=int((yC > c).sum()), m_cand=len(C), seldiff=sd))
+        rows.append(dict(rule=rule, fdp=f, power=p, nsel=n, pa=pa, n_sup=int((yC > c).sum()), m_cand=len(C), seldiff=sd,
+                         n_sup_pilot=int((y[PT] > c).sum()), ntp=int((yC[sel] > c).sum()) if n else 0))   # Amendment 12: pilot credit
 
     # truncation
     muN = fit_pred(K, y, N, [C, PT])
@@ -178,6 +179,11 @@ def one_partition(K, y, grp, T, N, m, rng, kfold=10, design="random"):
             add(r, s, sc); rows[-1]["alpha"] = a
         sel, _ = conformal_selection(y[PT], muN[1], muN[0], c, a)
         add("LOCAL", sel, muN[0]); rows[-1]["alpha"] = a
+    # Amendment 12 (R03-07): truncation with the pilot in training, list size = pilot prevalence x candidates
+    kP = int(round(float((y[PT] > c).mean()) * len(C)))
+    selPS = np.zeros(len(C), bool); selPS[np.argsort(-muP)[:kP]] = True
+    for a in ALPHAS:
+        add("TRUNC-PPS", selPS, muP); rows[-1]["alpha"] = a
 
     # folds over groups of N
     gN = grp[N]; ug = rng.permutation(np.unique(gN)); kf = min(kfold, len(ug))
@@ -190,6 +196,15 @@ def one_partition(K, y, grp, T, N, m, rng, kfold=10, design="random"):
     for a in ALPHAS:
         sel, _ = cross_conformal_selection(y[N], mu_own, mu_te, foldN, c, a)
         add("LGO-CS", sel, mu_te.mean(0)); rows[-1]["alpha"] = a
+    # Amendment 12 (R03-07): LGO-CS with the target pilot in every fold's training set (same folds, no calibration
+    # pilots): isolates the effect of design matching from the effect of the extra target phenotypes.
+    mu_ownP = np.zeros(len(N)); mu_teP = np.zeros((kf, len(C)))
+    for f in range(kf):
+        tr, ca = np.r_[N[foldN != f], PT], N[foldN == f]
+        a_, b_ = fit_pred(K, y, tr, [ca, C]); mu_ownP[foldN == f] = a_; mu_teP[f] = b_
+    for a in ALPHAS:
+        sel, _ = cross_conformal_selection(y[N], mu_ownP, mu_teP, foldN, c, a)
+        add("LGO-CS-P", sel, mu_teP.mean(0)); rows[-1]["alpha"] = a
 
     # Empirical-Bayes group-offset model from leave-group-out residuals of the historical groups:
     # residual of line i in group g = d_g + e_i, d_g ~ N(0, tau2), e_i ~ N(0, s2w).
