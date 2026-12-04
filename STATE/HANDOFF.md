@@ -1,3 +1,10 @@
+## Session 22 (branch claude/nifty-ritchie-k98icy) — read first
+- ff to optimistic-cori-fzwkbg (session 21; contains all branches). verify_state OK; 42 tests pass; render OK; style_lint 0.
+- Session 17 (same container, GitHub was unreachable) duplicated release E10 locally; stopped, outputs discarded unread; access entries kept in results/test_access_log.csv with a note.
+- USER INSTRUCTION (kept): focus on FATAL/MAJOR/MODERATE issues, not minor.
+- state.json issue counts corrected from issues.csv: open MAJOR 2 (R00-08, R00-09, human-only), MODERATE 0; open MINOR 11.
+- The rewritten manuscript (pilot-informed selection) had not been reviewed: R03 independent review launched (fresh subagent, no author notes) -> REVIEW/review_R03.md + issues.csv round 3. If lost, relaunch with the same brief (statistician + competing researcher; majors focus; spot-check numbers vs results/).
+
 ## Session 21 (branch claude/optimistic-cori-fzwkbg) — read first
 - USER: "improvise more, do more and different experiments so reviewers are interested", then write the paper. Reviews stopped.
 - New experiments (all committed; analysis scripts/analyze_extra.py B|C|D; figures scripts/fig_pilot.py -> figures/release/Fig8..Fig12):

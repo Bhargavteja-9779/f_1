@@ -1,6 +1,6 @@
 {
   "phase": "P6_review_R1_revision",
-  "step": "pilot_paper_built",
+  "step": "J.R3_review",
   "status": "in_progress",
   "completed_steps": [
     "C.1",
@@ -22,15 +22,15 @@
     "J.R0",
     "J.R1"
   ],
-  "next_action": "Session 21 complete: experiments A-D, B2, E16 done; manuscript rewritten and built (manuscript/Final_Manuscript.docx/.pdf, supplementary/Supplementary_Material.docx). Remaining: human items (author names, figure files upload); optional: page-by-page visual check of the PDF, figure count (12) could be reduced by moving old Figs 4/6 to the supplement.",
+  "next_action": "Read STATE/HANDOFF.md 'Session 22'. USER: focus on FATAL/MAJOR/MODERATE issues. R03 independent review (statistician + competitor) of the rewritten pilot-informed manuscript -> REVIEW/review_R03.md, issues.csv round 3. Then author mode: fix all FATAL/MAJOR/MODERATE R03 issues (new experiments where needed, amendments before any locked run), re-render/build, response_R03.md, independent verifier closes. Then next review rounds (R5 data, R7 competitor, R10 AE, R11 rejector, R12 integrity). Human-only: R00-08 prereg deposit, R00-09 sibling disclosure, author names, figure upload.",
   "target_journal": "Frontiers in Plant Science (section TBD with topic)",
   "topic": "Error-controlled (FDR) selection of breeding candidates from genomic predictions via conformal selection, robust to relatedness/population shift between training and candidate sets",
   "method": "Conformal selection (Jin & Candes 2023) with relationship-matched (group-disjoint) calibration; GBLUP/RKHS/LightGBM scores; baselines truncation, plug-in, interval, Bayesian FDR, shared-calibration CS, relatedness-weighted CS",
   "datasets": "EasyGeSe (Zenodo 15348871, CC-BY-4.0): development wheatG, rice, pine; locked barley, bean, lentil, soybean; external pig, oyster (maize excluded: sibling overlap); real groups rice subpopulations, pine families",
-  "review_round": 1,
+  "review_round": 3,
   "open_fatal": 0,
-  "open_major": 7,
-  "open_moderate": 8,
+  "open_major": 2,
+  "open_moderate": 0,
   "novelty_iteration": 3,
   "benchmark_score": 39,
   "benchmark_gate_passed": true,
@@ -39,5 +39,5 @@
   "session_seq": 22,
   "working_branch": "claude/nifty-ritchie-k98icy",
   "last_commit": null,
-  "updated_utc": "2026-12-04T08:35:10Z"
+  "updated_utc": "2026-12-04T08:36:09Z"
 }
