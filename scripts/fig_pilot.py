@@ -56,5 +56,17 @@ def bias():
     fig.savefig(FIG / "pilot_bias.png", dpi=200); fig.savefig(FIG / "pilot_bias.pdf")
 
 
+def release_copies():
+    """Copies under the manuscript figure numbers (figures/release/Fig8..Fig12, png/pdf/tiff)."""
+    import shutil
+    from PIL import Image
+    m = {"design_chart": "Fig8_design_chart", "pilot_e15": "Fig9_pilot_locked", "extra_B_sim": "Fig10_simulation",
+         "extra_C_pilotsize": "Fig11_pilot_size", "pilot_bias": "Fig12_biased_pilot"}
+    for src, dst in m.items():
+        for ext in ("png", "pdf"):
+            shutil.copy(FIG / f"{src}.{ext}", FIG / "release" / f"{dst}.{ext}")
+        Image.open(FIG / f"{src}.png").convert("RGB").save(FIG / "release" / f"{dst}.tiff", compression="tiff_lzw", dpi=(200, 200))
+
+
 if __name__ == "__main__":
-    e15(); bias(); print("ok")
+    e15(); bias(); release_copies(); print("ok")
