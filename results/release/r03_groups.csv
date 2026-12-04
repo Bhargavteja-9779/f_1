@@ -1,0 +1,15 @@
+exp,m,dataset,units,target_groups,partitions,median_candidates
+e15,10,barley,2,10,200,143.5
+e15,10,bean,5,10,500,32.5
+e15,10,lentil,5,6,300,28.5
+e15,10,pine,17,2,340,18.5
+e15,10,soybean,2,5,100,43.0
+e15,20,barley,2,10,200,133.5
+e15,20,bean,5,6,300,26.0
+e15,20,lentil,5,5,250,19.0
+e15,20,pine,2,1,20,15.0
+e15,20,soybean,2,5,100,33.0
+e16,10,oyster,1,5,50,46.0
+e16,10,pig,1,10,100,147.0
+e16,20,oyster,1,4,40,40.5
+e16,20,pig,1,10,100,137.0
