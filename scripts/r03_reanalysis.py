@@ -154,5 +154,47 @@ def main():
         print(f); print(pd.read_csv(OUT / f"{f}.csv").round(3).to_string(index=False)); print()
 
 
+def ratio_boot(g, col, cl, rng):
+    """Partition-weighted mean of col with a cluster bootstrap over cl (ratio of resampled sums)."""
+    g = g.dropna(subset=[col]); k = pd.factorize(g[cl].astype(str).agg("|".join, axis=1))[0]
+    s = np.bincount(k, weights=g[col].values); n = np.bincount(k).astype(float)
+    i = rng.integers(0, len(s), (B, len(s))); bs = s[i].sum(1) / n[i].sum(1)
+    return g[col].mean(), *np.percentile(bs, [2.5, 97.5])
+
+
+def dev_ci():
+    """R03-03: cluster-bootstrap intervals (clusters = distinct target groups; in simulation dataset x target) for the
+    development-pool and simulation estimates, and the share of clusters whose FDR exceeds alpha."""
+    rng = np.random.default_rng(20261206); EX = ROOT / "results" / "exploratory"
+    specs = {"B": ("sim_v1.csv.gz", ["h2", "tau2"], ["dataset", "target"]),
+             "B2": ("sim_v2_nonnormal.csv.gz", ["noise", "tau2"], ["dataset", "target"]),
+             "C": (["pilot_v5_msize.csv.gz", "pilot_v6_msize.csv.gz"], ["m"], ["dataset", "grouping", "target"]),
+             "D": ("bias_v1.csv.gz", ["design"], ["dataset", "grouping", "target"]),
+             "v7": ("pilot_v7.csv", ["m"], ["dataset", "grouping", "target"])}
+    for name, (fs, by, cl) in specs.items():
+        fs = [fs] if isinstance(fs, str) else fs
+        if not all((EX / f).exists() for f in fs):
+            continue
+        d = pd.concat([pd.read_csv(EX / f) for f in fs], ignore_index=True)
+        if name == "C":
+            d = d.drop_duplicates(["rule", "alpha", "dataset", "trait", "grouping", "target", "m", "rep"])
+        rows = []
+        for key, g in d.groupby(by + ["rule", "alpha"]):
+            r = dict(zip(by + ["rule", "alpha"], key))
+            r["FDR"], r["FDR_lo"], r["FDR_hi"] = ratio_boot(g, "fdp", cl, rng)
+            r["power"], r["power_lo"], r["power_hi"] = ratio_boot(g, "power", cl, rng)
+            cm = g.groupby(cl).fdp.mean(); r["clusters"] = len(cm); r["share_clusters_fdr_above_alpha"] = float((cm > r["alpha"]).mean())
+            r["valid"] = bool(r["FDR"] <= r["alpha"] and r["FDR_hi"] <= r["alpha"] + 0.02)
+            if "n_sup_pilot" in g:   # Amendment 12: pilot-credited power (all superior lines of the group, pilot included)
+                tot = g.n_sup + g.n_sup_pilot; ok = tot > 0
+                r["power_pilot_credit"] = float(((g.ntp + g.n_sup_pilot)[ok] / tot[ok]).mean())
+            rows.append(r)
+        pd.DataFrame(rows).to_csv(EX / f"r03_ci_{name}.csv", index=False)
+        print(name, len(rows), "rows")
+
+
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 1 and sys.argv[1] == "dev":
+        dev_ci()
+    else:
+        main()

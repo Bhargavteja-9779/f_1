@@ -601,12 +601,67 @@ def pilot():
                 N[f"chart.{ds}.{ak(a)}.maxpower"] = f"{g.loc[i, 'max_power']:.2f}"
 
 
+def r03():
+    """Review R03 reanalysis (post hoc; scripts/r03_reanalysis.py).
+    r3g.<exp>.m<m>.<dataset|all>.<units|groups|median_cand>; r3e2.m<m>.share; r3c.<rule>.a.m.<fdr|fdr_glo|fdr_ghi|power|power_glo|power_ghi|fdr_dsw|power_dsw|uviol|valid>;
+    r3p.<rule>.a.m.<p_boot|p_holm|p_sign|ds_gain|d_power_dsw>; r3o.m.a.<score>.<cond_share|cond_power|marg_power|PPA-PM_share|...>;
+    r3x.<B|B2|C|D|v7>.<setting>.<rule>.a.<fdr|fdr_lo|fdr_hi|power|power_lo|power_hi|valid|gshare|pcredit>"""
+    rel = R / "release"; ex = R / "exploratory"
+    words = {True: "met", False: "not met"}
+    f = rel / "r03_groups.csv"
+    if not f.exists():
+        return
+    g = pd.read_csv(f)
+    for _, r in g.iterrows():
+        b = f"r3g.{r.exp}.m{r.m}.{r.dataset}"; N[f"{b}.units"] = str(int(r.units)); N[f"{b}.groups"] = str(int(r.target_groups))
+        N[f"{b}.median_cand"] = f"{r.median_candidates:g}"
+    for (e, m), x in g.groupby(["exp", "m"]):
+        N[f"r3g.{e}.m{m}.all.groups"] = str(int(x.target_groups.sum())); N[f"r3g.{e}.m{m}.all.units"] = str(int(x.units.sum()))
+        N[f"r3g.{e}.m{m}.all.datasets"] = str(len(x))
+    for _, r in pd.read_csv(rel / "r03_e2_sizes.csv").iterrows():
+        N[f"r3e2.m{r.m}.share"] = f"{100 * r.share_partitions_ge_m_plus_15:.0f}%"
+    for _, r in pd.read_csv(rel / "r03_e15_cluster.csv").iterrows():
+        b = f"r3c.{r.rule}.{ak(r.alpha)}.m{r.m}"
+        for k, v in (("fdr", r.FDR), ("fdr_glo", r.FDR_glo), ("fdr_ghi", r.FDR_ghi), ("power", r.power), ("power_glo", r.power_glo),
+                     ("power_ghi", r.power_ghi), ("fdr_dsw", r.FDR_dsw), ("power_dsw", r.power_dsw)):
+            N[f"{b}.{k}"] = f3(v)
+        N[f"{b}.uviol"] = f"{100 * r.share_units_ci_above_alpha:.1f}%"; N[f"{b}.valid"] = words[bool(r.valid_full)]
+        N[f"{b}.groups"] = str(int(r.target_groups))
+    for _, r in pd.read_csv(rel / "r03_e15_paired.csv").iterrows():
+        b = f"r3p.{r.rule}.{ak(r.alpha)}.m{r.m}"
+        N[f"{b}.p_boot"] = fp(r.p_boot); N[f"{b}.p_holm"] = fp(r.p_holm20); N[f"{b}.p_sign"] = f"{r.p_sign_exact:.3f}"
+        N[f"{b}.ds_gain"] = str(int(r.datasets_gain)); N[f"{b}.datasets"] = str(int(r.datasets)); N[f"{b}.d_power_dsw"] = f3(r.d_power_dsw)
+    for _, r in pd.read_csv(rel / "r03_ceiling.csv").iterrows():
+        b = f"r3o.m{r.m}.{ak(r.alpha)}.{r.score}"
+        N[f"{b}.cond_share"] = f"{100 * r.cond_share_nonzero:.0f}%"; N[f"{b}.cond_power"] = f3(r.cond_mean_power)
+        N[f"{b}.marg_power"] = f3(r.marg_power); N[f"{b}.partitions_share"] = f"{100 * r.share_all_partitions:.0f}%"
+        for rule in ("LGO-CS", "PM-LGO", "PPA-PM"):
+            N[f"{b}.{rule}.share"] = f"{100 * r[f'{rule}_share_of_marg']:.0f}%"; N[f"{b}.{rule}.power"] = f3(r[f"{rule}_power"])
+    setting = {"B": lambda r: f"h{r.h2:g}.t{r.tau2:g}", "B2": lambda r: f"{r.noise}.t{r.tau2:g}", "C": lambda r: f"m{int(r.m)}",
+               "D": lambda r: str(r.design), "v7": lambda r: f"m{int(r.m)}"}
+    for n, sf in setting.items():
+        f = ex / f"r03_ci_{n}.csv"
+        if not f.exists():
+            continue
+        x = pd.read_csv(f)
+        for _, r in x.iterrows():
+            b = f"r3x.{n}.{sf(r)}.{r.rule}.{ak(r.alpha)}"
+            for k in ("FDR", "FDR_lo", "FDR_hi", "power", "power_lo", "power_hi"):
+                N[f"{b}.{k.lower()}"] = f3(r[k])
+            N[f"{b}.valid"] = words[bool(r.valid)]; N[f"{b}.gshare"] = f"{100 * r.share_clusters_fdr_above_alpha:.0f}%"
+            if "power_pilot_credit" in r and pd.notna(r.power_pilot_credit):
+                N[f"{b}.pcredit"] = f3(r.power_pilot_credit)
+        for (rule, a), y in x.groupby(["rule", "alpha"]):   # how many settings meet the criterion
+            N[f"r3x.{n}.{rule}.{ak(a)}.n_valid"] = f"{int(y.valid.sum())} of {len(y)}"
+            N[f"r3x.{n}.{rule}.{ak(a)}.maxfdr"] = f3(y.FDR.max()); N[f"r3x.{n}.{rule}.{ak(a)}.maxfdr_hi"] = f3(y.FDR_hi.max())
+
+
 def main():
     for sc in ("dev", "release"):
         pooled(sc); s = paired(sc); e5(sc)
         if sc == "release":
             e3(s)
-    dev_only(); e1_strat(); meta(); runtime(); sens_mech(); design_counts(); revision(); e7e8(); list_sizes(); r1(); pilot()
+    dev_only(); e1_strat(); meta(); runtime(); sens_mech(); design_counts(); revision(); e7e8(); list_sizes(); r1(); pilot(); r03()
     OUT.write_text(json.dumps(dict(sorted(N.items())), indent=0, ensure_ascii=False))
     print(f"{len(N)} numbers -> {OUT.relative_to(ROOT)}")
 
