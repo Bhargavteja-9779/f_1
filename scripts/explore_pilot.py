@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Novelty iteration 4 (exploratory, DEVELOPMENT POOL ONLY; never locked lines or datasets).
+"""Novelty iteration 4 (exploratory, development pool by default (the same rule functions are imported by run_e15.py and run_e16.py for the locked evaluations); never locked lines or datasets).
 
 Question: when a new genetic group arrives, a breeder can phenotype a small pilot of m of its lines. Does a
 calibration design that applies the SAME pilot protocol to every historical calibration group (pilot-matched

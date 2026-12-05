@@ -719,7 +719,7 @@ As Supplementary Table S2.
 
 ## Supplementary Table S7. Primary endpoints by data stratum, locked data, q = 0.2 (post hoc, Amendment 3)
 
-Unit CI: bootstrap over units; dataset-level CI: two-stage bootstrap over datasets and then units (2,000 resamples). Only the candidates are new for the locked lines of the development datasets; the four independent datasets were never used for any decision. The unit intervals of the seven-plant rows are those of Table 2 and those of the all-nine-dataset rows those of Supplementary Table S9; rules without α (truncation, plug-in) carry one interval for all α.
+Unit CI: bootstrap over units; dataset-level CI: two-stage bootstrap over datasets and then units (2,000 resamples). Only the candidates are new for the locked lines of the development datasets; the four independent datasets were never used to set any rule or parameter. The unit intervals of the seven-plant rows are those of Table 2 and those of the all-nine-dataset rows those of Supplementary Table S9; rules without α (truncation, plug-in) carry one interval for all α.
 
 | Scenario          | Data                              | Rule                   |   α |   Units |   Datasets | FDR (unit CI)       | FDR (dataset-level CI)   | Lists returned   | FDR of returned lists (dataset-level CI)   | Power (dataset-level CI)   |
 |:------------------|:----------------------------------|:-----------------------|----:|--------:|-----------:|:--------------------|:-------------------------|:-----------------|:-------------------------------------------|:---------------------------|

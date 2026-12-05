@@ -1,6 +1,6 @@
 # Keywords
 
-genomic selection, false discovery rate, conformal selection, population structure, distribution shift, selection decisions, plant breeding, uncertainty quantification
+genomic selection, false discovery rate, conformal selection, population structure, distribution shift, selection decisions, plant breeding, phenotyped pilot
 
 # Data availability statement
 

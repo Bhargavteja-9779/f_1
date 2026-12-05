@@ -238,3 +238,9 @@
 
 ## Branch pensive-faraday (parallel "session 19", older base c44f535) merged
 Its finalisation edits (plain title, author block, CRediT, cover letter, 7 refs) were made on the pre-R02 manuscript and are superseded; refs merged by id; scripts/fix_docx_tables.py kept for DOCX table layout.
+
+## Session 23 (branch claude/pensive-faraday-mkp7ty) — read first
+- Merged nifty-ritchie (session 22). Ran pilot_v7 (Amendment 12): LGO-CS-P ≈ PM-LGO power on dev pool (expectation not met; reported). Fixed R03 text issues; verifier: 4 closed, 10 partial (see REVIEW/verification_R03.md; remaining items are figure error bars, extra baselines, tests for pilot rules).
+- Authors final: P N Bhargav Teja; Ragavan K (corresponding), SCOPE, VIT Vellore. Title: "Choosing new plant lines from DNA-based predictions: how often the picks are wrong, and whether testing a few lines first helps".
+- Final package: Target_Journal_Submission/Submission_FrontiersPlantSci.zip (manuscript 35 pp, supplement 48 pp, cover letter 2 pp; 0 placeholders).
+- HUMAN: make repo public (+Zenodo DOI), confirm funding none / CRediT, suggest reviewers, submit.

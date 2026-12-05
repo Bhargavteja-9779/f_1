@@ -385,7 +385,7 @@ def main():
                           "FDR of returned lists (dataset-level CI)": [ci(*x) for x in zip(st.cfdr, st.cfdr_lo2, st.cfdr_hi2)],
                           "Power (dataset-level CI)": [ci(*x) for x in zip(st.power, st.power_lo2, st.power_hi2)]})
         S += ["## Supplementary Table S7. Primary endpoints by data stratum, locked data, q = 0.2 (post hoc, Amendment 3)", "",
-              "Unit CI: bootstrap over units; dataset-level CI: two-stage bootstrap over datasets and then units (2,000 resamples). Only the candidates are new for the locked lines of the development datasets; the four independent datasets were never used for any decision. The unit intervals of the seven-plant rows are those of Table 2 and those of the all-nine-dataset rows those of Supplementary Table S9; rules without α (truncation, plug-in) carry one interval for all α.", "",
+              "Unit CI: bootstrap over units; dataset-level CI: two-stage bootstrap over datasets and then units (2,000 resamples). Only the candidates are new for the locked lines of the development datasets; the four independent datasets were never used to set any rule or parameter. The unit intervals of the seven-plant rows are those of Table 2 and those of the all-nine-dataset rows those of Supplementary Table S9; rules without α (truncation, plug-in) carry one interval for all α.", "",
               md(t), ""]
     if (rel / "e7_frontier.csv").exists():
         fr = pd.read_csv(rel / "e7_frontier.csv")
