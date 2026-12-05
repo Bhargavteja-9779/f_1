@@ -493,6 +493,18 @@ def pilot_tables():
         t.columns = [f"{v} {r}" for v, r in t.columns]; t = t.reset_index().rename(columns={"alpha": "α", "h2": "h²", "tau2": "τ²"})
         S += ["## Supplementary Table S20. Semi-synthetic simulation with known truth (development genotypes, post hoc)", "",
               "y = √h²·g + √(1 − h²)·e + d_group, d_group ~ N(0, τ²) independent of genotype; pilot m = 10; 25 simulated datasets per setting; every genetic cluster with at least 25 lines is the target in turn.", "", md(t), ""]
+    f = ex / "r03_ci_v7.csv"
+    if f.exists():
+        d = pd.read_csv(f); d = d[d.rule.isin(["TRUNC-P", "TRUNC-PPS", "LGO-CS", "LGO-CS-P", "PM-LGO", "PM-LGO-FE", "PPA-PM"])].sort_values(["m", "alpha", "rule"])
+        t = pd.DataFrame({"Pilot m": d.m, "α": d.alpha, "Rule": d.rule, "Target groups": d.clusters,
+                          "FDR (95% CI)": [f"{a:.3f} ({b:.3f}–{c:.3f})" for a, b, c in zip(d.FDR, d.FDR_lo, d.FDR_hi)],
+                          "Power (95% CI)": [f"{a:.3f} ({b:.3f}–{c:.3f})" for a, b, c in zip(d.power, d.power_lo, d.power_hi)],
+                          "Pilot-credited power": d.power_pilot_credit.round(3),
+                          "Target groups with FDR > α": d.share_clusters_fdr_above_alpha.map(lambda x: f"{100 * x:.0f}%"),
+                          "Pooled criterion": d.valid.map({True: "met", False: "not met"})})
+        S += ["## Supplementary Table S21. Comparators added in response to review (Amendment 12; development pool, post hoc)", "",
+              "LGO-CS-P: LGO-CS with the target pilot added to every fold's training set, without calibration pilots. TRUNC-PPS: truncation with the pilot in training, list size = pilot share above c × number of candidates. "
+              "Pilot-credited power counts the pilot's own lines above c as found. Intervals: bootstrap over target groups (2,000 resamples). Existing rules reproduce run pilot_v6 exactly.", "", md(t), ""]
     return S
 
 

@@ -1,19 +1,27 @@
 # Cover letter
 
-[Date]
+5 December 2026
 
 To the Editors, Frontiers in Plant Science, section Plant Breeding
 
 Dear Editors,
 
-We submit the Original Research article "Design-matched pilots for false-discovery-controlled genomic selection in new genetic groups" for consideration in the Plant Breeding section.
+We submit the Original Research article "Choosing new plant lines from DNA-based predictions: how often the picks are wrong, and whether testing a few lines first helps" for consideration in the Plant Breeding section.
 
-Genomic selection decides which untested lines to advance, but how many advanced lines are truly above a selection threshold is rarely measured, and the error statements on offer assume that candidates resemble the training population. In a pre-registered evaluation on seven public plant datasets, with pig and oyster as external checks, truncation selection of candidates from a new genetic group advanced lists of which 0.680 were below the threshold, close to random selection. Rules that control the false discovery rate, including methods with guarantees for new groups, achieved control mainly by returning no list.
+At the end of every genomic selection cycle a breeder decides which untested lines to advance. How many of the advanced lines are truly above the selection threshold is rarely measured, and the error statements on offer assume that candidates resemble the training population. On seven public plant datasets, with pig and oyster as external checks, we measured this error for truncation, Bayesian and conformal selection, both for random candidates and for candidates from a new genetic group, in a plan fixed on development data before a logged evaluation of locked data. For a new group, truncation's false discovery rate was 0.680, close to that of random selection. Rules that control the false discovery rate met the 0.2 target mainly by advancing nothing, and the lists they did return had an error of 0.439.
 
-We then show why, and what helps. An information ceiling shows that, at the predictive abilities found within new groups, no score-based rule can return lists whose own error is controlled, but that average control leaves room for much more power, and that the missing information is mainly the new group's prevalence of superior lines. A small phenotyped pilot of the new group supplies it. We propose pilot-informed rules built on one principle, design matching: historical groups used for calibration are treated exactly as the new group is. On the locked data, pilot-matched cross-conformal selection raised power at an unchanged error rate, and an adaptive rule reached 78% of the ceiling. We report its pre-specified primary comparison, which narrowly missed, as a negative result. A simulation with known truth, pilot sizes from 5 to 40 lines, two animal datasets and biased pilots show where the rules help, where they do not, and why the calibration design must be matched to the pilot protocol.
+We then asked what would help. A model-based ceiling showed that the missing information is mainly how promising the new group is. Phenotyping a small pilot of the group and using it in cross-conformal selection raised power at a similar average error on the development data, in a post hoc evaluation on the locked data (pilot-matched conformal selection: power gain 0.051, Holm-adjusted P = 0.020) and in a simulation with known truth; on development data most of this gain came from adding the pilot to the training set. We report the limits as plainly as the gains: the pre-specified test of the adaptive rule failed, control was approximate at the stricter level, and pilots apply only to large groups.
 
-The work gives breeders a practical recipe and a design chart for new material. Every analysis is reproducible from public data with the code and a logged record of every access to locked data. The manuscript is not under consideration elsewhere, and all authors approve its submission.
+The work fits the Plant Breeding section because it gives breeders a measured answer to a practical question: when material comes from a new population, how many lines picked on genomic predictions will turn out not to be better, and which safeguards actually help. It complements recent work in this journal on calibrated genomic prediction in simulated panels (Kumar et al., 2026, Front. Plant Sci. 17:2021142) by testing related methods on real data under genetic shift.
+
+This manuscript is original, has not been published and is not under consideration elsewhere. All data are public (EasyGeSe, Zenodo record 15348871, CC-BY-4.0). The code, the study plan with its dated amendment and deviation log, the split identifiers, the log of every access to the locked data and all result files are available at https://github.com/Bhargavteja-9779/f_1. A generative AI tool (Claude Code, Anthropic; model Claude Opus 5.5) was used as described in the Generative AI statement; the authors checked all content and take full responsibility for it. We will suggest reviewers with expertise in genomic selection and in conformal inference through the submission system, and we request no exclusions. Both authors approve the submission.
 
 Sincerely,
 
-[Corresponding author name]
+Ragavan K (corresponding author)
+School of Computer Science and Engineering (SCOPE), Vellore Institute of Technology, Vellore, Tamil Nadu 632014, India
+ragavan.k@vit.ac.in
+
+P N Bhargav Teja
+School of Computer Science and Engineering (SCOPE), Vellore Institute of Technology, Vellore, Tamil Nadu 632014, India
+bhargavteja.pn2023@vitstudent.ac.in

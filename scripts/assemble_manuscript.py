@@ -53,7 +53,7 @@ def main():
         if k in back:
             out += [f"## {k}", "", back[k], ""]
     out += ["## Supplementary material", "",
-            "The Supplementary Material for this article (Supplementary Methods S1–S3, Supplementary Results S1 and S3 and Supplementary Tables S1–S20) is provided as a separate file.", ""]
+            "The Supplementary Material for this article (Supplementary Methods S1–S3, Supplementary Results S1 and S3 and Supplementary Tables S1–S21 and Supplementary Figure S1) is provided as a separate file.", ""]
     out += ["## References", "", refs, "", "## Figure captions", "", figs, "", "## Tables", ""]
     for t in tables:
         out += [t, ""]
