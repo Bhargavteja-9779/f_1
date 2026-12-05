@@ -60,8 +60,8 @@ def release_copies():
     """Copies under the manuscript figure numbers (figures/release/Fig8..Fig12, png/pdf/tiff)."""
     import shutil
     from PIL import Image
-    m = {"design_chart": "Fig8_design_chart", "pilot_e15": "Fig9_pilot_locked", "extra_B_sim": "Fig10_simulation",
-         "extra_C_pilotsize": "Fig11_pilot_size", "pilot_bias": "Fig12_biased_pilot"}
+    m = {"design_chart": "Fig7_design_chart", "pilot_e15": "Fig8_pilot_locked", "extra_B_sim": "Fig9_simulation",
+         "extra_C_pilotsize": "Fig10_pilot_size", "pilot_bias": "Fig11_biased_pilot"}
     for src, dst in m.items():
         for ext in ("png", "pdf"):
             shutil.copy(FIG / f"{src}.{ext}", FIG / "release" / f"{dst}.{ext}")

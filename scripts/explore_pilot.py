@@ -308,6 +308,10 @@ def job(args):
     return out
 
 
+def _job_keyed(j):
+    return j, job(j)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--R", type=int, default=10); ap.add_argument("--design", default="random"); ap.add_argument("--m", type=int, nargs="*", default=[10])
@@ -323,9 +327,16 @@ def main():
                 for m in a.m:
                     jobs.append((ds, ti, gname, m, a.R, a.design))
     t0 = time.time(); rows = []
+    ck = Path(a.out + ".parts"); ck.mkdir(parents=True, exist_ok=True)  # per-job checkpoints (restart-safe)
+    key = lambda j: "_".join(map(str, j)) + ".pkl"
+    for j in jobs:
+        if (ck / key(j)).exists():
+            rows += pd.read_pickle(ck / key(j))
+    todo = [j for j in jobs if not (ck / key(j)).exists()]
+    print(f"{len(jobs) - len(todo)} jobs restored from checkpoints, {len(todo)} to run", flush=True)
     with Pool(a.workers) as p:
-        for i, r in enumerate(p.imap_unordered(job, jobs)):
-            rows += r
+        for i, (j, r) in enumerate(p.imap_unordered(_job_keyed, todo)):
+            pd.to_pickle(r, ck / key(j)); rows += r
             if True:
                 print(f"{i + 1}/{len(jobs)} jobs, {time.time() - t0:.0f}s", flush=True)
     df = pd.DataFrame(rows); Path(a.out).parent.mkdir(parents=True, exist_ok=True); df.to_csv(a.out, index=False)

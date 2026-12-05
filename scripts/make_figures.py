@@ -195,7 +195,7 @@ def fig6_h2(res, out):
         ax.set_title(f"({'A' if des == 'random' else 'B'}) {'Random split' if des == 'random' else 'New genetic group'} — RM-CS, α = 0.2", loc="left", fontsize=8)
     axes[0].set_ylabel("Empirical FDR (95% CI over datasets)")
     h, l = axes[0].get_legend_handles_labels(); fig.legend(h, l, loc="upper center", ncol=2, bbox_to_anchor=(0.5, 0.0), fontsize=7)
-    save(fig, out, "Fig6_heritability")
+    save(fig, out, "FigS1_heritability")
 
 
 def fig7_lists(res, out):
@@ -236,7 +236,7 @@ def fig7_lists(res, out):
     ax.set_title("(C) Returned lists, α = 0.2", loc="left", fontsize=8)
     h, l = axes[1].get_legend_handles_labels(); fig.legend(h, l, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 0.0), fontsize=7)
     fig.subplots_adjust(wspace=0.4)
-    save(fig, out, "Fig7_returned_lists")
+    save(fig, out, "Fig6_returned_lists")
 
 
 def main():

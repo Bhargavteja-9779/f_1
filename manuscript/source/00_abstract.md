@@ -1,6 +1,6 @@
-# Controlling false discoveries when selecting lines from a new genetic group: abstention, list error and phenotyped pilots
+# Choosing new plant lines from DNA-based predictions: how often the picks are wrong, and whether testing a few lines first helps
 
-Running title: False discoveries in new genetic groups
+Running title: How often genomic picks fail
 
 # Abstract
 

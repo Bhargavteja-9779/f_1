@@ -453,6 +453,9 @@ def pilot_tables():
     if mv.exists():
         t = mv.read_text().split("\n", 1)[1]
         S += ["## Supplementary Methods S3 and Results S3. Details moved from the main text", "", t.replace("\n# ", "\n### ").replace("\n## ", "\n### "), ""]
+    fs1 = ROOT / "manuscript" / "build" / "10_supp_figure_S1.md"
+    if fs1.exists():   # Figure moved from the main text (display-item limit, review R03-13)
+        S += ["## Supplementary Figure S1", "", "![](figures/release/FigS1_heritability.png)", "", fs1.read_text().strip(), ""]
     rel = R / "release"; ex = R / "exploratory"
     def summ(f, title, note):
         if not f.exists():
